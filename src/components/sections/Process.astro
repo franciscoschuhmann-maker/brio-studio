@@ -5,28 +5,33 @@ import { processSteps } from '@/data/content';
 ---
 
 <Section id="proceso" aria-labelledby="proceso-titulo">
-  <SectionHeader
-    eyebrow="Cómo trabajamos"
-    titleId="proceso-titulo"
-    title="Cinco pasos, sin sorpresas en el medio."
-    lead="Vas a saber en qué etapa estamos, qué necesitamos de tu lado y cuánto falta. Los plazos corren desde que tenemos el contenido."
-  />
+  <div class="grid gap-12 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
+    <SectionHeader
+      eyebrow="Cómo trabajamos"
+      titleId="proceso-titulo"
+      title="Cinco pasos, sin sorpresas en el medio."
+      lead="Vas a saber en qué etapa estamos, qué necesitamos de tu lado y cuánto falta. Los plazos corren desde que tenemos el contenido."
+      class="lg:sticky lg:top-28 lg:self-start"
+    />
 
-  <ol class="bg-border mt-12 grid gap-px overflow-hidden rounded-lg md:grid-cols-2 lg:grid-cols-5">
-    {
-      processSteps.map((step, index) => (
-        <li
-          class="reveal bg-surface flex flex-col p-6 md:p-7"
-          style={`--reveal-delay: ${index * 60}ms`}
-        >
-          <span class="text-vermilion-600 font-mono text-sm">{step.step}</span>
-          <h3 class="mt-3 text-lg font-semibold">{step.title}</h3>
-          <p class="text-text-muted mt-2.5 flex-1 text-[0.9375rem] leading-relaxed">{step.body}</p>
-          <p class="border-border text-text-subtle mt-5 border-t pt-3 text-[0.8125rem]">
-            {step.duration}
-          </p>
-        </li>
-      ))
-    }
-  </ol>
+    <ol class="border-ink-950 border-t-2">
+      {
+        processSteps.map((step, index) => (
+          <li
+            class="reveal border-border grid gap-4 border-b py-7 sm:grid-cols-[3.5rem_minmax(0,0.72fr)_minmax(0,1.28fr)] sm:gap-6 md:py-9"
+            style={`--reveal-delay: ${index * 50}ms`}
+          >
+            <span class="text-vermilion-600 studio-sans text-sm font-semibold">{step.step}</span>
+            <div>
+              <h3 class="text-xl md:text-2xl">{step.title}</h3>
+              <p class="text-text-subtle studio-sans mt-2 text-xs font-semibold tracking-wide uppercase">
+                {step.duration}
+              </p>
+            </div>
+            <p class="text-text-muted text-[0.9375rem] leading-relaxed">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </Section>

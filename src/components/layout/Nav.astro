@@ -10,16 +10,16 @@ import Wordmark from '@/components/ui/Wordmark.astro';
   class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-[260ms]"
 >
   <div class="shell flex h-18 items-center justify-between gap-4">
-    <a href="/" class="-mx-2 rounded-md px-2 py-1.5" aria-label={`${site.name} — ir al inicio`}>
+    <a href="/" class="-mx-2 rounded-sm px-2 py-1.5" aria-label={`${site.name} — ir al inicio`}>
       <Wordmark />
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Principal" class="hidden items-center gap-5 lg:flex">
       {
         nav.primary.map((item) => (
           <a
             href={item.href}
-            class="text-ink-600 hover:bg-ink-900/5 hover:text-ink-950 rounded-md px-3 py-2 text-sm transition-colors duration-[160ms]"
+            class="text-ink-600 hover:text-ink-950 hover:border-ink-900 rounded-sm border-b border-transparent px-1 py-2 text-sm transition-[color,border-color] duration-[160ms]"
           >
             {item.label}
           </a>
@@ -36,7 +36,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       data-menu-toggle
       aria-expanded="false"
       aria-controls="menu-movil"
-      class="text-ink-900 -mr-2 inline-flex size-11 items-center justify-center rounded-md lg:hidden"
+      class="text-ink-900 -mr-2 inline-flex size-11 items-center justify-center rounded-sm lg:hidden"
     >
       <span class="sr-only">Abrir menú</span>
       <svg
@@ -71,7 +71,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
           <a
             href={item.href}
             data-menu-link
-            class="text-ink-800 hover:bg-ink-900/5 rounded-md px-3 py-3.5 text-lg transition-colors duration-[160ms]"
+            class="text-ink-800 hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
           >
             {item.label}
           </a>

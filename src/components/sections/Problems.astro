@@ -5,23 +5,27 @@ import { problems } from '@/data/content';
 ---
 
 <Section id="problemas" tone="inverse" aria-labelledby="problemas-titulo">
-  <SectionHeader
-    eyebrow="Qué resuelve una web bien hecha"
-    titleId="problemas-titulo"
-    title="Casi siempre llegan por uno de estos seis motivos."
-    lead="No son escenarios hipotéticos. Son las situaciones concretas que hacen que alguien decida, un martes cualquiera, que ya es hora de tener una página."
-  />
+  <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <SectionHeader
+      eyebrow="Qué resuelve una web bien hecha"
+      titleId="problemas-titulo"
+      title="Casi siempre llegan por uno de estos motivos."
+      lead="Situaciones concretas que hacen evidente que depender de una red social, una página vieja o ninguna página ya cuesta tiempo y consultas."
+    />
 
-  <ul
-    class="mt-12 grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2 lg:grid-cols-3"
-  >
-    {
-      problems.map((problem, index) => (
-        <li class="reveal bg-ink-950 p-6 md:p-7" style={`--reveal-delay: ${(index % 3) * 70}ms`}>
-          <h3 class="text-bone-50 text-lg font-semibold">{problem.title}</h3>
-          <p class="text-ink-300 mt-3 text-[0.9375rem] leading-relaxed">{problem.body}</p>
-        </li>
-      ))
-    }
-  </ul>
+    <ol class="border-t-2 border-white/70">
+      {
+        problems.map((problem, index) => (
+          <li
+            class="reveal grid gap-3 border-b border-white/14 py-6 sm:grid-cols-[2.75rem_minmax(0,0.78fr)_minmax(0,1.22fr)] sm:gap-5 md:py-7"
+            style={`--reveal-delay: ${(index % 3) * 55}ms`}
+          >
+            <span class="text-vermilion-400 studio-sans text-sm font-semibold">0{index + 1}</span>
+            <h3 class="text-bone-50 text-xl">{problem.title}</h3>
+            <p class="text-ink-300 text-[0.9375rem] leading-relaxed">{problem.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </Section>

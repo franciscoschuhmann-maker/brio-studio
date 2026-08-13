@@ -1,60 +1,125 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import WorldSwitcher from '@/components/sections/WorldSwitcher.astro';
+import PreviewBarberia from '@/components/worlds/PreviewBarberia.astro';
+import PreviewCafeteria from '@/components/worlds/PreviewCafeteria.astro';
+import PreviewEscritor from '@/components/worlds/PreviewEscritor.astro';
+import PreviewEmpresa from '@/components/worlds/PreviewEmpresa.astro';
 import { contact } from '@/config/site';
 ---
 
-<section class="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28">
-  <!--
-    Fondo: una sola iluminación radial muy suave arriba a la derecha. No hay
-    gradientes en el resto del sitio; este es el único, y marca el punto de
-    entrada de la mirada.
-  -->
-  <div
-    class="pointer-events-none absolute -top-40 -right-32 -z-10 size-[42rem] rounded-full opacity-[0.07] blur-3xl"
-    style="background: radial-gradient(circle, var(--color-vermilion-500), transparent 62%)"
-    aria-hidden="true"
-  >
-  </div>
-
+<section class="border-border relative overflow-hidden border-b pt-10 pb-16 md:pt-14 md:pb-20">
   <div class="shell">
-    <div class="max-w-3xl">
-      <p class="eyebrow reveal">Estudio de diseño y desarrollo web</p>
+    <div
+      class="grid items-start gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(30rem,1.14fr)] lg:gap-14 xl:gap-20"
+    >
+      <div class="max-w-2xl lg:pt-8">
+        <p class="eyebrow reveal">Estudio de diseño y desarrollo web</p>
 
-      <h1 class="reveal mt-5 text-5xl md:text-6xl" style="--reveal-delay: 70ms">
-        Una web que haga justicia a lo que ofrecés.
-      </h1>
+        <h1
+          class="reveal mt-6 text-[clamp(3rem,5.6vw,5.15rem)] leading-[0.98]"
+          style="--reveal-delay: 70ms"
+        >
+          Una web que haga justicia a lo que ofrecés.
+        </h1>
 
-      <p
-        class="reveal text-text-muted mt-6 max-w-2xl text-lg md:text-xl"
-        style="--reveal-delay: 140ms"
-      >
-        Diseñamos páginas modernas para negocios, profesionales, autores, creadores y proyectos que
-        necesitan presentarse mejor, recibir consultas o impulsar una campaña.
-      </p>
+        <p
+          class="reveal text-text-muted mt-7 max-w-xl text-lg md:text-xl"
+          style="--reveal-delay: 140ms"
+        >
+          Diseñamos sitios y landings para presentar bien un negocio, ordenar una trayectoria o
+          convertir una campaña en consultas. Cada página empieza por entender qué necesitás que
+          pase.
+        </p>
 
-      <div
-        class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-        style="--reveal-delay: 210ms"
-      >
-        <Button href="/#contacto" size="lg">Quiero mi página</Button>
-        <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
+        <div
+          class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          style="--reveal-delay: 210ms"
+        >
+          <Button href="/#contacto" size="lg">Quiero mi página</Button>
+          <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
+        </div>
+
+        <p class="reveal text-text-subtle mt-6 text-sm" style="--reveal-delay: 260ms">
+          {contact.responseWindow}
+        </p>
+
+        <dl
+          class="reveal border-ink-950 bg-border mt-11 grid max-w-xl gap-px border-t-2 sm:grid-cols-2"
+          style="--reveal-delay: 300ms"
+        >
+          <div class="bg-surface py-4 sm:pr-5">
+            <dt class="studio-sans text-ink-500 text-xs font-semibold tracking-wide uppercase">
+              Trabajo completo
+            </dt>
+            <dd class="text-text-muted mt-1 text-sm">Estrategia, diseño, copy y desarrollo.</dd>
+          </div>
+          <div class="bg-surface py-4 sm:pl-5">
+            <dt class="studio-sans text-ink-500 text-xs font-semibold tracking-wide uppercase">
+              Entrega cuidada
+            </dt>
+            <dd class="text-text-muted mt-1 text-sm">
+              Celular, accesibilidad, velocidad y SEO técnico.
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <p class="reveal text-text-subtle mt-5 text-sm" style="--reveal-delay: 260ms">
-        {contact.responseWindow}
-      </p>
-    </div>
+      <figure class="reveal" style="--reveal-delay: 180ms">
+        <figcaption
+          class="border-ink-950 mb-4 flex items-end justify-between gap-6 border-t-2 pt-3"
+        >
+          <span class="studio-sans text-sm font-semibold">
+            Cuatro proyectos, cuatro decisiones de diseño
+          </span>
+          <span class="text-text-subtle hidden text-xs sm:block">Archivo conceptual / 01—04</span>
+        </figcaption>
 
-    <div class="mt-16 md:mt-20" style="--reveal-delay: 320ms">
-      <WorldSwitcher />
+        <div
+          class="border-border-strong bg-border-strong grid grid-cols-3 gap-px border"
+          aria-hidden="true"
+        >
+          <div
+            class="bg-ink-950 relative col-span-3 aspect-[16/9] overflow-hidden sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[22rem]"
+          >
+            <PreviewBarberia />
+            <span
+              class="studio-sans bg-bone-50 absolute right-0 bottom-0 px-3 py-2 text-[0.7rem] font-semibold tracking-wide uppercase"
+              >01 · Filó</span
+            >
+          </div>
+          <div class="bg-bone-100 relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+            <PreviewCafeteria />
+            <span
+              class="studio-sans bg-bone-50 absolute right-0 bottom-0 px-2 py-1.5 text-[0.625rem] font-semibold uppercase"
+              >02 · Mora</span
+            >
+          </div>
+          <div class="bg-bone-50 relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+            <PreviewEscritor />
+            <span
+              class="studio-sans bg-bone-50 absolute right-0 bottom-0 px-2 py-1.5 text-[0.625rem] font-semibold uppercase"
+              >03 · Elena</span
+            >
+          </div>
+          <div
+            class="bg-bone-100 relative col-span-3 aspect-[16/7] overflow-hidden sm:col-span-1 sm:aspect-auto sm:min-h-40"
+          >
+            <PreviewEmpresa />
+            <span
+              class="studio-sans bg-bone-50 absolute right-0 bottom-0 px-2 py-1.5 text-[0.625rem] font-semibold uppercase"
+              >04 · Nodal</span
+            >
+          </div>
+        </div>
+
+        <p class="text-text-subtle mt-3 max-w-xl text-xs">
+          Fragmentos reales de las cuatro demos del proyecto. No son clientes: son ejercicios
+          conceptuales para mostrar decisiones distintas.
+        </p>
+      </figure>
     </div>
   </div>
 </section>
 
-<!--
-  Marca dónde termina el hero: el botón flotante de WhatsApp aparece después.
-  Tiene 1px de alto a propósito: un elemento de altura 0 nunca "intersecta" y
-  el IntersectionObserver no dispara nunca.
--->
+<!-- Marca dónde termina el hero para el botón flotante de WhatsApp. -->
 <div data-hero-end aria-hidden="true" class="h-px w-full"></div>

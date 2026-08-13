@@ -5,9 +5,9 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="surface-inverse bg-ink-950">
+<footer class="surface-inverse border-vermilion-400 bg-ink-950 border-t-2">
   <div class="shell py-16 md:py-20">
-    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
+    <div class="grid gap-12 md:grid-cols-[1.6fr_0.7fr_0.7fr] md:gap-10">
       <div>
         <Wordmark />
         <p class="text-ink-300 mt-5 max-w-sm">{site.description}</p>
@@ -15,7 +15,10 @@ const year = new Date().getFullYear();
       </div>
 
       <nav aria-labelledby="footer-servicios">
-        <h2 id="footer-servicios" class="text-bone-50 text-sm font-semibold tracking-wide">
+        <h2
+          id="footer-servicios"
+          class="studio-sans text-bone-50 text-xs font-semibold tracking-wider uppercase"
+        >
           Servicios
         </h2>
         <ul class="mt-4 space-y-3">
@@ -43,7 +46,10 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav aria-labelledby="footer-contacto">
-        <h2 id="footer-contacto" class="text-bone-50 text-sm font-semibold tracking-wide">
+        <h2
+          id="footer-contacto"
+          class="studio-sans text-bone-50 text-xs font-semibold tracking-wider uppercase"
+        >
           Contacto
         </h2>
         <ul class="mt-4 space-y-3">

@@ -18,10 +18,10 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
 ---
 
 <Section id="contacto" tone="inverse" space="loose" aria-labelledby="contacto-titulo">
-  <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+  <div class="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
     <div class="reveal">
       <p class="eyebrow">Hablemos</p>
-      <h2 id="contacto-titulo" class="mt-4 text-4xl md:text-5xl">
+      <h2 id="contacto-titulo" class="mt-5 text-4xl md:text-5xl">
         Contanos qué necesitás y te decimos si podemos ayudarte.
       </h2>
       <p class="text-ink-300 mt-6 max-w-lg text-lg">
@@ -70,7 +70,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
       novalidate
       action={forms.endpoint ?? undefined}
       method="post"
-      class="reveal rounded-xl border border-white/12 bg-white/[0.04] p-6 md:p-8"
+      class="reveal border-t-vermilion-400 rounded-none border border-t-2 border-white/16 bg-transparent p-6 md:p-8"
       style="--reveal-delay: 100ms"
     >
       <div class="grid gap-5 sm:grid-cols-2">
@@ -83,7 +83,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="name"
             aria-describedby="e-nombre"
-            class="bg-ink-900 text-bone-50 placeholder:text-ink-500 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 placeholder:text-ink-500 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="e-nombre" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
         </div>
@@ -99,7 +99,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="organization"
             aria-describedby="e-proyecto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="e-proyecto" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
         </div>
@@ -114,7 +114,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             type="text"
             required
             aria-describedby="e-rubro ayuda-rubro"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="ayuda-rubro" class="text-ink-400 mt-1.5 text-sm">
             Por ejemplo: barbería, estudio contable, escritora, curso online.
@@ -127,7 +127,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
           <div class="mt-3 grid gap-2.5 sm:grid-cols-3">
             {
               necesidades.map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md border border-white/16 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/32">
+                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/40">
                   <input
                     type="radio"
                     name="necesidad"
@@ -147,7 +147,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
           <div class="mt-3 flex gap-2.5">
             {
               ['Sí', 'No'].map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 flex-1 cursor-pointer items-center gap-2.5 rounded-md border border-white/16 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/32">
+                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 flex-1 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/40">
                   <input
                     type="radio"
                     name="tieneWeb"
@@ -173,7 +173,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="email"
             aria-describedby="e-contacto ayuda-contacto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="ayuda-contacto" class="text-ink-400 mt-1.5 text-sm">
             Un mail o un teléfono. El que prefieras.
@@ -189,7 +189,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             id="f-mensaje"
             name="mensaje"
             rows="3"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 mt-2 w-full resize-y rounded-md border border-white/16 px-3.5 py-3 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 mt-2 w-full resize-y rounded-sm border border-white/20 px-3.5 py-3 transition-colors duration-[160ms]"
           ></textarea>
         </div>
       </div>

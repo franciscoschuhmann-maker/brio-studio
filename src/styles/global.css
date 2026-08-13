@@ -5,6 +5,8 @@
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
 
 /* ==========================================================================
    TOKENS — dirección artística "Tinta y Bermellón sobre Hueso".
@@ -61,6 +63,8 @@
   --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-studio-display: 'Source Serif 4 Variable', Iowan Old Style, Baskerville, Georgia, serif;
+  --font-studio-sans: 'IBM Plex Sans Variable', Inter, ui-sans-serif, system-ui, sans-serif;
 
   /* Escala fluida: cada paso ya trae su rango mobile→desktop. */
   --text-eyebrow: 0.75rem;
@@ -88,9 +92,9 @@
   /* --- Radios: escalonados a propósito, no todos iguales --- */
   --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.375rem;
 
   /* --- Sombras: cálidas, tomadas del color tinta, no grises neutros --- */
   --shadow-xs: 0 1px 2px rgb(13 15 18 / 0.05);
@@ -130,7 +134,7 @@
   body {
     background-color: var(--color-surface);
     color: var(--color-text);
-    font-family: var(--font-sans);
+    font-family: var(--font-studio-sans);
     font-size: var(--text-base);
     line-height: 1.65;
     font-synthesis-weight: none;
@@ -144,9 +148,9 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    font-weight: 620;
-    letter-spacing: -0.022em;
+    font-family: var(--font-studio-display);
+    font-weight: 560;
+    letter-spacing: -0.028em;
     text-wrap: balance;
     color: var(--color-text);
   }
@@ -225,12 +229,20 @@
   }
 
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-studio-sans);
     font-size: var(--text-eyebrow);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-accent);
+  }
+
+  .studio-display {
+    font-family: var(--font-studio-display);
+  }
+
+  .studio-sans {
+    font-family: var(--font-studio-sans);
   }
 
   .surface-inverse .eyebrow {

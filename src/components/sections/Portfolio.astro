@@ -1,62 +1,48 @@
 ---
-/**
- * Portfolio conceptual. Cada tarjeta declara el objetivo comercial del proyecto
- * y las decisiones estructurales que lo diferencian. El rótulo "proyecto
- * conceptual" aparece en la tarjeta, no en una nota al pie escondida.
- */
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import WorldSwitcher from '@/components/sections/WorldSwitcher.astro';
 import { worlds } from '@/data/worlds';
 ---
 
 <Section id="portfolio" tone="sunken" aria-labelledby="portfolio-titulo">
-  <SectionHeader
-    eyebrow="Ejemplos"
-    titleId="portfolio-titulo"
-    title="Cuatro mundos distintos, cuatro diseños distintos."
-    lead="Los hicimos para mostrar cómo cambia una página cuando cambia el objetivo. Entrá a cualquiera: no vas a encontrar la misma estructura pintada de otro color."
-  />
+  <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+    <SectionHeader
+      eyebrow="Ejemplos"
+      titleId="portfolio-titulo"
+      title="Cuatro mundos. Ninguna plantilla repetida."
+      lead="Cada proyecto responde a un objetivo, un tono y un público distintos. Podés cambiar de ejemplo y comparar también cómo se resuelve en celular."
+    />
+    <p class="reveal border-vermilion-600 text-text-muted self-end border-l-2 pl-5 text-lg">
+      El diseño no empieza por elegir un color. Empieza por decidir qué necesita entender una
+      persona y qué tiene que poder hacer después.
+    </p>
+  </div>
 
-  <div class="mt-12 grid gap-6 md:grid-cols-2">
+  <div class="border-ink-950 mt-14 border-t-2 pt-6">
+    <WorldSwitcher />
+  </div>
+
+  <div class="border-ink-950 mt-16 border-t-2">
     {
       worlds.map((world, index) => (
         <a
           href={world.demoPath}
-          class="reveal group border-border bg-surface-raised hover:border-border-strong flex flex-col rounded-xl border p-7 transition-[box-shadow,border-color,transform] duration-[260ms] ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-0.5 hover:shadow-lg md:p-8"
-          style={`--reveal-delay: ${(index % 2) * 80}ms`}
+          class="reveal group border-border grid min-h-24 items-center gap-3 border-b py-5 transition-colors duration-[160ms] hover:bg-white/55 sm:grid-cols-[3rem_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] sm:gap-6 sm:px-3"
+          style={`--reveal-delay: ${(index % 2) * 60}ms`}
         >
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-ink-400 font-mono text-[0.7rem] tracking-widest uppercase">
-                {world.kind}
-              </p>
-              <h3 class="mt-2 text-2xl">{world.brand}</h3>
-            </div>
-            <span class="border-border-strong text-ink-500 shrink-0 rounded-sm border px-2 py-1 text-[0.6875rem] tracking-wide">
-              Proyecto conceptual
+          <span class="text-accent studio-sans text-sm font-semibold">0{index + 1}</span>
+          <span>
+            <span class="studio-sans text-ink-500 block text-[0.6875rem] tracking-wide uppercase">
+              Proyecto conceptual · {world.kind}
             </span>
-          </div>
-
-          <p class="text-text-muted mt-5">
-            <span class="text-ink-800 font-medium">Objetivo:</span> {world.goal}
-          </p>
-
-          <ul class="mt-5 space-y-2">
-            {world.contrasts.map((contrast) => (
-              <li class="text-text-muted flex gap-2.5 text-[0.9375rem]">
-                <span
-                  class="bg-vermilion-600 mt-2 size-1 shrink-0 rounded-full"
-                  aria-hidden="true"
-                />
-                <span>{contrast}</span>
-              </li>
-            ))}
-          </ul>
-
-          <span class="text-accent mt-7 inline-flex items-center gap-1.5 text-sm font-medium">
-            Ver el ejemplo
+            <span class="studio-display mt-1 block text-2xl font-semibold">{world.brand}</span>
+          </span>
+          <span class="text-text-muted text-sm">{world.goal}</span>
+          <span class="text-accent studio-sans text-sm font-semibold">
+            Ver proyecto{' '}
             <span
-              class="transition-transform duration-[160ms] group-hover:translate-x-1 motion-reduce:transition-none"
+              class="inline-block transition-transform duration-[160ms] group-hover:translate-x-1"
               aria-hidden="true"
             >
               →
@@ -67,9 +53,9 @@ import { worlds } from '@/data/worlds';
     }
   </div>
 
-  <p class="reveal text-text-subtle mt-8 max-w-3xl text-sm">
-    Las marcas, los nombres y los textos de estos ejemplos son ficticios y fueron creados por el
-    estudio. No representan clientes reales ni resultados obtenidos, y no se atribuyen testimonios
-    ni métricas a ninguna persona.
+  <p class="reveal text-text-subtle mt-7 max-w-3xl text-sm">
+    Las marcas, los nombres y los textos son ficticios y fueron creados por el estudio. No
+    representan clientes reales ni resultados obtenidos, y no se atribuyen testimonios ni métricas a
+    ninguna persona.
   </p>
 </Section>
