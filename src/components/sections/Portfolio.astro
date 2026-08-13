@@ -1,61 +1,82 @@
 ---
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import WorldSwitcher from '@/components/sections/WorldSwitcher.astro';
+import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 ---
 
-<Section id="portfolio" tone="sunken" aria-labelledby="portfolio-titulo">
-  <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+<Section id="portfolio" aria-labelledby="portfolio-titulo">
+  <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
     <SectionHeader
       eyebrow="Ejemplos"
       titleId="portfolio-titulo"
-      title="Cuatro mundos. Ninguna plantilla repetida."
-      lead="Cada proyecto responde a un objetivo, un tono y un público distintos. Podés cambiar de ejemplo y comparar también cómo se resuelve en celular."
+      title="Cuatro proyectos. Cuatro respuestas distintas."
+      lead="Cada ejemplo parte de un objetivo comercial y toma decisiones visuales concretas para ese caso."
     />
     <p class="reveal border-vermilion-600 text-text-muted self-end border-l-2 pl-5 text-lg">
-      El diseño no empieza por elegir un color. Empieza por decidir qué necesita entender una
-      persona y qué tiene que poder hacer después.
+      Mirá el encuadre general acá o abrí cada proyecto para recorrer la experiencia completa.
     </p>
   </div>
 
-  <div class="border-ink-950 mt-14 border-t-2 pt-6">
-    <WorldSwitcher />
-  </div>
-
-  <div class="border-ink-950 mt-16 border-t-2">
+  <div class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-2">
     {
       worlds.map((world, index) => (
-        <a
-          href={world.demoPath}
-          class="reveal group border-border grid min-h-24 items-center gap-3 border-b py-5 transition-colors duration-[160ms] hover:bg-white/55 sm:grid-cols-[3rem_minmax(0,0.8fr)_minmax(0,1.2fr)_auto] sm:gap-6 sm:px-3"
-          style={`--reveal-delay: ${(index % 2) * 60}ms`}
+        <article
+          class="reveal border-ink-950 border-t-2 pt-4"
+          style={`--reveal-delay: ${(index % 2) * 70}ms`}
         >
-          <span class="text-accent studio-sans text-sm font-semibold">0{index + 1}</span>
-          <span>
-            <span class="studio-sans text-ink-500 block text-[0.6875rem] tracking-wide uppercase">
-              Proyecto conceptual · {world.kind}
-            </span>
-            <span class="studio-display mt-1 block text-2xl font-semibold">{world.brand}</span>
-          </span>
-          <span class="text-text-muted text-sm">{world.goal}</span>
-          <span class="text-accent studio-sans text-sm font-semibold">
-            Ver proyecto{' '}
-            <span
-              class="inline-block transition-transform duration-[160ms] group-hover:translate-x-1"
-              aria-hidden="true"
-            >
+          <a
+            href={world.demoPath}
+            class="group border-ink-900/20 block overflow-hidden border bg-white"
+          >
+            <img
+              src={`/portfolio/${world.id}.png`}
+              alt={`Vista de la página conceptual ${world.brand}`}
+              width="1440"
+              height="900"
+              loading={index < 2 ? 'eager' : 'lazy'}
+              class="aspect-[16/10] w-full object-cover object-top transition-transform duration-[420ms] group-hover:scale-[1.015] motion-reduce:transition-none"
+            />
+          </a>
+
+          <div class="mt-5 grid gap-5 sm:grid-cols-[0.76fr_1.24fr]">
+            <div>
+              <p class="text-accent studio-sans text-sm font-semibold">
+                Proyecto conceptual · {world.kind}
+              </p>
+              <h3 class="mt-2 text-3xl">{world.brand}</h3>
+            </div>
+            <dl class="space-y-4">
+              <div>
+                <dt class="text-text-subtle text-sm font-semibold">Objetivo</dt>
+                <dd class="text-text-muted mt-1 text-base">{world.goal}</dd>
+              </div>
+              <div>
+                <dt class="text-text-subtle text-sm font-semibold">Decisión de diseño</dt>
+                <dd class="text-text-muted mt-1 text-base">{world.contrasts[0]}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <a
+            href={world.demoPath}
+            class="text-accent decoration-vermilion-600/30 hover:decoration-vermilion-600 mt-5 inline-flex min-h-12 items-center rounded-sm text-base font-semibold underline underline-offset-4"
+          >
+            Ver ejemplo completo{' '}
+            <span class="ml-2" aria-hidden="true">
               →
             </span>
-          </span>
-        </a>
+          </a>
+        </article>
       ))
     }
   </div>
 
-  <p class="reveal text-text-subtle mt-7 max-w-3xl text-sm">
-    Las marcas, los nombres y los textos son ficticios y fueron creados por el estudio. No
-    representan clientes reales ni resultados obtenidos, y no se atribuyen testimonios ni métricas a
-    ninguna persona.
+  <p class="text-text-subtle mt-10 max-w-4xl text-sm">
+    Todos los casos son proyectos conceptuales creados para mostrar enfoques de diseño distintos.
   </p>
+
+  <div class="reveal mt-8">
+    <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
+  </div>
 </Section>

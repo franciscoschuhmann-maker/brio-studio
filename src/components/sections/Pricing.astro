@@ -3,76 +3,41 @@ import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import { services, currency } from '@/config/site';
-
-const excluded = [
-  'El dominio, que queda a tu nombre (entre 15 y 40 USD por año).',
-  'La producción de fotos o video, si hace falta contratarla.',
-  'La inversión publicitaria en Google o Meta.',
-  'Licencias de fuentes o imágenes de pago, si elegís alguna.',
-];
 ---
 
 <Section id="precios" tone="sunken" aria-labelledby="precios-titulo">
-  <div class="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+  <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
     <SectionHeader
       eyebrow="Precios"
       titleId="precios-titulo"
-      title="Cuánto cuesta, sin vueltas."
-      lead="Son valores de referencia para saber si estamos en el mismo rango antes de escribir. La propuesta final detalla cada parte."
+      title="Una referencia clara para empezar."
+      lead="Los valores son orientativos. La propuesta final depende del alcance y deja cada parte por escrito."
     />
 
     <div class="border-ink-950 border-t-2">
       {
         services.map((service, index) => (
           <article
-            class="reveal border-border grid gap-5 border-b py-7 sm:grid-cols-[minmax(0,0.95fr)_minmax(12rem,1.05fr)] sm:items-end md:py-9"
+            class="reveal border-border grid gap-5 border-b py-7 sm:grid-cols-[1fr_auto] sm:items-center md:py-8"
             style={`--reveal-delay: ${index * 70}ms`}
           >
             <div>
-              <p class="text-accent studio-sans text-xs font-semibold tracking-wide uppercase">
-                Opción 0{index + 1}
-              </p>
-              <h3 class="mt-2 text-2xl md:text-3xl">{service.name}</h3>
-              <p class="text-text-muted mt-2 text-sm">{service.purpose}</p>
+              <h3 class="text-2xl">{service.name}</h3>
+              <p class="text-text-muted mt-2 max-w-xl text-base">{service.purpose}</p>
             </div>
             <div class="sm:text-right">
               <p class="text-text-subtle text-sm">Desde</p>
-              <p class="studio-display text-4xl font-semibold md:text-5xl">
+              <p class="studio-display text-4xl font-semibold">
                 {currency.format(service.priceFrom)}
               </p>
-              <p class="text-text-subtle mt-2 text-sm">{service.timeline}</p>
             </div>
           </article>
         ))
       }
+      <p class="text-text-subtle py-5 text-sm">
+        Valores expresados en pesos argentinos. Son orientativos y se confirman en la propuesta.
+      </p>
+      <Button href="/#contacto" size="lg" class="mt-4">Quiero mi propuesta</Button>
     </div>
   </div>
-
-  <aside
-    class="surface-inverse border-vermilion-400 mt-14 grid gap-8 border-t-2 px-6 py-8 md:grid-cols-[0.72fr_1.28fr] md:px-9 md:py-10"
-  >
-    <div>
-      <p class="eyebrow">Antes de presupuestar</p>
-      <h3 class="text-bone-50 mt-3 text-3xl">Qué no está incluido</h3>
-      <p class="text-ink-300 mt-3">Preferimos decirlo acá y no esconderlo en una factura.</p>
-      <Button href="/#contacto" variant="inverse" class="mt-7"> Pedir presupuesto cerrado </Button>
-    </div>
-    <ul class="grid gap-px border-t border-white/20 sm:grid-cols-2">
-      {
-        excluded.map((item, index) => (
-          <li class="text-ink-300 border-b border-white/20 py-5 text-[0.9375rem] sm:px-5 sm:[&:nth-child(odd)]:border-r">
-            <span class="text-vermilion-400 studio-sans mr-3 text-xs font-semibold">
-              0{index + 1}
-            </span>
-            {item}
-          </li>
-        ))
-      }
-    </ul>
-  </aside>
-
-  <p class="reveal text-text-subtle mt-7 max-w-3xl text-sm">
-    Los valores están en pesos argentinos y se actualizan periódicamente. El presupuesto que te
-    pasamos queda fijo por 15 días.
-  </p>
 </Section>

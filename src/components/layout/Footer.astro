@@ -15,18 +15,15 @@ const year = new Date().getFullYear();
       </div>
 
       <nav aria-labelledby="footer-servicios">
-        <h2
-          id="footer-servicios"
-          class="studio-sans text-bone-50 text-xs font-semibold tracking-wider uppercase"
-        >
-          Servicios
+        <h2 id="footer-servicios" class="studio-sans text-bone-50 text-sm font-semibold">
+          Soluciones
         </h2>
         <ul class="mt-4 space-y-3">
           {
             services.map((service) => (
               <li>
                 <a
-                  href={`/#servicios`}
+                  href={`/#soluciones`}
                   class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
                 >
                   {service.name}
@@ -46,10 +43,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav aria-labelledby="footer-contacto">
-        <h2
-          id="footer-contacto"
-          class="studio-sans text-bone-50 text-xs font-semibold tracking-wider uppercase"
-        >
+        <h2 id="footer-contacto" class="studio-sans text-bone-50 text-sm font-semibold">
           Contacto
         </h2>
         <ul class="mt-4 space-y-3">

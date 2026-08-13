@@ -111,12 +111,28 @@ function buildMessage(data: FormData): string {
 function init(): void {
   const form = document.querySelector<HTMLFormElement>('[data-lead-form]');
   if (!form) return;
+  if (form.dataset.initialized === 'true') return;
+  form.dataset.initialized = 'true';
 
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const utmField = form.querySelector<HTMLInputElement>('[data-utm-field]');
   const endpoint = form.getAttribute('action');
 
   if (utmField) utmField.value = JSON.stringify(getUtms());
+
+  document.querySelectorAll<HTMLElement>('[data-project-choice]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const choice = trigger.dataset.projectChoice;
+      if (!choice) return;
+      const option = Array.from(form.elements).find(
+        (element) =>
+          element instanceof HTMLInputElement &&
+          element.name === 'necesidad' &&
+          element.value === choice,
+      );
+      if (option instanceof HTMLInputElement) option.checked = true;
+    });
+  });
 
   // Al corregir un campo con error, el mensaje se va solo. No esperamos al submit.
   for (const name of Object.keys(RULES)) {

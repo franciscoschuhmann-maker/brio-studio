@@ -9,29 +9,30 @@ import { contact } from '@/config/site';
       class="grid items-start gap-12 md:grid-cols-[minmax(0,0.86fr)_minmax(22rem,1.14fr)] md:gap-8 lg:gap-14 xl:gap-20"
     >
       <div class="max-w-2xl lg:pt-8">
-        <p class="eyebrow reveal">Estudio de diseño y desarrollo web</p>
+        <p class="eyebrow reveal text-base tracking-normal normal-case">
+          Sitios web para empresas y personas
+        </p>
 
         <h1
-          class="reveal mt-6 text-[clamp(3rem,5.6vw,5.15rem)] leading-[0.98]"
+          class="reveal mt-5 text-[clamp(3rem,5.1vw,4.7rem)] leading-[0.98]"
           style="--reveal-delay: 70ms"
         >
-          Una web que haga justicia a lo que ofrecés.
+          Que te encuentren. Que te entiendan. Que te elijan.
         </h1>
 
         <p
-          class="reveal text-text-muted mt-7 max-w-xl text-lg md:text-xl"
+          class="reveal text-text-muted mt-5 max-w-xl text-lg md:text-xl"
           style="--reveal-delay: 140ms"
         >
-          Diseñamos sitios y landings para presentar bien un negocio, ordenar una trayectoria o
-          convertir una campaña en consultas. Cada página empieza por entender qué necesitás que
-          pase.
+          Diseñamos sitios web claros, rápidos y propios para que tu empresa, negocio o marca
+          personal pueda presentarse mejor y recibir consultas.
         </p>
 
         <div
-          class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
+          class="reveal mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
           style="--reveal-delay: 210ms"
         >
-          <Button href="/#contacto" size="lg">Quiero mi página</Button>
+          <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
           <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
         </div>
 
@@ -39,35 +40,34 @@ import { contact } from '@/config/site';
           {contact.responseWindow}
         </p>
 
-        <dl
-          class="reveal border-ink-950 bg-border mt-11 grid max-w-xl gap-px border-t-2 sm:grid-cols-2"
+        <ul
+          class="reveal border-ink-950 mt-8 grid max-w-xl gap-3 border-t-2 pt-5"
           style="--reveal-delay: 300ms"
         >
-          <div class="bg-surface py-4 sm:pr-5">
-            <dt class="studio-sans text-ink-500 text-xs font-semibold tracking-wide uppercase">
-              Trabajo completo
-            </dt>
-            <dd class="text-text-muted mt-1 text-sm">Estrategia, diseño, copy y desarrollo.</dd>
-          </div>
-          <div class="bg-surface py-4 sm:pl-5">
-            <dt class="studio-sans text-ink-500 text-xs font-semibold tracking-wide uppercase">
-              Entrega cuidada
-            </dt>
-            <dd class="text-text-muted mt-1 text-sm">
-              Celular, accesibilidad, velocidad y SEO técnico.
-            </dd>
-          </div>
-        </dl>
+          {
+            [
+              'Diseño pensado para tu caso',
+              'Optimizada para celular',
+              'Preparada para recibir consultas',
+            ].map((benefit) => (
+              <li class="text-text-muted flex items-center gap-3 text-base md:text-[1.0625rem]">
+                <span class="text-accent font-semibold" aria-hidden="true">
+                  /
+                </span>
+                {benefit}
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <figure class="reveal" style="--reveal-delay: 180ms">
         <figcaption
           class="border-ink-950 mb-4 flex items-end justify-between gap-6 border-t-2 pt-3"
         >
-          <span class="studio-sans text-sm font-semibold">
-            Cuatro proyectos, cuatro decisiones de diseño
+          <span class="studio-sans text-lg font-semibold">
+            Cuatro ejemplos. Ninguna plantilla repetida.
           </span>
-          <span class="text-text-subtle hidden text-xs sm:block">Archivo conceptual / 01—04</span>
         </figcaption>
 
         <div class="demo-mosaic" aria-hidden="true">
@@ -119,11 +119,6 @@ import { contact } from '@/config/site';
             <span class="demo-index">04 · NODAL</span>
           </div>
         </div>
-
-        <p class="text-text-subtle mt-3 max-w-xl text-xs">
-          Fragmentos reales de las cuatro demos del proyecto. No son clientes: son ejercicios
-          conceptuales para mostrar decisiones distintas.
-        </p>
       </figure>
     </div>
   </div>

@@ -32,6 +32,12 @@ await page.evaluate(async () => {
 });
 await page.waitForTimeout(500);
 
+// En una captura de sección, los elementos fijos tapan el contenido que se
+// quiere revisar. Se ocultan sólo para la imagen; la página no se modifica.
+await page.locator('[data-nav], [data-source="fab"]').evaluateAll((elements) => {
+  for (const element of elements) element.setAttribute('hidden', '');
+});
+
 const file = `.shots/${out}-${width}.png`;
 await page.locator(selector).first().screenshot({ path: file });
 console.log(`✓ ${file}`);

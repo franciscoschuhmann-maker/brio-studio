@@ -1,37 +1,39 @@
 ---
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
 import { processSteps } from '@/data/content';
 ---
 
 <Section id="proceso" aria-labelledby="proceso-titulo">
-  <div class="grid gap-12 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
-    <SectionHeader
-      eyebrow="Cómo trabajamos"
-      titleId="proceso-titulo"
-      title="Cinco pasos, sin sorpresas en el medio."
-      lead="Vas a saber en qué etapa estamos, qué necesitamos de tu lado y cuánto falta. Los plazos corren desde que tenemos el contenido."
-      class="lg:sticky lg:top-28 lg:self-start"
-    />
+  <SectionHeader
+    eyebrow="Cómo trabajamos"
+    titleId="proceso-titulo"
+    title="Tres pasos, de la idea al sitio publicado."
+    lead="Un recorrido claro para tomar decisiones, construir y salir online."
+  />
 
-    <ol class="border-ink-950 border-t-2">
-      {
-        processSteps.map((step, index) => (
-          <li
-            class="reveal border-border grid gap-4 border-b py-7 sm:grid-cols-[3.5rem_minmax(0,0.72fr)_minmax(0,1.28fr)] sm:gap-6 md:py-9"
-            style={`--reveal-delay: ${index * 50}ms`}
-          >
-            <span class="text-vermilion-600 studio-sans text-sm font-semibold">{step.step}</span>
-            <div>
-              <h3 class="text-xl md:text-2xl">{step.title}</h3>
-              <p class="text-text-subtle studio-sans mt-2 text-xs font-semibold tracking-wide uppercase">
-                {step.duration}
-              </p>
-            </div>
-            <p class="text-text-muted text-[0.9375rem] leading-relaxed">{step.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+  <ol class="border-ink-950 mt-12 grid border-t-2 md:grid-cols-3">
+    {
+      processSteps.map((step, index) => (
+        <li
+          class:list={[
+            'reveal border-border border-b py-8 md:min-h-72 md:px-7 md:py-9',
+            index < processSteps.length - 1 && 'md:border-r',
+          ]}
+          style={`--reveal-delay: ${index * 55}ms`}
+        >
+          <span class="text-accent studio-sans text-sm font-semibold">{step.step}</span>
+          <h3 class="mt-8 text-2xl md:text-3xl">{step.title}</h3>
+          <p class="text-text-muted mt-5 text-base leading-relaxed md:text-[1.0625rem]">
+            {step.body}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="reveal mt-9">
+    <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
   </div>
 </Section>

@@ -1,44 +1,78 @@
 ---
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import { audiences } from '@/data/content';
+import Button from '@/components/ui/Button.astro';
+import { services, currency } from '@/config/site';
 ---
 
-<Section id="alcance" tone="sunken" aria-labelledby="alcance-titulo">
-  <div class="grid gap-12 lg:grid-cols-[minmax(17rem,0.68fr)_minmax(0,1.32fr)] lg:gap-20">
-    <SectionHeader
-      eyebrow="Para quién trabajamos"
-      titleId="alcance-titulo"
-      title="Servicio general, diseño específico."
-      lead="No nos casamos con un rubro, pero tampoco usamos la misma página para todos. Se repite el método; cambia la forma."
-      class="lg:sticky lg:top-28 lg:self-start"
-    />
+<Section id="soluciones" tone="sunken" aria-labelledby="soluciones-titulo">
+  <SectionHeader
+    eyebrow="Soluciones"
+    titleId="soluciones-titulo"
+    title="Dos caminos. El mismo cuidado."
+    lead="Elegí el punto de partida que más se parece a tu caso. La propuesta final se ajusta al contenido y al alcance real."
+  />
 
-    <div class="border-ink-950 border-t-2">
-      {
-        audiences.map((audience, index) => (
-          <article
-            class="reveal border-border grid gap-4 border-b py-6 sm:grid-cols-[2.5rem_minmax(0,0.72fr)_minmax(0,1.28fr)] sm:gap-6 md:py-8"
-            style={`--reveal-delay: ${index * 55}ms`}
-          >
-            <p class="text-accent studio-sans text-sm font-semibold">0{index + 1}</p>
-            <h3 class="text-xl md:text-2xl">{audience.label}</h3>
-            <ul class="text-text-muted flex flex-wrap content-start gap-x-5 gap-y-2">
-              {audience.items.map((item) => (
-                <li class="before:text-vermilion-600 text-[0.9375rem] before:mr-2 before:content-['/']">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
+  <div class="border-ink-950 mt-12 grid border-t-2 lg:grid-cols-2">
+    {
+      services.map((service, index) => (
+        <article
+          class:list={[
+            'reveal border-border flex flex-col border-b py-9 lg:py-11',
+            index === 0 ? 'lg:border-r lg:pr-12' : 'lg:pl-12',
+          ]}
+          style={`--reveal-delay: ${index * 70}ms`}
+        >
+          <p class="text-accent studio-sans text-sm font-semibold">0{index + 1}</p>
+          <h3 class="mt-4 text-3xl md:text-4xl">{service.name}</h3>
+          <p class="text-text-muted mt-5 max-w-xl text-lg">{service.description}</p>
+          <p class="mt-5 max-w-xl font-semibold">{service.purpose}</p>
 
-      <p class="reveal text-text-muted max-w-3xl py-8 text-lg">
-        Una página puede representar a un negocio entero o a una sola persona; también a un
-        producto, una comunidad, un lanzamiento o una idea. La estructura se decide por
-        <em>qué necesitás que pase</em>, no por el rubro.
-      </p>
+          <ul class="border-border mt-7 grid gap-3 border-t pt-6 sm:grid-cols-2">
+            {service.includes.map((item) => (
+              <li class="text-text-muted flex gap-3 text-base">
+                <span class="text-accent" aria-hidden="true">
+                  /
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-auto pt-8">
+            <p class="text-text-subtle text-sm">Desde</p>
+            <p class="studio-display mt-1 text-4xl font-semibold">
+              {currency.format(service.priceFrom)}
+            </p>
+            <p class="text-text-subtle mt-2 text-sm">{service.priceNote}</p>
+            <Button
+              href="/#contacto"
+              size="lg"
+              class="mt-6 w-full sm:w-auto"
+              data-project-choice={service.formChoice}
+            >
+              {service.cta}
+            </Button>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div
+    class="reveal border-vermilion-600 mt-10 flex flex-col items-start justify-between gap-5 border-l-2 pl-6 md:flex-row md:items-center"
+  >
+    <div>
+      <h3 class="text-2xl">¿No sabés cuál necesitás?</h3>
+      <p class="text-text-muted mt-2">Contanos qué querés lograr y te orientamos sin compromiso.</p>
     </div>
+    <Button
+      href="/#contacto"
+      variant="secondary"
+      size="lg"
+      data-project-choice="Todavía no sé cuál necesito"
+    >
+      Contanos tu idea y te orientamos
+    </Button>
   </div>
 </Section>

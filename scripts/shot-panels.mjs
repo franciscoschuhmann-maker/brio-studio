@@ -23,6 +23,12 @@ const page = await browser.newPage({
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
 
+if ((await page.locator('[data-switcher]').count()) === 0) {
+  console.log('Sin switcher interactivo: el portfolio usa cuatro capturas estáticas.');
+  await browser.close();
+  process.exit(0);
+}
+
 // Dispara todos los reveals y vuelve al switcher.
 await page.evaluate(async () => {
   const step = Math.round(window.innerHeight * 0.7);

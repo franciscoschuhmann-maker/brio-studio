@@ -67,7 +67,7 @@
   --font-studio-sans: 'IBM Plex Sans Variable', Inter, ui-sans-serif, system-ui, sans-serif;
 
   /* Escala fluida: cada paso ya trae su rango mobile→desktop. */
-  --text-eyebrow: 0.75rem;
+  --text-eyebrow: 0.875rem;
   --text-eyebrow--line-height: 1.2;
   --text-eyebrow--letter-spacing: 0.14em;
   --text-xs: 0.8125rem;
@@ -142,6 +142,12 @@
     -webkit-font-smoothing: antialiased;
     /* Ningún layout puede provocar scroll horizontal. */
     overflow-x: hidden;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
   }
 
   h1,
@@ -231,7 +237,7 @@
   .eyebrow {
     font-family: var(--font-studio-sans);
     font-size: var(--text-eyebrow);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 600;
     color: var(--color-accent);

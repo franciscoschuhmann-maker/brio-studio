@@ -31,8 +31,8 @@ export const site = {
   country: 'AR',
   timezone: 'America/Argentina/Buenos_Aires',
   description:
-    'Diseñamos webs y landing pages para negocios, profesionales, autores, creadores, marcas personales y proyectos de cualquier rubro.',
-  tagline: 'Una web que haga justicia a lo que ofrecés.',
+    'Diseñamos sitios web para empresas, negocios, profesionales y marcas personales que necesitan ser encontrados, entendidos y elegidos.',
+  tagline: 'Que te encuentren. Que te entiendan. Que te elijan.',
 } as const;
 
 export const contact = {
@@ -97,7 +97,7 @@ export const currency = {
   },
 } as const;
 
-export type ServiceId = 'presencia' | 'conversion';
+export type ServiceId = 'empresa' | 'personal';
 
 export interface Service {
   id: ServiceId;
@@ -111,90 +111,61 @@ export interface Service {
   /** A quién le sirve. Deliberadamente transversal. */
   para: string[];
   includes: string[];
-  timeline: string;
   cta: string;
+  formChoice: string;
 }
 
 export const services: readonly Service[] = [
   {
-    id: 'presencia',
-    name: 'Web Presencia',
-    purpose: 'Presentar una actividad, identidad, trayectoria, negocio o proyecto.',
+    id: 'empresa',
+    name: 'Web para empresas y negocios',
+    purpose: 'Una web clara para explicar qué hacés y convertir visitas en consultas.',
     description:
-      'Es la web que ordena todo lo que hacés en un solo lugar y lo muestra bien. Sirve para que alguien que te busca entienda quién sos, qué ofrecés y cómo contactarte, sin depender de que tu Instagram esté al día.',
+      'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
+    priceFrom: 350000,
+    priceNote:
+      'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
+    para: ['Empresas y pymes', 'Comercios y negocios', 'Estudios profesionales'],
+    includes: [
+      'Presentación y diferenciales',
+      'Servicios y casos o portfolio',
+      'Equipo, ubicación y horarios cuando corresponde',
+      'Formulario y vías de contacto',
+      'Estructura preparada para campañas',
+    ],
+    cta: 'Quiero una web para mi negocio',
+    formChoice: 'Web para mi empresa o negocio',
+  },
+  {
+    id: 'personal',
+    name: 'Web para personas y marcas personales',
+    purpose: 'Un lugar propio para ordenar tu trabajo, tu voz y tus proyectos.',
+    description:
+      'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
     priceFrom: 250000,
     priceNote:
       'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
-    para: [
-      'Comercios y negocios locales',
-      'Profesionales y estudios',
-      'Empresas',
-      'Autores y artistas',
-      'Creadores y marcas personales',
-      'Proyectos culturales',
-    ],
+    para: ['Profesionales independientes', 'Autores y artistas', 'Creadores y marcas personales'],
     includes: [
-      'Diseño propio, no una plantilla recoloreada',
-      'Estructura pensada para tu actividad',
-      'Secciones de presentación, servicios u obra',
-      'Galería o portfolio',
-      'Ubicación, horarios y mapa cuando corresponde',
-      'WhatsApp y formulario de contacto',
-      'Enlaces a redes y newsletter',
-      'Preguntas frecuentes',
-      'SEO técnico y metadatos',
-      'Optimización de velocidad e imágenes',
-      'Accesibilidad y navegación por teclado',
-      'Carga rápida en celular',
+      'Biografía y propuesta profesional',
+      'Obras, proyectos o portfolio',
+      'Trayectoria, prensa y eventos',
+      'Enlaces y redes relevantes',
+      'Formulario y vías de contacto',
     ],
-    timeline: 'Entre 2 y 3 semanas desde que tenemos el contenido.',
-    cta: 'Quiero mi Web Presencia',
-  },
-  {
-    id: 'conversion',
-    name: 'Landing de Conversión',
-    purpose: 'Concentrar la atención en una sola acción concreta.',
-    description:
-      'Es una página con un solo objetivo: que la persona haga algo. Reservar, escribir, anotarse, comprar, descargar. Todo lo que no empuje a esa acción, se saca. Es la pieza que se pone abajo de una campaña.',
-    priceFrom: 350000,
-    priceNote:
-      'Precio orientativo. Incluye una variante de contenido; más variantes se cotizan aparte.',
-    para: [
-      'Campañas de Google Ads',
-      'Lanzamientos de libros o discos',
-      'Inscripción a cursos y eventos',
-      'Preventas y promociones',
-      'Captación de consultas',
-      'Descarga de recursos',
-    ],
-    includes: [
-      'Una sola acción principal, sin ruido',
-      'Propuesta, beneficios y objeciones trabajadas',
-      'Copy orientado a conversión',
-      'Formulario y WhatsApp',
-      'Página de agradecimiento',
-      'Estructura lista para Google Tag Manager',
-      'Eventos de conversión definidos',
-      'UTMs preservadas de punta a punta',
-      'Preparada para Google Ads',
-      'Optimización agresiva de velocidad',
-      'Accesibilidad y contraste verificados',
-      'Medición de formulario y de WhatsApp',
-    ],
-    timeline: 'Entre 1 y 2 semanas desde que tenemos el contenido.',
-    cta: 'Quiero mi Landing',
+    cta: 'Quiero una web para mi marca personal',
+    formChoice: 'Web personal o marca personal',
   },
 ] as const;
 
 export const nav = {
   primary: [
-    { label: 'Servicios', href: '/#servicios' },
+    { label: 'Soluciones', href: '/#soluciones' },
     { label: 'Ejemplos', href: '/#portfolio' },
-    { label: 'Proceso', href: '/#proceso' },
     { label: 'Precios', href: '/#precios' },
     { label: 'Preguntas', href: '/#faq' },
   ],
-  cta: { label: 'Quiero mi página', href: '/#contacto' },
+  cta: { label: 'Quiero mi propuesta', href: '/#contacto' },
   footer: [
     { label: 'Privacidad', href: '/privacidad' },
     { label: 'Términos y condiciones', href: '/terminos' },

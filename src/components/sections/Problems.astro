@@ -1,31 +1,39 @@
 ---
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
 import { problems } from '@/data/content';
 ---
 
-<Section id="problemas" tone="inverse" aria-labelledby="problemas-titulo">
-  <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-    <SectionHeader
-      eyebrow="Qué resuelve una web bien hecha"
-      titleId="problemas-titulo"
-      title="Casi siempre llegan por uno de estos motivos."
-      lead="Situaciones concretas que hacen evidente que depender de una red social, una página vieja o ninguna página ya cuesta tiempo y consultas."
-    />
+<Section id="resultados" tone="inverse" aria-labelledby="resultados-titulo">
+  <SectionHeader
+    eyebrow="Qué cambia"
+    titleId="resultados-titulo"
+    title="Una web tiene que hacer tres trabajos."
+    lead="No alcanza con verse bien. Tiene que ayudar a que una persona avance desde la búsqueda hasta la consulta."
+  />
 
-    <ol class="border-t-2 border-white/70">
-      {
-        problems.map((problem, index) => (
-          <li
-            class="reveal grid gap-3 border-b border-white/14 py-6 sm:grid-cols-[2.75rem_minmax(0,0.78fr)_minmax(0,1.22fr)] sm:gap-5 md:py-7"
-            style={`--reveal-delay: ${(index % 3) * 55}ms`}
-          >
-            <span class="text-vermilion-400 studio-sans text-sm font-semibold">0{index + 1}</span>
-            <h3 class="text-bone-50 text-xl">{problem.title}</h3>
-            <p class="text-ink-300 text-[0.9375rem] leading-relaxed">{problem.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+  <ol class="mt-12 grid border-t-2 border-white/70 md:grid-cols-3">
+    {
+      problems.map((problem, index) => (
+        <li
+          class:list={[
+            'reveal border-b border-white/14 py-8 md:min-h-72 md:px-7 md:py-9',
+            index < problems.length - 1 && 'md:border-r',
+          ]}
+          style={`--reveal-delay: ${index * 55}ms`}
+        >
+          <span class="text-vermilion-400 studio-sans text-sm font-semibold">0{index + 1}</span>
+          <h3 class="text-bone-50 mt-8 text-3xl">{problem.title}</h3>
+          <p class="text-ink-300 mt-5 max-w-sm text-base leading-relaxed md:text-[1.0625rem]">
+            {problem.body}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="reveal mt-9">
+    <Button href="/#contacto" variant="inverse" size="lg">Quiero empezar</Button>
   </div>
 </Section>
