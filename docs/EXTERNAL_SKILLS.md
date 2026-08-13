@@ -16,6 +16,12 @@ correr los comandos de la sección "Instalación".
 | `.claude/skills/<nombre>/` | Symlink al anterior (o carpeta real, según instalador) | Claude Code     |
 | `skills-lock.json`         | Origen + hash de cada skill                            | El CLI `skills` |
 
+Las carpetas de skills externas están ignoradas por Git. Por eso un Worktree
+nuevo sólo recibe la skill propia `premium-landing-ux`; las instalaciones del
+entorno compartido siguen disponibles en el checkout donde fueron creadas y el
+archivo canónico para restaurarlas es `skills-lock.json`. No se reinstalan en
+cada Worktree mientras el agente ya pueda descubrirlas.
+
 ### Gotcha de Windows
 
 `git config core.symlinks` está en **false** en esta máquina. Los symlinks que
@@ -116,9 +122,9 @@ npx ui-ux-pro-max-cli@2.15.0 init --ai codex
 - **Riesgo:** Safe · 0 alertas · Low Risk
 - **Claude Code / Codex:** sí / sí
 - **Cuándo usarlas:** durante la implementación y otra vez en la auditoría final.
-- **Problema conocido:** varias asumen que hay un Lighthouse ejecutable
-  disponible. En esta sesión **no se corrió Lighthouse**, así que las métricas de
-  rendimiento están sin medir. Ver `docs/PROJECT_STATE.md`.
+- **Verificación real:** Lighthouse ya fue medido con Brotli. Home móvil
+  97/100/100/100, escritorio 100/100/100/100, LCP móvil 2,1 s y CLS 0. Ver
+  `docs/PROJECT_STATE.md`.
 
 ### `web-design-guidelines`
 
@@ -133,6 +139,8 @@ npx ui-ux-pro-max-cli@2.15.0 init --ai codex
 - **Problema conocido:** la skill descarga reglas remotas en cada uso. Eso
   significa que el contenido puede cambiar sin que cambie el hash local. Al
   usarla, **registrar en `PROJECT_STATE.md` la fecha de consulta**.
+- **Última consulta:** 2026-08-13, desde la fuente oficial
+  `vercel-labs/web-interface-guidelines`.
 
 ### `react-best-practices`
 
@@ -171,3 +179,8 @@ Esa sí se versiona: es propia del repositorio.
 **No se verificó que Claude Code las liste en una sesión nueva**, porque eso
 requiere reiniciar la aplicación. Es la primera comprobación pendiente para la
 próxima sesión.
+
+La auditoría de 2026-08-13 confirmó que el conjunto mínimo ya cubre dirección
+visual, responsive/mobile-first, accesibilidad, Core Web Vitals, rendimiento,
+SEO técnico, seguridad frontend, pruebas visuales y E2E. No se instaló ninguna
+skill adicional ni redundante.

@@ -16,6 +16,15 @@ Posicionamiento: _"Servicio general, diseño específico."_ El sitio no dice
 "hacemos páginas para todos"; lo demuestra con cuatro proyectos conceptuales
 estructuralmente distintos.
 
+## Estado Git verificado
+
+- Commit estable actual: `fb42676ba3bf32e451c957f23b8890ee6a6e3d1a`.
+- Archivos versionados: **92**.
+- `main` está limpia y reservada como base estable; no se desarrolla allí.
+- El trabajo de Codex se realiza en un Worktree independiente sobre
+  `codex/bootstrap-ecosistema`.
+- El protocolo compartido vive en `docs/coordination/PROTOCOL.md`.
+
 ---
 
 ## Fase actual
@@ -52,11 +61,13 @@ estado anterior.
 
 ### Infraestructura
 
-- `git init` en `main`
+- Git inicializado en `main`; primer checkpoint estable `fb42676`
 - Astro 7.2.1 + TypeScript estricto + Tailwind v4.3.3
 - Cuatro fuentes variables servidas localmente desde `node_modules`
 - Sistema de skeletons AST adaptado de proyectos anteriores, con raíces
-  autodetectadas y guard _fail-open_
+  autodetectadas y guard _fail-open_. El índice actual cubre 11 archivos
+  `.ts/.tsx`; **no cubre los 36 `.astro`**, que se navegan con `rg` y lecturas
+  acotadas.
 - Prettier con plugins de Astro y Tailwind
 
 ### Sitio
@@ -87,8 +98,11 @@ la sesión en `sessionStorage` y se adjuntan al mensaje de WhatsApp.
 
 Actualizado de 1.10.10 a **1.20.0**, verificado por SHA-256 contra
 `checksums.txt`. Base preservada y respaldada. Proyecto canónico
-`landing-proyecto` confirmado con `mem_current_project`. MCP probado con un
-handshake real: 18 herramientas. Detalle en `docs/ENGRAM.md`.
+`landing-proyecto` confirmado con `mem_current_project`. En la sesión actual las
+herramientas `mem_*` están operativas y `mem_doctor` devuelve 4/4 controles
+correctos. Se recuperaron las 13 observaciones anteriores y se registró el
+relevamiento del skeleton. MCP probado con un handshake real: 18 herramientas.
+Detalle en `docs/ENGRAM.md`.
 
 ### Skills
 
@@ -106,14 +120,15 @@ Todo verde al 2026-08-13.
 | --------------------- | --------------------------- |
 | `npm run lint`        | ✅ Prettier limpio          |
 | `npm run typecheck`   | ✅ 0 errores en 48 archivos |
-| `npm test`            | ✅ 8 unitarios              |
+| `npm test`            | ✅ 9 unitarios              |
 | `npm run build`       | ✅ 9 páginas                |
 | `npx playwright test` | ✅ **107 pasan**, 3 skipped |
 
 Los 3 skipped son tests de menú móvil que no aplican al proyecto de escritorio.
 
 Los unitarios son guardas de arquitectura: fallan si alguien escribe un precio,
-un número de WhatsApp o el dominio a mano fuera de `src/config/site.ts`.
+un número de WhatsApp o el dominio a mano fuera de `src/config/site.ts`, o si el
+sitemap vuelve a incluir rutas no indexables.
 
 ---
 
@@ -183,6 +198,9 @@ Por eso `scripts/serve-dist.mjs` comprime.
    los alfa mínimos por mundo con la fórmula WCAG y se oscureció la terracota a
    `#9d4a2a` (5,33 / 5,99 / 4,89 / 6,09 en blanco). Las cuatro demos pasaron a
    accesibilidad 100.
+8. **Demos `noindex` dentro del sitemap.** El filtro sólo excluía `/gracias`, por
+   lo que las cuatro demos conceptuales aparecían en XML aunque sus páginas
+   pedían no indexación. Se excluyó `/demos/*` y se agregó una guarda unitaria.
 
 ---
 
@@ -212,16 +230,16 @@ Todo esto está en `PENDIENTES` de `src/config/site.ts`:
 - [ ] Páginas de segmentación previstas en `segmentRoutesPlanned`
       (`/webs-para-negocios`, `/landing-para-google-ads`, etc.). No son del MVP;
       la arquitectura ya las contempla.
-- [ ] Ningún commit todavía: el repo está inicializado pero sin historial.
+- [x] Primer checkpoint estable creado: `fb42676`, con 92 archivos versionados.
 
 ---
 
-## Reiniciar las aplicaciones
+## Estado de las aplicaciones
 
-**Claude Code y Codex necesitan reiniciarse** para tomar el binario nuevo de
-Engram y el MCP. Las herramientas `mem_*` **no estaban disponibles** en la sesión
-que hizo este trabajo; todo se guardó con el CLI, que escribe en la misma base.
-No se perdió nada.
+Codex ya cargó el MCP actualizado: `mem_current_project`, `mem_context`,
+`mem_search`, `mem_save`, `mem_doctor` y `mem_session_summary` fueron comprobadas
+en vivo. Claude Code debe confirmar su propia carga en una sesión nueva; no se
+presupone su estado desde Codex.
 
 ---
 
@@ -241,21 +259,17 @@ No se perdió nada.
 | `scripts/serve-dist.mjs`                      | Server estático en primer plano para los tests   |
 | `docs/DESIGN_SYSTEM.md`                       | Fuente de verdad del diseño                      |
 | `docs/DEPLOY.md`                              | Procedimiento de Cloudflare                      |
+| `docs/coordination/PROTOCOL.md`               | Ramas, Worktrees, handoffs e integración         |
 
 ---
 
 ## Próxima acción exacta
 
-**Confirmar que las herramientas `mem_*` de Engram están disponibles.** Ejecutar
-`mem_current_project` y verificar que devuelva `landing-proyecto`. Si la
-herramienta no existe, correr
-`"C:/Users/Francisco/AppData/Local/engram/bin/engram.exe" setup claude-code` y
-reiniciar la aplicación.
+Completar y validar el ecosistema en `codex/bootstrap-ecosistema`: ejecutar
+`npm run verify`, confirmar el baseline de 107 pruebas E2E, revisar las capturas
+y publicar una preview temporal con `X-Robots-Tag: noindex, nofollow`. La preview
+no habilita producción ni reemplaza los `PENDIENTES` comerciales.
 
-**Después de eso**, y sólo si el usuario aporta los datos comerciales reales:
-completar los `PENDIENTES` de `src/config/site.ts`, regenerar los assets con
-`node scripts/gen-assets.mjs`, correr `npm run verify` y `npx playwright test`, y
-recién ahí seguir `docs/DEPLOY.md`.
-
-**Si el usuario todavía no tiene esos datos**, la tarea de mayor valor es medir
-Lighthouse sobre el build local y anotar los números reales acá.
+Después del handoff, el integrador designado revisa los commits y decide su
+incorporación a `main`. La publicación definitiva sigue bloqueada hasta que el
+usuario aporte los datos reales de `src/config/site.ts`.

@@ -90,15 +90,16 @@ docs/                 Documentación persistente
 
 ## Documentación
 
-| Documento                                            | De qué habla                        |
-| ---------------------------------------------------- | ----------------------------------- |
-| [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md)     | Estado, pendientes y próxima acción |
-| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)     | Dirección artística y tokens        |
-| [`docs/UX_CHECKLIST.md`](docs/UX_CHECKLIST.md)       | Qué se verifica antes de terminar   |
-| [`docs/DEPLOY.md`](docs/DEPLOY.md)                   | Procedimiento de Cloudflare Pages   |
-| [`docs/EXTERNAL_SKILLS.md`](docs/EXTERNAL_SKILLS.md) | Skills de agente instaladas         |
-| [`docs/ENGRAM.md`](docs/ENGRAM.md)                   | Memoria persistente entre sesiones  |
-| [`CLAUDE.md`](CLAUDE.md) · [`AGENTS.md`](AGENTS.md)  | Instrucciones para agentes          |
+| Documento                                                        | De qué habla                        |
+| ---------------------------------------------------------------- | ----------------------------------- |
+| [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md)                 | Estado, pendientes y próxima acción |
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)                 | Dirección artística y tokens        |
+| [`docs/UX_CHECKLIST.md`](docs/UX_CHECKLIST.md)                   | Qué se verifica antes de terminar   |
+| [`docs/DEPLOY.md`](docs/DEPLOY.md)                               | Procedimiento de Cloudflare Pages   |
+| [`docs/EXTERNAL_SKILLS.md`](docs/EXTERNAL_SKILLS.md)             | Skills de agente instaladas         |
+| [`docs/ENGRAM.md`](docs/ENGRAM.md)                               | Memoria persistente entre sesiones  |
+| [`docs/coordination/PROTOCOL.md`](docs/coordination/PROTOCOL.md) | Colaboración Claude–Codex           |
+| [`CLAUDE.md`](CLAUDE.md) · [`AGENTS.md`](AGENTS.md)              | Instrucciones para agentes          |
 
 ## Sobre los ejemplos del portfolio
 

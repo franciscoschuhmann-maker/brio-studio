@@ -1,8 +1,8 @@
 # Despliegue en Cloudflare Pages
 
-**Nada de esto se ejecutó.** No se creó ninguna cuenta, no se registró ningún
-dominio y no se publicó nada. Es el procedimiento documentado para cuando el
-usuario lo autorice.
+Todavía no se publicó producción ni se conectó un dominio. El usuario autorizó
+una **preview temporal no indexable**; producción sigue bloqueada por los datos
+comerciales pendientes.
 
 ---
 
@@ -45,7 +45,43 @@ salida es estática y todo lo que se compila es visible.
 
 ---
 
-## Antes del primer deploy
+## Preview temporal autorizada
+
+La preview permite revisar el sitio sin inventar nombre, dominio o contacto. No
+convierte los placeholders en datos definitivos ni habilita indexación.
+
+Flujo vigente de Wrangler, verificado el 2026-08-13 contra la documentación
+oficial de Cloudflare Pages:
+
+```bash
+npx wrangler pages project list --json
+```
+
+Si no existe el proyecto correcto:
+
+```bash
+npx wrangler pages project create landing-proyecto-preview
+```
+
+Antes del upload se agrega **sólo al artefacto `dist/`**, no a `public/`, un
+`dist/_headers` con:
+
+```text
+/*
+  X-Robots-Tag: noindex, nofollow
+```
+
+Así la protección de preview no puede llegar por accidente a una futura
+producción. Despliegue de Codex:
+
+```bash
+npx wrangler pages deploy dist --project-name=landing-proyecto-preview --branch=codex-preview
+```
+
+Después se comprueban el header público, las nueve rutas y la ausencia de
+errores. Claude usa `claude-preview`. Un solo agente despliega a la vez.
+
+## Antes del primer deploy de producción
 
 Esto es obligatorio. Publicar con los placeholders puestos sería peor que no
 publicar.
@@ -91,7 +127,7 @@ redes salen rotas.
 
 ## Encabezados recomendados
 
-Crear `public/_headers` cuando se publique. No está en el repo todavía porque el
+Crear `public/_headers` cuando se publique producción. No está en el repo todavía porque el
 contenido de la CSP depende de si se activa Google Tag Manager.
 
 Sin tracking (estado actual):

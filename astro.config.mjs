@@ -15,7 +15,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/gracias'),
+      // El sitemap sólo contiene URLs indexables. Las demos son piezas de
+      // portfolio con `noindex`, y /gracias es una pantalla de conversión.
+      filter: (page) => !page.includes('/gracias') && !page.includes('/demos/'),
     }),
   ],
   vite: {

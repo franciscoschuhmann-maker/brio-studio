@@ -12,9 +12,25 @@ rubro. Mercado inicial: Argentina. Idioma visible: español rioplatense (voseo).
 ## Leer antes de tocar nada
 
 1. `docs/PROJECT_STATE.md` — estado y próxima acción exacta
-2. `docs/DESIGN_SYSTEM.md` — dirección artística (fuente de verdad del diseño)
-3. `docs/UX_CHECKLIST.md` — qué hay que cumplir
-4. `.agents/skills/premium-landing-ux/SKILL.md` — cómo se trabaja acá
+2. `docs/coordination/PROTOCOL.md` — ramas, Worktrees y handoffs
+3. `docs/coordination/CODEX_STATUS.md` — estado exclusivo de Codex
+4. `docs/DESIGN_SYSTEM.md` — dirección artística (fuente de verdad del diseño)
+5. `docs/UX_CHECKLIST.md` — qué hay que cumplir
+6. `.agents/skills/premium-landing-ux/SKILL.md` — cómo se trabaja acá
+
+## Git compartido
+
+- Nunca desarrolles directamente sobre `main`.
+- Antes de editar comprobá ruta, Worktree, rama, commit y estado.
+- Codex usa ramas `codex/<tarea>` y sólo actualiza `CODEX_STATUS.md`.
+- Claude usa ramas `claude/<tarea>` y sólo actualiza `CLAUDE_STATUS.md`.
+- No edites el Worktree ni la rama activa del otro agente.
+- Un solo agente integra a `main` o despliega en cada momento.
+- Checkpoints normales: commit pequeño, estado propio, pruebas y Engram.
+- Nunca `reset --hard`, push forzado ni descarte automático de trabajo ajeno.
+
+Detalle y recuperación de cambios sin commit en
+`docs/coordination/PROTOCOL.md`.
 
 ## Stack
 
@@ -85,6 +101,7 @@ Engram is available through MCP.
 - Before ending a substantial session, call `mem_session_summary`.
 - Never save secrets, tokens, credentials or unnecessary personal information.
 - Keep `docs/PROJECT_STATE.md` updated as the repository-visible handoff source.
+- Engram is shared memory, never a file lock or a replacement for Git.
 
 Proyecto canónico: **`landing-proyecto`**. Estado y pendientes en `docs/ENGRAM.md`.
 

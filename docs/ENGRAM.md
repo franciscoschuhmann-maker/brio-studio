@@ -8,13 +8,13 @@ Estado real verificado el **2026-08-13**. Nada de esto está afirmado sin eviden
 
 | Cosa                           | Estado                                                   |
 | ------------------------------ | -------------------------------------------------------- |
-| Binario                        | `engram 1.20.0` (última release estable)                 |
+| Binario                        | `engram 1.20.0` (última release estable al 2026-08-13)   |
 | Ubicación                      | `C:\Users\Francisco\AppData\Local\engram\bin\engram.exe` |
 | Base de datos                  | `C:\Users\Francisco\.engram\engram.db` — **conservada**  |
 | Proyecto canónico              | `landing-proyecto`                                       |
 | Servidor MCP                   | funciona por stdio, 18 herramientas                      |
-| Claude Code                    | plugin instalado; **requiere reiniciar la app**          |
-| Codex                          | MCP agregado a `~/.codex/config.toml`                    |
+| Claude Code                    | plugin instalado; debe verificarlo en su próxima sesión  |
+| Codex                          | MCP cargado y herramientas `mem_*` operativas            |
 | Cloud / autosync / puerto 7437 | **desactivados**                                         |
 
 ---
@@ -135,27 +135,19 @@ tools: 18
 
 ---
 
-## Pendiente: reiniciar Claude Code
+## Verificación posterior al reinicio
 
-**Las herramientas `mem_*` no estaban disponibles en la sesión que hizo este
-trabajo.** El hook de `SessionStart` anuncia el protocolo de Engram, pero
-`ToolSearch` no encontraba ninguna `mem_*` y `mem_search` devolvía
-"No such tool available".
+Codex confirmó en vivo el 2026-08-13:
 
-Causa: la sesión arrancó antes de que se reemplazara el binario, y el servidor
-MCP se registra al iniciar la aplicación.
+- `mem_current_project` → `landing-proyecto`, fuente `.engram/config.json`;
+- `mem_context` → 13 observaciones anteriores recuperadas;
+- `mem_doctor` → 4/4 controles correctos;
+- lectura, escritura y resumen de sesión operativos.
 
-Todo lo de esta sesión se guardó con el **CLI** (`engram save`), que escribe en la
-misma base. No se perdió nada.
-
-**Primera acción de la próxima sesión:** confirmar que `mem_current_project`
-existe como herramienta. Si sigue sin aparecer:
-
-```bash
-"C:/Users/Francisco/AppData/Local/engram/bin/engram.exe" setup claude-code
-```
-
-y reiniciar la aplicación.
+El repositorio oficial continúa marcando `v1.20.0` como latest estable, por lo
+que no se reinstaló ni se modificó la base. Claude Code debe hacer la misma
+comprobación desde su próxima sesión; si sus herramientas no aparecen, recién
+entonces corresponde diagnosticar su registro MCP.
 
 ---
 
@@ -195,6 +187,12 @@ Codex también necesita reiniciarse para tomar el MCP.
 2. `mem_context` → recuperar el estado anterior
 3. `mem_search` con palabras de la primera tarea
 4. Contrastar contra `docs/PROJECT_STATE.md`, git y el código real
+
+En hosts de larga duración, `mem_current_project` puede reflejar el directorio
+con el que arrancó el proceso aunque se haya creado después otro Worktree. Para
+guardar desde un Worktree verificado se pasa explícitamente
+`project: landing-proyecto`; esto selecciona memoria, no otorga propiedad sobre
+archivos.
 
 ### Durante
 

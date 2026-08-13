@@ -14,6 +14,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const CONFIG = readFileSync('src/config/site.ts', 'utf8');
+const ASTRO_CONFIG = readFileSync('astro.config.mjs', 'utf8');
 
 /** Todos los .astro y .ts de src, salvo la propia config. */
 function archivosFuente(dir = 'src', acc = []) {
@@ -102,4 +103,9 @@ test('cada demo declara que es un proyecto conceptual', () => {
     assert.match(pagina, /proyecto conceptual/i, `la demo ${id} no se declara conceptual`);
     assert.match(pagina, /world="/, `la demo ${id} no usa DemoLayout`);
   }
+});
+
+test('el sitemap excluye todas las rutas no indexables', () => {
+  assert.match(ASTRO_CONFIG, /page\.includes\('\/gracias'\)/);
+  assert.match(ASTRO_CONFIG, /page\.includes\('\/demos\/'\)/);
 });
