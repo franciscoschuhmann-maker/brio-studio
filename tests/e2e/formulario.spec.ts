@@ -61,6 +61,13 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('un envío válido deriva a WhatsApp y termina en /gracias', async ({ page, context }) => {
+    // La prueba inspecciona la URL armada, pero nunca debe transmitir el lead.
+    // Respondemos localmente para que Chromium conserve la URL aunque la red
+    // del entorno bloquee wa.me.
+    await context.route(/https:\/\/(?:wa\.me|api\.whatsapp\.com)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }),
+    );
+
     await page.locator('#f-nombre').fill('Francisco');
     await page.locator('#f-proyecto').fill('Barbería Test');
     await page.locator('#f-rubro').fill('Barbería');
@@ -85,6 +92,10 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('preserva las UTMs de la campaña en el mensaje', async ({ page, context }) => {
+    await context.route(/https:\/\/(?:wa\.me|api\.whatsapp\.com)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }),
+    );
+
     await page.goto('/?utm_source=google&utm_campaign=barberias&gclid=abc123');
     await page.locator('[data-lead-form]').scrollIntoViewIfNeeded();
 
