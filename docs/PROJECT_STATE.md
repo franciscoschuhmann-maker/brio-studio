@@ -18,14 +18,15 @@ estructuralmente distintos.
 
 ## Estado Git verificado
 
-- Base estable de `main`: `fb42676ba3bf32e451c957f23b8890ee6a6e3d1a`.
-- Checkpoints de Codex: `1cac45d` y `9655ea7` en
-  `codex/bootstrap-ecosistema`. El deployment preview fue generado desde
-  `9655ea7`.
+- `main` integró el ecosistema mediante el merge trazable `46dd2e9`.
+- La rama `codex/bootstrap-ecosistema` se conserva en `795d17f`; incluye los
+  checkpoints `1cac45d`, `9655ea7` y `795d17f`. El deployment preview fue
+  generado desde `9655ea7`.
 - Archivos versionados al cierre: **96**.
 - `main` está limpia y reservada como base estable; no se desarrolla allí.
-- El trabajo de Codex se realiza en un Worktree independiente sobre
-  `codex/bootstrap-ecosistema`.
+- El checkout original contiene el estado estable integrado y queda listo para
+  que Claude retome desde `main`. El Worktree y la rama de Codex se conservan
+  como historial, sin borrarlos.
 - El protocolo compartido vive en `docs/coordination/PROTOCOL.md`.
 
 ---
@@ -303,9 +304,12 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-El integrador designado revisa los commits de `codex/bootstrap-ecosistema` y
-decide su incorporación a `main`. No hace falta volver a desplegar para revisar:
-la URL estable de `codex-preview` ya está verificada.
+Claude puede retomar desde el checkout original en `main`: primero lee este
+archivo, `docs/coordination/PROTOCOL.md` y
+`docs/coordination/CLAUDE_STATUS.md`, confirma Engram y crea una rama
+`claude/<tarea>` para el próximo trabajo. No hace falta volver a desplegar: la
+URL estable de `codex-preview` ya está verificada y el merge no cambió el código
+público respecto del deployment.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
 reales de `src/config/site.ts`. Antes de producción hay que completar esos
