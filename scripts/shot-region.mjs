@@ -3,7 +3,7 @@
  *
  *   node scripts/shot-region.mjs <path> <selector> <ancho> [salida]
  *
- * Ejemplo: node scripts/shot-region.mjs / "[data-switcher]" 1440 switcher
+ * Ejemplo: node scripts/shot-region.mjs / "#portfolio" 1440 portfolio
  */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';

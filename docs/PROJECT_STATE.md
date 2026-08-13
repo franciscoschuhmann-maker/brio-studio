@@ -319,7 +319,7 @@ presupone su estado desde Codex.
 | `src/data/content.ts`                         | Copy estructurado de la home                     |
 | `src/styles/global.css`                       | Tokens del sistema de diseño (`@theme`)          |
 | `src/components/sections/WorldSwitcher.astro` | La pieza protagonista                            |
-| `src/scripts/switcher.ts`                     | Escalado de maquetas y patrón tablist            |
+| `scripts/capture-portfolio.mjs`                | Capturas reproducibles de las cuatro demos       |
 | `src/scripts/form.ts`                         | Validación y derivación a WhatsApp               |
 | `src/scripts/utm.ts`                          | Preservación de UTMs                             |
 | `scripts/shots.mjs`                           | Capturas de revisión visual                      |

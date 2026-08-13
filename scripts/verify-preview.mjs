@@ -96,7 +96,11 @@ const notFoundResponse = await notFoundPage.goto(`${baseURL}/ruta-inexistente-co
 });
 const notFoundCheck = {
   status: notFoundResponse?.status() === 404,
-  robots: /noindex/i.test(notFoundResponse?.headers()['x-robots-tag'] ?? ''),
+  robots:
+    /noindex/i.test(notFoundResponse?.headers()['x-robots-tag'] ?? '') ||
+    /noindex/i.test(
+      (await notFoundPage.locator('meta[name="robots"]').getAttribute('content')) ?? '',
+    ),
   customPage: /no encontramos|404/i.test(await notFoundPage.locator('body').innerText()),
 };
 if (Object.values(notFoundCheck).some((passed) => !passed)) {
@@ -119,7 +123,7 @@ formPage.on('request', (request) => {
 
 await formPage.goto(`${baseURL}/#contacto`, { waitUntil: 'networkidle', timeout: 30_000 });
 await formPage.locator('[data-lead-form]').scrollIntoViewIfNeeded();
-await formPage.getByRole('button', { name: 'Enviar consulta' }).click();
+await formPage.getByRole('button', { name: 'Quiero mi propuesta' }).click();
 const emptyValidation = {
   firstFieldInvalid: (await formPage.locator('#f-nombre').getAttribute('aria-invalid')) === 'true',
   firstFieldFocused: await formPage
@@ -132,7 +136,7 @@ await formPage.locator('#f-nombre').fill('Prueba automatizada');
 await formPage.locator('#f-proyecto').fill('Preview conceptual');
 await formPage.locator('#f-rubro').fill('Verificación web');
 await formPage.locator('#f-contacto').fill('prueba@example.com');
-await formPage.getByRole('button', { name: 'Enviar consulta' }).click();
+await formPage.getByRole('button', { name: 'Quiero mi propuesta' }).click();
 await formPage.waitForURL(/\/gracias\/?$/, { timeout: 10_000 });
 const capturedOpen = await formPage.evaluate(() => {
   const value = sessionStorage.getItem('__previewCapturedOpen');

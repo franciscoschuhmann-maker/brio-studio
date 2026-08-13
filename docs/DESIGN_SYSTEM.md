@@ -144,7 +144,7 @@ Los títulos del estudio llevan `letter-spacing: -0.03em`, altura de línea cort
 
 **Sombras:** existen como tokens para las demos, pero la identidad del estudio no
 las usa como recurso de jerarquía. Sus marcos se resuelven con contraste, borde y
-posición. El switcher y el formulario son planos.
+posición. El portfolio y el formulario son planos.
 
 ---
 
