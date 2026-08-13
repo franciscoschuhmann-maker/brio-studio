@@ -1,8 +1,8 @@
 # Despliegue en Cloudflare Pages
 
-**Nada de esto se ejecutó.** No se creó ninguna cuenta, no se registró ningún
-dominio y no se publicó nada. Es el procedimiento documentado para cuando el
-usuario lo autorice.
+Todavía no se publicó producción ni se conectó un dominio. La **preview temporal
+no indexable** ya está publicada; producción sigue bloqueada por los datos
+comerciales pendientes.
 
 ---
 
@@ -45,7 +45,73 @@ salida es estática y todo lo que se compila es visible.
 
 ---
 
-## Antes del primer deploy
+## Preview temporal autorizada
+
+La preview permite revisar el sitio sin inventar nombre, dominio o contacto. No
+convierte los placeholders en datos definitivos ni habilita indexación.
+
+Flujo vigente de Wrangler, verificado el 2026-08-13 contra la documentación
+oficial de Cloudflare Pages:
+
+```bash
+npx wrangler login --scopes account:read user:read pages:write
+```
+
+Esos son los únicos permisos requeridos. El OAuth predeterminado de Wrangler
+solicita permisos para muchos otros productos de Cloudflare y no se usa en este
+proyecto.
+
+```bash
+npx wrangler pages project list --json
+```
+
+Si no existe el proyecto correcto:
+
+```bash
+npx wrangler pages project create landing-proyecto-preview --production-branch main
+```
+
+Antes del upload se agrega **sólo al artefacto `dist/`**, no a `public/`, un
+`dist/_headers` con:
+
+```text
+/*
+  X-Robots-Tag: noindex, nofollow
+```
+
+Así la protección de preview no puede llegar por accidente a una futura
+producción. Despliegue de Codex:
+
+```bash
+npx wrangler pages deploy dist --project-name=landing-proyecto-preview --branch=codex-preview
+```
+
+Después se comprueban el header público, las nueve rutas y la ausencia de
+errores. Claude usa `claude-preview`. Un solo agente despliega a la vez.
+
+Verificador reproducible:
+
+```bash
+node scripts/verify-preview.mjs https://codex-preview.landing-proyecto-preview.pages.dev
+```
+
+### Deployment vigente
+
+| Dato          | Valor                                                      |
+| ------------- | ---------------------------------------------------------- |
+| Proyecto      | `landing-proyecto-preview`                                 |
+| Entorno       | `Preview`                                                  |
+| Rama          | `codex-preview`                                            |
+| Deployment ID | `4c2d271a-38f8-423f-846e-eb1775b76216`                     |
+| URL de rama   | `https://codex-preview.landing-proyecto-preview.pages.dev` |
+| URL inmutable | `https://4c2d271a.landing-proyecto-preview.pages.dev`      |
+| Source        | `9655ea7`                                                  |
+
+Resultado: nueve rutas HTTPS correctas, recursos sin fallos, consola limpia,
+formulario verificado sin transmitir datos, GTM ausente y
+`X-Robots-Tag: noindex, nofollow` en todas las respuestas.
+
+## Antes del primer deploy de producción
 
 Esto es obligatorio. Publicar con los placeholders puestos sería peor que no
 publicar.
@@ -91,7 +157,7 @@ redes salen rotas.
 
 ## Encabezados recomendados
 
-Crear `public/_headers` cuando se publique. No está en el repo todavía porque el
+Crear `public/_headers` cuando se publique producción. No está en el repo todavía porque el
 contenido de la CSP depende de si se activa Google Tag Manager.
 
 Sin tracking (estado actual):
@@ -128,8 +194,10 @@ Cuando se construyan las páginas de segmentación previstas en
 `segmentRoutesPlanned` (`/webs-para-negocios`, `/landing-para-google-ads`, etc.),
 revisar si alguna necesita redirección.
 
-Cloudflare Pages sirve `404.html` automáticamente con status 404. Ya está
-verificado por un test.
+Cloudflare Pages sirve `404.html` automáticamente con status 404 para URLs que
+no existen. La URL explícita `/404` devuelve 200 porque el archivo existe; el
+verificador público prueba además `/ruta-inexistente-codex` y confirma el status
+404 con el contenido personalizado.
 
 ---
 

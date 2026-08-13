@@ -7,9 +7,25 @@ rubro. Mercado inicial: Argentina. Idioma visible: español rioplatense (voseo).
 ## Primero esto
 
 1. `docs/PROJECT_STATE.md` — estado y próxima acción exacta
-2. `docs/DESIGN_SYSTEM.md` — dirección artística (fuente de verdad del diseño)
-3. `docs/UX_CHECKLIST.md` — qué hay que cumplir
-4. Invocá la skill `premium-landing-ux` para cualquier trabajo visual
+2. `docs/coordination/PROTOCOL.md` — colaboración con Codex
+3. `docs/coordination/CLAUDE_STATUS.md` — tu estado exclusivo
+4. `docs/DESIGN_SYSTEM.md` — dirección artística (fuente de verdad del diseño)
+5. `docs/UX_CHECKLIST.md` — qué hay que cumplir
+6. Invocá la skill `premium-landing-ux` para cualquier trabajo visual
+
+## Proyecto compartido con Codex
+
+- Partí siempre del último commit estable validado en una rama `claude/<tarea>`.
+- No trabajes sobre `main`, ramas `codex/*` ni el Worktree activo de Codex.
+- Actualizá solamente `docs/coordination/CLAUDE_STATUS.md`; Codex es dueño de
+  `CODEX_STATUS.md`.
+- Antes de editar, verificá ruta, Worktree, rama, commit y estado, y consultá
+  Engram.
+- Hacé checkpoints frecuentes: commit pequeño, pruebas, estado y memoria.
+- Un solo agente integra a `main` o despliega en cada momento.
+
+El handoff y la recuperación de cambios sin commit están definidos en
+`docs/coordination/PROTOCOL.md`.
 
 ## Stack
 

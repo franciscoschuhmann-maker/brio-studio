@@ -118,7 +118,8 @@ Antipatrón a evitar: más de dos botones compitiendo en la misma pantalla.
 - [x] `<meta description>` de más de 50 caracteres — _test_
 - [x] `<link rel="canonical">` en todas las páginas
 - [x] Open Graph y Twitter Card completos, con imagen 1200×630
-- [x] `sitemap-index.xml` generado, con `/gracias` excluida
+- [x] `sitemap-index.xml` generado sólo con URLs indexables: `/gracias`, `/404`
+      y las cuatro demos quedan excluidas
 - [x] `robots.txt` generado desde la config, no hardcodeado
 - [x] `noindex` en `/gracias`, `/404` y las cuatro demos — _test_
 - [x] JSON-LD de `ProfessionalService`, `WebSite` y `Service`
