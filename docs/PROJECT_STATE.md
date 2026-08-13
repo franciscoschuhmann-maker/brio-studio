@@ -19,9 +19,10 @@ estructuralmente distintos.
 ## Estado Git verificado
 
 - Base estable de `main`: `fb42676ba3bf32e451c957f23b8890ee6a6e3d1a`.
-- Checkpoint candidato de Codex: `1cac45d` en
-  `codex/bootstrap-ecosistema`.
-- Archivos versionados: **92**.
+- Checkpoints de Codex: `1cac45d` y `9655ea7` en
+  `codex/bootstrap-ecosistema`. El deployment preview fue generado desde
+  `9655ea7`.
+- Archivos versionados al cierre: **96**.
 - `main` está limpia y reservada como base estable; no se desarrolla allí.
 - El trabajo de Codex se realiza en un Worktree independiente sobre
   `codex/bootstrap-ecosistema`.
@@ -31,19 +32,20 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 7 — Cloudflare y handoff.** El MVP está completo, verificado y compilando.
-Lo único que falta para publicar son los datos comerciales reales.
+**Fase 7 — Cloudflare y handoff.** El MVP está completo, verificado y publicado
+en una preview no indexable. Producción sigue bloqueada por los datos
+comerciales reales.
 
-| Fase                                         | Estado                            |
-| -------------------------------------------- | --------------------------------- |
-| 0 · Auditoría, skills, Engram, documentación | ✅                                |
-| 1 · Producto y diseño                        | ✅                                |
-| 2 · Base técnica                             | ✅                                |
-| 3 · Página principal                         | ✅                                |
-| 4 · Portfolio conceptual                     | ✅                                |
-| 5 · SEO, legales y medición                  | ✅ (medición preparada, apagada)  |
-| 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)            |
-| 7 · Cloudflare y handoff                     | 🟡 documentado, **no desplegado** |
+| Fase                                         | Estado                           |
+| -------------------------------------------- | -------------------------------- |
+| 0 · Auditoría, skills, Engram, documentación | ✅                               |
+| 1 · Producto y diseño                        | ✅                               |
+| 2 · Base técnica                             | ✅                               |
+| 3 · Página principal                         | ✅                               |
+| 4 · Portfolio conceptual                     | ✅                               |
+| 5 · SEO, legales y medición                  | ✅ (medición preparada, apagada) |
+| 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)           |
+| 7 · Cloudflare y handoff                     | ✅ preview desplegada            |
 
 ---
 
@@ -118,13 +120,14 @@ fijadas en `docs/EXTERNAL_SKILLS.md`.
 
 Todo verde al 2026-08-13.
 
-| Suite                 | Resultado                   |
-| --------------------- | --------------------------- |
-| `npm run lint`        | ✅ Prettier limpio          |
-| `npm run typecheck`   | ✅ 0 errores en 48 archivos |
-| `npm test`            | ✅ 9 unitarios              |
-| `npm run build`       | ✅ 9 páginas                |
-| `npx playwright test` | ✅ **107 pasan**, 3 skipped |
+| Suite                 | Resultado                         |
+| --------------------- | --------------------------------- |
+| `npm run lint`        | ✅ Prettier limpio                |
+| `npm run typecheck`   | ✅ 0 errores en 48 archivos       |
+| `npm test`            | ✅ 9 unitarios                    |
+| `npm run build`       | ✅ 9 páginas                      |
+| `npx playwright test` | ✅ **107 pasan**, 3 skipped       |
+| Preview pública       | ✅ **9 rutas + 404 + formulario** |
 
 Los 3 skipped son tests de menú móvil que no aplican al proyecto de escritorio.
 
@@ -206,6 +209,38 @@ Por eso `scripts/serve-dist.mjs` comprime.
 
 ---
 
+## Preview de Cloudflare Pages
+
+Publicada el 2026-08-13 sin conectar dominio ni habilitar producción:
+
+- Proyecto: `landing-proyecto-preview`
+- Entorno y rama: `Preview` · `codex-preview`
+- Deployment ID: `4c2d271a-38f8-423f-846e-eb1775b76216`
+- URL estable de rama:
+  `https://codex-preview.landing-proyecto-preview.pages.dev`
+- URL inmutable:
+  `https://4c2d271a.landing-proyecto-preview.pages.dev`
+- Artefacto: 40 archivos de `dist`, más `dist/_headers`
+- Wrangler: OAuth limitado a `account:read`, `user:read` y `pages:write`
+
+El inventario previo contenía sólo `registro-capacitaciones-sigeos`; se listó
+para evitar colisiones y **no se modificó**. Se creó exclusivamente
+`landing-proyecto-preview`.
+
+La auditoría pública con `scripts/verify-preview.mjs` confirmó:
+
+- las nueve rutas por HTTPS y sin recursos fallidos;
+- cero errores de consola y cero pedidos o nodos de GTM/Google Analytics;
+- `X-Robots-Tag: noindex, nofollow` en todas las respuestas;
+- validación vacía, foco y anuncio accesible del formulario;
+- armado del mensaje de WhatsApp y redirección a `/gracias/`, interceptados sin
+  enviar datos a WhatsApp;
+- una URL inexistente responde 404 con la página personalizada. `/404` es una
+  URL explícita y Cloudflare la sirve con 200; el fallback desconocido es el que
+  lleva el status 404 correcto.
+
+---
+
 ## Pendiente
 
 ### Bloqueante para publicar
@@ -233,6 +268,7 @@ Todo esto está en `PENDIENTES` de `src/config/site.ts`:
       (`/webs-para-negocios`, `/landing-para-google-ads`, etc.). No son del MVP;
       la arquitectura ya las contempla.
 - [x] Primer checkpoint estable creado: `fb42676`, con 92 archivos versionados.
+- [x] Preview no indexable publicada y verificada en Cloudflare Pages.
 
 ---
 
@@ -267,17 +303,11 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Iniciar sesión en Cloudflare desde la pestaña oficial que quedó abierta y
-publicar `dist` como preview temporal de la rama `codex-preview`, con
-`X-Robots-Tag: noindex, nofollow`. Después, verificar públicamente las nueve
-rutas y el header. La preview no habilita producción ni reemplaza los
-`PENDIENTES` comerciales.
+El integrador designado revisa los commits de `codex/bootstrap-ecosistema` y
+decide su incorporación a `main`. No hace falta volver a desplegar para revisar:
+la URL estable de `codex-preview` ya está verificada.
 
-El ecosistema local ya pasó `npm run verify`, el baseline E2E (107 pasan, 3
-omitidos), la auditoría de dependencias y la revisión de 40 capturas. Wrangler
-quedó bloqueado únicamente por autenticación: el OAuth agotó su tiempo de espera
-y el navegador integrado confirmó que no hay una sesión iniciada.
-
-Después del handoff, el integrador designado revisa los commits y decide su
-incorporación a `main`. La publicación definitiva sigue bloqueada hasta que el
-usuario aporte los datos reales de `src/config/site.ts`.
+La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
+reales de `src/config/site.ts`. Antes de producción hay que completar esos
+valores, regenerar assets, definir la CSP, ejecutar la puerta de salida y volver
+a medir contra el dominio real.

@@ -182,6 +182,18 @@ Codex ya fue reiniciado y el MCP quedó validado en el proyecto canónico
 
 ## Protocolo de uso
 
+### Estado durable del deployment
+
+Engram conserva una observación de despliegue, sin credenciales ni logs OAuth:
+la preview `codex-preview` del proyecto `landing-proyecto-preview` quedó
+publicada y verificada el 2026-08-13. El deployment ID es
+`4c2d271a-38f8-423f-846e-eb1775b76216` y la URL estable es
+`https://codex-preview.landing-proyecto-preview.pages.dev`.
+
+Wrangler usa únicamente `account:read`, `user:read` y `pages:write`. Los logs
+OAuth temporales se eliminaron después de confirmar la sesión; nunca se guardan
+tokens, cookies ni códigos de autorización en Engram.
+
 ### Al empezar
 
 1. `mem_current_project` → confirmar `landing-proyecto`
