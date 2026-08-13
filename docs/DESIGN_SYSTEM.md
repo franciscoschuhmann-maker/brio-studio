@@ -22,7 +22,7 @@ un estudio boutique con oficio, no a una agencia de stock ni a un producto SaaS.
 
 - Titulares editoriales en serif y texto operativo en sans humanista.
 - Reglas horizontales, índices y columnas antes que tarjetas flotantes.
-- Una plancha de cuatro recortes reales de las demos como evidencia en el hero.
+- Una retícula 2×2 de recortes editoriales de las demos como evidencia en el hero.
 - Secciones oscuras reservadas para diagnóstico, alcance y contacto.
 - El cuadrado bermellón del wordmark es provisional hasta definir el nombre real.
 
@@ -204,11 +204,18 @@ Un test verifica que los cuatro fondos sean distintos y que la tipografía de ca
 h1 sea la que corresponde:
 [`switcher.spec.ts`](../tests/e2e/switcher.spec.ts).
 
-### Cómo se escalan las maquetas del hero
+### Cómo se presentan las demos
 
-Las previews se maquetan a un **lienzo fijo** (1280×800 escritorio, 390×780
-celular) y `src/scripts/switcher.ts` las escala con `transform: scale()` para que
-entren en el marco.
+El hero usa cuatro recortes compactos, construidos específicamente para la
+retícula 2×2. Cada uno conserva el recurso reconocible de su mundo —franjas,
+carta, capitular o ficha técnica— sin comprimir una página completa. La retícula
+mantiene `aspect-ratio` estable y el hero mide entre 900 y 1.100 px en los anchos
+de escritorio verificados.
+
+El switcher del portfolio sí usa las maquetas completas: se maquetan a un
+**lienzo fijo** (1280×800 escritorio, 390×780 celular) y
+`src/scripts/switcher.ts` las escala con `transform: scale()` para que entren en
+el marco.
 
 Es deliberado: una maqueta "responsive" estirada a 1166px se ve como un
 componente vacío, no como un sitio. Escalada se lee como una web real. Además

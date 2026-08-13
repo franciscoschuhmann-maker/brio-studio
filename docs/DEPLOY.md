@@ -102,10 +102,10 @@ node scripts/verify-preview.mjs https://codex-preview.landing-proyecto-preview.p
 | Proyecto      | `landing-proyecto-preview`                                 |
 | Entorno       | `Preview`                                                  |
 | Rama          | `codex-preview`                                            |
-| Deployment ID | `ec8460c4-e31b-472a-bbd7-b84459c65a03`                     |
+| Deployment ID | `2361487b-c368-475f-a938-6447238672e0`                     |
 | URL de rama   | `https://codex-preview.landing-proyecto-preview.pages.dev` |
-| URL inmutable | `https://ec8460c4.landing-proyecto-preview.pages.dev`      |
-| Source        | `c49b8bc`                                                  |
+| URL inmutable | `https://2361487b.landing-proyecto-preview.pages.dev`      |
+| Source        | `aa41f09`                                                  |
 
 Resultado: nueve rutas HTTPS correctas, recursos sin fallos, consola limpia,
 formulario verificado sin transmitir datos, GTM ausente y

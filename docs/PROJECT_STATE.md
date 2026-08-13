@@ -60,8 +60,9 @@ indexable. Producción sigue bloqueada por los datos comerciales reales.
 
 ### Rediseño 2026-08-13
 
-- Hero editorial de dos columnas con una plancha de recortes reales de las
-  cuatro demos; se eliminó la dependencia del switcher como única prueba visual.
+- Hero editorial de dos columnas con una retícula compacta 2×2: cuatro recortes
+  reconocibles, sin páginas comprimidas ni superficies vacías. Mide 901 px a
+  1024 y 1.003 px a 1440; se eliminó el recorrido anterior de más de 3.000 px.
 - Alcance, problemas, servicios, proceso y precios pasaron de grillas de tarjetas
   repetidas a índices, filas y reglas con jerarquías diferenciadas.
 - Portfolio conserva el switcher interactivo y declara cada ejemplo como
@@ -112,10 +113,11 @@ estado anterior.
 
 ### Pieza protagonista
 
-El switcher del hero renderiza cuatro maquetas a un lienzo fijo (1280×800 y
-390×780) y las escala con `transform`. El conmutador escritorio/celular vuelve a
-maquetar a 390px, así que muestra decisiones móviles reales y no un escritorio
-achicado. Es un `tablist` accesible con navegación por flechas.
+El hero presenta cuatro recortes editoriales compactos y el switcher del
+portfolio conserva las maquetas completas a un lienzo fijo (1280×800 y 390×780),
+escaladas con `transform`. El conmutador escritorio/celular vuelve a maquetar a
+390px, así que muestra decisiones móviles reales y no un escritorio achicado. Es
+un `tablist` accesible con navegación por flechas.
 
 ### Medición
 
@@ -241,12 +243,12 @@ Publicada el 2026-08-13 sin conectar dominio ni habilitar producción:
 
 - Proyecto: `landing-proyecto-preview`
 - Entorno y rama: `Preview` · `codex-preview`
-- Deployment ID vigente: `ec8460c4-e31b-472a-bbd7-b84459c65a03`
+- Deployment ID vigente: `2361487b-c368-475f-a938-6447238672e0`
 - URL estable de rama:
   `https://codex-preview.landing-proyecto-preview.pages.dev`
 - URL inmutable:
-  `https://ec8460c4.landing-proyecto-preview.pages.dev`
-- Source del rediseño: `c49b8bc`
+  `https://2361487b.landing-proyecto-preview.pages.dev`
+- Source del rediseño: `aa41f09`
 - Artefacto: 52 archivos de `dist`, incluido `dist/_headers`
 - Wrangler: OAuth limitado a `account:read`, `user:read` y `pages:write`
 
@@ -330,10 +332,10 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Revisar la nueva preview desde escritorio y celular. Si la dirección visual se
-aprueba, integrar `codex/redisenio-identidad-humana` mediante el protocolo de
-`docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar directamente sobre
-`main`.
+Revisar el hero compacto de la nueva preview desde escritorio y celular. Si la
+corrección se aprueba, integrar `codex/redisenio-identidad-humana` mediante el
+protocolo de `docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar
+directamente sobre `main`.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
 reales de `src/config/site.ts`. Antes de producción hay que completar esos
