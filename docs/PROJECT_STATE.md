@@ -18,6 +18,15 @@ estructuralmente distintos.
 
 ## Estado Git verificado
 
+- El rediseño integral está en la rama `codex/redisenio-identidad-humana`, creada
+  desde `ab8cf01`, en el Worktree
+  `C:\Users\Francisco\.codex\worktrees\06ff\LANDING PROYECTO`.
+- La rama está en revisión y **no está integrada a `main`**. La base estable no
+  se modificó.
+- La nueva dirección es _Tinta y ladrillo sobre papel_: Source Serif 4 + IBM
+  Plex Sans para el estudio, con las familias anteriores preservadas en las
+  cuatro demos conceptuales.
+
 - `main` integró el ecosistema mediante el merge trazable `46dd2e9`.
 - La rama `codex/bootstrap-ecosistema` se conserva en `795d17f`; incluye los
   checkpoints `1cac45d`, `9655ea7` y `795d17f`. El deployment preview fue
@@ -33,9 +42,9 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 7 — Cloudflare y handoff.** El MVP está completo, verificado y publicado
-en una preview no indexable. Producción sigue bloqueada por los datos
-comerciales reales.
+**Fase 8 — Rediseño editorial en revisión.** La identidad visual de la home fue
+reconstruida, verificada en cuatro anchos y preparada para una nueva preview no
+indexable. Producción sigue bloqueada por los datos comerciales reales.
 
 | Fase                                         | Estado                           |
 | -------------------------------------------- | -------------------------------- |
@@ -47,6 +56,22 @@ comerciales reales.
 | 5 · SEO, legales y medición                  | ✅ (medición preparada, apagada) |
 | 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)           |
 | 7 · Cloudflare y handoff                     | ✅ preview desplegada            |
+| 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
+
+### Rediseño 2026-08-13
+
+- Hero editorial de dos columnas con una plancha de recortes reales de las
+  cuatro demos; se eliminó la dependencia del switcher como única prueba visual.
+- Alcance, problemas, servicios, proceso y precios pasaron de grillas de tarjetas
+  repetidas a índices, filas y reglas con jerarquías diferenciadas.
+- Portfolio conserva el switcher interactivo y declara cada ejemplo como
+  **Proyecto conceptual**.
+- Navegación, wordmark provisional, formulario y footer adoptaron la misma voz
+  tipográfica y geometría contenida.
+- El formulario conserva validación, UTMs, honeypot, WhatsApp y `/gracias`; los
+  tests interceptan la navegación externa para no transmitir datos durante E2E.
+- Medición local del build: 14 pedidos, 302.660 bytes transferidos, LCP 164 ms y
+  CLS 0 en el entorno de prueba. No reemplaza una medición Lighthouse pública.
 
 ---
 
@@ -304,12 +329,10 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Claude puede retomar desde el checkout original en `main`: primero lee este
-archivo, `docs/coordination/PROTOCOL.md` y
-`docs/coordination/CLAUDE_STATUS.md`, confirma Engram y crea una rama
-`claude/<tarea>` para el próximo trabajo. No hace falta volver a desplegar: la
-URL estable de `codex-preview` ya está verificada y el merge no cambió el código
-público respecto del deployment.
+Revisar la nueva preview desde escritorio y celular. Si la dirección visual se
+aprueba, integrar `codex/redisenio-identidad-humana` mediante el protocolo de
+`docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar directamente sobre
+`main`.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
 reales de `src/config/site.ts`. Antes de producción hay que completar esos
