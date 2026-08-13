@@ -1,0 +1,27 @@
+---
+/**
+ * Google Tag Manager, apagado de forma segura.
+ *
+ * Mientras `analytics.gtmId` sea null NO se inyecta ningún script: sin ID real
+ * el contenedor sólo suma peso y una cookie que habría que declarar en la
+ * política de privacidad. El dataLayer sí se crea siempre, para que los eventos
+ * queden encolados y GTM los consuma el día que se active.
+ */
+import { analytics } from '@/config/site';
+
+const gtmId = analytics.gtmId;
+const isValid = typeof gtmId === 'string' && /^GTM-[A-Z0-9]+$/.test(gtmId);
+---
+
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+</script>
+
+{
+  isValid && (
+    <script
+      is:inline
+      set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+    />
+  )
+}

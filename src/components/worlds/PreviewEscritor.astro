@@ -1,0 +1,282 @@
+---
+/**
+ * Maqueta: autora / marca personal.
+ * Dirección: editorial. Serif en TODO el cuerpo, columna con medida de lectura
+ * corta, capitular, márgenes asimétricos. Nada de tarjetas ni de retícula.
+ * El fragmento de obra es el protagonista; la compra va después de la voz.
+ *
+ * "Elena Vidal" es un personaje ficticio. El fragmento es original.
+ * Lienzo fijo: 390px (base) y 1280px (@container ≥30rem).
+ */
+---
+
+<div class="w">
+  <header class="nav">
+    <span class="logo">Elena Vidal</span>
+    <nav aria-hidden="true">
+      <span>Obra</span><span>Sobre mí</span><span>Agenda</span><span>Contacto</span>
+    </nav>
+  </header>
+
+  <article class="page">
+    <div class="col">
+      <p class="kicker">Novela · 2026</p>
+      <p class="titulo">El invierno<br />de los relojes</p>
+
+      <blockquote>
+        <span class="drop">M</span>i abuela guardaba los relojes rotos en una lata de galletas
+        escocesas, de esas azules que nadie tira nunca. Decía que un reloj detenido no está muerto:
+        está esperando que alguien vuelva a tener tiempo.
+      </blockquote>
+
+      <p class="bio">
+        Escribo sobre casas que se vacían despacio. Tres novelas, un libro de cuentos y una columna
+        mensual.
+      </p>
+
+      <div class="acts">
+        <span class="cta">Leer un capítulo</span>
+        <span class="link">Dónde conseguirlo →</span>
+      </div>
+    </div>
+
+    <aside class="margen" aria-hidden="true">
+      <p class="m-label">También de la autora</p>
+      <ul>
+        <li><b>Nadie cierra las puertas</b><span>Novela · 2023</span></li>
+        <li><b>Trabajos de invierno</b><span>Cuentos · 2020</span></li>
+      </ul>
+      <p class="m-label agenda">Próxima presentación</p>
+      <p class="m-fecha">4 de septiembre · Librería Hernández</p>
+    </aside>
+  </article>
+</div>
+
+<style>
+  .w {
+    --paper: #fcfaf6;
+    --ink: #1b1917;
+    --burgundy: #7a2233;
+    background: var(--paper);
+    color: var(--ink);
+    /* Serif en TODO, no sólo en los títulos: la diferencia estructural. */
+    font-family: var(--font-editorial);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+  }
+
+  .nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.5rem 0.9rem;
+    border-bottom: 1px solid rgb(27 25 23 / 0.12);
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+  }
+
+  .nav nav {
+    display: none;
+    gap: 1.75rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    /* Márgenes asimétricos: más aire a la izquierda, como un libro abierto. */
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+  }
+
+  .col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Medida de lectura corta: nunca más de 46 caracteres. */
+    max-width: 46ch;
+  }
+
+  .kicker {
+    font-size: 0.8125rem;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    color: var(--burgundy);
+    margin: 0 0 0.65rem;
+  }
+
+  .titulo {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: 2.125rem;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    margin: 0;
+  }
+
+  blockquote {
+    margin: 1.15rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.72;
+    color: rgb(27 25 23 / 0.82);
+    border-left: 2px solid var(--burgundy);
+    padding-left: 1rem;
+  }
+
+  /* Capitular: recurso de libro. Ningún otro mundo la usa. */
+  .drop {
+    float: left;
+    font-size: 2.6em;
+    line-height: 0.76;
+    padding-right: 0.06em;
+    color: var(--burgundy);
+  }
+
+  .bio {
+    margin: 1.15rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.62;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.15rem;
+    margin-top: 1.35rem;
+  }
+
+  .cta {
+    background: var(--burgundy);
+    color: var(--paper);
+    font-size: 0.875rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 2px;
+  }
+
+  .link {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--burgundy);
+    border-bottom: 1px solid rgb(122 34 51 / 0.35);
+  }
+
+  /* Columna al margen: recurso de página impresa, no una sidebar de app. */
+  .margen {
+    display: none;
+    width: 15rem;
+    flex-shrink: 0;
+    margin-left: 3rem;
+    padding-left: 2.5rem;
+    border-left: 1px solid rgb(27 25 23 / 0.12);
+    align-self: center;
+  }
+
+  .m-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin: 0 0 1rem;
+  }
+
+  .m-label.agenda {
+    margin-top: 2.25rem;
+  }
+
+  .margen ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .margen li {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .margen b {
+    font-weight: 400;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .margen span,
+  .m-fecha {
+    font-size: 0.875rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .m-fecha {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── Lienzo de escritorio (1280px) ───────────────────────────────── */
+  @container (min-width: 30rem) {
+    .nav {
+      padding: 1.75rem 4rem 1.35rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+    }
+    .nav nav {
+      display: flex;
+      font-size: 1.0625rem;
+    }
+    .page {
+      padding: 3rem 4rem 3rem 6rem;
+      align-items: center;
+    }
+    .kicker {
+      font-size: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .titulo {
+      font-size: 4.25rem;
+      line-height: 1.02;
+    }
+    blockquote {
+      margin-top: 2.25rem;
+      font-size: 1.25rem;
+      padding-left: 1.75rem;
+      border-left-width: 3px;
+    }
+    .bio {
+      margin-top: 2rem;
+      font-size: 1.0625rem;
+    }
+    .acts {
+      margin-top: 2.25rem;
+      gap: 1.75rem;
+    }
+    .cta,
+    .link {
+      font-size: 1.0625rem;
+    }
+    .cta {
+      padding: 0.9rem 1.75rem;
+    }
+    .margen {
+      display: block;
+    }
+  }
+</style>

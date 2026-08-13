@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+
+/* Fuentes servidas localmente desde node_modules (sin pedidos a dominios externos). */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* ==========================================================================
+   TOKENS — dirección artística "Tinta y Bermellón sobre Hueso".
+   La fuente de verdad conceptual es docs/DESIGN_SYSTEM.md.
+   Nada de esto se redefine dentro de componentes.
+   ========================================================================== */
+@theme {
+  /* --- Superficies claras: papel cálido, no blanco puro --- */
+  --color-bone-50: #fbfaf7;
+  --color-bone-100: #f3f0e9;
+  --color-bone-200: #e7e2d6;
+  --color-bone-300: #d4ccbb;
+  --color-bone-400: #b3a892;
+
+  /* --- Tinta: negros fríos con un toque azulado, nunca #000 --- */
+  --color-ink-950: #0d0f12;
+  --color-ink-900: #14171c;
+  --color-ink-800: #1f242c;
+  --color-ink-700: #2e3540;
+  --color-ink-600: #414a58;
+  --color-ink-500: #5d6773;
+  --color-ink-400: #7c8695;
+  --color-ink-300: #a9b1bd;
+  --color-ink-200: #ccd2da;
+
+  /* --- Acento único: bermellón. Un solo acento es la decisión, no una carencia.
+     CONTRASTE MEDIDO sobre bone-50: 500 = 4.08 (sólo texto grande),
+     600 = 5.67 (AA normal), 700 = 7.86. Por eso el semántico `accent` es el 600
+     y el 500 queda reservado para superficies grandes y elementos gráficos. --- */
+  --color-vermilion-300: #f79c86;
+  --color-vermilion-400: #f0654a;
+  --color-vermilion-500: #de4326;
+  --color-vermilion-600: #b9331a;
+  --color-vermilion-700: #942713;
+
+  /* --- Semánticos: se usan estos, no los crudos de arriba --- */
+  --color-surface: var(--color-bone-50);
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: var(--color-bone-100);
+  --color-surface-inverse: var(--color-ink-950);
+  --color-text: var(--color-ink-900);
+  --color-text-muted: var(--color-ink-600);
+  --color-text-subtle: var(--color-ink-500);
+  --color-text-inverse: var(--color-bone-50);
+  --color-text-inverse-muted: var(--color-ink-300);
+  --color-accent: var(--color-vermilion-600);
+  --color-accent-strong: var(--color-vermilion-500);
+  --color-border: var(--color-bone-200);
+  --color-border-strong: var(--color-bone-300);
+  --color-border-inverse: rgb(255 255 255 / 0.14);
+
+  /* --- Tipografía --- */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Escala fluida: cada paso ya trae su rango mobile→desktop. */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9063rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.0625rem, 0.99rem + 0.36vw, 1.1875rem);
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.1875rem, 1.06rem + 0.63vw, 1.4375rem);
+  --text-xl--line-height: 1.5;
+  --text-2xl: clamp(1.4375rem, 1.24rem + 0.98vw, 1.875rem);
+  --text-2xl--line-height: 1.3;
+  --text-3xl: clamp(1.75rem, 1.42rem + 1.63vw, 2.5rem);
+  --text-3xl--line-height: 1.2;
+  --text-4xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.375rem);
+  --text-4xl--line-height: 1.1;
+  --text-5xl: clamp(2.625rem, 1.82rem + 4vw, 4.5rem);
+  --text-5xl--line-height: 1.04;
+  --text-6xl: clamp(3rem, 1.7rem + 6.5vw, 6rem);
+  --text-6xl--line-height: 0.98;
+
+  /* --- Radios: escalonados a propósito, no todos iguales --- */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* --- Sombras: cálidas, tomadas del color tinta, no grises neutros --- */
+  --shadow-xs: 0 1px 2px rgb(13 15 18 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(13 15 18 / 0.07), 0 1px 2px rgb(13 15 18 / 0.04);
+  --shadow-md: 0 4px 12px rgb(13 15 18 / 0.07), 0 2px 4px rgb(13 15 18 / 0.04);
+  --shadow-lg: 0 12px 32px rgb(13 15 18 / 0.1), 0 4px 8px rgb(13 15 18 / 0.04);
+  --shadow-xl: 0 24px 64px rgb(13 15 18 / 0.14), 0 8px 16px rgb(13 15 18 / 0.05);
+
+  /* --- Motion: presupuesto acotado y explícito --- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+  --duration-deliberate: 620ms;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Compensa la nav fija cuando se salta a un ancla. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* Ningún layout puede provocar scroll horizontal. */
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 620;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    color: var(--color-text);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco visible y consistente en todo el sitio. Nunca se remueve. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* En superficies oscuras el foco necesita otro color para verse. */
+  .surface-inverse :focus-visible {
+    outline-color: var(--color-vermilion-400);
+  }
+
+  ::selection {
+    background-color: var(--color-vermilion-500);
+    color: var(--color-bone-50);
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Objetivos táctiles: mínimo 44px salvo que el componente declare lo contrario. */
+  button,
+  [role='button'],
+  a.btn {
+    touch-action: manipulation;
+  }
+}
+
+/* ==========================================================================
+   UTILIDADES DEL PROYECTO
+   ========================================================================== */
+@layer components {
+  .surface-inverse {
+    background-color: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  .surface-inverse h1,
+  .surface-inverse h2,
+  .surface-inverse h3,
+  .surface-inverse h4 {
+    color: var(--color-text-inverse);
+  }
+
+  /* Ancho de lectura: el contenedor estándar de todas las secciones. */
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .surface-inverse .eyebrow {
+    color: var(--color-vermilion-400);
+  }
+
+  /* Regla fina que separa secciones sin gritar. */
+  .hairline {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .surface-inverse .hairline {
+    border-top-color: var(--color-border-inverse);
+  }
+}
+
+/* ==========================================================================
+   MOTION — presupuesto y respeto por prefers-reduced-motion
+   ========================================================================== */
+
+/* Estado inicial de los reveals. Se aplica sólo si JS está activo: sin JS el
+   contenido queda visible (la clase la pone el script en <html>). */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-quart),
+    transform var(--duration-slow) var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/*
+ * Movimiento reducido: se desactiva TODO el movimiento y los reveals quedan en
+ * su estado final. El contenido nunca depende de una animación para existir.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

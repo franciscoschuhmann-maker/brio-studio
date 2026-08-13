@@ -1,0 +1,323 @@
+---
+/**
+ * Maqueta: negocio local (barbería).
+ * Dirección: precisión. Retícula compacta, esquinas rectas, display condensado
+ * en mayúsculas, latón sobre carbón. Densidad ALTA a propósito.
+ *
+ * Se maqueta a un lienzo fijo: 390px (base) y 1280px (@container ≥30rem).
+ * El escalado al marco lo hace src/scripts/switcher.ts.
+ */
+---
+
+<div class="w">
+  <header class="nav">
+    <span class="logo">FILO</span>
+    <nav aria-hidden="true">
+      <span>Servicios</span><span>Equipo</span><span>Turnos</span><span>Contacto</span>
+    </nav>
+    <span class="pill">Reservar</span>
+  </header>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Villa Crespo · desde 2019</p>
+      <p class="titulo">CORTE<br />CON<br />CRITERIO</p>
+      <p class="sub">
+        Turnos de 45 minutos, uno por vez. No vas a esperar parado ni te van a apurar para que entre
+        el siguiente.
+      </p>
+      <div class="acts">
+        <span class="cta">Pedir turno</span>
+        <span class="alt">Ver precios</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 120 160" preserveAspectRatio="none">
+        <defs>
+          <pattern
+            id="bstripe"
+            width="10"
+            height="10"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(38)"
+          >
+            <rect width="5" height="10" fill="currentColor" opacity="0.5"></rect>
+          </pattern>
+        </defs>
+        <rect width="120" height="160" fill="url(#bstripe)"></rect>
+      </svg>
+    </div>
+  </div>
+
+  <ul class="price">
+    <li><span>Corte clásico</span><b>$14.000</b></li>
+    <li><span>Corte + barba</span><b>$20.000</b></li>
+    <li><span>Barba</span><b>$9.000</b></li>
+    <li><span>Niños</span><b>$11.000</b></li>
+  </ul>
+
+  <div class="strip">
+    <span>Lun a vie 10—20 · Sáb 9—18</span>
+    <span>Av. Corrientes 5400, CABA</span>
+  </div>
+</div>
+
+<style>
+  .w {
+    --brass: #c8a344;
+    --carbon: #121110;
+    --smoke: #1a1817;
+    --cream: #ece7dd;
+    --hair: rgb(236 231 221 / 0.14);
+    background: var(--carbon);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+  }
+
+  /* Esquinas rectas en TODO: la regla estructural de este mundo. */
+  .w :where(span, div, li, ul) {
+    border-radius: 0;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--hair);
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.26em;
+    font-size: 0.95rem;
+    color: var(--brass);
+  }
+
+  .nav nav {
+    display: none;
+    gap: 1.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgb(236 231 221 / 0.6);
+  }
+
+  .pill {
+    border: 1px solid var(--brass);
+    color: var(--brass);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .hero {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .hero-copy {
+    flex: 1;
+    padding: 1.5rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 0.85rem;
+  }
+
+  .titulo {
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-weight: 800;
+    font-size: 2.75rem;
+    line-height: 0.86;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin: 0;
+  }
+
+  .sub {
+    margin: 1.15rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: rgb(236 231 221 / 0.62);
+    max-width: 32ch;
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .cta {
+    background: var(--brass);
+    color: var(--carbon);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+  }
+
+  .alt {
+    border: 1px solid var(--hair);
+    color: var(--cream);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.35rem;
+  }
+
+  .hero-art {
+    display: none;
+    width: 28%;
+    color: var(--brass);
+    opacity: 0.32;
+    border-left: 1px solid var(--hair);
+  }
+
+  .hero-art svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Precios visibles sin scrollear: es la decisión de negocio del rubro. */
+  .price {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--hair);
+    background: var(--smoke);
+    flex-shrink: 0;
+  }
+
+  .price li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1.15rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid rgb(236 231 221 / 0.07);
+  }
+
+  .price li:nth-child(odd) {
+    border-right: 1px solid rgb(236 231 221 / 0.07);
+  }
+
+  .price span {
+    color: rgb(236 231 221 / 0.62);
+  }
+
+  .price b {
+    font-family: var(--font-mono);
+    color: var(--brass);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    padding: 0.7rem 1.15rem;
+    border-top: 1px solid var(--hair);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(236 231 221 / 0.52);
+    flex-shrink: 0;
+  }
+
+  /* ── Lienzo de escritorio (1280px) ───────────────────────────────── */
+  @container (min-width: 30rem) {
+    .nav {
+      padding: 1.35rem 3rem;
+    }
+    .logo {
+      font-size: 1.375rem;
+    }
+    .nav nav {
+      display: flex;
+      font-size: 0.875rem;
+    }
+    .pill {
+      font-size: 0.8125rem;
+      padding: 0.7rem 1.35rem;
+    }
+    .hero-copy {
+      padding: 3rem;
+    }
+    .kicker {
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+    }
+    .titulo {
+      font-size: 5.25rem;
+      line-height: 0.84;
+    }
+    .sub {
+      margin-top: 1.75rem;
+      font-size: 1.1875rem;
+      max-width: 36ch;
+    }
+    .acts {
+      margin-top: 2rem;
+      gap: 0.85rem;
+    }
+    .cta,
+    .alt {
+      font-size: 1rem;
+      padding: 1.05rem 2rem;
+    }
+    .hero-art {
+      display: block;
+    }
+    .price {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .price li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      padding: 1.15rem 3rem;
+      font-size: 1rem;
+      border-right: 1px solid rgb(236 231 221 / 0.07);
+      border-bottom: 0;
+    }
+    .price b {
+      font-size: 1.25rem;
+    }
+    .strip {
+      padding: 1rem 3rem;
+      font-size: 0.8125rem;
+      gap: 0.4rem 3rem;
+    }
+  }
+</style>

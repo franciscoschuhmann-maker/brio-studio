@@ -1,0 +1,98 @@
+/**
+ * Los cuatro "mundos" que demuestran el alcance del estudio.
+ *
+ * Cada mundo tiene su propia dirección de arte. Esto NO es un tema de color:
+ * cambian tipografía, densidad, radios, composición y ritmo. La regla que
+ * ordena todo el proyecto es "servicio general, diseño específico", y este
+ * archivo es donde esa regla se vuelve concreta.
+ *
+ * Todas las marcas son ficticias y están rotuladas como proyecto conceptual.
+ */
+
+export type WorldId = 'barberia' | 'cafeteria' | 'escritor' | 'empresa';
+
+export interface World {
+  id: WorldId;
+  /** Etiqueta corta para las pestañas del hero. */
+  tab: string;
+  /** Nombre ficticio del proyecto conceptual. */
+  brand: string;
+  /** Qué rubro representa, en lenguaje del cliente. */
+  kind: string;
+  /** Objetivo comercial real de ese tipo de página. */
+  goal: string;
+  /** Qué decisión de diseño se tomó y por qué. Es el argumento de venta. */
+  rationale: string;
+  /** Las 3 diferencias estructurales frente a los otros mundos. */
+  contrasts: readonly string[];
+  demoPath: `/demos/${WorldId}`;
+}
+
+export const worlds: readonly World[] = [
+  {
+    id: 'barberia',
+    tab: 'Negocio local',
+    brand: 'Filo Barbería',
+    kind: 'Barbería de barrio',
+    goal: 'Que reserven un turno sin tener que escribir para preguntar el precio.',
+    rationale:
+      'Todo lo que decide una reserva va arriba: servicios con precio, horarios y el botón de turno. Tipografía condensada, esquinas rectas y mucha densidad, porque el rubro se comunica con precisión y no con suavidad.',
+    contrasts: [
+      'Precios visibles en la primera pantalla',
+      'Esquinas rectas y retícula compacta',
+      'Display condensado en mayúsculas',
+    ],
+    demoPath: '/demos/barberia',
+  },
+  {
+    id: 'cafeteria',
+    tab: 'Gastronomía',
+    brand: 'Mora Café',
+    kind: 'Cafetería de especialidad',
+    goal: 'Que se den una idea del lugar y vengan, o pidan para llevar.',
+    rationale:
+      'Acá manda el ambiente. Espacios amplios, curvas generosas y una serif cálida en los textos de producto. El menú se lee como una carta, no como una tabla de precios.',
+    contrasts: [
+      'Espaciado amplio y curvas de 24px',
+      'Serif cálida para el producto',
+      'El menú antes que los servicios',
+    ],
+    demoPath: '/demos/cafeteria',
+  },
+  {
+    id: 'escritor',
+    tab: 'Autor / marca personal',
+    brand: 'Elena Vidal',
+    kind: 'Escritora',
+    goal: 'Que conozcan la obra, la lean y se anoten al newsletter.',
+    rationale:
+      'Una web de autora no es una web de empresa recoloreada. Columna única, medida de lectura corta, serif editorial y un fragmento real de la obra como protagonista. La venta del libro va después de la voz, nunca antes.',
+    contrasts: [
+      'Columna única con medida de lectura',
+      'Serif editorial en todo el cuerpo',
+      'Fragmento de obra como protagonista',
+    ],
+    demoPath: '/demos/escritor',
+  },
+  {
+    id: 'empresa',
+    tab: 'Empresa / profesional',
+    brand: 'Nodal Ingeniería',
+    kind: 'Estudio de ingeniería',
+    goal: 'Que una empresa que compara proveedores nos deje una consulta.',
+    rationale:
+      'Confianza se construye con claridad: retícula estricta, jerarquía predecible, servicios y proceso explicados sin adornos. Nada de sorpresas visuales en un rubro donde la sorpresa es un riesgo.',
+    contrasts: [
+      'Retícula estricta de 12 columnas',
+      'Proceso y alcance por delante',
+      'Sans neutra, cero decoración',
+    ],
+    demoPath: '/demos/empresa',
+  },
+] as const;
+
+export function getWorld(id: WorldId): World {
+  const found = worlds.find((world) => world.id === id);
+  if (!found) throw new Error(`Mundo desconocido: ${id}`);
+  return found;
+}

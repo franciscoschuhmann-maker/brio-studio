@@ -1,0 +1,124 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site, contact, legal, services, currency } from '@/config/site';
+---
+
+<LegalLayout
+  title="Términos y condiciones"
+  description={`Condiciones de contratación de los servicios de ${site.name}.`}
+  path="/terminos"
+  updated={legal.vigenciaDesde}
+>
+  <h2>Alcance</h2>
+  <p>
+    Estas condiciones regulan la contratación de los servicios de diseño y desarrollo web que presta <strong
+      >{legal.razonSocial}</strong
+    > (CUIT
+    {legal.cuit}), en adelante «el estudio», a través de este sitio.
+  </p>
+
+  <h2>Los servicios</h2>
+  <p>El estudio ofrece dos servicios, definidos por su objetivo:</p>
+  <ul>
+    {
+      services.map((service) => (
+        <li>
+          <strong>{service.name}:</strong> {service.purpose} Precio orientativo desde{' '}
+          {currency.format(service.priceFrom)}. Plazo estimado: {service.timeline.toLowerCase()}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Precios y presupuestos</h2>
+  <p>
+    Los precios publicados en este sitio son <strong>orientativos</strong> y no constituyen una oferta
+    cerrada. El precio definitivo surge del presupuesto escrito que el estudio envía después de la conversación
+    inicial, y queda fijo durante quince días corridos desde su emisión.
+  </p>
+  <p>
+    Los importes están expresados en pesos argentinos y no incluyen el costo del dominio, la
+    producción fotográfica o audiovisual, la inversión publicitaria ni licencias de fuentes o
+    imágenes de pago.
+  </p>
+
+  <h2>Forma de pago</h2>
+  <p>
+    Salvo acuerdo distinto por escrito, el cincuenta por ciento del presupuesto se abona al inicio
+    del proyecto y el cincuenta por ciento restante contra entrega, antes de la publicación.
+  </p>
+
+  <h2>Plazos</h2>
+  <p>
+    Los plazos comprometidos empiezan a correr desde que se cumplen dos condiciones: el presupuesto
+    está aprobado y el contenido necesario está en poder del estudio. Las demoras en la entrega de
+    contenido por parte del cliente desplazan la fecha de entrega en la misma medida.
+  </p>
+
+  <h2>Revisiones</h2>
+  <p>
+    Cada proyecto incluye dos rondas de correcciones sobre el diseño aprobado. Los cambios que
+    modifiquen el alcance acordado (secciones nuevas, cambio de objetivo, rediseño completo) se
+    presupuestan aparte.
+  </p>
+
+  <h2>Contenido que aporta el cliente</h2>
+  <p>
+    El cliente declara que tiene los derechos necesarios sobre los textos, imágenes, logos,
+    fotografías y cualquier otro material que entregue para el proyecto, y que su uso no infringe
+    derechos de terceros. El estudio no verifica la titularidad de ese material.
+  </p>
+
+  <h2>Propiedad del trabajo</h2>
+  <p>
+    Una vez abonado el precio total, el cliente es titular del diseño y del contenido del sitio
+    entregado. El estudio conserva el derecho de mostrar el trabajo en su portfolio, salvo que el
+    cliente pida por escrito lo contrario.
+  </p>
+  <p>El dominio se registra a nombre del cliente y le pertenece desde el primer día.</p>
+
+  <h2>Qué no incluye el servicio</h2>
+  <ul>
+    <li>Mantenimiento mensual, salvo que se contrate por separado.</li>
+    <li>Gestión de campañas publicitarias.</li>
+    <li>Producción de contenido fotográfico o audiovisual.</li>
+    <li>Desarrollo de tiendas online con carrito, stock y pasarela de pago.</li>
+    <li>Redacción de textos legales específicos de la actividad del cliente.</li>
+  </ul>
+
+  <h2>Ejemplos publicados en este sitio</h2>
+  <p>
+    Los proyectos que figuran en la sección de ejemplos están rotulados como
+    <strong>proyectos conceptuales</strong>. Son piezas creadas por el estudio para mostrar su
+    trabajo de diseño. Las marcas, nombres, personas y textos que aparecen en ellos son ficticios,
+    no representan clientes reales y no se les atribuyen resultados, testimonios ni métricas.
+  </p>
+
+  <h2>Responsabilidad</h2>
+  <p>
+    El estudio se compromete a entregar un sitio que funcione correctamente en las versiones
+    vigentes de los navegadores mayoritarios al momento de la entrega. No garantiza resultados
+    comerciales, posiciones en buscadores ni volúmenes de consultas, porque dependen de factores
+    ajenos al diseño del sitio.
+  </p>
+
+  <h2>Cancelación</h2>
+  <p>
+    Si el cliente cancela el proyecto después de iniciado, el anticipo abonado no se reintegra y
+    cubre el trabajo realizado hasta ese momento. Si la cancelación proviene del estudio, se
+    reintegra la parte proporcional no ejecutada.
+  </p>
+
+  <h2>Jurisdicción</h2>
+  <p>
+    Estas condiciones se rigen por las leyes de la República Argentina. Ante cualquier controversia,
+    las partes se someten a los tribunales ordinarios de
+    {legal.jurisdiccion}.
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    Cualquier consulta sobre estas condiciones podés hacerla a
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+  </p>
+</LegalLayout>

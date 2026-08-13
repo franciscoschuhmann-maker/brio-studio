@@ -1,0 +1,89 @@
+---
+/**
+ * Los dos servicios, enfrentados por OBJETIVO y no por rubro.
+ * La diferencia entre ambos es el contenido central de esta sección: si el
+ * cliente entiende esto, elige bien y la conversación arranca mejor.
+ */
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import { services, currency } from '@/config/site';
+---
+
+<Section id="servicios" aria-labelledby="servicios-titulo">
+  <SectionHeader
+    eyebrow="Qué hacemos"
+    titleId="servicios-titulo"
+    title="Dos servicios, separados por objetivo."
+    lead="No armamos un plan distinto por rubro. Armamos dos, según lo que la página tenga que lograr: presentarte bien o conseguir una acción concreta."
+  />
+
+  <div class="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-8">
+    {
+      services.map((service, index) => (
+        <article
+          class="reveal border-border bg-surface-raised flex flex-col rounded-xl border p-7 shadow-sm transition-shadow duration-[260ms] hover:shadow-md md:p-9"
+          style={`--reveal-delay: ${index * 90}ms`}
+        >
+          <header>
+            <h3 class="text-2xl">{service.name}</h3>
+            <p class="text-accent mt-2 text-base font-medium">{service.purpose}</p>
+            <p class="text-text-muted mt-4">{service.description}</p>
+          </header>
+
+          <div class="border-border mt-7 border-t pt-6">
+            <h4 class="text-ink-500 text-xs font-semibold tracking-wider uppercase">Sirve para</h4>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {service.para.map((item) => (
+                <li class="bg-bone-100 text-ink-600 rounded-sm px-2.5 py-1.5 text-[0.8125rem]">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="border-border mt-6 border-t pt-6">
+            <h4 class="text-ink-500 text-xs font-semibold tracking-wider uppercase">Qué incluye</h4>
+            <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+              {service.includes.map((item) => (
+                <li class="text-text-muted flex gap-2.5 text-[0.9375rem] leading-snug">
+                  <svg
+                    viewBox="0 0 16 16"
+                    class="text-vermilion-600 mt-1 size-3.5 shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 8.5l3.2 3.2L13 4.8" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <footer class="border-border mt-auto flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-text-subtle text-sm">Desde</p>
+              <p class="font-display text-3xl font-semibold">
+                {currency.format(service.priceFrom)}
+              </p>
+              <p class="text-text-subtle mt-1 text-sm">{service.timeline}</p>
+            </div>
+            <Button href="/#contacto" variant={index === 0 ? 'secondary' : 'primary'}>
+              {service.cta}
+            </Button>
+          </footer>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="reveal text-text-subtle mt-8 text-sm">
+    Los precios son orientativos y sirven para que sepas en qué rango te movés. El número final sale
+    de la propuesta, después de la conversación inicial.
+  </p>
+</Section>

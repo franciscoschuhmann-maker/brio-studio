@@ -1,0 +1,48 @@
+---
+/**
+ * Envoltorio de sección: ritmo vertical y ancho consistentes en todo el sitio.
+ * Si una sección necesita otro espaciado, se cambia acá, no en el componente.
+ */
+interface Props {
+  id?: string;
+  /** `inverse` = superficie tinta. `sunken` = papel apagado para alternar. */
+  tone?: 'default' | 'sunken' | 'inverse';
+  /** Espaciado vertical. `tight` para secciones de apoyo. */
+  space?: 'tight' | 'default' | 'loose';
+  /** Línea fina superior para separar sin cambiar de color. */
+  hairline?: boolean;
+  class?: string;
+  'aria-labelledby'?: string;
+}
+
+const {
+  id,
+  tone = 'default',
+  space = 'default',
+  hairline = false,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const tones: Record<string, string> = {
+  default: 'bg-surface',
+  sunken: 'bg-bone-100',
+  inverse: 'surface-inverse bg-ink-950',
+};
+
+const spaces: Record<string, string> = {
+  tight: 'py-14 md:py-20',
+  default: 'py-20 md:py-28 lg:py-32',
+  loose: 'py-24 md:py-36 lg:py-44',
+};
+
+const cls = [tones[tone], spaces[space], hairline ? 'hairline' : '', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<section {...id ? { id } : {}} class={cls} {...rest}>
+  <div class="shell">
+    <slot />
+  </div>
+</section>

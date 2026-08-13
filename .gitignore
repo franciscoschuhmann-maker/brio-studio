@@ -1,0 +1,41 @@
+# Build
+dist/
+.astro/
+.vercel/
+.netlify/
+
+# Dependencias
+node_modules/
+
+# Herramientas de revisión visual (se regeneran con npm run shots)
+.shots/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Skills externas: se restauran con los comandos de docs/EXTERNAL_SKILLS.md.
+# Se versiona skills-lock.json, no los ~5 MB de contenido vendorizado.
+# La skill propia del proyecto SÍ se versiona (las dos copias: Claude y Codex).
+.agents/skills/*
+.claude/skills/*
+!.agents/skills/premium-landing-ux/
+!.claude/skills/premium-landing-ux/
+
+# Skeletons AST: son artefactos generados, se regeneran en cada SessionStart.
+.atl/vault/skeletons/*_skeleton.md
+
+# Engram: la base vive en ~/.engram, acá sólo va la identidad del proyecto.
+.engram/*
+!.engram/config.json
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

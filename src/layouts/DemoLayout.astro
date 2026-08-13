@@ -1,0 +1,65 @@
+---
+/**
+ * Layout de las demos conceptuales.
+ *
+ * Usa `bare` para que la nav y el footer del estudio NO aparezcan: la demo
+ * tiene que verse como el sitio del cliente, no como una sección nuestra. En su
+ * lugar hay una barra fija arriba que declara que es un proyecto conceptual y
+ * permite volver. Esa barra es lo único que compartimos entre las cuatro.
+ *
+ * Todas las demos van con `noindex`: son piezas de portfolio, no compiten en
+ * buscadores por las marcas ficticias que inventamos.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getWorld, type WorldId } from '@/data/worlds';
+
+interface Props {
+  world: WorldId;
+  title: string;
+  description: string;
+}
+
+const { world: worldId, title, description } = Astro.props;
+const world = getWorld(worldId);
+---
+
+<BaseLayout title={title} description={description} path={world.demoPath} noindex bare>
+  <div class="bg-ink-950 text-bone-50 sticky top-0 z-50 border-b border-white/12" data-demo-bar>
+    <div class="shell flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span
+          class="bg-vermilion-600 text-bone-50 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
+        >
+          Proyecto conceptual
+        </span>
+        <span class="text-ink-300">
+          {world.brand} — {world.kind}. Marca ficticia creada por el estudio.
+        </span>
+      </p>
+      <a
+        href="/#portfolio"
+        class="text-bone-50 inline-flex min-h-9 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
+      >
+        <span aria-hidden="true">←</span>
+        Volver al estudio
+      </a>
+    </div>
+  </div>
+
+  <slot />
+
+  <footer class="bg-ink-950 border-t border-black/10 py-10 text-center">
+    <div class="shell">
+      <p class="text-ink-300 text-sm">
+        {world.brand} es un proyecto conceptual. No es un negocio real: los nombres, textos, precios y
+        datos de contacto son inventados para mostrar cómo trabajamos.
+      </p>
+      <a
+        href="/"
+        class="text-bone-50 mt-4 inline-flex min-h-11 items-center rounded-md border border-white/20 px-5 text-sm transition-colors duration-[160ms] hover:border-white/45"
+      >
+        Quiero una página así
+      </a>
+    </div>
+  </footer>
+</BaseLayout>

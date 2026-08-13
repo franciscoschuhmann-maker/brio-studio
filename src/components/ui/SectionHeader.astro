@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  /** Id del <h2> para vincularlo con aria-labelledby de la sección. */
+  titleId?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { eyebrow, title, lead, titleId, align = 'left', class: className = '' } = Astro.props;
+
+const wrap = align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
+---
+
+<header class={`reveal ${wrap} ${className}`}>
+  {eyebrow && <p class="eyebrow mb-4">{eyebrow}</p>}
+  <h2 {...titleId ? { id: titleId } : {}} class="text-3xl md:text-4xl">
+    {title}
+  </h2>
+  {lead && <p class="text-text-muted [.surface-inverse_&]:text-ink-300 mt-5 text-lg">{lead}</p>}
+</header>

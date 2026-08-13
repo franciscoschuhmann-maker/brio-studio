@@ -1,0 +1,35 @@
+---
+/**
+ * Marca tipográfica. El símbolo es un "corchete de composición": dos ángulos
+ * que encuadran, que es literalmente lo que hace el estudio con el contenido
+ * de un cliente. Es SVG inline: cero pedidos de red, escala sin perder nitidez
+ * y hereda `currentColor` para funcionar sobre papel y sobre tinta.
+ */
+import { site } from '@/config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-2.5 ${className}`}>
+  <svg
+    viewBox="0 0 24 24"
+    class="text-vermilion-600 [.surface-inverse_&]:text-vermilion-400 size-6 shrink-0"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.25"
+    stroke-linecap="square"
+    aria-hidden="true"
+  >
+    <path d="M8.5 3.5h-5v17h5"></path>
+    <path d="M15.5 3.5h5v17h-5"></path>
+    <path d="M12 9.5v5" stroke-width="2.75"></path>
+  </svg>
+  <span
+    class="font-display text-ink-950 [.surface-inverse_&]:text-bone-50 text-lg leading-none font-semibold tracking-tight"
+  >
+    {site.name}
+  </span>
+</span>

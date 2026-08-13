@@ -1,0 +1,543 @@
+---
+/**
+ * Demo: Elena Vidal (proyecto conceptual).
+ *
+ * Dirección de arte: EDITORIAL.
+ * - Serif en TODO el cuerpo, no sólo en títulos. Es la diferencia estructural.
+ * - Columna única con medida de lectura corta (62ch). Nada de tarjetas.
+ * - Márgenes asimétricos, capitular, numeración de secciones al margen.
+ * - Paleta papel + tinta + borgoña.
+ * - El fragmento de obra va ANTES que el botón de compra. La voz primero.
+ *
+ * Elena Vidal es un personaje ficticio. El fragmento, los títulos y la
+ * biografía son originales, escritos para esta demo. No se citan medios,
+ * premios ni reseñas reales.
+ */
+import DemoLayout from '@/layouts/DemoLayout.astro';
+
+const obra = [
+  {
+    anio: '2026',
+    titulo: 'El invierno de los relojes',
+    tipo: 'Novela',
+    resumen:
+      'Una mujer vuelve a la casa de su abuela para vaciarla y encuentra, en una lata de galletas, treinta relojes detenidos a distintas horas.',
+  },
+  {
+    anio: '2023',
+    titulo: 'Nadie cierra las puertas',
+    tipo: 'Novela',
+    resumen: 'Tres generaciones de una familia que nunca aprendió a irse del todo de ningún lado.',
+  },
+  {
+    anio: '2020',
+    titulo: 'Trabajos de invierno',
+    tipo: 'Cuentos',
+    resumen: 'Once relatos sobre oficios que están desapareciendo y la gente que los sostiene.',
+  },
+];
+
+const agenda = [
+  {
+    fecha: '4 de septiembre',
+    evento: 'Presentación de El invierno de los relojes',
+    lugar: 'Librería Hernández, Buenos Aires',
+  },
+  {
+    fecha: '19 de septiembre',
+    evento: 'Mesa sobre novela contemporánea',
+    lugar: 'Feria del Libro de Rosario',
+  },
+  {
+    fecha: '11 de octubre',
+    evento: 'Taller de escritura: el detalle concreto',
+    lugar: 'Online, cupos limitados',
+  },
+];
+---
+
+<DemoLayout
+  world="escritor"
+  title="Elena Vidal — proyecto conceptual"
+  description="Ejemplo conceptual de Web Presencia para una autora: obra, fragmento, agenda y contacto de prensa."
+>
+  <div class="vidal">
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <span class="brand">Elena Vidal</span>
+        <nav aria-label="Principal">
+          <a href="#obra">Obra</a>
+          <a href="#sobre">Sobre mí</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <p class="marca-seccion">Novela · 2026</p>
+        <h1>El invierno<br />de los relojes</h1>
+        <p class="pie-hero">Tercera novela. Disponible en librerías desde septiembre.</p>
+      </div>
+    </section>
+
+    <section class="fragmento" aria-labelledby="t-fragmento">
+      <div class="wrap">
+        <h2 id="t-fragmento" class="al-margen"><span>01</span> Un fragmento</h2>
+        <div class="texto">
+          <p>
+            <span class="capitular">M</span>i abuela guardaba los relojes rotos en una lata de
+            galletas escocesas, de esas azules que nadie tira nunca. Decía que un reloj detenido no
+            está muerto: está esperando que alguien vuelva a tener tiempo.
+          </p>
+          <p>
+            Cuando murió conté treinta y uno. Ninguno marcaba la misma hora, y sin embargo, puestos
+            todos juntos sobre la mesa de la cocina, parecían ponerse de acuerdo en algo que yo no
+            alcanzaba a escuchar.
+          </p>
+          <p>
+            Mi madre quería tirarlos. Dijo que eran fierros viejos, que la casa ya tenía bastante
+            con lo que había adentro. Yo los metí en una bolsa de tela y me los llevé sin discutir,
+            porque en esta familia las discusiones se pierden antes de empezar.
+          </p>
+        </div>
+        <p class="atribucion">— De <cite>El invierno de los relojes</cite>, capítulo primero.</p>
+      </div>
+    </section>
+
+    <section id="obra" class="obra" aria-labelledby="t-obra">
+      <div class="wrap">
+        <h2 id="t-obra" class="al-margen"><span>02</span> La obra</h2>
+        <ol class="lista-obra">
+          {
+            obra.map((libro) => (
+              <li>
+                <p class="anio">{libro.anio}</p>
+                <div>
+                  <h3>{libro.titulo}</h3>
+                  <p class="tipo">{libro.tipo}</p>
+                  <p class="resumen">{libro.resumen}</p>
+                  <a href="#contacto" class="enlace">
+                    Dónde conseguirlo →
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="sobre" class="sobre" aria-labelledby="t-sobre">
+      <div class="wrap">
+        <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
+        <div class="texto">
+          <p>
+            Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
+            en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
+            escribir de noche.
+          </p>
+          <p>
+            Publiqué tres novelas y un libro de cuentos. Doy un taller de escritura desde 2019 y una
+            vez por mes escribo una columna sobre lecturas que no terminé.
+          </p>
+          <p>
+            No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
+            mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agenda" class="agenda" aria-labelledby="t-agenda">
+      <div class="wrap">
+        <h2 id="t-agenda" class="al-margen"><span>04</span> Agenda</h2>
+        <ul class="lista-agenda">
+          {
+            agenda.map((item) => (
+              <li>
+                <p class="fecha">{item.fecha}</p>
+                <div>
+                  <p class="evento">{item.evento}</p>
+                  <p class="lugar">{item.lugar}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacto" class="contacto" aria-labelledby="t-contacto">
+      <div class="wrap">
+        <h2 id="t-contacto" class="al-margen"><span>05</span> Contacto</h2>
+        <div class="texto">
+          <p>
+            Para consultas de prensa, invitaciones a festivales o pedidos de entrevista, escribí a <span
+              class="mail">prensa@elenavidal.example</span
+            >.
+          </p>
+          <p>
+            Para todo lo demás —incluidas las cartas de lectores, que contesto todas aunque tarde— <span
+              class="mail">hola@elenavidal.example</span
+            >.
+          </p>
+        </div>
+
+        <div class="newsletter">
+          <p class="nl-titulo">Una carta por mes</p>
+          <p class="nl-sub">
+            Escribo sobre lo que estoy leyendo y sobre cómo va la novela nueva. Sin promociones.
+          </p>
+          <form class="nl-form" aria-label="Suscripción al boletín">
+            <label for="nl-mail" class="sr-only">Tu correo electrónico</label>
+            <input id="nl-mail" type="email" placeholder="tu@correo.com" autocomplete="email" />
+            <button type="button">Anotarme</button>
+          </form>
+          <p class="nl-nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</DemoLayout>
+
+<style>
+  .vidal {
+    --paper: #fcfaf6;
+    --paper-2: #f5f1e9;
+    --ink: #1b1917;
+    --burgundy: #7a2233;
+    background: var(--paper);
+    color: var(--ink);
+    /* Serif en TODO el cuerpo: la decisión estructural del mundo. */
+    font-family: var(--font-editorial);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  /* Márgenes asimétricos: más aire a la izquierda, como un libro abierto. */
+  .wrap {
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 30;
+    background: rgb(252 250 246 / 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgb(27 25 23 / 0.1);
+  }
+
+  .topbar-in {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 4rem;
+    padding-block: 0.75rem;
+  }
+
+  .brand {
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .topbar nav {
+    display: none;
+    gap: 1.75rem;
+  }
+
+  .topbar nav a {
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+    transition: color 160ms;
+  }
+
+  .topbar nav a:hover {
+    color: var(--burgundy);
+  }
+
+  .hero {
+    padding-block: 4rem 3rem;
+  }
+
+  .marca-seccion {
+    font-size: 0.875rem;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    color: var(--burgundy);
+    margin: 0 0 1rem;
+  }
+
+  .vidal h1 {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 8vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    margin: 0;
+  }
+
+  .pie-hero {
+    margin: 1.5rem 0 0;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  section {
+    padding-block: 3rem;
+  }
+
+  .fragmento,
+  .sobre {
+    background: var(--paper-2);
+  }
+
+  /* Numeración al margen: recurso de índice de libro. */
+  .al-margen {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: 1.0625rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+    margin: 0 0 1.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgb(27 25 23 / 0.14);
+  }
+
+  .al-margen span {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--burgundy);
+    margin-right: 0.85rem;
+  }
+
+  /* Medida de lectura corta: nunca más de 62 caracteres. */
+  .texto {
+    max-width: 62ch;
+  }
+
+  .texto p {
+    margin: 0 0 1.35rem;
+    color: rgb(27 25 23 / 0.86);
+  }
+
+  .texto p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Capitular. Ningún otro mundo la usa. */
+  .capitular {
+    float: left;
+    font-size: 3.4em;
+    line-height: 0.76;
+    padding-right: 0.06em;
+    padding-top: 0.06em;
+    color: var(--burgundy);
+  }
+
+  .atribucion {
+    margin: 1.75rem 0 0;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .lista-obra {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lista-obra li {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid rgb(27 25 23 / 0.12);
+  }
+
+  .lista-obra li:first-child {
+    padding-top: 0;
+  }
+
+  .anio,
+  .fecha {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--burgundy);
+    margin: 0;
+  }
+
+  .lista-obra h3 {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .tipo {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .resumen {
+    margin: 0.75rem 0 0;
+    max-width: 58ch;
+    color: rgb(27 25 23 / 0.78);
+  }
+
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--burgundy);
+    border-bottom: 1px solid rgb(122 34 51 / 0.32);
+    transition: border-color 160ms;
+  }
+
+  .enlace:hover {
+    border-bottom-color: var(--burgundy);
+  }
+
+  .lista-agenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lista-agenda li {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid rgb(27 25 23 / 0.12);
+  }
+
+  .lista-agenda li:first-child {
+    padding-top: 0;
+  }
+
+  .evento {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .lugar {
+    margin: 0.15rem 0 0;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  .mail {
+    color: var(--burgundy);
+    border-bottom: 1px solid rgb(122 34 51 / 0.32);
+  }
+
+  .newsletter {
+    margin-top: 3rem;
+    padding: 2rem 1.75rem;
+    background: var(--paper-2);
+    border-left: 2px solid var(--burgundy);
+  }
+
+  .nl-titulo {
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .nl-sub {
+    margin: 0.5rem 0 1.5rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+    max-width: 46ch;
+  }
+
+  .nl-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .nl-form input {
+    flex: 1;
+    min-width: 12rem;
+    min-height: 2.9rem;
+    padding-inline: 0.9rem;
+    border: 1px solid rgb(27 25 23 / 0.22);
+    background: var(--paper);
+    font-family: var(--font-editorial);
+    font-size: 1rem;
+    color: var(--ink);
+    border-radius: 2px;
+  }
+
+  .nl-form input:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
+  }
+
+  .nl-form button {
+    min-height: 2.9rem;
+    padding-inline: 1.5rem;
+    background: var(--burgundy);
+    color: var(--paper);
+    font-family: var(--font-editorial);
+    font-size: 1rem;
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 160ms;
+  }
+
+  .nl-form button:hover {
+    background: #92293d;
+  }
+
+  .nl-nota {
+    margin: 1.25rem 0 0;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: rgb(27 25 23 / 0.62);
+  }
+
+  @media (min-width: 900px) {
+    .topbar nav {
+      display: flex;
+    }
+    /* Asimetría real: el bloque se corre a la derecha del centro óptico. */
+    .wrap {
+      max-width: 52rem;
+      padding-left: 5rem;
+      padding-right: 2rem;
+    }
+    .hero {
+      padding-block: 6rem 4rem;
+    }
+    section {
+      padding-block: 4.5rem;
+    }
+    .lista-obra li,
+    .lista-agenda li {
+      grid-template-columns: 7rem 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

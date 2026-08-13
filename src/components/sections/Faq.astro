@@ -1,0 +1,59 @@
+---
+/**
+ * FAQ con <details>. Sin JavaScript: el navegador ya resuelve abrir/cerrar,
+ * el foco y el anuncio del estado. Agregarle JS sería trabajo de más y una
+ * accesibilidad peor.
+ */
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { faqs } from '@/data/content';
+
+// El schema de FAQ se arma del mismo array: no puede desincronizarse del texto.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Section id="faq" aria-labelledby="faq-titulo">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+    <SectionHeader
+      eyebrow="Preguntas frecuentes"
+      titleId="faq-titulo"
+      title="Lo que nos preguntan antes de decidir."
+      lead="Si te queda alguna duda que no está acá, escribinos y te la contestamos sin compromiso."
+      class="lg:sticky lg:top-28 lg:self-start"
+    />
+
+    <div class="reveal divide-border border-border divide-y border-y">
+      {
+        faqs.map((faq) => (
+          <details class="group">
+            <summary class="hover:text-accent flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors duration-[160ms] [&::-webkit-details-marker]:hidden">
+              <span>{faq.q}</span>
+              <svg
+                viewBox="0 0 16 16"
+                class="text-ink-400 size-4 shrink-0 transition-transform duration-[260ms] group-open:rotate-45 motion-reduce:transition-none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M8 2.5v11M2.5 8h11" />
+              </svg>
+            </summary>
+            <p class="text-text-muted pr-10 pb-6">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />

@@ -1,0 +1,325 @@
+---
+/**
+ * Maqueta: empresa / profesional.
+ * Dirección: claridad. Retícula estricta, jerarquía predecible, sans neutra,
+ * radios chicos y constantes. Densidad MEDIA y ritmo parejo: en B2B la sorpresa
+ * visual se lee como riesgo.
+ *
+ * Lienzo fijo: 390px (base) y 1280px (@container ≥30rem).
+ */
+---
+
+<div class="w">
+  <header class="nav">
+    <span class="logo"><i aria-hidden="true"></i>Nodal</span>
+    <nav aria-hidden="true">
+      <span>Servicios</span><span>Proceso</span><span>Alcance</span><span>Casos</span>
+    </nav>
+    <span class="pill">Solicitar propuesta</span>
+  </header>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Ingeniería estructural</p>
+      <p class="titulo">Cálculo y dirección de obra para proyectos industriales</p>
+      <p class="sub">
+        Documentación firmada, plazos comprometidos por escrito y un interlocutor técnico único
+        durante todo el proyecto.
+      </p>
+      <div class="acts">
+        <span class="cta">Solicitar propuesta</span>
+        <span class="alt">Ver alcance</span>
+      </div>
+    </div>
+
+    <dl class="ficha">
+      <div><dt>Sector</dt><dd>Industrial y logístico</dd></div>
+      <div><dt>Zona</dt><dd>AMBA, Santa Fe, Córdoba</dd></div>
+      <div><dt>Normativa</dt><dd>CIRSOC 201 / 301 / 103</dd></div>
+      <div><dt>Respuesta</dt><dd>Propuesta en 5 días hábiles</dd></div>
+    </dl>
+  </div>
+
+  <div class="grid">
+    <div class="cell"><b>01</b><span>Relevamiento</span><i>3 a 5 días</i></div>
+    <div class="cell"><b>02</b><span>Cálculo</span><i>2 a 4 semanas</i></div>
+    <div class="cell"><b>03</b><span>Documentación</span><i>1 a 2 semanas</i></div>
+    <div class="cell"><b>04</b><span>Dirección</span><i>Según obra</i></div>
+  </div>
+</div>
+
+<style>
+  .w {
+    --bg: #f7f8fa;
+    --navy: #12213b;
+    --blue: #1e56e0;
+    --line: #dfe3ea;
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--font-sans);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+  }
+
+  /* Radio chico y CONSTANTE: sistema, no gesto. */
+  .w :where(span.pill, .cta, .alt) {
+    border-radius: 4px;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.15rem;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo i {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  .nav nav {
+    display: none;
+    gap: 1.75rem;
+    font-size: 0.9375rem;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .pill {
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+  }
+
+  .hero {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem 1.15rem;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .kicker {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.75rem;
+  }
+
+  .titulo {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.17;
+    letter-spacing: -0.028em;
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  .sub {
+    margin: 0.9rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgb(18 33 59 / 0.66);
+    max-width: 44ch;
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .cta {
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.7rem 1.25rem;
+  }
+
+  .alt {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.7rem 1.25rem;
+  }
+
+  /* Ficha técnica: el dato duro arriba, como espera un comprador B2B. */
+  .ficha {
+    margin: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .ficha > div {
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .ficha dt {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .ficha dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Retícula explícita: la estructura ES el mensaje. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line);
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.8rem 1.15rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cell b {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  .cell span {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cell i {
+    font-style: normal;
+    font-size: 0.75rem;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  /* ── Lienzo de escritorio (1280px) ───────────────────────────────── */
+  @container (min-width: 30rem) {
+    .nav {
+      padding: 1.25rem 3.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      gap: 0.65rem;
+    }
+    .logo i {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+    .nav nav {
+      display: flex;
+      font-size: 1.0625rem;
+    }
+    .pill {
+      font-size: 0.9375rem;
+      padding: 0.75rem 1.35rem;
+    }
+    .hero {
+      /* Retícula 12 columnas: 7 para el mensaje, 5 para la ficha. */
+      flex-direction: row;
+      align-items: center;
+      gap: 4rem;
+      padding: 3rem 3.5rem;
+    }
+    .hero-copy {
+      flex: 7;
+    }
+    .ficha {
+      flex: 5;
+      align-self: center;
+    }
+    .kicker {
+      font-size: 0.875rem;
+      margin-bottom: 1.15rem;
+    }
+    .titulo {
+      font-size: 3.25rem;
+      line-height: 1.12;
+    }
+    .sub {
+      margin-top: 1.5rem;
+      font-size: 1.1875rem;
+    }
+    .acts {
+      margin-top: 2rem;
+      gap: 0.85rem;
+    }
+    .cta,
+    .alt {
+      font-size: 1rem;
+      padding: 0.95rem 1.75rem;
+    }
+    .ficha > div {
+      padding: 1.15rem 1.5rem;
+    }
+    .ficha dt {
+      font-size: 0.8125rem;
+    }
+    .ficha dd {
+      font-size: 1.0625rem;
+    }
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cell {
+      padding: 1.35rem 3.5rem;
+      gap: 0.3rem;
+      border-bottom: 0;
+    }
+    .cell:last-child {
+      border-right: 0;
+    }
+    .cell span {
+      font-size: 1.0625rem;
+    }
+    .cell i {
+      font-size: 0.875rem;
+    }
+  }
+</style>

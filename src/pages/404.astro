@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { nav } from '@/config/site';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La dirección que buscabas no existe o cambió de lugar."
+  path="/404"
+  noindex
+>
+  <section class="shell flex min-h-[68vh] flex-col justify-center py-20 md:py-28">
+    <div class="max-w-2xl">
+      <p class="text-accent font-mono text-sm tracking-widest uppercase">Error 404</p>
+
+      <h1 class="mt-5 text-4xl md:text-5xl">Esta página no existe.</h1>
+
+      <p class="text-text-muted mt-5 text-lg">
+        Puede que la dirección esté mal escrita o que el contenido haya cambiado de lugar. No es tu
+        culpa y tampoco es grave.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href="/" size="lg">Ir al inicio</Button>
+        <Button href="/#contacto" variant="secondary" size="lg">Escribirnos</Button>
+      </div>
+
+      <nav aria-label="Secciones principales" class="border-border mt-14 border-t pt-8">
+        <p class="text-text-subtle text-sm">O andá directo a:</p>
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {
+            nav.primary.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="border-border text-ink-600 hover:border-border-strong hover:text-ink-950 inline-flex min-h-11 items-center rounded-md border px-4 text-sm transition-colors duration-[160ms]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

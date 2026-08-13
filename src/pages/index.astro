@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Scope from '@/components/sections/Scope.astro';
+import Problems from '@/components/sections/Problems.astro';
+import Services from '@/components/sections/Services.astro';
+import Portfolio from '@/components/sections/Portfolio.astro';
+import Process from '@/components/sections/Process.astro';
+import Pricing from '@/components/sections/Pricing.astro';
+import Faq from '@/components/sections/Faq.astro';
+import Contact from '@/components/sections/Contact.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout
+  title="Diseño de páginas web y landing pages"
+  description={site.description}
+  path="/"
+  withServiceSchema
+>
+  <Hero />
+  <Scope />
+  <Problems />
+  <Services />
+  <Portfolio />
+  <Process />
+  <Pricing />
+  <Faq />
+  <Contact />
+</BaseLayout>

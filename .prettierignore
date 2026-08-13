@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+.shots/
+test-results/
+playwright-report/
+.agents/skills/
+.claude/skills/
+.atl/vault/skeletons/
+package-lock.json
+skills-lock.json

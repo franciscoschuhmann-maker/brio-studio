@@ -1,0 +1,65 @@
+---
+import BaseHead from '@/components/seo/BaseHead.astro';
+import Schema from '@/components/seo/Schema.astro';
+import Gtm from '@/components/analytics/Gtm.astro';
+import Nav from '@/components/layout/Nav.astro';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsappFab from '@/components/layout/WhatsappFab.astro';
+import { site } from '@/config/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  withServiceSchema?: boolean;
+  /** Las demos usan su propio chrome: ocultan la nav y el footer del estudio. */
+  bare?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  noindex = false,
+  withServiceSchema = false,
+  bare = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <BaseHead title={title} description={description} path={path} noindex={noindex} />
+    <Schema withServices={withServiceSchema} />
+    <Gtm />
+    <script is:inline>
+      // Marca que JS está vivo ANTES del primer paint: los reveals sólo ocultan
+      // contenido si vamos a poder mostrarlo de nuevo. Sin JS, todo visible.
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="focus:bg-ink-950 focus:text-bone-50 sr-only rounded-md focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-3"
+    >
+      Saltar al contenido
+    </a>
+
+    {!bare && <Nav />}
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    {!bare && <Footer />}
+    {!bare && <WhatsappFab />}
+
+    <script>
+      import '@/scripts/reveal';
+      import '@/scripts/utm';
+    </script>
+  </body>
+</html>

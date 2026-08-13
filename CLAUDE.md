@@ -1,0 +1,129 @@
+# CLAUDE.md
+
+Sitio comercial de un estudio que vende webs y landing pages a negocios,
+profesionales, autores, creadores, marcas personales y proyectos de cualquier
+rubro. Mercado inicial: Argentina. Idioma visible: español rioplatense (voseo).
+
+## Primero esto
+
+1. `docs/PROJECT_STATE.md` — estado y próxima acción exacta
+2. `docs/DESIGN_SYSTEM.md` — dirección artística (fuente de verdad del diseño)
+3. `docs/UX_CHECKLIST.md` — qué hay que cumplir
+4. Invocá la skill `premium-landing-ux` para cualquier trabajo visual
+
+## Stack
+
+Astro 7 · TypeScript estricto · Tailwind v4 · salida estática para Cloudflare Pages.
+
+Sin base de datos, sin auth, sin CMS, sin servidor. Componentes `.astro` por
+defecto; islas de JavaScript nativo sólo cuando aporten valor real.
+
+**No hay React y no debe haberlo** mientras no exista un componente que lo
+justifique. No cambies de framework para aprovechar una skill.
+
+## Comandos
+
+```bash
+npm run dev
+```
+
+```bash
+npm run verify
+```
+
+`verify` = lint + typecheck + tests unitarios + build. Es la puerta de salida.
+
+```bash
+npx playwright test
+```
+
+```bash
+node scripts/shots.mjs
+```
+
+Las capturas quedan en `.shots/`. **Miralas**, no alcanza con que el script
+termine sin error.
+
+## Reglas que no se negocian
+
+### Configuración centralizada
+
+Precios, WhatsApp, mail, dominio, IDs de medición y datos legales viven **sólo**
+en `src/config/site.ts`. Hay tests unitarios que fallan si los escribís en un
+componente. Si falta un dato: agregalo a `PENDIENTES` y usá un placeholder
+evidente.
+
+### Honestidad
+
+Nunca inventes clientes, testimonios, métricas, años de experiencia, premios,
+certificaciones ni logos. Un test recorre la home buscando esas afirmaciones.
+
+Todo ejemplo del portfolio lleva **"Proyecto conceptual"** visible: en la
+tarjeta, en la barra superior de la demo y en el pie.
+
+Prohibido el relleno de agencia: "llevamos tu negocio al próximo nivel",
+"soluciones digitales innovadoras", "transformamos ideas en experiencias",
+"resultados garantizados", "somos apasionados por el diseño".
+
+### Diseño
+
+- Tokens en el `@theme` de `src/styles/global.css`, nunca en el componente.
+- **Medí el contraste antes de usar un color nuevo.** El acento es
+  `vermilion-600` (5.67:1); el 500 da 4.08:1 y no sirve para texto normal.
+- Un solo gradiente en todo el sitio: la iluminación del hero.
+- Los radios están escalonados a propósito.
+
+### Movimiento
+
+- Sólo `opacity` y `transform`.
+- `prefers-reduced-motion` desactiva todo y deja el contenido completo.
+- El contenido nunca depende de una animación para existir: la clase `.js` se
+  agrega en `<head>` antes del primer paint.
+
+### Los cuatro mundos
+
+`/demos/barberia`, `/demos/cafeteria`, `/demos/escritor`, `/demos/empresa`.
+
+Prueban que podemos diseñar para mundos distintos. **La diferencia estructural
+entre ellos es el producto**: tipografía, densidad, radios, composición y ritmo,
+no sólo el color. Antes de tocar uno, mirá la tabla de `docs/DESIGN_SYSTEM.md` §6.
+
+## Trampas registradas
+
+**`scroll-behavior: smooth` rompe los scripts de scroll.** Cada `window.scrollTo`
+arranca una animación que la siguiente interrumpe, así que la página nunca llega
+al fondo. Usá siempre `window.scrollTo({ top, behavior: 'instant' })`.
+
+**Las capturas `fullPage` no scrollean.** Los reveals usan
+`IntersectionObserver`, así que sin la pasada de scroll todo lo que está bajo el
+fold sale en blanco. Los scripts de `scripts/` ya la hacen.
+
+**`astro preview` se demoniza en Astro 7.** Playwright lo da por muerto. Por eso
+los tests usan `scripts/serve-dist.mjs`, que se queda en primer plano.
+
+**Los estilos de Astro se cachean.** Si cambiás un `<style>` y ves el diseño
+viejo, borrá `node_modules/.vite` y `.astro`, y reiniciá el dev server.
+
+**`'X' in window` estrecha `window` a `never` en la rama else.** Usá
+`typeof X !== 'undefined'`.
+
+## Engram
+
+Memoria persistente por MCP. Proyecto canónico: **`landing-proyecto`**.
+
+- Al empezar: `mem_current_project`, después `mem_context`
+- Durante: `mem_save` para decisiones, causas raíz y restricciones
+- Antes de cerrar: `mem_session_summary`
+- **Nunca** guardes secretos, tokens, credenciales ni datos personales
+- `docs/PROJECT_STATE.md` es el handoff visible en el repo; Engram guarda el porqué
+
+Estado y pendientes en `docs/ENGRAM.md`.
+
+## Al terminar
+
+1. Actualizá `docs/PROJECT_STATE.md` con la próxima acción **exacta**
+2. Guardá decisiones en Engram
+3. Corré `npm run verify`
+
+Si te queda poco margen: no arranques algo grande, dejá el proyecto compilando y
+escribí qué sigue.

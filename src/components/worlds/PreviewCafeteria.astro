@@ -1,0 +1,291 @@
+---
+/**
+ * Maqueta: gastronomía (cafetería).
+ * Dirección: calidez. Curvas generosas, mucho aire, serif cálida para producto,
+ * composición centrada. Densidad BAJA: el opuesto de la barbería.
+ *
+ * Lienzo fijo: 390px (base) y 1280px (@container ≥30rem).
+ */
+---
+
+<div class="w">
+  <header class="nav">
+    <span class="logo">Mora</span>
+    <nav aria-hidden="true"><span>Carta</span><span>Nosotros</span><span>Visitanos</span></nav>
+    <span class="pill">Pedir</span>
+  </header>
+
+  <div class="hero">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="46" r="30" fill="currentColor" opacity="0.16"></circle>
+        <circle cx="50" cy="46" r="20" fill="currentColor" opacity="0.24"></circle>
+        <path
+          d="M20 78c14-10 46-10 60 0"
+          stroke="currentColor"
+          stroke-width="2.5"
+          fill="none"
+          opacity="0.4"
+          stroke-linecap="round"></path>
+        <path
+          d="M64 26c5-6 5-12 1-17"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+          opacity="0.35"
+          stroke-linecap="round"></path>
+        <path
+          d="M50 24c5-6 5-12 1-17"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+          opacity="0.35"
+          stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <p class="titulo">Café de especialidad,<br /><em>sin solemnidad</em></p>
+    <p class="sub">
+      Tostamos en el local todas las semanas. Abrimos a las ocho, hay enchufes en casi todas las
+      mesas y nadie te va a apurar.
+    </p>
+    <div class="acts">
+      <span class="cta">Ver la carta</span>
+      <span class="alt">Cómo llegar</span>
+    </div>
+  </div>
+
+  <div class="menu">
+    <p class="menu-title">Hoy en barra</p>
+    <ul>
+      <li>
+        <span class="n">Flat white</span><span class="d" aria-hidden="true"></span><b>$4.200</b>
+      </li>
+      <li>
+        <span class="n">Filtrado V60</span><span class="d" aria-hidden="true"></span><b>$4.600</b>
+      </li>
+      <li>
+        <span class="n">Medialuna de manteca</span><span class="d" aria-hidden="true"></span><b
+          >$1.900</b
+        >
+      </li>
+      <li>
+        <span class="n">Tostado de campo</span><span class="d" aria-hidden="true"></span><b
+          >$7.400</b
+        >
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .w {
+    --cream: #f6efe4;
+    --cream-2: #efe5d6;
+    --espresso: #3a2a21;
+    --terra: #9d4a2a;
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: var(--font-sans);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-family: var(--font-editorial);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
+  }
+
+  .nav nav {
+    display: none;
+    gap: 2rem;
+    font-size: 0.9375rem;
+    color: rgb(58 42 33 / 0.7);
+  }
+
+  .pill {
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 0.8125rem;
+    padding: 0.6rem 1.15rem;
+    /* Curvas generosas: el opuesto exacto de la barbería. */
+    border-radius: 999px;
+  }
+
+  .hero {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem 1.5rem 1.75rem;
+    gap: 0.85rem;
+  }
+
+  .art {
+    color: var(--terra);
+    width: 68px;
+    flex-shrink: 0;
+  }
+
+  .titulo {
+    font-family: var(--font-editorial);
+    font-weight: 450;
+    font-size: 1.75rem;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .titulo em {
+    color: var(--terra);
+    font-style: italic;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: rgb(58 42 33 / 0.7);
+    max-width: 34ch;
+  }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+
+  .cta {
+    background: var(--terra);
+    color: #fff;
+    font-size: 0.875rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+  }
+
+  .alt {
+    border: 1px solid rgb(58 42 33 / 0.22);
+    color: var(--espresso);
+    font-size: 0.875rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+  }
+
+  .menu {
+    background: var(--cream-2);
+    padding: 1.15rem 1.5rem 1.35rem;
+    border-top: 1px solid rgb(58 42 33 / 0.08);
+    flex-shrink: 0;
+  }
+
+  .menu-title {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--terra);
+    margin: 0 0 0.75rem;
+  }
+
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .menu li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  /* Guía de puntos: recurso de carta impresa, no de tabla web. */
+  .d {
+    flex: 1;
+    border-bottom: 1.5px dotted rgb(58 42 33 / 0.7);
+    transform: translateY(-0.22em);
+  }
+
+  .menu b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ── Lienzo de escritorio (1280px) ───────────────────────────────── */
+  @container (min-width: 30rem) {
+    .nav {
+      padding: 1.75rem 3.5rem;
+    }
+    .logo {
+      font-size: 2rem;
+    }
+    .nav nav {
+      display: flex;
+      font-size: 1.0625rem;
+    }
+    .pill {
+      font-size: 0.9375rem;
+      padding: 0.75rem 1.6rem;
+    }
+    .hero {
+      padding: 1.5rem 3.5rem 2.5rem;
+      gap: 1.15rem;
+    }
+    .art {
+      width: 104px;
+    }
+    .titulo {
+      font-size: 3.5rem;
+      line-height: 1.08;
+    }
+    .sub {
+      font-size: 1.1875rem;
+      max-width: 48ch;
+    }
+    .acts {
+      margin-top: 0.5rem;
+      gap: 0.85rem;
+    }
+    .cta,
+    .alt {
+      font-size: 1.0625rem;
+      padding: 0.95rem 2.1rem;
+    }
+    .menu {
+      padding: 1.75rem 3.5rem 2rem;
+    }
+    .menu-title {
+      font-size: 1.375rem;
+      margin-bottom: 1.15rem;
+    }
+    .menu ul {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem 4rem;
+    }
+    .menu li {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

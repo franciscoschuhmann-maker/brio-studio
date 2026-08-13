@@ -1,0 +1,106 @@
+---
+import { site, contact, nav, services } from '@/config/site';
+import Wordmark from '@/components/ui/Wordmark.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="surface-inverse bg-ink-950">
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
+      <div>
+        <Wordmark />
+        <p class="text-ink-300 mt-5 max-w-sm">{site.description}</p>
+        <p class="text-ink-400 mt-6 text-sm">{contact.responseWindow}</p>
+      </div>
+
+      <nav aria-labelledby="footer-servicios">
+        <h2 id="footer-servicios" class="text-bone-50 text-sm font-semibold tracking-wide">
+          Servicios
+        </h2>
+        <ul class="mt-4 space-y-3">
+          {
+            services.map((service) => (
+              <li>
+                <a
+                  href={`/#servicios`}
+                  class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+                >
+                  {service.name}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/#portfolio"
+              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+            >
+              Ejemplos conceptuales
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-contacto">
+        <h2 id="footer-contacto" class="text-bone-50 text-sm font-semibold tracking-wide">
+          Contacto
+        </h2>
+        <ul class="mt-4 space-y-3">
+          <li>
+            <a
+              href={`mailto:${contact.email}`}
+              class="text-ink-300 hover:text-bone-50 rounded-sm break-all transition-colors duration-[160ms]"
+            >
+              {contact.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${contact.whatsapp}`}
+              data-whatsapp
+              data-wa-base={`https://wa.me/${contact.whatsapp}`}
+              data-wa-text="Hola. Vi la web y quiero consultar por una página."
+              data-source="footer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+            >
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+            >
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="text-ink-400 mt-14 flex flex-col gap-5 border-t border-white/12 pt-8 text-sm md:flex-row md:items-center md:justify-between"
+    >
+      <p>© {year} {site.name}. Hecho en Argentina.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          nav.footer.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

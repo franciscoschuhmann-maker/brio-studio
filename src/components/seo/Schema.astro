@@ -1,0 +1,60 @@
+---
+/**
+ * JSON-LD. Sólo se declaran hechos verificables: qué servicios ofrecemos,
+ * en qué idioma y a qué precio orientativo. No hay reviews, ratings, premios
+ * ni cantidad de clientes, porque no existen datos reales que los respalden.
+ */
+import { site, contact, services, currency } from '@/config/site';
+
+interface Props {
+  /** Incluir el bloque de servicios (sólo tiene sentido en la home). */
+  withServices?: boolean;
+}
+
+const { withServices = false } = Astro.props;
+
+const organization = {
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  description: site.description,
+  email: contact.email,
+  inLanguage: site.locale,
+  areaServed: { '@type': 'Country', name: 'Argentina' },
+  knowsLanguage: ['es-AR'],
+  sameAs: [contact.instagramUrl],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: site.locale,
+  publisher: { '@id': `${site.url}/#organization` },
+};
+
+const offers = services.map((service) => ({
+  '@type': 'Service',
+  name: service.name,
+  description: service.purpose,
+  serviceType: 'Diseño y desarrollo web',
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: { '@type': 'Country', name: 'Argentina' },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: currency.code,
+    price: service.priceFrom,
+    priceValidUntil: undefined,
+    availability: 'https://schema.org/InStock',
+    description: service.priceNote,
+  },
+}));
+
+const graph = withServices ? [organization, website, ...offers] : [organization, website];
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

@@ -1,0 +1,163 @@
+# Despliegue en Cloudflare Pages
+
+**Nada de esto se ejecutó.** No se creó ninguna cuenta, no se registró ningún
+dominio y no se publicó nada. Es el procedimiento documentado para cuando el
+usuario lo autorice.
+
+---
+
+## Por qué Cloudflare Pages
+
+La salida es 100% estática (`output: 'static'`), sin servidor ni base de datos.
+El plan gratuito de Cloudflare Pages cubre de sobra un sitio así: builds
+ilimitados, ancho de banda sin tope, CDN global y certificado TLS automático.
+
+Netlify o Vercel funcionarían igual. Se documenta Cloudflare porque es lo que
+pidió el proyecto.
+
+---
+
+## Configuración del proyecto
+
+Al conectar el repositorio en el panel de Cloudflare Pages:
+
+| Campo                  | Valor           |
+| ---------------------- | --------------- |
+| Framework preset       | Astro           |
+| Build command          | `npm run build` |
+| Build output directory | `dist`          |
+| Root directory         | _(vacío)_       |
+| Node version           | `20` o superior |
+
+La versión de Node se fija con una variable de entorno `NODE_VERSION = 20`, o con
+el campo `engines.node` del `package.json`, que ya declara `>=20.11.0`.
+
+---
+
+## Variables de entorno
+
+**Hoy no hace falta ninguna.** Todo lo configurable vive en `src/config/site.ts`
+y se compila en el build.
+
+Si más adelante se decide mover algún dato a variables, van con prefijo `PUBLIC_`
+para que Astro las exponga al cliente. **Nunca** poner claves privadas ahí: la
+salida es estática y todo lo que se compila es visible.
+
+---
+
+## Antes del primer deploy
+
+Esto es obligatorio. Publicar con los placeholders puestos sería peor que no
+publicar.
+
+1. **Completar `PENDIENTES` en `src/config/site.ts`:**
+   - `site.name` — nombre comercial definitivo
+   - `site.url` — dominio real (hoy `https://estudioweb.example`)
+   - `contact.whatsapp` — número real, formato internacional sin signos
+   - `contact.email` — casilla real
+   - `contact.instagram` — usuario real
+   - `legal.razonSocial` y `legal.cuit` — datos fiscales
+2. **Regenerar los assets** con el nombre definitivo:
+   ```bash
+   node scripts/gen-assets.mjs
+   ```
+3. **Verificar que todo pasa:**
+   ```bash
+   npm run verify
+   ```
+4. **Correr los tests de navegador:**
+   ```bash
+   npx playwright test
+   ```
+5. **Medir Lighthouse** contra el preview de Cloudflare, no contra localhost.
+
+El dominio se usa en el canonical, en Open Graph y en el `sitemap-index.xml`. Si
+queda el placeholder, Google indexa mal y las previsualizaciones de WhatsApp y
+redes salen rotas.
+
+---
+
+## Dominio
+
+1. Registrarlo (queda a nombre del cliente, no del estudio).
+2. En Cloudflare Pages → **Custom domains** → agregar el dominio.
+3. Apuntar los nameservers a Cloudflare, o crear el CNAME que indique el panel.
+4. El certificado TLS se emite solo.
+5. Configurar la redirección de `www` al dominio raíz, o al revés, pero **una
+   sola** versión canónica.
+6. Actualizar `site.url` en `src/config/site.ts` y volver a desplegar.
+
+---
+
+## Encabezados recomendados
+
+Crear `public/_headers` cuando se publique. No está en el repo todavía porque el
+contenido de la CSP depende de si se activa Google Tag Manager.
+
+Sin tracking (estado actual):
+
+```
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; base-uri 'self'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+```
+
+Si se activa GTM hay que agregar `https://www.googletagmanager.com` a
+`script-src` y `https://www.google-analytics.com` a `connect-src`. Eso relaja la
+CSP: hacerlo sólo cuando el contenedor exista de verdad.
+
+`script-src 'self'` funciona porque no hay scripts inline con lógica: el único
+inline es la línea que agrega la clase `js` al `<html>`, y va a necesitar un
+hash o un nonce. Verificarlo con la consola abierta antes de dar la CSP por
+buena.
+
+---
+
+## Redirecciones
+
+Crear `public/_redirects` sólo si hacen falta. Hoy no hay ninguna: el sitio es
+nuevo y no reemplaza URLs previas.
+
+Cuando se construyan las páginas de segmentación previstas en
+`segmentRoutesPlanned` (`/webs-para-negocios`, `/landing-para-google-ads`, etc.),
+revisar si alguna necesita redirección.
+
+Cloudflare Pages sirve `404.html` automáticamente con status 404. Ya está
+verificado por un test.
+
+---
+
+## Después de publicar
+
+1. Verificar que `https://<dominio>/robots.txt` tenga el dominio correcto.
+2. Verificar `https://<dominio>/sitemap-index.xml`.
+3. Dar de alta el sitio en Google Search Console y enviar el sitemap.
+4. Probar la previsualización en WhatsApp y en redes (imagen OG).
+5. Probar el formulario de punta a punta desde un celular real.
+6. Medir Lighthouse móvil y anotar los números en `docs/PROJECT_STATE.md`.
+
+---
+
+## Medición
+
+Cuando exista un contenedor de Google Tag Manager real:
+
+1. Poner el ID en `analytics.gtmId` en `src/config/site.ts` (formato `GTM-XXXXXXX`).
+2. **Actualizar `src/pages/privacidad.astro`**: hoy la política dice que el sitio
+   no instala cookies de análisis. Si se activa GTM y no se actualiza, la
+   política pasa a ser falsa.
+3. Ajustar la CSP de `public/_headers`.
+4. Configurar en GTM los eventos que el sitio ya emite:
+   - `lead_form_submit` — conversión principal
+   - `lead_whatsapp_click` — conversión secundaria
+   - `demo_view` — interacción con el portfolio
+5. Marcar `/gracias` como página de conversión en Google Ads.
+
+Las UTMs (`utm_*` y `gclid`) ya se preservan durante la sesión y se adjuntan al
+mensaje de WhatsApp. Ver `src/scripts/utm.ts`.

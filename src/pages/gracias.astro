@@ -1,0 +1,83 @@
+---
+/**
+ * Página de agradecimiento. Es el destino de conversión: si algún día se
+ * configura Google Ads, ESTA url es la que se marca como conversión.
+ * Va con noindex porque no aporta nada en buscadores y ensucia las métricas.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import { contact } from '@/config/site';
+import { worlds } from '@/data/worlds';
+---
+
+<BaseLayout
+  title="Gracias por escribirnos"
+  description="Recibimos tu consulta. Te respondemos en el próximo día hábil."
+  path="/gracias"
+  noindex
+>
+  <section class="shell flex min-h-[68vh] flex-col justify-center py-20 md:py-28">
+    <div class="max-w-2xl">
+      <div
+        class="bg-vermilion-600 text-bone-50 inline-flex size-14 items-center justify-center rounded-full"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 12.5l5.2 5.2L20 6.8"></path>
+        </svg>
+      </div>
+
+      <h1 class="mt-7 text-4xl md:text-5xl">Listo, recibimos tu consulta.</h1>
+
+      <p class="text-text-muted mt-5 text-lg">
+        Te vamos a responder dentro del próximo día hábil con las preguntas que nos falten y, si ya
+        está claro el alcance, con una propuesta.
+        {contact.responseWindow}
+      </p>
+
+      <p class="text-text-muted mt-4">
+        Si es urgente o preferís hablarlo ahora, escribinos directo por WhatsApp.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button
+          href={`https://wa.me/${contact.whatsapp}`}
+          data-whatsapp
+          data-wa-base={`https://wa.me/${contact.whatsapp}`}
+          data-wa-text="Hola. Te escribí por el formulario y quería agregar algo."
+          data-source="gracias"
+          size="lg"
+        >
+          Abrir WhatsApp
+        </Button>
+        <Button href="/" variant="secondary" size="lg">Volver al inicio</Button>
+      </div>
+
+      <div class="border-border mt-14 border-t pt-8">
+        <p class="text-text-subtle text-sm">Mientras tanto, mirá los ejemplos:</p>
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {
+            worlds.map((world) => (
+              <li>
+                <a
+                  href={world.demoPath}
+                  class="border-border text-ink-600 hover:border-border-strong hover:text-ink-950 inline-flex min-h-11 items-center rounded-md border px-4 text-sm transition-colors duration-[160ms]"
+                >
+                  {world.brand}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

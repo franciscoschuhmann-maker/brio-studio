@@ -1,0 +1,672 @@
+---
+/**
+ * Demo: Nodal Ingeniería (proyecto conceptual).
+ *
+ * Dirección de arte: CLARIDAD.
+ * - Retícula estricta de 12 columnas, visible en los bordes de las tarjetas.
+ * - Sans neutra en todo, cero decoración, radios chicos y constantes (4px).
+ * - Jerarquía predecible: cada sección tiene el mismo esqueleto.
+ * - Paleta gris-azulado + navy + azul de acción.
+ * - Densidad MEDIA y ritmo parejo: en B2B la sorpresa se lee como riesgo.
+ */
+import DemoLayout from '@/layouts/DemoLayout.astro';
+
+const servicios = [
+  {
+    code: 'S-01',
+    name: 'Cálculo estructural',
+    desc: 'Hormigón armado, estructuras metálicas y fundaciones. Memoria de cálculo firmada.',
+    entregables: ['Memoria de cálculo', 'Planos de estructura', 'Planilla de doblado'],
+  },
+  {
+    code: 'S-02',
+    name: 'Dirección de obra',
+    desc: 'Supervisión técnica en sitio, control de ejecución y certificación de avance.',
+    entregables: ['Informes quincenales', 'Actas de obra', 'Certificados de avance'],
+  },
+  {
+    code: 'S-03',
+    name: 'Relevamiento y peritaje',
+    desc: 'Evaluación de estructuras existentes, patologías y capacidad portante.',
+    entregables: ['Informe técnico', 'Registro fotográfico', 'Plan de intervención'],
+  },
+  {
+    code: 'S-04',
+    name: 'Documentación municipal',
+    desc: 'Preparación y gestión de la documentación técnica para permisos de obra.',
+    entregables: ['Planos de presentación', 'Cómputo y presupuesto', 'Seguimiento de trámite'],
+  },
+];
+
+const proceso = [
+  {
+    n: '01',
+    t: 'Relevamiento',
+    d: 'Visita al sitio, medición y revisión de la documentación existente.',
+    p: '3 a 5 días',
+  },
+  {
+    n: '02',
+    t: 'Cálculo',
+    d: 'Modelado, verificación y dimensionamiento según reglamento CIRSOC.',
+    p: '2 a 4 semanas',
+  },
+  {
+    n: '03',
+    t: 'Documentación',
+    d: 'Planos, memoria y planillas listos para licitar o construir.',
+    p: '1 a 2 semanas',
+  },
+  {
+    n: '04',
+    t: 'Dirección',
+    d: 'Supervisión durante la ejecución hasta la recepción de obra.',
+    p: 'Según obra',
+  },
+];
+
+const alcance = [
+  ['Sector', 'Industrial, logístico y agroindustrial'],
+  ['Zona de trabajo', 'AMBA, Santa Fe y Córdoba'],
+  ['Normativa', 'CIRSOC 201, 301 y 103'],
+  ['Matrícula', 'Consejo Profesional de Ingeniería Civil'],
+  ['Plazo de respuesta', 'Propuesta técnica en 5 días hábiles'],
+];
+---
+
+<DemoLayout
+  world="empresa"
+  title="Nodal Ingeniería — proyecto conceptual"
+  description="Ejemplo conceptual de Web Presencia para una empresa B2B: servicios, proceso, alcance y solicitud de propuesta."
+>
+  <div class="nodal">
+    <header class="topbar">
+      <div class="shell topbar-in">
+        <span class="brand"><i aria-hidden="true"></i>Nodal</span>
+        <nav aria-label="Principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#alcance">Alcance</a>
+        </nav>
+        <a href="#propuesta" class="btn-primary">Solicitar propuesta</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="shell hero-in">
+        <div>
+          <p class="kicker">Ingeniería estructural</p>
+          <h1>Cálculo y dirección de obra para proyectos industriales</h1>
+          <p class="lead">
+            Documentación firmada, plazos comprometidos por escrito y un interlocutor técnico único
+            durante todo el proyecto. Sin tercerizaciones que diluyan la responsabilidad.
+          </p>
+          <div class="acciones">
+            <a href="#propuesta" class="btn-primary big">Solicitar propuesta</a>
+            <a href="#servicios" class="btn-ghost">Ver alcance</a>
+          </div>
+        </div>
+        <dl class="ficha">
+          {
+            alcance.map(([k, v]) => (
+              <div>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id="servicios" class="band" aria-labelledby="t-servicios">
+      <div class="shell">
+        <p class="kicker">Servicios</p>
+        <h2 id="t-servicios">Cuatro líneas de trabajo</h2>
+        <p class="sub">
+          Se contratan por separado o como paquete. En todos los casos la propuesta detalla
+          entregables, plazo y responsable.
+        </p>
+        <div class="grid-servicios">
+          {
+            servicios.map((s) => (
+              <article>
+                <p class="code">{s.code}</p>
+                <h3>{s.name}</h3>
+                <p class="desc">{s.desc}</p>
+                <p class="label">Entregables</p>
+                <ul>
+                  {s.entregables.map((e) => (
+                    <li>{e}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="band gris" aria-labelledby="t-proceso">
+      <div class="shell">
+        <p class="kicker">Proceso</p>
+        <h2 id="t-proceso">Cómo trabajamos un proyecto</h2>
+        <ol class="grid-proceso">
+          {
+            proceso.map((p) => (
+              <li>
+                <span class="n">{p.n}</span>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+                <span class="plazo">{p.p}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="alcance" class="band" aria-labelledby="t-alcance">
+      <div class="shell dos-col">
+        <div>
+          <p class="kicker">Alcance</p>
+          <h2 id="t-alcance">Qué asumimos y qué no</h2>
+          <p class="sub">
+            Preferimos decirlo antes de la propuesta. Si el proyecto queda fuera de nuestro alcance,
+            lo decimos en la primera reunión.
+          </p>
+        </div>
+        <div class="listas">
+          <div>
+            <p class="label si">Asumimos</p>
+            <ul class="check">
+              <li>Firma y responsabilidad profesional del cálculo</li>
+              <li>Cumplimiento de la normativa vigente</li>
+              <li>Plazos comprometidos en la propuesta</li>
+              <li>Coordinación con otras especialidades</li>
+            </ul>
+          </div>
+          <div>
+            <p class="label no">No asumimos</p>
+            <ul class="cross">
+              <li>Ejecución de la obra ni provisión de materiales</li>
+              <li>Gestión de compras o contratación de gremios</li>
+              <li>Diseño arquitectónico</li>
+              <li>Demoras originadas por terceros o por el comitente</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="propuesta" class="cta" aria-labelledby="t-propuesta">
+      <div class="shell cta-in">
+        <div>
+          <h2 id="t-propuesta">¿Tenés un proyecto en carpeta?</h2>
+          <p>
+            Contanos de qué se trata y te devolvemos una propuesta técnica con alcance y plazo en
+            cinco días hábiles.
+          </p>
+        </div>
+        <div class="cta-acciones">
+          <a href="#propuesta" class="btn-invert big">Solicitar propuesta</a>
+          <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</DemoLayout>
+
+<style>
+  .nodal {
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --navy: #12213b;
+    --blue: #1e56e0;
+    --line: #dfe3ea;
+    --muted: rgb(18 33 59 / 0.66);
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--font-sans);
+  }
+
+  /* Radio chico y CONSTANTE en todo: sistema, no gesto. */
+  .nodal :where(a, article, li, .ficha > div, .mapa) {
+    border-radius: 4px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 30;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand i {
+    width: 0.875rem;
+    height: 0.875rem;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  .topbar nav {
+    display: none;
+    gap: 1.75rem;
+  }
+
+  .topbar nav a {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    transition: color 160ms;
+  }
+
+  .topbar nav a:hover {
+    color: var(--blue);
+  }
+
+  .btn-primary,
+  .btn-ghost,
+  .btn-invert {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      background-color 160ms,
+      border-color 160ms;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: #1745bd;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--navy);
+  }
+
+  .btn-invert {
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  .btn-invert:hover {
+    background: #eef1f6;
+  }
+
+  .big {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    font-size: 1rem;
+  }
+
+  .hero-in {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.85rem;
+  }
+
+  .nodal h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .lead {
+    margin: 1.5rem 0 0;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  /* Ficha técnica: el dato duro arriba, como espera un comprador B2B. */
+  .ficha {
+    margin: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    align-self: start;
+  }
+
+  .ficha > div {
+    background: var(--white);
+    padding: 0.85rem 1.1rem;
+    border-radius: 0;
+  }
+
+  .ficha dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .ficha dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .band {
+    padding-block: 4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .band.gris {
+    background: #eef1f6;
+  }
+
+  .nodal h2 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+
+  .sub {
+    margin: 1rem 0 0;
+    max-width: 56ch;
+    color: var(--muted);
+  }
+
+  .grid-servicios {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .grid-servicios article {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    margin: 0 0 0.6rem;
+  }
+
+  .grid-servicios h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .desc {
+    margin: 0.6rem 0 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(18 33 59 / 0.64);
+    margin: 0 0 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .grid-servicios ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .grid-servicios li {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .grid-servicios li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 4px;
+    height: 1px;
+    background: var(--blue);
+  }
+
+  .grid-proceso {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .grid-proceso li {
+    background: var(--white);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+  }
+
+  .n {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--blue);
+  }
+
+  .grid-proceso h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    margin: 0.6rem 0 0;
+  }
+
+  .grid-proceso p {
+    margin: 0.5rem 0 0;
+    flex: 1;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .plazo {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .dos-col {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .listas {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .listas .label {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .label.si {
+    color: #17803d;
+  }
+
+  .label.no {
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .check,
+  .cross {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .check li,
+  .cross li {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #17803d;
+    font-weight: 700;
+  }
+
+  .cross li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgb(18 33 59 / 0.64);
+  }
+
+  .cta {
+    background: var(--navy);
+    color: #fff;
+    padding-block: 4rem;
+  }
+
+  .cta-in {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .cta h2 {
+    color: #fff;
+  }
+
+  .cta p {
+    margin: 1rem 0 0;
+    max-width: 48ch;
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .cta .nota {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  @media (min-width: 640px) {
+    .grid-servicios {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .grid-proceso {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .listas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .topbar nav {
+      display: flex;
+    }
+    .hero-in {
+      /* Retícula 12 columnas: 7 para el mensaje, 5 para la ficha técnica. */
+      grid-template-columns: 7fr 5fr;
+      gap: 4rem;
+      padding-block: 5rem 5.5rem;
+    }
+    .band {
+      padding-block: 5.5rem;
+    }
+    .grid-servicios {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .grid-proceso {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .dos-col {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .cta-in {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+</style>

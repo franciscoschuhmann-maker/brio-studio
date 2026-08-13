@@ -1,0 +1,41 @@
+---
+/**
+ * Alcance universal, demostrado con evidencia en vez de declarado con un
+ * eslogan. Decir "hacemos páginas para todos" no prueba nada; mostrar cuatro
+ * mundos distintos con sus públicos concretos, sí.
+ */
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { audiences } from '@/data/content';
+---
+
+<Section id="alcance" tone="sunken" aria-labelledby="alcance-titulo">
+  <SectionHeader
+    eyebrow="Para quién trabajamos"
+    titleId="alcance-titulo"
+    title="Servicio general, diseño específico."
+    lead="No nos casamos con un rubro, pero tampoco usamos la misma página para todos. Lo que se repite es el método; lo que cambia es el diseño."
+  />
+
+  <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      audiences.map((audience, index) => (
+        <div class="reveal" style={`--reveal-delay: ${index * 60}ms`}>
+          <h3 class="border-ink-950 border-t-2 pt-4 text-lg font-semibold">{audience.label}</h3>
+          <ul class="text-text-muted mt-4 space-y-2.5">
+            {audience.items.map((item) => (
+              <li class="text-[0.9375rem] leading-snug">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="reveal border-vermilion-600 text-text-muted mt-12 max-w-3xl border-l-2 pl-5 text-lg">
+    Si tu actividad no está en la lista, no es un problema: la pregunta que hacemos no es <em
+      >de qué rubro sos</em
+    >, sino <em>qué necesitás que pase</em>
+    cuando alguien entra a tu página.
+  </p>
+</Section>

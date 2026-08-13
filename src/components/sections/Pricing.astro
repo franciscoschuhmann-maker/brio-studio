@@ -1,0 +1,79 @@
+---
+/**
+ * Precios orientativos. Se muestran de verdad, con el rango y lo que queda
+ * afuera, porque la alternativa ("consultar precio") hace que la mitad de la
+ * gente se vaya sin escribir.
+ */
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import { services, currency } from '@/config/site';
+
+const excluded = [
+  'El dominio, que queda a tu nombre (entre 15 y 40 USD por año).',
+  'La producción de fotos o video, si hace falta contratarla.',
+  'La inversión publicitaria en Google o Meta.',
+  'Licencias de fuentes o imágenes de pago, si elegís alguna.',
+];
+---
+
+<Section id="precios" tone="sunken" aria-labelledby="precios-titulo">
+  <SectionHeader
+    eyebrow="Precios"
+    titleId="precios-titulo"
+    title="Cuánto cuesta, sin vueltas."
+    lead="Estos números son el piso y sirven para que sepas si estamos en el mismo rango antes de escribirnos."
+  />
+
+  <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:gap-8">
+    {
+      services.map((service, index) => (
+        <div
+          class="reveal border-border bg-surface-raised rounded-xl border p-7 md:p-8"
+          style={`--reveal-delay: ${index * 80}ms`}
+        >
+          <h3 class="text-xl">{service.name}</h3>
+          <p class="text-text-muted mt-1.5 text-sm">{service.purpose}</p>
+          <p class="mt-6 flex items-baseline gap-2">
+            <span class="text-text-subtle text-sm">Desde</span>
+            <span class="font-display text-4xl font-semibold">
+              {currency.format(service.priceFrom)}
+            </span>
+          </p>
+          <p class="text-text-subtle mt-3 text-sm">{service.priceNote}</p>
+          <p class="border-border text-text-muted mt-5 border-t pt-4 text-sm">
+            <span class="text-ink-800 font-medium">Plazo:</span> {service.timeline}
+          </p>
+        </div>
+      ))
+    }
+
+    <div
+      class="reveal border-ink-950 bg-ink-950 text-bone-50 flex flex-col rounded-xl border p-7 md:p-8"
+      style="--reveal-delay: 160ms"
+    >
+      <h3 class="text-bone-50 text-xl">Qué no está incluido</h3>
+      <p class="text-ink-300 mt-1.5 text-sm">Preferimos decirlo acá y no en la factura.</p>
+      <ul class="mt-6 space-y-3">
+        {
+          excluded.map((item) => (
+            <li class="text-ink-300 flex gap-2.5 text-[0.9375rem] leading-snug">
+              <span class="bg-vermilion-400 mt-2 size-1 shrink-0 rounded-full" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-auto pt-7">
+        <Button href="/#contacto" variant="inverse" class="w-full">
+          Pedir presupuesto cerrado
+        </Button>
+      </div>
+    </div>
+  </div>
+
+  <p class="reveal text-text-subtle mt-8 max-w-3xl text-sm">
+    Los valores están en pesos argentinos y se actualizan periódicamente. El presupuesto que te
+    pasamos queda fijo por 15 días.
+  </p>
+</Section>
