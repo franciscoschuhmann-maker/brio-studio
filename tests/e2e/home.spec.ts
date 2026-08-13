@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Una web que haga justicia a lo que ofrecés.',
+      'Que te encuentren. Que te entiendan. Que te elijan.',
     );
     expect(errors).toEqual([]);
   });
@@ -56,8 +56,8 @@ test.describe('Home', () => {
 
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
-    await expect(page.getByRole('heading', { name: /Contanos qué necesitás/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Cuánto cuesta/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Contanos tu idea/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Una referencia clara/ })).toBeVisible();
 
     await context.close();
   });
@@ -66,7 +66,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     const hero = page.locator('section').first();
-    await expect(hero.getByRole('link', { name: 'Quiero mi página' })).toHaveAttribute(
+    await expect(hero.getByRole('link', { name: 'Quiero mi propuesta' })).toHaveAttribute(
       'href',
       '/#contacto',
     );
@@ -80,7 +80,7 @@ test.describe('Home', () => {
     await page.goto('/');
     await revealAll(page);
 
-    // Los dos precios aparecen en Servicios y otra vez en Precios.
+    // Los dos precios aparecen en Soluciones y otra vez en Precios.
     await expect(page.getByText('$ 250.000').first()).toBeVisible();
     await expect(page.getByText('$ 350.000').first()).toBeVisible();
   });
@@ -114,6 +114,8 @@ test.describe('Home', () => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
     expect(texto).toContain('Proyecto conceptual');
-    expect(texto.toLowerCase()).toContain('no son clientes reales');
+    expect(texto).toContain(
+      'Todos los casos son proyectos conceptuales creados para mostrar enfoques de diseño distintos.',
+    );
   });
 });

@@ -42,9 +42,9 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 8 — Rediseño editorial en revisión.** La identidad visual de la home fue
-reconstruida, verificada en cuatro anchos y preparada para una nueva preview no
-indexable. Producción sigue bloqueada por los datos comerciales reales.
+**Fase 8 — Home comercial en revisión.** La identidad editorial aprobada se
+reconvirtió en una landing más breve y orientada a consulta. Se verificó en
+cinco anchos y está preparada para actualizar la preview no indexable.
 
 | Fase                                         | Estado                           |
 | -------------------------------------------- | -------------------------------- |
@@ -61,14 +61,16 @@ indexable. Producción sigue bloqueada por los datos comerciales reales.
 ### Rediseño 2026-08-13
 
 - Hero editorial de dos columnas con una retícula compacta 2×2: cuatro recortes
-  reconocibles, sin páginas comprimidas ni superficies vacías. Mide 901 px a
-  1024 y 1.003 px a 1440; se eliminó el recorrido anterior de más de 3.000 px.
-- Alcance, problemas, servicios, proceso y precios pasaron de grillas de tarjetas
-  repetidas a índices, filas y reglas con jerarquías diferenciadas.
-- Portfolio conserva el switcher interactivo y declara cada ejemplo como
-  **Proyecto conceptual**.
-- Navegación, wordmark provisional, formulario y footer adoptaron la misma voz
-  tipográfica y geometría contenida.
+  reconocibles, sin páginas comprimidas ni superficies vacías. Mide 927 px a
+  1024 y 1.020 px a 1440.
+- La oferta se organiza en dos caminos comerciales: empresa/negocio y
+  persona/marca personal, con los mismos precios existentes.
+- Los seis problemas se condensaron en tres resultados y el proceso pasó de
+  cinco pasos a tres. La sección repetida de servicios fue eliminada.
+- Portfolio muestra los cuatro proyectos con capturas 1440×900, objetivo,
+  decisión de diseño y acceso a la demo completa. Ya no usa switcher.
+- Navegación, CTA móvil, wordmark, formulario y footer comparten una jerarquía
+  mínima de 16 px y objetivos principales de al menos 48 px.
 - El formulario conserva validación, UTMs, honeypot, WhatsApp y `/gracias`; los
   tests interceptan la navegación externa para no transmitir datos durante E2E.
 - Medición local del build: 14 pedidos, 302.660 bytes transferidos, LCP 164 ms y
@@ -103,8 +105,8 @@ estado anterior.
 
 ### Sitio
 
-- **Home** con 9 secciones: hero, switcher, alcance, problemas, servicios,
-  portfolio, proceso, precios, FAQ y contacto
+- **Home** con 8 secciones: hero, soluciones, resultados, portfolio, proceso,
+  precios, FAQ y contacto
 - **Cuatro demos conceptuales**: `/demos/barberia`, `/demos/cafeteria`,
   `/demos/escritor`, `/demos/empresa`
 - **Legales y utilitarias**: `/privacidad`, `/terminos`, `/gracias`, `/404`
@@ -113,11 +115,9 @@ estado anterior.
 
 ### Pieza protagonista
 
-El hero presenta cuatro recortes editoriales compactos y el switcher del
-portfolio conserva las maquetas completas a un lienzo fijo (1280×800 y 390×780),
-escaladas con `transform`. El conmutador escritorio/celular vuelve a maquetar a
-390px, así que muestra decisiones móviles reales y no un escritorio achicado. Es
-un `tablist` accesible con navegación por flechas.
+El hero presenta cuatro recortes editoriales compactos. El portfolio usa cuatro
+capturas locales a 1440×900 tomadas de las demos reales y enlaza a cada proyecto
+completo. La home no intenta comprimir páginas enteras en un panel interactivo.
 
 ### Medición
 

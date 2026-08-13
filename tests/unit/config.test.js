@@ -81,12 +81,11 @@ test('la lista de pendientes sigue declarada', () => {
   );
 });
 
-test('los dos servicios están definidos por objetivo, no por rubro', () => {
-  assert.match(CONFIG, /id: 'presencia'/);
-  assert.match(CONFIG, /id: 'conversion'/);
-  // Un tercer servicio por nicho sería exactamente lo que el proyecto evita.
+test('las dos soluciones comerciales están definidas por tipo de cliente', () => {
+  assert.match(CONFIG, /id: 'empresa'/);
+  assert.match(CONFIG, /id: 'personal'/);
   const cantidad = (CONFIG.match(/^\s{4}id: '/gm) ?? []).length;
-  assert.equal(cantidad, 2, 'La oferta se organiza por objetivo: deben ser exactamente 2.');
+  assert.equal(cantidad, 2, 'La oferta comercial debe tener exactamente 2 caminos.');
 });
 
 test('los cuatro mundos existen y apuntan a su demo', () => {

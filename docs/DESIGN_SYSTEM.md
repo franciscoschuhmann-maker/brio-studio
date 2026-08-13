@@ -150,7 +150,7 @@ posición. El switcher y el formulario son planos.
 
 ## 5. Movimiento
 
-**Presupuesto:** una interacción memorable (el switcher) y microinteracciones
+**Presupuesto:** una composición memorable (el mosaico del hero) y microinteracciones
 secundarias. Nada más.
 
 | Token                   | Valor | Uso                           |
@@ -212,19 +212,9 @@ carta, capitular o ficha técnica— sin comprimir una página completa. La ret�
 mantiene `aspect-ratio` estable y el hero mide entre 900 y 1.100 px en los anchos
 de escritorio verificados.
 
-El switcher del portfolio sí usa las maquetas completas: se maquetan a un
-**lienzo fijo** (1280×800 escritorio, 390×780 celular) y
-`src/scripts/switcher.ts` las escala con `transform: scale()` para que entren en
-el marco.
-
-Es deliberado: una maqueta "responsive" estirada a 1166px se ve como un
-componente vacío, no como un sitio. Escalada se lee como una web real. Además
-hace que el conmutador escritorio/celular sea honesto: en celular la maqueta se
-vuelve a maquetar a 390px y se ven las decisiones móviles reales, no un
-escritorio achicado.
-
-Dentro de cada preview, los estilos base son la versión de 390px y el bloque
-`@container (min-width: 30rem)` es la de 1280px.
+El portfolio presenta capturas locales 1440×900 tomadas de las demos completas.
+Cada caso muestra nombre, tipo, objetivo y una decisión de diseño; la experiencia
+responsive se comprueba entrando a la demo, no comprimiéndola dentro de la home.
 
 ---
 

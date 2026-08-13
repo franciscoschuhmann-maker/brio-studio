@@ -1,98 +1,67 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Switcher de mundos', () => {
+test.describe('Portfolio comercial', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await page.locator('[data-switcher]').scrollIntoViewIfNeeded();
+    await page.locator('#portfolio').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
   });
 
-  test('es un tablist accesible y arranca en el primer mundo', async ({ page }) => {
-    const tablist = page.getByRole('tablist', { name: 'Ejemplos por tipo de proyecto' });
-    await expect(tablist).toBeVisible();
-
-    const tabs = page.getByRole('tab');
-    await expect(tabs).toHaveCount(4);
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('[data-panel="barberia"]')).toBeVisible();
+  test('presenta los cuatro casos en una retícula visible', async ({ page }) => {
+    const cases = page.locator('#portfolio article');
+    await expect(cases).toHaveCount(4);
+    await expect(cases.first()).toBeVisible();
   });
 
-  test('cambiar de pestaña cambia el panel, la URL falsa y la nota', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Autor / marca personal' }).click();
-
-    await expect(page.locator('[data-panel="escritor"]')).toBeVisible();
-    await expect(page.locator('[data-panel="barberia"]')).toBeHidden();
-    await expect(page.locator('[data-url]')).toHaveText('elenavidal.example');
-    await expect(page.locator('[data-note="escritor"]')).toBeVisible();
-    await expect(page.locator('[data-note="barberia"]')).toBeHidden();
-  });
-
-  test('se navega con las flechas del teclado', async ({ page }) => {
-    const primera = page.getByRole('tab').first();
-    await primera.focus();
-
-    await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('tab', { name: 'Gastronomía' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-
-    await page.keyboard.press('End');
-    await expect(page.getByRole('tab', { name: 'Empresa / profesional' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-
-    // Home vuelve al principio.
-    await page.keyboard.press('Home');
-    await expect(primera).toHaveAttribute('aria-selected', 'true');
-  });
-
-  test('sólo la pestaña activa es tabulable (roving tabindex)', async ({ page }) => {
-    const tabs = await page.getByRole('tab').all();
-    const indices = await Promise.all(tabs.map((t) => t.getAttribute('tabindex')));
-    expect(indices.filter((i) => i === '0')).toHaveLength(1);
-  });
-
-  test('las maquetas se escalan al ancho del marco', async ({ page }) => {
-    const escala = await page.locator('[data-panel="barberia"] [data-scaler]').evaluate((el) => {
-      const style = (el as HTMLElement).style;
-      return { width: style.width, transform: style.transform };
-    });
-
-    expect(escala.width).toBe('1280px');
-    expect(escala.transform).toMatch(/^scale\(/);
-  });
-
-  test('el modo celular re-maqueta a 390px, no achica el escritorio', async ({ page }) => {
-    await page.getByRole('button', { name: 'Celular' }).click();
-    await page.waitForTimeout(400);
-
-    const ancho = await page
-      .locator('[data-panel="barberia"] [data-scaler]')
-      .evaluate((el) => (el as HTMLElement).style.width);
-
-    expect(ancho).toBe('390px');
-    await expect(page.getByRole('button', { name: 'Celular' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-  });
-
-  test('cada mundo enlaza a su demo completa', async ({ page }) => {
-    for (const [tab, ruta] of [
-      ['Negocio local', '/demos/barberia'],
-      ['Gastronomía', '/demos/cafeteria'],
-      ['Autor / marca personal', '/demos/escritor'],
-      ['Empresa / profesional', '/demos/empresa'],
-    ] as const) {
-      await page.getByRole('tab', { name: tab }).click();
-      const nota = page.locator(`[data-note]:not([hidden])`);
-      await expect(nota.getByRole('link', { name: /Ver el ejemplo completo/ })).toHaveAttribute(
-        'href',
-        ruta,
-      );
+  test('identifica cada proyecto y su tipo', async ({ page }) => {
+    for (const brand of ['Filo Barbería', 'Mora Café', 'Elena Vidal', 'Nodal Ingeniería']) {
+      await expect(page.locator('#portfolio').getByRole('heading', { name: brand })).toBeVisible();
     }
+    await expect(page.locator('#portfolio').getByText(/Proyecto conceptual/)).toHaveCount(4);
+  });
+
+  test('las capturas tienen tamaño declarado y contenido alternativo', async ({ page }) => {
+    const images = page.locator('#portfolio img');
+    await expect(images).toHaveCount(4);
+    for (const image of await images.all()) {
+      await expect(image).toHaveAttribute('width', '1440');
+      await expect(image).toHaveAttribute('height', '900');
+      await expect(image).toHaveAttribute('alt', /Vista de la página conceptual/);
+    }
+  });
+
+  test('cada caso explica objetivo y decisión de diseño', async ({ page }) => {
+    const first = page.locator('#portfolio article').first();
+    await expect(first.getByText('Objetivo')).toBeVisible();
+    await expect(first.getByText('Decisión de diseño')).toBeVisible();
+    await expect(first.getByText(/Que reserven un turno/)).toBeVisible();
+  });
+
+  test('cada caso enlaza a su demo completa', async ({ page }) => {
+    for (const route of [
+      '/demos/barberia',
+      '/demos/cafeteria',
+      '/demos/escritor',
+      '/demos/empresa',
+    ]) {
+      await expect(page.locator(`#portfolio a[href="${route}"]`).first()).toBeVisible();
+    }
+  });
+
+  test('conserva una aclaración conceptual única y una salida comercial', async ({ page }) => {
+    await expect(
+      page.getByText(
+        'Todos los casos son proyectos conceptuales creados para mostrar enfoques de diseño distintos.',
+      ),
+    ).toBeVisible();
+    await expect(
+      page.locator('#portfolio').getByRole('link', { name: 'Quiero mi propuesta' }),
+    ).toHaveAttribute('href', '/#contacto');
+  });
+
+  test('la solución elegida se refleja en el formulario', async ({ page }) => {
+    await page.getByRole('link', { name: 'Quiero una web para mi marca personal' }).click();
+    await expect(page.getByLabel('Web personal o marca personal')).toBeChecked();
   });
 });
 
@@ -107,7 +76,6 @@ test.describe('Demos conceptuales', () => {
   for (const demo of demos) {
     test(`${demo.marca} declara que es conceptual y vuelve al estudio`, async ({ page }) => {
       await page.goto(demo.ruta);
-
       await expect(page.getByText('Proyecto conceptual').first()).toBeVisible();
       await expect(page.getByText(demo.marca).first()).toBeVisible();
       await expect(page.getByRole('link', { name: /Volver al estudio/ })).toHaveAttribute(
@@ -122,29 +90,22 @@ test.describe('Demos conceptuales', () => {
   }
 
   test('el mundo editorial rompe con serif y los demás no', async ({ page }) => {
-    // El h1 es el portador visible de la decisión tipográfica de cada mundo.
     const familias: Record<string, string> = {};
-
     for (const demo of demos) {
       await page.goto(demo.ruta);
       familias[demo.ruta] = await page
         .getByRole('heading', { level: 1 })
         .evaluate((el) => getComputedStyle(el).fontFamily);
     }
-
     expect(familias['/demos/escritor']).toMatch(/Newsreader/i);
     expect(familias['/demos/barberia']).toMatch(/Bricolage/i);
     expect(familias['/demos/empresa']).toMatch(/Public Sans/i);
     expect(familias['/demos/cafeteria']).toMatch(/Newsreader/i);
-
-    // Barbería y empresa NO pueden compartir el mismo display: son mundos
-    // distintos y esa es la promesa de la sección.
     expect(familias['/demos/barberia']).not.toBe(familias['/demos/empresa']);
   });
 
   test('cada demo usa una paleta de fondo distinta', async ({ page }) => {
     const fondos = new Set<string>();
-
     for (const demo of demos) {
       await page.goto(demo.ruta);
       const fondo = await page.evaluate(() => {
@@ -153,7 +114,6 @@ test.describe('Demos conceptuales', () => {
       });
       fondos.add(fondo);
     }
-
     expect(fondos.size).toBe(4);
   });
 });
