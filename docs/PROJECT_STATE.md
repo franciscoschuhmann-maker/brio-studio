@@ -18,7 +18,9 @@ estructuralmente distintos.
 
 ## Estado Git verificado
 
-- Commit estable actual: `fb42676ba3bf32e451c957f23b8890ee6a6e3d1a`.
+- Base estable de `main`: `fb42676ba3bf32e451c957f23b8890ee6a6e3d1a`.
+- Checkpoint candidato de Codex: `1cac45d` en
+  `codex/bootstrap-ecosistema`.
 - Archivos versionados: **92**.
 - `main` está limpia y reservada como base estable; no se desarrolla allí.
 - El trabajo de Codex se realiza en un Worktree independiente sobre
@@ -265,10 +267,16 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Completar y validar el ecosistema en `codex/bootstrap-ecosistema`: ejecutar
-`npm run verify`, confirmar el baseline de 107 pruebas E2E, revisar las capturas
-y publicar una preview temporal con `X-Robots-Tag: noindex, nofollow`. La preview
-no habilita producción ni reemplaza los `PENDIENTES` comerciales.
+Iniciar sesión en Cloudflare desde la pestaña oficial que quedó abierta y
+publicar `dist` como preview temporal de la rama `codex-preview`, con
+`X-Robots-Tag: noindex, nofollow`. Después, verificar públicamente las nueve
+rutas y el header. La preview no habilita producción ni reemplaza los
+`PENDIENTES` comerciales.
+
+El ecosistema local ya pasó `npm run verify`, el baseline E2E (107 pasan, 3
+omitidos), la auditoría de dependencias y la revisión de 40 capturas. Wrangler
+quedó bloqueado únicamente por autenticación: el OAuth agotó su tiempo de espera
+y el navegador integrado confirmó que no hay una sesión iniciada.
 
 Después del handoff, el integrador designado revisa los commits y decide su
 incorporación a `main`. La publicación definitiva sigue bloqueada hasta que el

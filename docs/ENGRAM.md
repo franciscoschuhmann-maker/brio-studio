@@ -175,7 +175,8 @@ preexistentes intactos, sin entradas duplicadas.
 instrucciones de Codex en **todos** los proyectos del usuario. El protocolo de
 memoria de este proyecto va en `AGENTS.md`, que Codex lee por proyecto.
 
-Codex también necesita reiniciarse para tomar el MCP.
+Codex ya fue reiniciado y el MCP quedó validado en el proyecto canónico
+`landing-proyecto`.
 
 ---
 
