@@ -243,12 +243,13 @@ Publicada el 2026-08-13 sin conectar dominio ni habilitar producción:
 
 - Proyecto: `landing-proyecto-preview`
 - Entorno y rama: `Preview` · `codex-preview`
-- Deployment ID vigente: `2361487b-c368-475f-a938-6447238672e0`
+- Deployment ID vigente: `014f8a8d-1a17-449d-a6d8-6f4c1ace956f`
 - URL estable de rama:
   `https://codex-preview.landing-proyecto-preview.pages.dev`
 - URL inmutable:
-  `https://2361487b.landing-proyecto-preview.pages.dev`
-- Source del rediseño: `aa41f09`
+  `https://014f8a8d.landing-proyecto-preview.pages.dev`
+- Source publicado en la primera pasada: `111af25`; la revisión documental y
+  del auditor quedó en `63c0cfd` y se republica en el cierre.
 - Artefacto: 52 archivos de `dist`, incluido `dist/_headers`
 - Wrangler: OAuth limitado a `account:read`, `user:read` y `pages:write`
 

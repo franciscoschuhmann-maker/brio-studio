@@ -13,19 +13,21 @@
 - **Arquitectura:** hero, dos soluciones, tres resultados, portfolio, proceso de
   tres pasos, precios resumidos, FAQ esencial y contacto.
 - **Pruebas:** `npm run verify` verde; `npx playwright test`: 107 pasan y 3 se
-  omiten por configuración; 32 capturas finales sin errores de consola ni scroll
-  horizontal.
+  omiten por configuración; capturas finales en 360, 390, 768 y 1440 sin
+  errores de consola ni scroll horizontal.
 - **Formulario:** producción sin cambios de comportamiento. E2E intercepta
   WhatsApp localmente para comprobar URL y payload sin tráfico externo.
-- **Medición local:** 14 pedidos, 302.660 bytes, LCP 164 ms y CLS 0.
-- **Commit correctivo:** pendiente de crear para esta reconversión.
-- **Deployment:** pendiente de actualizar después del commit.
-- **Deployment ID:** pendiente.
+- **Medición final:** 1.042 palabras y 9.899 px de alto a 1440; 1.031 palabras
+  y 14.088 px a 390. El hero mide 1.020 px a 1440 y 927 px a 1024.
+- **Checkpoints:** `1165637` (implementación), `111af25` (tests y handoff) y
+  `63c0cfd` (auditoría pública).
+- **Deployment:** preview `codex-preview` actualizada y auditada por HTTPS.
+- **Deployment ID:** `014f8a8d-1a17-449d-a6d8-6f4c1ace956f`.
 - **URL:** `https://codex-preview.landing-proyecto-preview.pages.dev`.
-- **URL inmutable:** `https://2361487b.landing-proyecto-preview.pages.dev`.
+- **URL inmutable:** `https://014f8a8d.landing-proyecto-preview.pages.dev`.
 - **Bloqueos:** ninguno para la preview; producción espera datos reales de
   `src/config/site.ts`.
-- **Siguiente acción:** crear checkpoints, actualizar `codex-preview` y entregar
-  la URL para revisión. No integrar en `main`.
+- **Siguiente acción:** revisión comercial de la preview. No integrar en `main`
+  hasta aprobación explícita.
 
 Codex es el único agente que actualiza este archivo.
