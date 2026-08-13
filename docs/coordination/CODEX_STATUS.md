@@ -18,10 +18,15 @@
 - **Formulario:** producción sin cambios de comportamiento. E2E intercepta
   WhatsApp localmente para comprobar URL y payload sin tráfico externo.
 - **Medición local:** 14 pedidos, 302.660 bytes, LCP 164 ms y CLS 0.
-- **Deployment:** pendiente de actualizar la preview `codex-preview`.
+- **Commits:** `03e9035` (implementación), `3f82f85` (E2E) y `c49b8bc`
+  (documentación previa al deploy).
+- **Deployment:** preview `codex-preview` actualizada y auditada por HTTPS.
+- **Deployment ID:** `ec8460c4-e31b-472a-bbd7-b84459c65a03`.
+- **URL:** `https://codex-preview.landing-proyecto-preview.pages.dev`.
+- **URL inmutable:** `https://ec8460c4.landing-proyecto-preview.pages.dev`.
 - **Bloqueos:** ninguno para la preview; producción espera datos reales de
   `src/config/site.ts`.
-- **Siguiente acción:** commitear, desplegar la preview no indexable, verificarla
-  y registrar su deployment ID.
+- **Siguiente acción:** revisión visual del usuario; si se aprueba, integrar la
+  rama mediante el protocolo compartido, sin desarrollar sobre `main`.
 
 Codex es el único agente que actualiza este archivo.

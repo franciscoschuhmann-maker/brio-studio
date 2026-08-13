@@ -241,19 +241,20 @@ Publicada el 2026-08-13 sin conectar dominio ni habilitar producción:
 
 - Proyecto: `landing-proyecto-preview`
 - Entorno y rama: `Preview` · `codex-preview`
-- Deployment ID: `4c2d271a-38f8-423f-846e-eb1775b76216`
+- Deployment ID vigente: `ec8460c4-e31b-472a-bbd7-b84459c65a03`
 - URL estable de rama:
   `https://codex-preview.landing-proyecto-preview.pages.dev`
 - URL inmutable:
-  `https://4c2d271a.landing-proyecto-preview.pages.dev`
-- Artefacto: 40 archivos de `dist`, más `dist/_headers`
+  `https://ec8460c4.landing-proyecto-preview.pages.dev`
+- Source del rediseño: `c49b8bc`
+- Artefacto: 52 archivos de `dist`, incluido `dist/_headers`
 - Wrangler: OAuth limitado a `account:read`, `user:read` y `pages:write`
 
 El inventario previo contenía sólo `registro-capacitaciones-sigeos`; se listó
 para evitar colisiones y **no se modificó**. Se creó exclusivamente
 `landing-proyecto-preview`.
 
-La auditoría pública con `scripts/verify-preview.mjs` confirmó:
+La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 - las nueve rutas por HTTPS y sin recursos fallidos;
 - cero errores de consola y cero pedidos o nodos de GTM/Google Analytics;
