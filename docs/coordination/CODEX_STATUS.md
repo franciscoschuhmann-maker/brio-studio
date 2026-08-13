@@ -22,9 +22,9 @@
 - **Checkpoints:** `1165637` (implementación), `111af25` (tests y handoff) y
   `63c0cfd` (auditoría pública).
 - **Deployment:** preview `codex-preview` actualizada y auditada por HTTPS.
-- **Deployment ID:** `014f8a8d-1a17-449d-a6d8-6f4c1ace956f`.
+- **Deployment ID:** `a3ebfac8-89e8-4c5b-bab5-d2649b6f6aa4`.
 - **URL:** `https://codex-preview.landing-proyecto-preview.pages.dev`.
-- **URL inmutable:** `https://014f8a8d.landing-proyecto-preview.pages.dev`.
+- **URL inmutable:** `https://a3ebfac8.landing-proyecto-preview.pages.dev`.
 - **Bloqueos:** ninguno para la preview; producción espera datos reales de
   `src/config/site.ts`.
 - **Siguiente acción:** revisión comercial de la preview. No integrar en `main`
