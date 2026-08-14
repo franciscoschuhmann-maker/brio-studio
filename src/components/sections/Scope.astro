@@ -46,18 +46,24 @@ import { services, currency } from '@/config/site';
             ))}
           </ul>
 
-          <div class="mt-auto flex flex-wrap items-end justify-between gap-5 pt-7">
-            <div>
-              <p class="text-text-subtle text-sm">Desde</p>
-              <p class="studio-display mt-1 text-4xl font-semibold">
-                {currency.format(service.priceFrom)}
-              </p>
-            </div>
-            <Button href="/#contacto" size="lg" data-project-choice={service.formChoice}>
+          {/* Precio y CTA siempre apilados. Con `justify-between` los dos
+              paquetes se alineaban distinto porque un CTA es más largo que el
+              otro y sólo uno hacía wrap. */}
+          <div class="mt-auto pt-7">
+            <p class="text-text-subtle text-sm">Desde</p>
+            <p class="studio-display mt-1 text-4xl font-semibold">
+              {currency.format(service.priceFrom)}
+            </p>
+            <Button
+              href="/#contacto"
+              size="lg"
+              class="mt-5 w-full sm:w-auto"
+              data-project-choice={service.formChoice}
+            >
               {service.cta}
             </Button>
+            <p class="text-text-subtle mt-3 text-sm">{service.priceNote}</p>
           </div>
-          <p class="text-text-subtle mt-3 text-sm">{service.priceNote}</p>
         </article>
       ))
     }

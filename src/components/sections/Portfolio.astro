@@ -16,10 +16,14 @@ import { worlds } from '@/data/worlds';
 ---
 
 <Section id="portfolio" space="tight" aria-labelledby="portfolio-titulo">
-  <div class="reveal grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
+  <div class="reveal grid gap-6 lg:grid-cols-[1.45fr_0.85fr] lg:items-end lg:gap-14">
     <div>
       <p class="eyebrow mb-3">Ejemplos</p>
-      <h2 id="portfolio-titulo" class="max-w-2xl text-3xl md:text-4xl">
+      {
+        /* La columna es ancha a propósito: con menos espacio el título se
+          partía en cuatro líneas y perdía fuerza. */
+      }
+      <h2 id="portfolio-titulo" class="text-3xl md:text-4xl">
         Ejemplos de lo que podemos hacer por tu proyecto.
       </h2>
     </div>
