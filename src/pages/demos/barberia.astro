@@ -2,48 +2,28 @@
 /**
  * Demo: Filo Barbería (proyecto conceptual).
  *
- * Dirección de arte: PRECISIÓN.
- * - Display condensado en mayúsculas, mono para datos.
- * - Radio 0 en absolutamente todo. Nada se redondea.
- * - Retícula densa, reglas visibles, diagonales.
- * - Paleta carbón + latón + crema.
- * - Los precios van arriba de todo: es la decisión de negocio del rubro.
+ * Capacidad que demuestra: CONVERSIÓN LOCAL. Turnos, servicios y precios.
+ *
+ * Dirección: oscura, precisa y material. Negro cálido, crema y latón.
+ * La fotografía es protagonista; el título gigante y el panel de rayas de la
+ * versión anterior desaparecieron como recurso principal.
+ *
+ * Marca ficticia. No hay clientes, testimonios ni resultados reales.
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
 const servicios = [
-  {
-    name: 'Corte clásico',
-    desc: 'Tijera y máquina. Lavado incluido.',
-    price: '$14.000',
-    time: '45 min',
-  },
+  { name: 'Corte clásico', desc: 'Tijera y máquina, lavado incluido', price: '$14.000', min: '45' },
   {
     name: 'Corte + barba',
-    desc: 'El combo completo, con toalla caliente.',
+    desc: 'El combo completo, con toalla caliente',
     price: '$20.000',
-    time: '70 min',
+    min: '70',
   },
-  { name: 'Barba', desc: 'Perfilado, navaja y aceite.', price: '$9.000', time: '30 min' },
-  { name: 'Corte niños', desc: 'Hasta 12 años. Sin apuro.', price: '$11.000', time: '40 min' },
-  {
-    name: 'Afeitado a navaja',
-    desc: 'Ritual completo, tres pasos.',
-    price: '$13.000',
-    time: '45 min',
-  },
-  {
-    name: 'Color / camuflado',
-    desc: 'Cobertura de canas natural.',
-    price: '$16.000',
-    time: '60 min',
-  },
-];
-
-const equipo = [
-  { nombre: 'Ramiro', rol: 'Fundador', detalle: 'Clásicos, navaja' },
-  { nombre: 'Tato', rol: 'Barbero', detalle: 'Fades, diseños' },
-  { nombre: 'Nico', rol: 'Barbero', detalle: 'Barba, color' },
+  { name: 'Barba', desc: 'Perfilado, navaja y aceite', price: '$9.000', min: '30' },
+  { name: 'Afeitado a navaja', desc: 'Ritual completo, tres pasos', price: '$13.000', min: '45' },
+  { name: 'Color / camuflado', desc: 'Cobertura de canas natural', price: '$16.000', min: '60' },
+  { name: 'Corte niños', desc: 'Hasta 12 años, sin apuro', price: '$11.000', min: '40' },
 ];
 
 const horarios = [
@@ -56,151 +36,148 @@ const horarios = [
 <DemoLayout
   world="barberia"
   title="Filo Barbería — proyecto conceptual"
-  description="Ejemplo conceptual de Web Presencia para una barbería: servicios con precio, turnos y ubicación."
+  description="Ejemplo conceptual de web para una barbería: turnos, servicios con precio y ubicación."
 >
   <div class="filo">
-    <header class="topbar">
-      <div class="shell topbar-in">
-        <span class="brand">FILO</span>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <span class="marca">FILO</span>
         <nav aria-label="Principal">
           <a href="#servicios">Servicios</a>
-          <a href="#equipo">Equipo</a>
+          <a href="#salon">El salón</a>
           <a href="#visitanos">Visitanos</a>
         </nav>
-        <a href="#turnos" class="btn-brass">Pedir turno</a>
+        <a href="#reservar" class="btn btn--laton">Reservar turno</a>
       </div>
     </header>
 
     <section class="hero">
-      <div class="shell hero-in">
-        <div class="hero-copy">
-          <p class="kicker">Villa Crespo · desde 2019</p>
-          <h1>CORTE<br />CON<br />CRITERIO</h1>
-          <p class="lead">
-            Turnos de 45 minutos, uno por vez. No vas a esperar parado ni te van a apurar para que
-            entre el siguiente.
-          </p>
-          <div class="hero-actions">
-            <a href="#turnos" class="btn-brass big">Pedir turno</a>
-            <a href="#servicios" class="btn-line">Ver precios</a>
-          </div>
+      <img
+        class="hero__foto"
+        src="/demos/filo/hero-1600.webp"
+        srcset="/demos/filo/hero-960.webp 960w, /demos/filo/hero-1600.webp 1600w"
+        sizes="100vw"
+        alt="Barbero afeitando a un cliente con navaja, en un salón con luz baja"
+        width="1600"
+        height="1067"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero__velo" aria-hidden="true"></div>
+
+      <div class="wrap hero__texto">
+        <p class="kicker">Villa Crespo · desde 2019</p>
+        <h1>Corte con criterio.</h1>
+        <p class="hero__bajada">
+          Turnos de 45 minutos, uno por vez. No vas a esperar parado ni te van a apurar para que
+          entre el siguiente.
+        </p>
+        <div class="hero__acciones">
+          <a href="#reservar" class="btn btn--laton btn--grande">Reservar turno</a>
+          <a href="#servicios" class="btn btn--linea btn--grande">Ver precios</a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 200 320" preserveAspectRatio="none">
-            <defs>
-              <pattern
-                id="filo-stripe"
-                width="16"
-                height="16"
-                patternUnits="userSpaceOnUse"
-                patternTransform="rotate(38)"
-              >
-                <rect width="8" height="16" fill="currentColor" opacity="0.55"></rect>
-              </pattern>
-            </defs>
-            <rect width="200" height="320" fill="url(#filo-stripe)"></rect>
-          </svg>
-        </div>
+      </div>
+
+      <div class="hero__tira" aria-hidden="true">
+        <span>Corte $14.000</span><i></i><span>Corte + barba $20.000</span><i></i><span
+          >Barba $9.000</span
+        >
       </div>
     </section>
 
-    <section id="servicios" class="band" aria-labelledby="t-servicios">
-      <div class="shell">
-        <h2 id="t-servicios" class="sec-title">SERVICIOS <span>y precios</span></h2>
-        <ul class="grid-servicios">
+    <section id="servicios" class="seccion" aria-labelledby="t-servicios">
+      <div class="wrap">
+        <div class="seccion__cabeza">
+          <p class="kicker">Servicios</p>
+          <h2 id="t-servicios">Precio cerrado, sin sorpresas.</h2>
+        </div>
+
+        <ul class="servicios">
           {
             servicios.map((s) => (
               <li>
-                <div class="s-head">
+                <div class="servicios__fila">
                   <h3>{s.name}</h3>
                   <b>{s.price}</b>
                 </div>
                 <p>{s.desc}</p>
-                <span class="s-time">{s.time}</span>
+                <span class="servicios__min">{s.min} min</span>
               </li>
             ))
           }
         </ul>
+
         <p class="nota">
-          Los precios se actualizan el primer lunes de cada mes. Efectivo, transferencia y débito.
+          Efectivo, transferencia y débito. Los precios se actualizan el primer lunes de cada mes.
         </p>
       </div>
     </section>
 
-    <section id="equipo" class="band alt" aria-labelledby="t-equipo">
-      <div class="shell">
-        <h2 id="t-equipo" class="sec-title">EL EQUIPO</h2>
-        <ul class="grid-equipo">
-          {
-            equipo.map((p) => (
-              <li>
-                <div class="avatar" aria-hidden="true">
-                  <span>{p.nombre.slice(0, 1)}</span>
-                </div>
-                <h3>{p.nombre}</h3>
-                <p class="rol">{p.rol}</p>
-                <p class="detalle">{p.detalle}</p>
-              </li>
-            ))
-          }
-        </ul>
+    <section id="salon" class="salon" aria-labelledby="t-salon">
+      <div class="wrap salon__in">
+        <figure class="salon__foto">
+          <img
+            src="/demos/filo/salon-1200.webp"
+            srcset="/demos/filo/salon-720.webp 720w, /demos/filo/salon-1200.webp 1200w"
+            sizes="(min-width: 960px) 52vw, 100vw"
+            alt="Interior de la barbería con sillones de cuero, pared de ladrillo y lámparas cálidas"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="salon__texto">
+          <p class="kicker">El salón</p>
+          <h2 id="t-salon">Cuatro sillones. Nada de cola.</h2>
+          <p>
+            Trabajamos con turno asignado, así que el salón nunca está lleno de gente esperando.
+            Podés venir diez minutos antes, tomarte un café y listo.
+          </p>
+          <dl class="salon__datos">
+            <div><dt>Turnos</dt><dd>45 minutos, uno por vez</dd></div>
+            <div><dt>Equipo</dt><dd>Tres barberos</dd></div>
+            <div><dt>Reserva</dt><dd>Por WhatsApp o en el salón</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section id="visitanos" class="band" aria-labelledby="t-visitanos">
-      <div class="shell dos-col">
+    <section id="visitanos" class="seccion" aria-labelledby="t-visitanos">
+      <div class="wrap visitanos">
         <div>
-          <h2 id="t-visitanos" class="sec-title">VISITANOS</h2>
-          <address>
-            Av. Corrientes 5400<br />
-            Villa Crespo, CABA
-          </address>
-          <table class="horarios">
-            <caption class="sr-only">Horarios de atención</caption>
-            <tbody>
-              {
-                horarios.map((h) => (
-                  <tr>
-                    <th scope="row">{h.dia}</th>
-                    <td>{h.hora}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
+          <p class="kicker">Visitanos</p>
+          <h2 id="t-visitanos">Av. Corrientes 5400</h2>
           <p class="nota">
-            Estamos a tres cuadras de la estación Malabia. Hay estacionamiento medido sobre
-            Corrientes.
+            A tres cuadras de la estación Malabia. Hay estacionamiento medido sobre Corrientes.
           </p>
         </div>
-        <div class="mapa" aria-hidden="true">
-          <svg viewBox="0 0 300 240">
-            <rect width="300" height="240" fill="#1a1817"></rect>
-            <g stroke="#3a3733" stroke-width="1">
-              <path d="M0 60h300M0 130h300M0 190h300M70 0v240M160 0v240M235 0v240"></path>
-            </g>
-            <path d="M0 130h300" stroke="#c8a344" stroke-width="3" opacity="0.55"></path>
-            <circle cx="160" cy="130" r="7" fill="#c8a344"></circle>
-            <circle
-              cx="160"
-              cy="130"
-              r="15"
-              fill="none"
-              stroke="#c8a344"
-              stroke-width="1.5"
-              opacity="0.5"></circle>
-          </svg>
-        </div>
+
+        <table class="horarios">
+          <caption class="sr-only">Horarios de atención</caption>
+          <tbody>
+            {
+              horarios.map((h) => (
+                <tr>
+                  <th scope="row">{h.dia}</th>
+                  <td>{h.hora}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="turnos" class="cta-final" aria-labelledby="t-turnos">
-      <div class="shell">
-        <h2 id="t-turnos">¿PEDIMOS EL TURNO?</h2>
+    <section id="reservar" class="cierre" aria-labelledby="t-reservar">
+      <div class="wrap">
+        <h2 id="t-reservar">¿Pedimos el turno?</h2>
         <p>Escribinos y te confirmamos el horario en el momento.</p>
-        <div class="cta-actions">
-          <a href="#turnos" class="btn-brass big">WhatsApp</a>
-          <a href="#turnos" class="btn-line">Llamar</a>
+        <div class="hero__acciones">
+          <a href="#reservar" class="btn btn--laton btn--grande">Escribir por WhatsApp</a>
+          <a href="#reservar" class="btn btn--linea btn--grande">Llamar</a>
         </div>
         <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
       </div>
@@ -210,417 +187,469 @@ const horarios = [
 
 <style>
   .filo {
-    --carbon: #121110;
-    --smoke: #1a1817;
-    --brass: #c8a344;
-    --cream: #ece7dd;
-    --line: rgb(236 231 221 / 0.14);
+    --carbon: #100e0c;
+    --humo: #1a1714;
+    --laton: #c9a227;
+    --crema: #efe9de;
+    --hair: rgb(239 233 222 / 0.14);
     background: var(--carbon);
-    color: var(--cream);
+    color: var(--crema);
     font-family: var(--font-sans);
   }
 
-  /* Radio 0 en TODO. Es la regla estructural del mundo. */
-  .filo :where(a, div, li, section, span, img, table) {
+  .filo :where(a, button, li, div, span, img, figure) {
     border-radius: 0;
   }
 
-  .topbar {
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 3.5rem;
-    background: rgb(18 17 16 / 0.94);
-    backdrop-filter: blur(8px);
-    z-index: 30;
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .topbar-in {
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* ── Navegación ─────────────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    z-index: 30;
+    top: 3.5rem;
+    border-bottom: 1px solid var(--hair);
+    background: rgb(16 14 12 / 0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav__in {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 4.25rem;
     gap: 1.5rem;
-    min-height: 4rem;
   }
 
-  .brand {
+  .marca {
+    color: var(--laton);
     font-family: var(--font-display);
+    font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: 0.3em;
-    font-size: 1.05rem;
-    color: var(--brass);
   }
 
-  .topbar nav {
+  .nav nav {
     display: none;
     gap: 2rem;
   }
 
-  .topbar nav a {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgb(236 231 221 / 0.66);
-    transition: color 160ms;
+  .nav nav a {
+    color: rgb(239 233 222 / 0.72);
+    font-size: 1rem;
+    transition: color 180ms ease;
   }
 
-  .topbar nav a:hover {
-    color: var(--brass);
+  .nav nav a:hover {
+    color: var(--laton);
   }
 
-  .btn-brass {
+  /* ── Botones ────────────────────────────────────────────────────── */
+  .btn {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding-inline: 1.1rem;
-    background: var(--brass);
-    color: var(--carbon);
-    font-weight: 700;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: background-color 160ms;
-  }
-
-  .btn-brass:hover {
-    background: #d9b455;
-  }
-
-  .btn-brass.big {
-    min-height: 3.25rem;
-    padding-inline: 1.75rem;
-    font-size: 0.875rem;
-  }
-
-  .btn-line {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3.25rem;
-    padding-inline: 1.75rem;
-    border: 1px solid var(--line);
-    color: var(--cream);
+    justify-content: center;
+    min-height: 2.9rem;
+    padding-inline: 1.35rem;
+    font-size: 1rem;
     font-weight: 600;
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: border-color 160ms;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
   }
 
-  .btn-line:hover {
-    border-color: var(--brass);
+  .btn--grande {
+    min-height: 3.4rem;
+    padding-inline: 2rem;
+    font-size: 1.0625rem;
   }
 
-  .hero-in {
+  .btn--laton {
+    background: var(--laton);
+    color: var(--carbon);
+  }
+
+  .btn--laton:hover {
+    background: #ddb63c;
+  }
+
+  .btn--linea {
+    border: 1px solid rgb(239 233 222 / 0.32);
+    color: var(--crema);
+  }
+
+  .btn--linea:hover {
+    border-color: var(--laton);
+    color: var(--laton);
+  }
+
+  /* ── Hero ───────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
     display: grid;
-    gap: 0;
-    align-items: stretch;
+    align-items: end;
+    min-height: 34rem;
+    isolation: isolate;
   }
 
-  .hero-copy {
-    padding-block: 3.5rem 4rem;
+  @media (min-width: 768px) {
+    .hero {
+      min-height: 42rem;
+    }
+  }
+
+  .hero__foto {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  /* El velo sostiene el contraste del texto sobre la foto. Sin esto el
+     titular queda ilegible según qué zona de la imagen toque. */
+  .hero__velo {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(16 14 12 / 0.95) 0%,
+      rgb(16 14 12 / 0.78) 32%,
+      rgb(16 14 12 / 0.35) 62%,
+      rgb(16 14 12 / 0.55) 100%
+    );
+  }
+
+  .hero__texto {
+    padding-block: 4rem 2rem;
   }
 
   .kicker {
+    margin-bottom: 1rem;
+    color: var(--laton);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 1.25rem;
   }
 
   .filo h1 {
+    max-width: 14ch;
+    color: var(--crema);
     font-family: var(--font-display);
-    font-stretch: 80%;
+    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.75rem);
+    font-stretch: 88%;
     font-weight: 800;
-    font-size: clamp(3rem, 12vw, 7.5rem);
-    line-height: 0.84;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
     text-transform: uppercase;
-    color: var(--cream);
-    margin: 0;
   }
 
-  .lead {
-    margin: 1.75rem 0 0;
-    max-width: 34ch;
-    font-size: 1.0625rem;
+  .hero__bajada {
+    max-width: 44ch;
+    margin-top: 1.5rem;
+    color: rgb(239 233 222 / 0.82);
+    font-size: 1.125rem;
     line-height: 1.6;
-    color: rgb(236 231 221 / 0.66);
   }
 
-  .hero-actions {
+  .hero__acciones {
     display: flex;
     flex-wrap: wrap;
+    margin-top: 2rem;
     gap: 0.75rem;
-    margin-top: 2.25rem;
   }
 
-  .hero-art {
-    display: none;
-    color: var(--brass);
-    opacity: 0.3;
-    border-left: 1px solid var(--line);
+  /* Tira de precios: lo que decide una reserva, visible en la primera pantalla. */
+  .hero__tira {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--hair);
+    background: rgb(16 14 12 / 0.86);
+    color: rgb(239 233 222 / 0.78);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    gap: 0.5rem 1.15rem;
+    letter-spacing: 0.04em;
   }
 
-  .hero-art svg {
-    width: 100%;
-    height: 100%;
+  .hero__tira i {
+    width: 4px;
+    height: 4px;
+    background: var(--laton);
   }
 
-  .band {
-    border-top: 1px solid var(--line);
+  /* ── Secciones ──────────────────────────────────────────────────── */
+  .seccion {
     padding-block: 4rem;
+    border-top: 1px solid var(--hair);
   }
 
-  .band.alt {
-    background: var(--smoke);
+  @media (min-width: 768px) {
+    .seccion {
+      padding-block: 5.5rem;
+    }
   }
 
-  .sec-title {
+  .filo h2 {
+    color: var(--crema);
     font-family: var(--font-display);
-    font-stretch: 84%;
+    font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.5rem);
+    font-stretch: 90%;
     font-weight: 800;
-    font-size: clamp(1.5rem, 4.5vw, 2.25rem);
-    letter-spacing: 0.02em;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
     text-transform: uppercase;
-    color: var(--cream);
-    margin: 0 0 2rem;
   }
 
-  .sec-title span {
-    color: var(--brass);
-    font-stretch: 100%;
-    font-weight: 500;
-    text-transform: lowercase;
-    letter-spacing: -0.01em;
+  .seccion__cabeza {
+    margin-bottom: 2.5rem;
   }
 
-  .grid-servicios {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .servicios {
     display: grid;
     gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border: 1px solid var(--hair);
+    background: var(--hair);
   }
 
-  .grid-servicios li {
-    background: var(--carbon);
-    padding: 1.35rem 1.5rem;
+  @media (min-width: 640px) {
+    .servicios {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
-  .band.alt .grid-servicios li {
-    background: var(--smoke);
+  @media (min-width: 1024px) {
+    .servicios {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
-  .s-head {
+  .servicios li {
+    padding: 1.4rem 1.5rem;
+    background: var(--humo);
+    transition: background-color 200ms ease;
+  }
+
+  .servicios li:hover {
+    background: #221e19;
+  }
+
+  .servicios__fila {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .grid-servicios h3 {
+  .servicios h3 {
+    color: var(--crema);
     font-family: var(--font-display);
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--cream);
-    margin: 0;
   }
 
-  .s-head b {
+  .servicios b {
+    color: var(--laton);
     font-family: var(--font-mono);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--brass);
+    font-size: 1.0625rem;
     white-space: nowrap;
   }
 
-  .grid-servicios p {
-    margin: 0.5rem 0 0;
-    font-size: 0.9375rem;
-    color: rgb(236 231 221 / 0.6);
+  .servicios p {
+    margin-top: 0.5rem;
+    color: rgb(239 233 222 / 0.66);
+    font-size: 1rem;
   }
 
-  .s-time {
+  .servicios__min {
     display: inline-block;
-    margin-top: 0.75rem;
+    margin-top: 0.8rem;
+    color: rgb(239 233 222 / 0.5);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgb(236 231 221 / 0.52);
+    font-size: 0.9375rem;
   }
 
   .nota {
-    margin: 1.5rem 0 0;
-    font-size: 0.875rem;
-    color: rgb(236 231 221 / 0.52);
     max-width: 60ch;
+    margin-top: 1.75rem;
+    color: rgb(239 233 222 / 0.58);
+    font-size: 1rem;
   }
 
-  .grid-equipo {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* ── El salón ───────────────────────────────────────────────────── */
+  .salon {
+    padding-block: 0;
+    border-top: 1px solid var(--hair);
+    background: var(--humo);
+  }
+
+  .salon__in {
     display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 960px) {
+    .salon__in {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4rem;
+      padding-block: 5.5rem;
+    }
+  }
+
+  .salon__foto {
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .salon__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .salon__foto:hover img {
+    transform: scale(1.03);
+  }
+
+  .salon__texto p {
+    max-width: 48ch;
+    margin-top: 1.25rem;
+    color: rgb(239 233 222 / 0.78);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .salon__datos {
+    display: grid;
+    margin-top: 2rem;
+    gap: 0;
+  }
+
+  .salon__datos > div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--hair);
     gap: 1.5rem;
   }
 
-  .grid-equipo li {
-    border: 1px solid var(--line);
-    padding: 1.75rem 1.5rem;
+  .salon__datos dt {
+    color: rgb(239 233 222 / 0.58);
+    font-size: 1rem;
   }
 
-  .avatar {
-    width: 3.5rem;
-    height: 3.5rem;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--brass);
-    color: var(--brass);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    margin-bottom: 1.25rem;
-  }
-
-  .grid-equipo h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--cream);
+  .salon__datos dd {
     margin: 0;
+    color: var(--crema);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: right;
   }
 
-  .rol {
-    margin: 0.25rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--brass);
-  }
-
-  .detalle {
-    margin: 0.75rem 0 0;
-    font-size: 0.9375rem;
-    color: rgb(236 231 221 / 0.6);
-  }
-
-  .dos-col {
+  /* ── Visitanos ──────────────────────────────────────────────────── */
+  .visitanos {
     display: grid;
     gap: 2.5rem;
   }
 
-  .filo address {
-    font-style: normal;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--cream);
-    margin-bottom: 1.75rem;
+  @media (min-width: 768px) {
+    .visitanos {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
   }
 
   .horarios {
     width: 100%;
-    max-width: 26rem;
     border-collapse: collapse;
   }
 
   .horarios th,
   .horarios td {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.9375rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--hair);
+    font-size: 1rem;
     text-align: left;
   }
 
   .horarios th {
+    color: rgb(239 233 222 / 0.66);
     font-weight: 400;
-    color: rgb(236 231 221 / 0.6);
   }
 
   .horarios td {
+    color: var(--laton);
     font-family: var(--font-mono);
-    color: var(--brass);
     text-align: right;
   }
 
-  .mapa {
-    border: 1px solid var(--line);
-  }
-
-  .cta-final {
-    border-top: 1px solid var(--line);
-    background: var(--smoke);
+  /* ── Cierre ─────────────────────────────────────────────────────── */
+  .cierre {
     padding-block: 4.5rem;
+    border-top: 1px solid var(--hair);
+    background: var(--humo);
     text-align: center;
   }
 
-  .cta-final h2 {
-    font-family: var(--font-display);
-    font-stretch: 82%;
-    font-weight: 800;
-    font-size: clamp(1.875rem, 7vw, 3.5rem);
-    line-height: 0.95;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin: 0;
+  .cierre h2 {
+    max-width: 18ch;
+    margin-inline: auto;
   }
 
-  .cta-final > .shell > p {
+  .cierre > .wrap > p {
+    max-width: 44ch;
     margin: 1rem auto 0;
-    max-width: 42ch;
-    color: rgb(236 231 221 / 0.6);
+    color: rgb(239 233 222 / 0.7);
+    font-size: 1.0625rem;
   }
 
-  .cta-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .cierre .hero__acciones {
     justify-content: center;
-    gap: 0.75rem;
-    margin-top: 2rem;
   }
 
-  .cta-final .nota {
+  .cierre .nota {
     margin-inline: auto;
     text-align: center;
   }
 
-  @media (min-width: 640px) {
-    .grid-servicios {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .grid-equipo {
-      grid-template-columns: repeat(3, 1fr);
+  @media (min-width: 900px) {
+    .nav nav {
+      display: flex;
     }
   }
 
-  @media (min-width: 900px) {
-    .topbar nav {
-      display: flex;
+  @media (prefers-reduced-motion: reduce) {
+    .salon__foto img {
+      transition: none;
     }
-    .hero-in {
-      grid-template-columns: 1fr 30%;
-    }
-    .hero-copy {
-      padding-block: 5.5rem 6rem;
-    }
-    .hero-art {
-      display: block;
-    }
-    .band {
-      padding-block: 5.5rem;
-    }
-    .grid-servicios {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .dos-col {
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
+
+    .salon__foto:hover img {
+      transform: none;
     }
   }
 </style>
