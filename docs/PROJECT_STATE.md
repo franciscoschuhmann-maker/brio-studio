@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-13**
+> Actualizado: **2026-08-14**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -42,8 +42,59 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 10 — Integrado en `main`.** La versión final es la de Claude: el rediseño
-editorial de Codex más la compactación comercial. Integrado con merge trazable.
+**Fase 12 — Las cuatro demos rehechas. En preview, sin integrar.**
+
+> **Rama:** `claude/redisenio-conversion-v2`, tip `bfd5df0`.
+> **`main` sigue en `a9223e3` y no se tocó.**
+> **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
+> Inmutable: https://ce963487.landing-proyecto-preview.pages.dev
+> El deployment anterior `ada1c719` se conserva accesible.
+
+### Próxima acción exacta
+
+Abrir la preview y decidir **una** de estas dos:
+
+1. **Aprobar** → Claude integra `claude/redisenio-conversion-v2` en `main` con
+   merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
+2. **Pedir cambios** → se sigue trabajando en la misma rama.
+
+**Producción sigue bloqueada** por los datos comerciales reales de
+`PENDIENTES` en `src/config/site.ts`. No es una decisión de diseño: faltan el
+nombre, el dominio, el WhatsApp, el mail y los datos legales.
+
+### Fase 12 · Rediseño de las cuatro demos (2026-08-14)
+
+La V2 quedó aprobada como base con una deuda declarada: las cuatro demos
+seguían siendo las anteriores. Ahora tienen fotografía real, alojada localmente
+y documentada en `docs/ASSETS.md`.
+
+La prueba de que no son una plantilla recoloreada está en que lo que cambia no
+es el color: Filo usa mono en versales y radio 0; Mora, serif con itálicas y
+píldoras; Elena, serif en todo el cuerpo con una tapa construida en CSS; Nodal,
+sans neutra con un eje de cotas. Comparten sólo el marco del estudio.
+
+Herramienta nueva: **`scripts/audit-contraste.mjs`**. Mide los píxeles realmente
+pintados en vez de deducir el fondo subiendo por los ancestros, porque eso
+miente cuando el texto va sobre una foto o sobre una capa con `z-index`
+negativo. La versión que deducía daba 13 falsos positivos sobre 45. Hoy: 1150
+nodos de texto en 8 páginas y 2 anchos, ninguno por debajo del mínimo AA.
+
+Tres bugs que sólo aparecieron mirando:
+
+1. El contenido quedaba **detrás del encabezado fijo** (barra de 73 px, eyebrow
+   en y=54). Invisible al cargar porque la barra es transparente arriba de todo.
+2. El encabezado **se pisaba a 360 px**.
+3. Cloudflare respondía **`308` de `/demos/barberia` a `/demos/barberia/`**,
+   contra un `trailingSlash: 'never'` y un canonical sin barra. Se corrigió con
+   `build.format: 'file'`. Verificado con `curl -I` sobre el deployment, no
+   supuesto.
+
+Cobertura: 115 → 145 → **209 E2E**. Ninguna prueba se borró ni se debilitó.
+
+### Fase 11 · Rediseño visual y comercial V2 (2026-08-14)
+
+Dirección _Taller nocturno_: planos alternados noche/papel, escala tipográfica
+recomprimida con piso de 15 px y radios escalonados. Aprobada como base.
 
 > **`main` = `2deda91`** (merge, padres `ab8cf01` + `afb692d`).
 > Antes estaba en `ab8cf01`. El historial completo de Codex y de Claude quedó
@@ -71,6 +122,8 @@ sesión, reemplazando el pendiente anterior que la dejaba en manos de Codex.
 | 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
 | 9 · Compactación comercial                   | ✅ integrada                     |
 | 10 · Integración en `main`                   | ✅ `2deda91`                     |
+| 11 · Rediseño visual y comercial V2          | ✅ aprobado como base            |
+| 12 · Rediseño de las cuatro demos            | ✅ en preview, sin integrar      |
 
 ### Integración 2026-08-13 (Claude, integrador designado)
 

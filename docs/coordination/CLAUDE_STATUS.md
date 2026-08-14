@@ -132,11 +132,19 @@ en `srcset` si molesta.
 
 ## Deployment
 
-|                     |                                        |
-| ------------------- | -------------------------------------- |
-| Proyecto            | `landing-proyecto-preview`             |
-| Rama                | `claude-v2`                            |
-| Anterior conservado | `ada1c719` (source `a1a965e`), intacto |
+|                     |                                                      |
+| ------------------- | ---------------------------------------------------- |
+| Proyecto            | `landing-proyecto-preview`                           |
+| Rama                | `claude-v2`                                          |
+| URL                 | https://claude-v2.landing-proyecto-preview.pages.dev |
+| Inmutable           | https://ce963487.landing-proyecto-preview.pages.dev  |
+| Anterior conservado | `ada1c719` (source `a1a965e`), responde 200          |
+
+Se publicó dos veces: la primera (`1ede94ad`) sirvió para descubrir que
+Cloudflare devolvía `308` de `/demos/barberia` a `/demos/barberia/`, contra el
+`trailingSlash: 'never'` de la config y un canonical sin barra. Con
+`build.format: 'file'` las nueve rutas responden **200 directo, sin
+redirecciones**. Una ruta inexistente devuelve 404.
 
 Cloudflare Pages responde `x-robots-tag: noindex, nofollow` en toda preview, así
 que la publicación entera es no indexable a nivel HTTP, además del `meta` por
