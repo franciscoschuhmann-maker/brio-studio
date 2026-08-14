@@ -21,10 +21,21 @@
 const DURACION = 450;
 const REDUCIDO = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Alto de la nav fija, para no dejar el título tapado al llegar. */
+/**
+ * Alto exacto de la nav fija.
+ *
+ * Antes sumaba 12px de "aire". El problema es que ese aire cae ANTES del borde
+ * de la sección, así que lo que se veía en esos 12px era el fondo de la
+ * sección anterior: al saltar a Soluciones quedaba una franja negra del hero
+ * colgando bajo la barra, y la navegación parecía haber terminado a mitad de
+ * camino.
+ *
+ * El margen superior deliberado existe, pero lo da el relleno de la propia
+ * sección destino, que ya está del lado correcto del borde.
+ */
 function offsetNav(): number {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
-  return nav ? nav.getBoundingClientRect().height + 12 : 0;
+  return nav ? Math.round(nav.getBoundingClientRect().height) : 0;
 }
 
 /**
@@ -82,7 +93,16 @@ function irA(id: string, actualizarUrl: boolean): boolean {
 
   // Se mide DESPUÉS de revelar: al pasar de opacity 0 a 1 el layout no cambia,
   // pero sí lo haría si algún reveal tuviera transform con desplazamiento.
-  const y = window.scrollY + destino.getBoundingClientRect().top - offsetNav();
+  /*
+   * Se respeta el `scroll-margin-top` del destino.
+   *
+   * Es el contrato que ya usa el navegador para los saltos nativos, y este
+   * script lo estaba ignorando: un ancla interna como #precios declaraba su
+   * propio margen en CSS y el salto por JavaScript lo pasaba por alto, así que
+   * el mismo enlace encuadraba distinto según hubiera o no JavaScript.
+   */
+  const margen = parseFloat(getComputedStyle(destino).scrollMarginTop) || 0;
+  const y = window.scrollY + destino.getBoundingClientRect().top - offsetNav() - margen;
   scrollHasta(Math.max(0, y));
 
   if (actualizarUrl) history.pushState(null, '', `#${id}`);

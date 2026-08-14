@@ -140,24 +140,26 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
   .hero__marca {
     display: flex;
     align-items: baseline;
-    gap: 0.9rem;
+    gap: 0.65rem;
   }
 
   .hero__num {
     font-family: var(--font-mono);
-    font-size: var(--text-eyebrow);
+    font-size: var(--text-marca);
     font-weight: 500;
     color: var(--color-brick-400);
     font-variant-numeric: tabular-nums;
   }
 
+  /* Mismo tratamiento exacto que la marca de las seis secciones: caja normal,
+     peso medio, sin tracking forzado. Antes iba en versales diminutas con
+     0.12em de tracking y parecía una anotación técnica pegada al título. */
   .hero__label {
     font-family: var(--font-studio-sans);
-    font-size: var(--text-eyebrow);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-text-inverse-subtle);
+    font-size: var(--text-marca);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-text-inverse-muted);
   }
 
   /* ── El título es la imagen ────────────────────────────────────────── */
@@ -174,8 +176,8 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
      * Sigue siendo cinco veces la etiqueta que tiene encima: el salto de
      * escala, que es el gesto, se conserva entero.
      */
-    font-size: clamp(2.75rem, 1.2rem + 4vw, 5.25rem);
-    line-height: 0.94;
+    font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.5rem);
+    line-height: 0.98;
     letter-spacing: -0.035em;
     /* Medida corta a propósito: el bloque se lee como una masa, no como
        renglones sueltos. */

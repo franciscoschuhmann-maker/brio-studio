@@ -31,8 +31,10 @@ const { numero, label, titleId, tamano = 'normal', class: className = '' } = Ast
 ---
 
 <header class:list={['indice reveal', `indice--${tamano}`, className]}>
-  <span class="indice__num" aria-hidden="true">{numero}</span>
-  <span class="indice__label">{label}</span>
+  <p class="indice__marca">
+    <span class="indice__num" aria-hidden="true">{numero}</span>
+    <span class="indice__label">{label}</span>
+  </p>
   <span class="indice__regla" aria-hidden="true"></span>
 
   <h2 {...titleId ? { id: titleId } : {}} class="indice__titulo">
@@ -41,15 +43,13 @@ const { numero, label, titleId, tamano = 'normal', class: className = '' } = Ast
 </header>
 
 <style>
-  /* El título ocupa las dos columnas y arranca alineado con la etiqueta, no
-     con el número: el número queda colgando en el margen, como una foliación.
-     Eso es lo que hace que la sección se lea impresa y no maquetada. */
+  /* El título arranca alineado con la marca de sección, que ahora es una sola
+     línea discreta arriba de la regla. */
   .indice__titulo {
-    grid-column: 2 / -1;
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
     max-width: 22ch;
-    font-size: var(--text-5xl);
-    line-height: 0.98;
+    font-size: var(--text-4xl);
+    line-height: 1.02;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
@@ -69,8 +69,6 @@ const { numero, label, titleId, tamano = 'normal', class: className = '' } = Ast
 
   @media (max-width: 640px) {
     .indice__titulo {
-      /* En celular el número no puede robarle ancho al título. */
-      grid-column: 1 / -1;
       max-width: none;
       /*
        * Y baja de 48px a 34px.
