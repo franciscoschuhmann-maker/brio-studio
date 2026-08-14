@@ -17,7 +17,11 @@ const { class: className = '' } = Astro.props;
   <span
     class="bg-vermilion-600 [.surface-inverse_&]:bg-vermilion-400 block size-2.5 shrink-0"
     aria-hidden="true"></span>
-  <span class="wordmark__texto studio-sans text-xl leading-none font-semibold tracking-[-0.01em]">
+  <!-- `whitespace-nowrap`: a 360 px el nombre partía en dos renglones, se salía
+       del alto del encabezado y se montaba sobre el hero. -->
+  <span
+    class="wordmark__texto studio-sans text-xl leading-none font-semibold tracking-[-0.01em] whitespace-nowrap"
+  >
     {site.name}
   </span>
 </span>

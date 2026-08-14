@@ -146,6 +146,23 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     gap: 2rem;
   }
 
+  /* Los tres secundarios comparten fila. Con el enlace pegado al final del
+     texto, frases de uno, dos y tres renglones lo dejan a tres alturas
+     distintas y la fila se ve desprolija. Se empuja al pie de la tarjeta. */
+  .caso:not(.caso--destacado) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .caso:not(.caso--destacado) .caso__texto {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .caso:not(.caso--destacado) .caso__link {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
   @media (min-width: 1024px) {
     .caso--destacado {
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);

@@ -101,3 +101,42 @@ test.describe('Navegación y teclado', () => {
     await expect(fab).toHaveAttribute('rel', /noopener/);
   });
 });
+
+/**
+ * El encabezado es `fixed` y mide 4.5rem. Como es transparente arriba de todo,
+ * un primer contenido mal espaciado SE VE igual y el problema pasa
+ * desapercibido: aparece recién al scrollear un pixel, cuando la barra se
+ * vuelve opaca y lo tapa.
+ *
+ * Pasó de verdad: el eyebrow del hero arrancaba en y=54 contra una barra de 73,
+ * y el título de las páginas legales en y=64.
+ */
+test.describe('Despeje del encabezado fijo', () => {
+  // Sólo las páginas del estudio. Las demos no llevan este encabezado: usan su
+  // propia barra `sticky`, que empuja el contenido en vez de taparlo.
+  const rutas = ['/', '/privacidad', '/terminos', '/gracias', '/404'];
+
+  for (const ruta of rutas) {
+    test(`el primer contenido de ${ruta} no queda detrás de la barra`, async ({ page }) => {
+      await page.goto(ruta);
+
+      const medidas = await page.evaluate(() => {
+        const nav = document.querySelector('#site-nav');
+        if (!nav) return null;
+        const raiz = document.querySelector('main') ?? document.body;
+        const primero = raiz.querySelector('h1, h2, p, .eyebrow');
+        if (!primero) return null;
+        return {
+          barra: nav.getBoundingClientRect().bottom,
+          contenido: primero.getBoundingClientRect().top,
+        };
+      });
+
+      expect(medidas, `no encontré barra ni contenido en ${ruta}`).not.toBeNull();
+      expect(
+        medidas!.contenido,
+        `el contenido arranca en ${medidas!.contenido} y la barra termina en ${medidas!.barra}`,
+      ).toBeGreaterThanOrEqual(medidas!.barra);
+    });
+  }
+});

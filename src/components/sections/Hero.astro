@@ -31,7 +31,13 @@ const secundario = worlds.find((w) => w.id === 'empresa')!;
   <!-- Una sola fuente de luz, detrás de la pieza principal. -->
   <div class="halo top-[-18rem] right-[-14rem] h-[46rem] w-[46rem]" aria-hidden="true"></div>
 
-  <div class="shell relative z-10 pt-12 pb-16 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24">
+  <!--
+    El encabezado es `fixed` y mide 4.5rem (72 px). El relleno superior de acá
+    tiene que despejarlo SIEMPRE: con `pt-12` el eyebrow arrancaba en y=54 y
+    quedaba detrás de la barra en 360, 390 y 768; en escritorio sobraban 7 px.
+    Se veía sólo porque la barra es transparente arriba de todo.
+  -->
+  <div class="shell relative z-10 pt-24 pb-16 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24">
     <div
       class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16"
     >

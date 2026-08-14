@@ -36,12 +36,18 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       <Button href={nav.cta.href} size="sm">{nav.cta.label}</Button>
     </div>
 
-    <div class="ml-auto flex items-center gap-1 lg:hidden">
+    <div class="ml-auto flex shrink-0 items-center gap-1 lg:hidden">
+      <!--
+        Dos etiquetas para el mismo botón. Abajo de 400 px, la marca, "Pedir
+        propuesta" y el menú no entran juntos: el flex encogía la marca y la
+        partía en dos renglones. "Cotizar" dice lo mismo y entra.
+      -->
       <a
         href="/#contacto"
-        class="bg-vermilion-600 text-bone-50 inline-flex min-h-12 items-center rounded-sm px-3 text-base font-semibold sm:px-4"
+        class="bg-vermilion-600 text-bone-50 inline-flex min-h-12 items-center rounded-sm px-3 text-base font-semibold whitespace-nowrap sm:px-4"
       >
-        Pedir propuesta
+        <span class="min-[400px]:hidden">Cotizar</span>
+        <span class="hidden min-[400px]:inline">Pedir propuesta</span>
       </a>
       <button
         type="button"

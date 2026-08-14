@@ -12,7 +12,12 @@ const { title, description, path, updated } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} path={path}>
-  <article class="shell max-w-3xl py-16 md:py-24">
+  <!--
+    El relleno superior está separado del inferior a propósito: el encabezado
+    es `fixed` y mide 4.5rem, así que con `py-16` (64 px) el título quedaba
+    detrás de la barra. Acá no hay hero a sangre que justifique meterse abajo.
+  -->
+  <article class="shell max-w-3xl pt-28 pb-16 md:pt-32 md:pb-24">
     <h1 class="text-4xl md:text-5xl">{title}</h1>
     <p class="text-text-subtle mt-4 text-sm">Última actualización: {updated}</p>
 
