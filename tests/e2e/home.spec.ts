@@ -170,8 +170,12 @@ test.describe('Home', () => {
   test('los ejemplos se declaran conceptuales en la propia home', async ({ page }) => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
-    expect(texto).toContain(
-      'Proyectos conceptuales del estudio. Cada uno resuelve un tipo de cliente distinto.',
+
+    // Lo que hay que garantizar es que la home declare que las marcas son
+    // inventadas ANTES de que alguien abra una demo, no una frase literal:
+    // esa frase se puede mejorar y el requisito de honestidad no cambia.
+    expect(texto, 'la home tiene que aclarar que las marcas son ficticias').toMatch(
+      /fictici|conceptual/i,
     );
   });
 

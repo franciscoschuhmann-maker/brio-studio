@@ -27,11 +27,16 @@ test.describe('Portfolio comercial', () => {
   });
 
   test('la aclaración conceptual aparece una sola vez', async ({ page }) => {
+    // Se busca por sentido y no por la frase exacta: lo que hay que garantizar
+    // es que la aclaración exista UNA vez, arriba, y no se repita en cada
+    // tarjeta. El texto puede mejorarse sin romper esta prueba.
     await expect(
-      page.locator('#portfolio').getByText(/Proyectos conceptuales del estudio/),
+      page.locator('#portfolio').getByText(/fictici|conceptual/i),
+      'falta la aclaración de que las marcas son ficticias',
     ).toHaveCount(1);
     await expect(
-      page.locator('#portfolio article').getByText(/[Pp]royecto conceptual/),
+      page.locator('#portfolio article').getByText(/fictici|conceptual/i),
+      'la aclaración no debe repetirse tarjeta por tarjeta',
     ).toHaveCount(0);
   });
 
