@@ -111,6 +111,38 @@ Resultado: nueve rutas HTTPS correctas, recursos sin fallos, consola limpia,
 formulario verificado sin transmitir datos, GTM ausente y
 `X-Robots-Tag: noindex, nofollow` en todas las respuestas.
 
+### Preview de Claude
+
+Convive con la de Codex en el **mismo** proyecto, en otra rama. Ninguna
+sobrescribe a la otra: Cloudflare mantiene una URL por rama.
+
+| Dato          | Valor                                                       |
+| ------------- | ----------------------------------------------------------- |
+| Proyecto      | `landing-proyecto-preview`                                  |
+| Entorno       | `Preview`                                                   |
+| Rama          | `claude-preview`                                            |
+| Deployment ID | `3e6ef7a6-1a8b-40a9-8414-f90d5674f2c7`                      |
+| URL de rama   | `https://claude-preview.landing-proyecto-preview.pages.dev` |
+| URL inmutable | `https://3e6ef7a6.landing-proyecto-preview.pages.dev`       |
+| Source        | `1d7da83` (rama `claude/compactar-conversion-final`)        |
+
+Comando usado:
+
+```bash
+npx wrangler pages deploy dist --project-name=landing-proyecto-preview --branch=claude-preview
+```
+
+Verificado con `node scripts/verify-preview.mjs https://claude-preview.landing-proyecto-preview.pages.dev`:
+nueve rutas 200, `noindex, nofollow` en todas, 404 personalizado con status 404,
+formulario validando y derivando a `/gracias` sin transmitir datos reales, cero
+recursos con error y sin GTM.
+
+Además se comprobó en vivo que el H1 y el CTA del hero llegan con `opacity: 1`
+ya en `DOMContentLoaded` —el destello de contraste bajo era `.js .reveal`
+aplicado a contenido crítico—, que las cinco anclas internas resuelven, que el
+menú móvil abre y cierra con Escape y que `prefers-reduced-motion` deja cero
+reveals pendientes.
+
 ## Antes del primer deploy de producción
 
 Esto es obligatorio. Publicar con los placeholders puestos sería peor que no

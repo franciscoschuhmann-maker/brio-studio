@@ -42,9 +42,14 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 8 — Home comercial en revisión.** La identidad editorial aprobada se
-reconvirtió en una landing más breve y orientada a consulta. Se verificó en
-cinco anchos y está preparada para actualizar la preview no indexable.
+**Fase 9 — Compactación comercial en revisión.** Sobre el rediseño editorial de
+Codex, Claude eliminó las dos secciones repetidas, sacó el retardo del hero y
+redujo la home a la mitad de su altura original. Publicado en una preview propia
+que convive con la de Codex.
+
+> **Dos ramas en revisión, ninguna integrada.** `codex/redisenio-identidad-humana`
+> (`3f1a052`, preview `codex-preview`) y `claude/compactar-conversion-final`
+> (`1d7da83`, preview `claude-preview`). `main` sigue en `ab8cf01`.
 
 | Fase                                         | Estado                           |
 | -------------------------------------------- | -------------------------------- |
@@ -57,6 +62,41 @@ cinco anchos y está preparada para actualizar la preview no indexable.
 | 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)           |
 | 7 · Cloudflare y handoff                     | ✅ preview desplegada            |
 | 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
+| 9 · Compactación comercial                   | ✅ listo para revisión           |
+
+### Compactación comercial 2026-08-13 (Claude, `claude/compactar-conversion-final`)
+
+Arquitectura final: navegación · hero · dos soluciones · portfolio · proceso ·
+FAQ · contacto · footer.
+
+- **Se eliminó la sección de resultados**: repetía el mensaje del hero.
+- **Se eliminó la sección independiente de precios**: repetía los importes de
+  los paquetes. El ancla `#precios` vive ahora dentro de Soluciones, así el
+  enlace de la navegación sigue funcionando.
+- **El hero dejó de usar `reveal`.** Esa era la causa del destello de contraste
+  bajo al cargar: `.js .reveal` arranca en `opacity: 0` y `.js` se agrega antes
+  del primer paint, así que el contenido crítico esperaba al
+  `IntersectionObserver`. Regla nueva: lo que está sobre el fold se pinta con el
+  HTML.
+- El portfolio muestra **"Qué resuelve"** en lugar de decisiones de diseño, y
+  aclara una sola vez que son proyectos conceptuales.
+- Proceso convertido en franja compacta; FAQ reducida a cuatro preguntas de
+  decisión.
+
+| Medida             | Antes     | Después       | Objetivo pedido |
+| ------------------ | --------- | ------------- | --------------- |
+| Alto desktop 1440  | 9.899 px  | **6.236 px**  | 6.500–7.500     |
+| Alto mobile 390    | 14.088 px | **10.005 px** | 9.500–11.000    |
+| Palabras (desktop) | 1.042     | **794**       | —               |
+| Hero desktop       | 1.001 px  | **618 px**    | 750–850         |
+
+Desktop y hero quedaron **por debajo** del rango pedido. No se rellenó con
+espacio vacío para alcanzarlo: la consigna era compactar y no hay superficie
+muerta que agregar sin contradecirla.
+
+Playwright pasó de 107 a **113 aprobadas** (3 tests nuevos por proyecto): hero
+sin `reveal`, portfolio sin jerga de diseño y home sin mensajes ni precios
+repetidos.
 
 ### Rediseño 2026-08-13
 
