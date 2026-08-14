@@ -1,24 +1,39 @@
 ---
+/**
+ * Portfolio conceptual, compacto.
+ *
+ * Decisiones de esta pasada:
+ * - La introducción entra en una franja de dos columnas, así la primera fila de
+ *   proyectos ya se ve en la misma pantalla que el título.
+ * - Se muestra `solves` (qué resuelve para el cliente) en lugar de `contrasts`
+ *   (decisiones de diseño). "Curvas de 24px" no ayuda a decidir una contratación.
+ * - La aclaración de que son proyectos conceptuales va UNA vez, arriba, en vez
+ *   de repetirse en las cuatro tarjetas.
+ */
 import Section from '@/components/ui/Section.astro';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 ---
 
-<Section id="portfolio" aria-labelledby="portfolio-titulo">
-  <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-    <SectionHeader
-      eyebrow="Ejemplos"
-      titleId="portfolio-titulo"
-      title="Cuatro proyectos. Cuatro respuestas distintas."
-      lead="Cada ejemplo parte de un objetivo comercial y toma decisiones visuales concretas para ese caso."
-    />
-    <p class="reveal border-vermilion-600 text-text-muted self-end border-l-2 pl-5 text-lg">
-      Mirá el encuadre general acá o abrí cada proyecto para recorrer la experiencia completa.
-    </p>
+<Section id="portfolio" space="tight" aria-labelledby="portfolio-titulo">
+  <div class="reveal grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-14">
+    <div>
+      <p class="eyebrow mb-3">Ejemplos</p>
+      <h2 id="portfolio-titulo" class="max-w-2xl text-3xl md:text-4xl">
+        Ejemplos de lo que podemos hacer por tu proyecto.
+      </h2>
+    </div>
+    <div class="lg:pb-1">
+      <p class="text-text-muted text-lg">
+        Cada sitio cambia según la persona, el negocio y la acción que necesita generar.
+      </p>
+      <p class="text-text-subtle mt-3 text-sm">
+        Proyectos conceptuales creados para mostrar diferentes tipos de sitios.
+      </p>
+    </div>
   </div>
 
-  <div class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-2">
+  <div class="mt-9 grid gap-x-8 gap-y-10 lg:grid-cols-2">
     {
       worlds.map((world, index) => (
         <article
@@ -39,28 +54,25 @@ import { worlds } from '@/data/worlds';
             />
           </a>
 
-          <div class="mt-5 grid gap-5 sm:grid-cols-[0.76fr_1.24fr]">
-            <div>
-              <p class="text-accent studio-sans text-sm font-semibold">
-                Proyecto conceptual · {world.kind}
-              </p>
-              <h3 class="mt-2 text-3xl">{world.brand}</h3>
-            </div>
-            <dl class="space-y-4">
-              <div>
-                <dt class="text-text-subtle text-sm font-semibold">Objetivo</dt>
-                <dd class="text-text-muted mt-1 text-base">{world.goal}</dd>
-              </div>
-              <div>
-                <dt class="text-text-subtle text-sm font-semibold">Decisión de diseño</dt>
-                <dd class="text-text-muted mt-1 text-base">{world.contrasts[0]}</dd>
-              </div>
-            </dl>
+          <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+            <h3 class="text-2xl md:text-3xl">{world.brand}</h3>
+            <p class="text-accent studio-sans text-sm font-semibold">{world.kind}</p>
           </div>
+
+          <dl class="mt-3 space-y-3">
+            <div>
+              <dt class="text-text-subtle text-sm font-semibold">Objetivo</dt>
+              <dd class="text-text-muted mt-1 text-base">{world.goal}</dd>
+            </div>
+            <div>
+              <dt class="text-text-subtle text-sm font-semibold">Qué resuelve</dt>
+              <dd class="text-text-muted mt-1 text-base">{world.solves}</dd>
+            </div>
+          </dl>
 
           <a
             href={world.demoPath}
-            class="text-accent decoration-vermilion-600/30 hover:decoration-vermilion-600 mt-5 inline-flex min-h-12 items-center rounded-sm text-base font-semibold underline underline-offset-4"
+            class="text-accent decoration-vermilion-600/30 hover:decoration-vermilion-600 mt-4 inline-flex min-h-12 items-center rounded-sm text-base font-semibold underline underline-offset-4"
           >
             Ver ejemplo completo{' '}
             <span class="ml-2" aria-hidden="true">
@@ -71,10 +83,6 @@ import { worlds } from '@/data/worlds';
       ))
     }
   </div>
-
-  <p class="text-text-subtle mt-10 max-w-4xl text-sm">
-    Todos los casos son proyectos conceptuales creados para mostrar enfoques de diseño distintos.
-  </p>
 
   <div class="reveal mt-8">
     <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>

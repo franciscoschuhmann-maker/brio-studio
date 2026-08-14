@@ -133,13 +133,13 @@ export const services: readonly Service[] = [
       'Formulario y vías de contacto',
       'Estructura preparada para campañas',
     ],
-    cta: 'Quiero una web para mi negocio',
+    cta: 'Quiero una web para mi empresa',
     formChoice: 'Web para mi empresa o negocio',
   },
   {
     id: 'personal',
     name: 'Web para personas y marcas personales',
-    purpose: 'Un lugar propio para ordenar tu trabajo, tu voz y tus proyectos.',
+    purpose: 'Un lugar propio para ordenar tu trabajo, tu trayectoria y tus proyectos.',
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
     priceFrom: 250000,
@@ -153,7 +153,7 @@ export const services: readonly Service[] = [
       'Enlaces y redes relevantes',
       'Formulario y vías de contacto',
     ],
-    cta: 'Quiero una web para mi marca personal',
+    cta: 'Quiero mi web personal',
     formChoice: 'Web personal o marca personal',
   },
 ] as const;

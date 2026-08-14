@@ -17,7 +17,17 @@ test.describe('Portfolio comercial', () => {
     for (const brand of ['Filo Barbería', 'Mora Café', 'Elena Vidal', 'Nodal Ingeniería']) {
       await expect(page.locator('#portfolio').getByRole('heading', { name: brand })).toBeVisible();
     }
-    await expect(page.locator('#portfolio').getByText(/Proyecto conceptual/)).toHaveCount(4);
+    // La aclaración de que son conceptuales va UNA sola vez, arriba de la
+    // grilla, en vez de repetirse en cada tarjeta. Exigimos que exista y que
+    // no vuelva a duplicarse por caso.
+    const aclaracion = page
+      .locator('#portfolio')
+      .getByText(/Proyectos conceptuales creados para mostrar diferentes tipos de sitios/);
+    await expect(aclaracion).toHaveCount(1);
+    await expect(aclaracion).toBeVisible();
+    await expect(
+      page.locator('#portfolio article').getByText(/[Pp]royecto conceptual/),
+    ).toHaveCount(0);
   });
 
   test('las capturas tienen tamaño declarado y contenido alternativo', async ({ page }) => {
@@ -30,11 +40,22 @@ test.describe('Portfolio comercial', () => {
     }
   });
 
-  test('cada caso explica objetivo y decisión de diseño', async ({ page }) => {
+  test('cada caso explica el objetivo y qué resuelve para el cliente', async ({ page }) => {
     const first = page.locator('#portfolio article').first();
     await expect(first.getByText('Objetivo')).toBeVisible();
-    await expect(first.getByText('Decisión de diseño')).toBeVisible();
+    await expect(first.getByText('Qué resuelve')).toBeVisible();
     await expect(first.getByText(/Que reserven un turno/)).toBeVisible();
+    await expect(first.getByText(/Precios y turnos visibles/)).toBeVisible();
+  });
+
+  test('el portfolio no habla en jerga de diseño', async ({ page }) => {
+    const texto = await page.locator('#portfolio').innerText();
+    // Estas expresiones describen decisiones internas y no ayudan a contratar.
+    for (const jerga of ['curvas de 24', 'retícula', '12 columnas', 'medida de lectura']) {
+      expect(texto.toLowerCase(), `el portfolio no debería decir "${jerga}"`).not.toContain(
+        jerga.toLowerCase(),
+      );
+    }
   });
 
   test('cada caso enlaza a su demo completa', async ({ page }) => {
@@ -50,9 +71,7 @@ test.describe('Portfolio comercial', () => {
 
   test('conserva una aclaración conceptual única y una salida comercial', async ({ page }) => {
     await expect(
-      page.getByText(
-        'Todos los casos son proyectos conceptuales creados para mostrar enfoques de diseño distintos.',
-      ),
+      page.getByText('Proyectos conceptuales creados para mostrar diferentes tipos de sitios.'),
     ).toBeVisible();
     await expect(
       page.locator('#portfolio').getByRole('link', { name: 'Quiero mi propuesta' }),
@@ -60,7 +79,7 @@ test.describe('Portfolio comercial', () => {
   });
 
   test('la solución elegida se refleja en el formulario', async ({ page }) => {
-    await page.getByRole('link', { name: 'Quiero una web para mi marca personal' }).click();
+    await page.getByRole('link', { name: 'Quiero mi web personal' }).click();
     await expect(page.getByLabel('Web personal o marca personal')).toBeChecked();
   });
 });

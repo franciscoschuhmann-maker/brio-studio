@@ -3,69 +3,53 @@ import Button from '@/components/ui/Button.astro';
 import { contact } from '@/config/site';
 ---
 
-<section class="border-border relative overflow-hidden border-b pt-10 pb-16 md:pt-14 md:pb-20">
+{
+  /*
+  El hero NO usa `reveal` en ningún elemento.
+
+  `.js .reveal` arranca en `opacity: 0` y la clase `.js` se agrega en <head>
+  antes del primer paint, así que el contenido crítico quedaba invisible hasta
+  que cargaba y corría el IntersectionObserver. Eso producía el destello de
+  contraste bajo y la columna derecha vacía al abrir la página.
+
+  Regla: lo que está sobre el fold se pinta con el HTML. Los reveals empiezan
+  recién en la sección siguiente.
+*/
+}
+<section class="border-border relative overflow-hidden border-b pt-10 pb-14 md:pt-14 md:pb-18">
   <div class="shell">
     <div
-      class="grid items-start gap-12 md:grid-cols-[minmax(0,0.86fr)_minmax(22rem,1.14fr)] md:gap-8 lg:gap-14 xl:gap-20"
+      class="grid items-center gap-10 md:grid-cols-[minmax(0,1.02fr)_minmax(20rem,0.98fr)] md:gap-8 lg:gap-12 xl:gap-14"
     >
-      <div class="max-w-2xl lg:pt-8">
-        <p class="eyebrow reveal text-base tracking-normal normal-case">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-base tracking-normal normal-case">
           Sitios web para empresas y personas
         </p>
 
-        <h1
-          class="reveal mt-5 text-[clamp(3rem,5.1vw,4.7rem)] leading-[0.98]"
-          style="--reveal-delay: 70ms"
-        >
-          Que te encuentren. Que te entiendan. Que te elijan.
+        <h1 class="mt-4 text-[clamp(2.375rem,3.65vw,3.375rem)] leading-[1.05]">
+          Una web profesional para presentar lo que hacés y generar oportunidades.
         </h1>
 
-        <p
-          class="reveal text-text-muted mt-5 max-w-xl text-lg md:text-xl"
-          style="--reveal-delay: 140ms"
-        >
-          Diseñamos sitios web claros, rápidos y propios para que tu empresa, negocio o marca
-          personal pueda presentarse mejor y recibir consultas.
+        <p class="text-text-muted mt-5 max-w-xl text-lg md:text-xl">
+          Diseñamos sitios para empresas y personas que necesitan explicar su propuesta, transmitir
+          confianza y recibir consultas.
         </p>
 
         <div
-          class="reveal mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
-          style="--reveal-delay: 210ms"
+          class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
         >
           <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
           <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
         </div>
 
-        <p class="reveal text-text-subtle mt-6 text-sm" style="--reveal-delay: 260ms">
+        <p class="text-text-subtle mt-6 text-sm">
           {contact.responseWindow}
         </p>
-
-        <ul
-          class="reveal border-ink-950 mt-8 grid max-w-xl gap-3 border-t-2 pt-5"
-          style="--reveal-delay: 300ms"
-        >
-          {
-            [
-              'Diseño pensado para tu caso',
-              'Optimizada para celular',
-              'Preparada para recibir consultas',
-            ].map((benefit) => (
-              <li class="text-text-muted flex items-center gap-3 text-base md:text-[1.0625rem]">
-                <span class="text-accent font-semibold" aria-hidden="true">
-                  /
-                </span>
-                {benefit}
-              </li>
-            ))
-          }
-        </ul>
       </div>
 
-      <figure class="reveal" style="--reveal-delay: 180ms">
-        <figcaption
-          class="border-ink-950 mb-4 flex items-end justify-between gap-6 border-t-2 pt-3"
-        >
-          <span class="studio-sans text-lg font-semibold">
+      <figure>
+        <figcaption class="border-ink-950 mb-3 border-t-2 pt-2.5">
+          <span class="studio-sans text-base font-semibold">
             Cuatro ejemplos. Ninguna plantilla repetida.
           </span>
         </figcaption>
@@ -139,7 +123,9 @@ import { contact } from '@/config/site';
 
   .demo-cut {
     position: relative;
-    aspect-ratio: 4 / 3;
+    /* 5:4 en vez de 4:3: da más presencia al mosaico en escritorio sin cambiar
+       la composición de cada recorte. */
+    aspect-ratio: 5 / 4;
     min-width: 0;
     overflow: hidden;
     container-type: inline-size;
