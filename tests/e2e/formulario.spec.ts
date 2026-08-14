@@ -321,3 +321,47 @@ test.describe('Formulario de consulta', () => {
     expect(Object.keys(guardado.local)).toHaveLength(0);
   });
 });
+
+/**
+ * El camino sin JavaScript.
+ *
+ * No es un caso exótico: es el que corre mientras el JS todavía no cargó, y el
+ * que queda si un script falla. Tiene que funcionar solo.
+ */
+test.describe('Formulario sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('el contenido y el formulario se ven igual', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // Sin la clase `.js` los reveals no arrancan en opacity 0.
+    await expect(page.locator('#portfolio h2')).toBeVisible();
+    await expect(page.locator('[data-lead-form]')).toBeVisible();
+  });
+
+  test('deja actuar la validación nativa del navegador', async ({ page }) => {
+    await page.goto('/');
+    // `novalidate` lo pone el script. Sin script tiene que estar ausente, o el
+    // visitante se queda sin ninguna de las dos validaciones.
+    await expect(page.locator('[data-lead-form]')).not.toHaveAttribute('novalidate', '');
+    await expect(page.locator('#f-nombre')).toHaveAttribute('required', '');
+  });
+
+  test('postea al endpoint real y no termina en /gracias si no se envió', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: 'load' }),
+      page.locator('[data-lead-form] button[type="submit"]').click(),
+    ]);
+
+    // En el entorno de pruebas no hay destino configurado: la función responde
+    // una página que dice que NO llegó, con las vías directas de contacto.
+    await expect(page).not.toHaveURL(/\/gracias/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('No pudimos enviar');
+    await expect(page.locator('a[href^="https://wa.me/"]')).toBeVisible();
+    await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
+  });
+});

@@ -3,6 +3,17 @@ import { site, contact, nav, services } from '@/config/site';
 import Wordmark from '@/components/ui/Wordmark.astro';
 
 const year = new Date().getFullYear();
+
+/*
+ * Los enlaces de las listas llevan `inline-block py-1`.
+ *
+ * Medían 22px de alto y WCAG 2.5.8 pide 24×24 para un objetivo táctil. La
+ * excepción de "objetivo en línea" no aplica: son listas de navegación, no
+ * palabras dentro de una oración.
+ *
+ * El `space-y-3` bajó a `space-y-1` para compensar los 8px que agrega el
+ * padding: el paso entre enlaces queda igual y el pie no crece.
+ */
 ---
 
 <footer class="surface-inverse border-vermilion-400 bg-ink-950 border-t-2">
@@ -18,13 +29,13 @@ const year = new Date().getFullYear();
         <h2 id="footer-servicios" class="studio-sans text-bone-50 text-sm font-semibold">
           Soluciones
         </h2>
-        <ul class="mt-4 space-y-3">
+        <ul class="mt-4 space-y-1">
           {
             services.map((service) => (
               <li>
                 <a
                   href={`/#soluciones`}
-                  class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+                  class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   {service.name}
                 </a>
@@ -34,7 +45,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href="/#portfolio"
-              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               Ejemplos conceptuales
             </a>
@@ -46,11 +57,11 @@ const year = new Date().getFullYear();
         <h2 id="footer-contacto" class="studio-sans text-bone-50 text-sm font-semibold">
           Contacto
         </h2>
-        <ul class="mt-4 space-y-3">
+        <ul class="mt-4 space-y-1">
           <li>
             <a
               href={`mailto:${contact.email}`}
-              class="text-ink-300 hover:text-bone-50 rounded-sm break-all transition-colors duration-[160ms]"
+              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 break-all transition-colors duration-[160ms]"
             >
               {contact.email}
             </a>
@@ -64,7 +75,7 @@ const year = new Date().getFullYear();
               data-source="footer"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               WhatsApp
             </a>
@@ -74,7 +85,7 @@ const year = new Date().getFullYear();
               href={contact.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-ink-300 hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               Instagram
             </a>
@@ -93,7 +104,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={item.href}
-                class="hover:text-bone-50 rounded-sm transition-colors duration-[160ms]"
+                class="hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
               >
                 {item.label}
               </a>

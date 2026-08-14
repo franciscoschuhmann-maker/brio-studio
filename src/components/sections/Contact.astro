@@ -7,8 +7,15 @@
  * eso es un relevamiento, y en un primer contacto sólo agrega fricción. Se
  * resuelve en la conversación.
  *
- * Se conservan intactos: validación propia, honeypot, UTMs, preselección desde
- * los paquetes, derivación a WhatsApp y redirección a /gracias.
+ * Se conservan: validación propia, honeypot, UTMs y preselección desde los
+ * paquetes.
+ *
+ * Lo que cambió: el formulario POSTEA a `/api/consulta`, una función de Pages
+ * de este mismo proyecto. Antes abría WhatsApp con `window.open` y redirigía a
+ * /gracias SIEMPRE, así que si el navegador bloqueaba el popup —cosa habitual,
+ * porque el `open` ocurre después de un `await`— la persona leía "recibimos tu
+ * consulta" sin que se hubiera enviado nada. Ahora, si falla, se queda acá y lo
+ * dice.
  */
 import Button from '@/components/ui/Button.astro';
 import { contact, forms, services } from '@/config/site';
@@ -65,9 +72,17 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
         Vive en el mismo proyecto (functions/api/consulta.ts), así que sin JS
         el navegador igual hace el POST y la función responde.
       -->
+      <!--
+        Sin `novalidate` en el markup: lo pone el script.
+
+        `novalidate` existe para que nuestros mensajes en castellano reemplacen
+        los globos del navegador. Pero si está en el HTML, un visitante SIN
+        JavaScript pierde las dos validaciones: la nuestra no corre y la nativa
+        está desactivada. Podía enviar el formulario vacío y volver rebotado sin
+        explicación. Poniéndolo desde JS, sin JavaScript valida el navegador.
+      -->
       <form
         data-lead-form
-        novalidate
         action={forms.endpoint}
         method="post"
         class="reveal formulario"

@@ -61,6 +61,10 @@ function init(): void {
   if (form.dataset.initialized === 'true') return;
   form.dataset.initialized = 'true';
 
+  // Desde acá y no desde el HTML: así, sin JavaScript, valida el navegador con
+  // sus propios mensajes en vez de no validar nada.
+  form.noValidate = true;
+
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const alternativas = form.querySelector<HTMLElement>('[data-form-fallback]');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');

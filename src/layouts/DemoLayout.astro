@@ -36,9 +36,12 @@ const world = getWorld(worldId);
           {world.brand} — {world.kind}. Marca ficticia creada por el estudio.
         </span>
       </p>
+      <!-- 44px de alto: es un enlace de navegación, no una palabra dentro de una
+           oración, así que no lo alcanza la excepción de WCAG 2.5.8 para
+           objetivos en línea. Estaba en 36. -->
       <a
         href="/#portfolio"
-        class="text-bone-50 inline-flex min-h-9 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
+        class="text-bone-50 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
       >
         <span aria-hidden="true">←</span>
         Volver al estudio

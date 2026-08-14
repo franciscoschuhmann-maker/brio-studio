@@ -107,8 +107,15 @@ import Wordmark from '@/components/ui/Wordmark.astro';
           </a>
         ))
       }
+      <!--
+        La etiqueta sale de la config, igual que el CTA de escritorio. Estaba
+        escrita a mano como "Pedir propuesta" y con el menú abierto quedaban
+        DOS textos distintos para la misma acción a diez píxeles de distancia:
+        "Cotizar" en la barra y "Pedir propuesta" en el panel. Acá hay ancho de
+        sobra para la etiqueta completa.
+      -->
       <Button href={nav.cta.href} size="lg" class="mt-3 w-full" data-menu-link>
-        Pedir propuesta
+        {nav.cta.label}
       </Button>
     </nav>
   </div>
