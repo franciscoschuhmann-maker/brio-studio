@@ -2,12 +2,13 @@
 /**
  * Demo: Mora Café (proyecto conceptual).
  *
- * Dirección de arte: CALIDEZ.
- * - Serif editorial para producto y titulares; sans sólo para lo funcional.
- * - Curvas generosas (24px) y formas orgánicas. Nada recto.
- * - Composición centrada y con mucho aire: densidad BAJA a propósito.
- * - Paleta crema + espresso + terracota.
- * - La carta va primero; los "servicios" no existen en este mundo.
+ * Capacidad que demuestra: IDENTIDAD DE MARCA, PRODUCTO Y EXPERIENCIA FÍSICA.
+ *
+ * Dirección opuesta a Filo a propósito: curvas generosas donde Filo tiene
+ * esquinas rectas, serif editorial donde Filo usa mono, composición orgánica y
+ * asimétrica donde Filo usa retícula compacta. Crema, cacao y terracota.
+ *
+ * Marca ficticia. Sin clientes, testimonios ni resultados reales.
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
@@ -15,26 +16,26 @@ const carta = [
   {
     grupo: 'Café',
     items: [
-      { name: 'Espresso', desc: 'Origen Colombia, tostado medio', price: '$2.800' },
-      { name: 'Flat white', desc: 'Doble ristretto, leche texturada', price: '$4.200' },
-      { name: 'Filtrado V60', desc: 'Cambia todas las semanas', price: '$4.600' },
-      { name: 'Cold brew', desc: '18 horas de infusión en frío', price: '$4.800' },
+      { n: 'Espresso', d: 'Origen Colombia, tostado medio', p: '$2.800' },
+      { n: 'Flat white', d: 'Doble ristretto, leche texturada', p: '$4.200' },
+      { n: 'Filtrado V60', d: 'Cambia todas las semanas', p: '$4.600' },
+      { n: 'Cold brew', d: '18 horas de infusión en frío', p: '$4.800' },
     ],
   },
   {
     grupo: 'Panadería',
     items: [
-      { name: 'Medialuna de manteca', desc: 'Horneadas dos veces por día', price: '$1.900' },
-      { name: 'Roll de canela', desc: 'Con glaseado de queso crema', price: '$4.500' },
-      { name: 'Budín de limón', desc: 'Sin azúcar agregada', price: '$3.600' },
+      { n: 'Medialuna de manteca', d: 'Horneadas dos veces por día', p: '$1.900' },
+      { n: 'Roll de canela', d: 'Con glaseado de queso crema', p: '$4.500' },
+      { n: 'Budín de limón', d: 'Sin azúcar agregada', p: '$3.600' },
     ],
   },
   {
     grupo: 'Para almorzar',
     items: [
-      { name: 'Tostado de campo', desc: 'Jamón natural, queso, tomate', price: '$7.400' },
-      { name: 'Avocado toast', desc: 'Pan de masa madre, huevo pochado', price: '$8.900' },
-      { name: 'Ensalada del día', desc: 'Preguntá en barra', price: '$7.900' },
+      { n: 'Tostado de campo', d: 'Jamón natural, queso y tomate', p: '$7.400' },
+      { n: 'Avocado toast', d: 'Masa madre y huevo pochado', p: '$8.900' },
+      { n: 'Ensalada del día', d: 'Preguntá en barra', p: '$7.900' },
     ],
   },
 ];
@@ -48,92 +49,107 @@ const horarios = [
 <DemoLayout
   world="cafeteria"
   title="Mora Café — proyecto conceptual"
-  description="Ejemplo conceptual de Web Presencia para una cafetería de especialidad: carta, ambiente y ubicación."
+  description="Ejemplo conceptual de web para una cafetería de especialidad: carta, espacio y pedidos."
 >
   <div class="mora">
-    <header class="topbar">
-      <div class="shell topbar-in">
-        <span class="brand">Mora</span>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <span class="marca">Mora</span>
         <nav aria-label="Principal">
           <a href="#carta">Carta</a>
           <a href="#nosotros">Nosotros</a>
           <a href="#visitanos">Visitanos</a>
         </nav>
-        <a href="#visitanos" class="btn-solid">Cómo llegar</a>
+        <a href="#pedir" class="btn btn--solido">Pedir</a>
       </div>
     </header>
 
     <section class="hero">
-      <div class="shell hero-in">
-        <div class="taza" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="96" r="66" fill="currentColor" opacity="0.14"></circle>
-            <circle cx="100" cy="96" r="46" fill="currentColor" opacity="0.2"></circle>
-            <circle cx="100" cy="96" r="27" fill="currentColor" opacity="0.28"></circle>
-            <path
-              d="M42 158c30-20 86-20 116 0"
-              stroke="currentColor"
-              stroke-width="4"
-              fill="none"
-              opacity="0.42"
-              stroke-linecap="round"></path>
-            <path
-              d="M124 48c10-12 10-24 2-34"
-              stroke="currentColor"
-              stroke-width="3.5"
-              fill="none"
-              opacity="0.36"
-              stroke-linecap="round"></path>
-            <path
-              d="M100 44c10-12 10-24 2-34"
-              stroke="currentColor"
-              stroke-width="3.5"
-              fill="none"
-              opacity="0.36"
-              stroke-linecap="round"></path>
-            <path
-              d="M76 48c10-12 10-24 2-34"
-              stroke="currentColor"
-              stroke-width="3.5"
-              fill="none"
-              opacity="0.36"
-              stroke-linecap="round"></path>
-          </svg>
+      <div class="wrap hero__in">
+        <div class="hero__texto">
+          <p class="kicker">Café de especialidad · Chacarita</p>
+          <h1>Tostamos acá.<br /><em>Todas las semanas.</em></h1>
+          <p class="hero__bajada">
+            Abrimos a las ocho, hay enchufes en casi todas las mesas y nadie te va a apurar para que
+            liberes la silla.
+          </p>
+          <div class="acciones">
+            <a href="#carta" class="btn btn--solido btn--grande">Ver la carta</a>
+            <a href="#visitanos" class="btn btn--suave btn--grande">Cómo llegar</a>
+          </div>
         </div>
-        <h1>Café de especialidad,<br /><em>sin solemnidad</em></h1>
-        <p class="lead">
-          Tostamos en el local todas las semanas. Abrimos a las ocho, hay enchufes en casi todas las
-          mesas y nadie te va a apurar para que liberes la silla.
-        </p>
-        <div class="hero-actions">
-          <a href="#carta" class="btn-solid big">Ver la carta</a>
-          <a href="#visitanos" class="btn-soft">Dónde estamos</a>
+
+        <figure class="hero__foto">
+          <img
+            src="/demos/mora/hero-1600.webp"
+            srcset="/demos/mora/hero-960.webp 960w, /demos/mora/hero-1600.webp 1600w"
+            sizes="(min-width: 960px) 52vw, 100vw"
+            alt="Dos manos brindando con tazas de café con leche sobre una mesa de madera"
+            width="1600"
+            height="1067"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Producto destacado: la pieza que Filo no tiene. -->
+    <section class="destacado" aria-labelledby="t-destacado">
+      <div class="wrap destacado__in">
+        <figure class="destacado__foto">
+          <img
+            src="/demos/mora/grano-900.webp"
+            srcset="/demos/mora/grano-560.webp 560w, /demos/mora/grano-900.webp 900w"
+            sizes="(min-width: 900px) 42vw, 100vw"
+            alt="Granos de café recién tostados en primer plano"
+            width="900"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="destacado__texto">
+          <p class="kicker">Grano de la semana</p>
+          <h2 id="t-destacado">Finca La Esperanza</h2>
+          <p class="destacado__notas">Caramelo · Ciruela · Cacao</p>
+          <p>
+            Un lavado de Huila que sale dulce y limpio. Lo tenemos en filtrado y también en bolsa de
+            250 g para llevar.
+          </p>
+          <dl class="ficha">
+            <div><dt>Origen</dt><dd>Huila, Colombia</dd></div>
+            <div><dt>Proceso</dt><dd>Lavado</dd></div>
+            <div><dt>Tueste</dt><dd>Medio, esta semana</dd></div>
+          </dl>
+          <a href="#pedir" class="enlace">Llevarte una bolsa →</a>
         </div>
       </div>
     </section>
 
-    <section id="carta" class="band" aria-labelledby="t-carta">
-      <div class="shell">
-        <p class="sobre">Lo que hay hoy</p>
-        <h2 id="t-carta">La carta</h2>
-        <p class="sub">
-          Cambia poco, y cuando cambia es porque encontramos algo mejor. Los precios incluyen todo.
-        </p>
+    <section id="carta" class="carta" aria-labelledby="t-carta">
+      <div class="wrap">
+        <div class="carta__cabeza">
+          <p class="kicker">La carta</p>
+          <h2 id="t-carta">Cambia poco, y cuando cambia es porque encontramos algo mejor.</h2>
+        </div>
 
-        <div class="carta">
+        <div class="carta__grupos">
           {
-            carta.map((grupo) => (
+            carta.map((g) => (
               <div class="grupo">
-                <h3>{grupo.grupo}</h3>
+                <h3>{g.grupo}</h3>
                 <ul>
-                  {grupo.items.map((item) => (
+                  {g.items.map((i) => (
                     <li>
-                      <div class="fila">
-                        <span class="nombre">{item.name}</span>
-                        <span class="puntos" aria-hidden="true" />
-                        <span class="precio">{item.price}</span>
+                      <div class="grupo__fila">
+                        <span class="grupo__n">{i.n}</span>
+                        <span class="grupo__puntos" aria-hidden="true" />
+                        <b>{i.p}</b>
                       </div>
-                      <p class="desc">{item.desc}</p>
+                      <p>{i.d}</p>
                     </li>
                   ))}
                 </ul>
@@ -141,79 +157,75 @@ const horarios = [
             ))
           }
         </div>
+
+        <p class="nota">Los precios incluyen todo. Aceptamos efectivo, débito y transferencia.</p>
       </div>
     </section>
 
-    <section id="nosotros" class="band cream" aria-labelledby="t-nosotros">
-      <div class="shell estrecho">
-        <p class="sobre">Quiénes somos</p>
-        <h2 id="t-nosotros">Empezamos con una tostadora prestada</h2>
-        <p class="parrafo">
-          Mora abrió en 2021 en un local que antes era una mercería. Nos quedamos con los muebles de
-          madera y con la señora que venía todas las mañanas a comprar hilo, que ahora viene a tomar
-          café con leche.
-        </p>
-        <p class="parrafo">
-          Tostamos poco y seguido para que el café no se quede meses en una bolsa. Si querés
-          llevarte grano, preguntá en barra qué hay tostado esta semana.
-        </p>
-      </div>
-    </section>
-
-    <section id="visitanos" class="band" aria-labelledby="t-visitanos">
-      <div class="shell dos-col">
-        <div>
-          <p class="sobre">Visitanos</p>
-          <h2 id="t-visitanos">Estamos en Chacarita</h2>
-          <address>
-            Jorge Newbery 3200<br />
-            Chacarita, CABA
-          </address>
-          <dl class="horarios">
-            {
-              horarios.map((h) => (
-                <div>
-                  <dt>{h.dia}</dt>
-                  <dd>{h.hora}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="nota">
-            Aceptamos reservas para grupos de más de seis personas. Para el resto no hace falta:
-            siempre hay lugar en la barra.
+    <section id="nosotros" class="nosotros" aria-labelledby="t-nosotros">
+      <div class="wrap nosotros__in">
+        <div class="nosotros__texto">
+          <p class="kicker">Nosotros</p>
+          <h2 id="t-nosotros">Empezamos con una tostadora prestada</h2>
+          <p>
+            Mora abrió en 2021 en un local que antes era una mercería. Nos quedamos con los muebles
+            de madera y con la señora que venía todas las mañanas a comprar hilo, que ahora viene a
+            tomar café con leche.
           </p>
-          <div class="hero-actions">
-            <a href="#visitanos" class="btn-solid">Pedir para llevar</a>
-            <a href="#visitanos" class="btn-soft">Instagram</a>
-          </div>
+          <p>
+            Tostamos poco y seguido para que el café no se quede meses en una bolsa. Si querés
+            llevarte grano, preguntá en barra qué hay tostado esta semana.
+          </p>
         </div>
-        <div class="mapa" aria-hidden="true">
-          <svg viewBox="0 0 320 280">
-            <rect width="320" height="280" fill="#efe5d6"></rect>
-            <g stroke="#ddd0bb" stroke-width="2">
-              <path d="M0 70h320M0 150h320M0 220h320M80 0v280M180 0v280M255 0v280"></path>
-            </g>
-            <path d="M0 150h320" stroke="#9d4a2a" stroke-width="4" opacity="0.35"></path>
-            <circle cx="180" cy="150" r="9" fill="#9d4a2a"></circle>
-            <circle
-              cx="180"
-              cy="150"
-              r="20"
-              fill="none"
-              stroke="#9d4a2a"
-              stroke-width="2"
-              opacity="0.4"></circle>
-          </svg>
-        </div>
+
+        <figure class="nosotros__foto">
+          <img
+            src="/demos/mora/salon-1200.webp"
+            srcset="/demos/mora/salon-720.webp 720w, /demos/mora/salon-1200.webp 1200w"
+            sizes="(min-width: 900px) 48vw, 100vw"
+            alt="Interior de la cafetería con lámparas colgantes y pizarra de menú"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>El salón, un martes cualquiera</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="cta-final">
-      <div class="shell estrecho">
-        <h2>Te esperamos con la máquina caliente</h2>
+    <section id="visitanos" class="visitanos" aria-labelledby="t-visitanos">
+      <div class="wrap visitanos__in">
+        <div>
+          <p class="kicker">Visitanos</p>
+          <h2 id="t-visitanos">Jorge Newbery 3200</h2>
+          <p class="nota">
+            Chacarita, CABA. Aceptamos reservas para grupos de más de seis. Para el resto no hace
+            falta: siempre hay lugar en la barra.
+          </p>
+        </div>
+
+        <dl class="horarios">
+          {
+            horarios.map((h) => (
+              <div>
+                <dt>{h.dia}</dt>
+                <dd>{h.hora}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section id="pedir" class="cierre" aria-labelledby="t-pedir">
+      <div class="wrap">
+        <h2 id="t-pedir">Te esperamos con la máquina caliente</h2>
         <p>Abrimos todos los días. Hoy también.</p>
-        <a href="#visitanos" class="btn-solid big">Cómo llegar</a>
+        <div class="acciones acciones--centro">
+          <a href="#pedir" class="btn btn--solido btn--grande">Pedir para llevar</a>
+          <a href="#visitanos" class="btn btn--suave btn--grande">Cómo llegar</a>
+        </div>
         <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
       </div>
     </section>
@@ -222,120 +234,127 @@ const horarios = [
 
 <style>
   .mora {
-    --cream: #f6efe4;
-    --cream-2: #efe5d6;
-    --espresso: #3a2a21;
+    --crema: #f7f1e7;
+    --crema-2: #efe5d6;
+    --cacao: #2f211a;
     --terra: #9d4a2a;
-    background: var(--cream);
-    color: var(--espresso);
+    --linea: rgb(47 33 26 / 0.14);
+    background: var(--crema);
+    color: var(--cacao);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
   }
 
-  /* Curvas generosas en todo: el opuesto exacto de la barbería. */
-  .mora :where(.btn-solid, .btn-soft, .mapa, .grupo) {
-    border-radius: 1.5rem;
+  /* Curvas generosas en todo: el opuesto exacto de Filo. */
+  .mora :where(.btn, figure, .grupo, .ficha, img) {
+    border-radius: 1.25rem;
   }
 
-  .topbar {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .nav {
     position: sticky;
-    top: 3.5rem;
     z-index: 30;
-    background: rgb(246 239 228 / 0.92);
-    backdrop-filter: blur(8px);
+    top: 3.5rem;
+    background: rgb(247 241 231 / 0.92);
+    backdrop-filter: blur(10px);
   }
 
-  .topbar-in {
+  .nav__in {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
     min-height: 4.5rem;
+    gap: 1.5rem;
   }
 
-  .brand {
+  .marca {
     font-family: var(--font-editorial);
+    font-size: 2rem;
     font-style: italic;
     font-weight: 500;
-    font-size: 1.75rem;
     letter-spacing: -0.02em;
   }
 
-  .topbar nav {
+  .nav nav {
     display: none;
     gap: 2rem;
   }
 
-  .topbar nav a {
-    font-size: 0.9375rem;
-    color: rgb(58 42 33 / 0.7);
-    transition: color 160ms;
+  .nav nav a {
+    color: rgb(47 33 26 / 0.7);
+    transition: color 180ms ease;
   }
 
-  .topbar nav a:hover {
+  .nav nav a:hover {
     color: var(--terra);
   }
 
-  .btn-solid,
-  .btn-soft {
+  .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
-    padding-inline: 1.35rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    min-height: 2.9rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
     transition:
-      background-color 200ms,
-      color 200ms;
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
   }
 
-  .btn-solid {
-    background: var(--espresso);
-    color: var(--cream);
-  }
-
-  .btn-solid:hover {
-    background: var(--terra);
-  }
-
-  .btn-soft {
-    border: 1px solid rgb(58 42 33 / 0.2);
-    color: var(--espresso);
-  }
-
-  .btn-soft:hover {
-    background: rgb(58 42 33 / 0.06);
-  }
-
-  .btn-solid.big {
-    min-height: 3.25rem;
-    padding-inline: 2rem;
+  .btn--grande {
+    min-height: 3.4rem;
+    padding-inline: 2.1rem;
     font-size: 1.0625rem;
   }
 
-  /* Composición centrada + mucho aire. */
-  .hero-in {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-block: 3rem 4.5rem;
+  .btn--solido {
+    background: var(--cacao);
+    color: var(--crema);
   }
 
-  .taza {
+  .btn--solido:hover {
+    background: var(--terra);
+  }
+
+  .btn--suave {
+    border: 1px solid rgb(47 33 26 / 0.24);
+    color: var(--cacao);
+  }
+
+  .btn--suave:hover {
+    border-color: var(--cacao);
+    background: rgb(47 33 26 / 0.05);
+  }
+
+  .kicker {
+    margin-bottom: 0.9rem;
     color: var(--terra);
-    width: clamp(120px, 26vw, 200px);
-    margin-bottom: 1.5rem;
+    font-family: var(--font-editorial);
+    font-size: 1.0625rem;
+    font-style: italic;
   }
 
   .mora h1 {
     font-family: var(--font-editorial);
+    font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4rem);
     font-weight: 450;
-    font-size: clamp(2.25rem, 7vw, 4.25rem);
-    line-height: 1.1;
     letter-spacing: -0.025em;
-    margin: 0;
-    max-width: 18ch;
+    line-height: 1.06;
   }
 
   .mora h1 em {
@@ -343,160 +362,309 @@ const horarios = [
     font-style: italic;
   }
 
-  .lead {
-    margin: 1.75rem 0 0;
-    max-width: 46ch;
-    font-size: 1.125rem;
-    line-height: 1.75;
-    color: rgb(58 42 33 / 0.7);
+  .mora h2 {
+    max-width: 22ch;
+    font-family: var(--font-editorial);
+    font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.625rem);
+    font-weight: 450;
+    letter-spacing: -0.02em;
+    line-height: 1.14;
   }
 
-  .hero-actions {
+  .mora h3 {
+    font-family: var(--font-editorial);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ── Hero: asimétrico, la foto ocupa más que el texto ──────────── */
+  .hero__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 2.5rem 4rem;
+  }
+
+  @media (min-width: 960px) {
+    .hero__in {
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 4rem;
+      padding-block: 4rem 5.5rem;
+    }
+  }
+
+  .hero__bajada {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    color: rgb(47 33 26 / 0.76);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+  }
+
+  .acciones {
     display: flex;
     flex-wrap: wrap;
+    margin-top: 2rem;
     gap: 0.75rem;
-    margin-top: 2.25rem;
+  }
+
+  .acciones--centro {
     justify-content: center;
   }
 
-  .band {
-    padding-block: 4.5rem;
+  .hero__foto {
+    overflow: hidden;
+    margin: 0;
+    border-radius: 1.75rem;
   }
 
-  .band.cream {
-    background: var(--cream-2);
+  .hero__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
-  .sobre {
-    font-family: var(--font-editorial);
-    font-style: italic;
-    font-size: 1.0625rem;
-    color: var(--terra);
-    margin: 0 0 0.5rem;
+  /* ── Producto destacado ────────────────────────────────────────── */
+  .destacado {
+    background: var(--crema-2);
   }
 
-  .mora h2 {
-    font-family: var(--font-editorial);
-    font-weight: 450;
-    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+  .destacado__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 900px) {
+    .destacado__in {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+      padding-block: 5rem;
+    }
+  }
+
+  .destacado__foto {
+    overflow: hidden;
     margin: 0;
   }
 
-  .sub {
-    margin: 1rem 0 0;
-    max-width: 48ch;
-    color: rgb(58 42 33 / 0.7);
+  .destacado__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
   }
 
+  .destacado__notas {
+    margin-top: 0.85rem;
+    color: var(--terra);
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    font-style: italic;
+  }
+
+  .destacado__texto > p:not(.kicker):not(.destacado__notas) {
+    max-width: 46ch;
+    margin-top: 1.15rem;
+    color: rgb(47 33 26 / 0.76);
+    line-height: 1.65;
+  }
+
+  .ficha {
+    display: grid;
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.35rem;
+    gap: 0.7rem;
+    background: var(--crema);
+  }
+
+  .ficha > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .ficha dt {
+    color: rgb(47 33 26 / 0.6);
+    font-size: 1rem;
+  }
+
+  .ficha dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    margin-top: 1.25rem;
+    color: var(--terra);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ── Carta ─────────────────────────────────────────────────────── */
   .carta {
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .carta {
+      padding-block: 5.5rem;
+    }
+  }
+
+  .carta__cabeza {
+    max-width: 42rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .carta__grupos {
     display: grid;
     gap: 1.5rem;
-    margin-top: 3rem;
+  }
+
+  @media (min-width: 700px) {
+    .carta__grupos {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
   }
 
   .grupo {
-    background: #fffdf8;
-    padding: 2rem 1.75rem;
-  }
-
-  .band.cream .grupo {
-    background: var(--cream);
-  }
-
-  .grupo h3 {
-    font-family: var(--font-editorial);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.375rem;
-    color: var(--terra);
-    margin: 0 0 1.25rem;
+    padding: 1.75rem 1.6rem;
+    background: #fffdf9;
   }
 
   .grupo ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
-    gap: 1.1rem;
+    margin-top: 1.25rem;
+    gap: 1.15rem;
   }
 
-  .fila {
+  .grupo__fila {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
   }
 
-  .nombre {
+  .grupo__n {
     font-size: 1.0625rem;
-    font-weight: 500;
-  }
-
-  /* Guía de puntos: recurso de carta impresa. */
-  .puntos {
-    flex: 1;
-    border-bottom: 1.5px dotted rgb(58 42 33 / 0.7);
-    transform: translateY(-0.2em);
-  }
-
-  .precio {
-    font-size: 1rem;
     font-weight: 600;
+  }
+
+  /* Guía de puntos: recurso de carta impresa. Filo no lo usa. */
+  .grupo__puntos {
+    flex: 1;
+    border-bottom: 1.5px dotted rgb(47 33 26 / 0.3);
+    transform: translateY(-0.22em);
+  }
+
+  .grupo b {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .desc {
-    margin: 0.2rem 0 0;
-    font-size: 0.9375rem;
-    color: rgb(58 42 33 / 0.7);
+  .grupo p {
+    margin-top: 0.2rem;
+    color: rgb(47 33 26 / 0.62);
+    font-size: 1rem;
   }
 
-  .estrecho {
-    max-width: 44rem;
+  .nota {
+    max-width: 58ch;
+    margin-top: 1.75rem;
+    color: rgb(47 33 26 / 0.6);
+    font-size: 1rem;
   }
 
-  .parrafo {
-    margin: 1.5rem 0 0;
+  /* ── Nosotros ──────────────────────────────────────────────────── */
+  .nosotros {
+    background: var(--crema-2);
+  }
+
+  .nosotros__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+
+  @media (min-width: 900px) {
+    .nosotros__in {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding-block: 5.5rem;
+    }
+  }
+
+  .nosotros__texto p:not(.kicker) {
+    max-width: 46ch;
+    margin-top: 1.25rem;
+    color: rgb(47 33 26 / 0.76);
+    line-height: 1.7;
+  }
+
+  .nosotros__foto {
+    margin: 0;
+  }
+
+  .nosotros__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .nosotros__foto figcaption {
+    margin-top: 0.75rem;
+    color: rgb(47 33 26 / 0.6);
     font-family: var(--font-editorial);
-    font-size: 1.1875rem;
-    line-height: 1.75;
-    color: rgb(58 42 33 / 0.78);
+    font-size: 1rem;
+    font-style: italic;
   }
 
-  .dos-col {
+  /* ── Visitanos ─────────────────────────────────────────────────── */
+  .visitanos__in {
     display: grid;
     gap: 2.5rem;
-    align-items: center;
+    padding-block: 4rem;
   }
 
-  .mora address {
-    font-style: normal;
-    font-family: var(--font-editorial);
-    font-size: 1.25rem;
-    line-height: 1.6;
-    margin: 1.5rem 0 0;
+  @media (min-width: 768px) {
+    .visitanos__in {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: start;
+      padding-block: 5rem;
+    }
   }
 
   .horarios {
-    margin: 1.75rem 0 0;
     display: grid;
-    gap: 0.6rem;
-    max-width: 26rem;
+    gap: 0.7rem;
   }
 
   .horarios > div {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid rgb(58 42 33 / 0.14);
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--linea);
+    gap: 1.5rem;
   }
 
   .horarios dt {
-    color: rgb(58 42 33 / 0.7);
+    color: rgb(47 33 26 / 0.68);
   }
 
   .horarios dd {
@@ -505,57 +673,52 @@ const horarios = [
     font-variant-numeric: tabular-nums;
   }
 
-  .nota {
-    margin: 1.5rem 0 0;
-    font-size: 0.9375rem;
-    color: rgb(58 42 33 / 0.7);
-    max-width: 52ch;
-  }
-
-  .cta-final {
+  /* ── Cierre ────────────────────────────────────────────────────── */
+  .cierre {
     padding-block: 5rem;
+    background: var(--cacao);
+    color: var(--crema);
     text-align: center;
-    background: var(--cream-2);
   }
 
-  .cta-final .shell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .cierre h2 {
+    max-width: 20ch;
+    margin-inline: auto;
+    color: var(--crema);
   }
 
-  .cta-final p {
-    margin: 1rem 0 2rem;
-    color: rgb(58 42 33 / 0.7);
+  .cierre > .wrap > p:not(.nota) {
+    margin-top: 1rem;
+    color: rgb(247 241 231 / 0.76);
   }
 
-  .cta-final .nota {
-    margin: 1.5rem 0 0;
+  .cierre .btn--solido {
+    background: var(--crema);
+    color: var(--cacao);
   }
 
-  @media (min-width: 640px) {
-    .carta {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .cierre .btn--solido:hover {
+    background: #fff;
+  }
+
+  .cierre .btn--suave {
+    border-color: rgb(247 241 231 / 0.32);
+    color: var(--crema);
+  }
+
+  .cierre .btn--suave:hover {
+    border-color: var(--crema);
+    background: rgb(247 241 231 / 0.08);
+  }
+
+  .cierre .nota {
+    margin-inline: auto;
+    color: rgb(247 241 231 / 0.55);
   }
 
   @media (min-width: 900px) {
-    .topbar nav {
+    .nav nav {
       display: flex;
-    }
-    .hero-in {
-      padding-block: 4rem 6.5rem;
-    }
-    .band {
-      padding-block: 6rem;
-    }
-    .carta {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.75rem;
-    }
-    .dos-col {
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
     }
   }
 </style>
