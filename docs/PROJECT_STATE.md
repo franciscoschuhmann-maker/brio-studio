@@ -42,15 +42,15 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 12 — Las cuatro demos rehechas. En preview, sin integrar.**
+**Fase 15 — Pulido visual y precios de lanzamiento. En preview, sin integrar.**
 
 > **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
 > `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
 > porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://ce963487.landing-proyecto-preview.pages.dev
-> El deployment anterior `ada1c719` se conserva accesible.
+> Inmutable: https://57d356ed.landing-proyecto-preview.pages.dev
+> Los deployments anteriores se conservan accesibles.
 
 ### Próxima acción exacta
 
@@ -60,9 +60,56 @@ Abrir la preview y decidir **una** de estas dos:
    merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
 2. **Pedir cambios** → se sigue trabajando en la misma rama.
 
-**Producción sigue bloqueada** por los datos comerciales reales de
-`PENDIENTES` en `src/config/site.ts`. No es una decisión de diseño: faltan el
-nombre, el dominio, el WhatsApp, el mail y los datos legales.
+**Producción sigue bloqueada** por los datos reales que sólo puede aportar el
+usuario: dominio, WhatsApp, mail, Instagram, datos legales, `persona.nombre`,
+`gtmId` y el destino del formulario. La lista exacta está abajo, en _Pendiente ·
+Bloqueante para publicar_.
+
+### Fase 15 · Pulido visual y precios de lanzamiento (2026-08-14)
+
+Refinamiento sobre la dirección aprobada, sin rediseñar y sin tocar las demos.
+El detalle de cada decisión está en `docs/coordination/CLAUDE_STATUS.md`.
+
+- El fundido de la pieza del hero pasó a ser asimétrico: 10 % a la izquierda,
+  5 % arriba y 18 % abajo. Antes difuminaba los cuatro lados y la imagen parecía
+  cortada y a medio esconder.
+- La microtipografía dejó las versales con tracking: ahora es caja normal, peso
+  medio y gris de texto. Se lee como descriptor editorial, no como anotación.
+- Número y descriptor de sección comparten tamaño y línea de base: una sola
+  marca discreta, idéntica en el hero y en las seis secciones.
+- Escala general un paso abajo: H1 84 → 72px, título de sección 76 → 56px, H2
+  46 → 40px, precio 64 → 40px. La home bajó de 7132 a 6789px **agregando**
+  contenido.
+- Las anclas encuadran exacto: el script ya no suma 12px de aire (ese aire cae
+  antes del borde y mostraba el fondo de la sección anterior) y respeta
+  `scroll-margin-top`, que estaba ignorando.
+- Un solo lenguaje de interacción: el relleno y el trazo avanzan desde la
+  izquierda con la curva de la regla del índice. Todo en CSS.
+- Precios: $350.000 / $250.000 → **$100.000 / $80.000**, con "Desde" y la nota
+  _Precio de lanzamiento_. Sin tachados ni porcentajes: no hay precio anterior
+  que tachar. Se agregó qué incluye en una línea y la frase que resuelve la
+  objeción del dominio.
+
+### Fase 14 · Dirección de arte de Brio Studio (2026-08-14)
+
+Rediseño visual de la home; las cuatro demos no se tocaron. El nombre comercial
+es **Brio Studio**. La home se compone como un impreso técnico: cada sección es
+una entrada numerada de un índice, con regla que corre hasta el borde. Menos
+cajas, tipografía como imagen en el hero y una sola pieza de obra que sangra
+por el borde derecho.
+
+### Fase 13 · Auditoría de lanzamiento y cierre de pendientes (2026-08-14)
+
+- El formulario **transmite de verdad**: `functions/api/consulta.ts` es una
+  Pages Function que intenta webhook y Resend con `Promise.allSettled`. Sin
+  destino configurado responde 503 y nunca finge éxito. Antes redirigía a
+  `/gracias` pasara lo que pasara.
+- Antispam sin servicio pago: honeypot más duración de llenado medida con
+  `performance.now()` en el cliente. Comparar contra el reloj del servidor
+  rechazaba envíos legítimos por desfasaje horario.
+- Auditoría de contraste sobre **píxeles renderizados**, no sobre el DOM: 1190
+  elementos, incluidos los controles de sólo ícono (WCAG 1.4.11).
+- `npm run listo-produccion` es la puerta que revisa `dist/` antes de publicar.
 
 ### Fase 12 · Rediseño de las cuatro demos (2026-08-14)
 
@@ -403,16 +450,27 @@ La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 ### Bloqueante para publicar
 
-Todo esto está en `PENDIENTES` de `src/config/site.ts`:
+Todo esto está en `PENDIENTES` de `src/config/site.ts`. Son datos que sólo puede
+aportar el usuario: no se inventan ni se estiman.
 
-- [ ] `site.name` — nombre comercial definitivo (hoy: `Estudio Web`)
+- [x] ~~`site.name` — nombre comercial definitivo.~~ **Brio Studio.**
+- [x] ~~`forms.endpoint` — backend del formulario.~~ **`/api/consulta`**, servido
+      por `functions/api/consulta.ts`.
 - [ ] `site.url` — dominio real (hoy: `https://estudioweb.example`)
 - [ ] `contact.whatsapp` — número real (hoy: `5490000000000`)
 - [ ] `contact.email` — casilla real
 - [ ] `contact.instagram` — usuario real
 - [ ] `legal.razonSocial` y `legal.cuit`
+- [ ] `persona.nombre` y `persona.rol` — quién responde las consultas. Sin esto
+      el bloque de presencia humana no se muestra; con el nombre alcanza para
+      activarlo.
 - [ ] `analytics.gtmId` — contenedor de GTM, si se quiere medir
-- [ ] `forms.endpoint` — sólo si se decide sumar backend de formularios
+- [ ] Destino del formulario, en las variables de entorno del proyecto de Pages
+      (ver `docs/DEPLOY.md`): `LEAD_WEBHOOK_URL`, o bien `RESEND_API_KEY` +
+      `LEAD_TO_EMAIL` + `LEAD_FROM_EMAIL`. Sin ninguno de los dos, la función
+      responde 503 a propósito en lugar de fingir que el mensaje llegó.
+- [ ] Nombrar el servicio elegido en la política de privacidad, si es de
+      terceros (Ley 25.326).
 
 ### No bloqueante
 
@@ -461,12 +519,14 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Revisar el hero compacto de la nueva preview desde escritorio y celular. Si la
-corrección se aprueba, integrar `codex/redisenio-identidad-humana` mediante el
-protocolo de `docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar
-directamente sobre `main`.
+Abrir https://claude-v2.landing-proyecto-preview.pages.dev desde escritorio y
+celular y aprobar o pedir cambios. Si se aprueba, integrar
+`claude/redisenio-conversion-v2` en `main` con merge `--no-ff` según
+`docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar directamente sobre
+`main`.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
-reales de `src/config/site.ts`. Antes de producción hay que completar esos
-valores, regenerar assets, definir la CSP, ejecutar la puerta de salida y volver
-a medir contra el dominio real.
+reales listados arriba. Antes de producción hay que completar esos valores,
+cargar las variables de entorno del formulario en Cloudflare, regenerar assets,
+definir la CSP, correr `npm run verify` y `npm run listo-produccion`, y volver a
+medir contra el dominio real.
