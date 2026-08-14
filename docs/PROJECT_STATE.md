@@ -42,14 +42,21 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 9 — Compactación comercial en revisión.** Sobre el rediseño editorial de
-Codex, Claude eliminó las dos secciones repetidas, sacó el retardo del hero y
-redujo la home a la mitad de su altura original. Publicado en una preview propia
-que convive con la de Codex.
+**Fase 10 — Integrado en `main`.** La versión final es la de Claude: el rediseño
+editorial de Codex más la compactación comercial. Integrado con merge trazable.
 
-> **Dos ramas en revisión, ninguna integrada.** `codex/redisenio-identidad-humana`
-> (`3f1a052`, preview `codex-preview`) y `claude/compactar-conversion-final`
-> (`1d7da83`, preview `claude-preview`). `main` sigue en `ab8cf01`.
+> **`main` = `2deda91`** (merge, padres `ab8cf01` + `afb692d`).
+> Antes estaba en `ab8cf01`. El historial completo de Codex y de Claude quedó
+> preservado: sin rebase, sin squash, sin cherry-pick.
+>
+> Las ramas y los Worktrees **no se borraron**:
+> `codex/redisenio-identidad-humana` sigue en `3f1a052` y
+> `claude/compactar-conversion-final` en `afb692d`.
+>
+> **Producción sigue sin publicar.** Sólo hay previews `noindex`.
+
+El usuario reasignó explícitamente la integración final a Claude en la tercera
+sesión, reemplazando el pendiente anterior que la dejaba en manos de Codex.
 
 | Fase                                         | Estado                           |
 | -------------------------------------------- | -------------------------------- |
@@ -62,7 +69,34 @@ que convive con la de Codex.
 | 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)           |
 | 7 · Cloudflare y handoff                     | ✅ preview desplegada            |
 | 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
-| 9 · Compactación comercial                   | ✅ listo para revisión           |
+| 9 · Compactación comercial                   | ✅ integrada                     |
+| 10 · Integración en `main`                   | ✅ `2deda91`                     |
+
+### Integración 2026-08-13 (Claude, integrador designado)
+
+Merge `--no-ff` de `claude/compactar-conversion-final` en `main`. Se usó
+`--no-ff` a propósito: `main` era ancestro directo y un fast-forward no dejaría
+un punto de integración trazable.
+
+Antes de integrar se verificó que la rama contenía **todo** el trabajo previo:
+`git log codex/redisenio-identidad-humana ^claude/compactar-conversion-final`
+devolvió vacío, y `3f1a052` y `ab8cf01` son ambos ancestros. El merge no tuvo
+conflictos.
+
+**Bug corregido durante la revisión final** (`afb692d`): las maquetas del hero
+recortaban 7 px del bloque de Nodal a 768 px. La simplificación de las celdas
+estaba atada a `@media (max-width: 420px)` —el ancho del viewport— pero la celda
+más chica de todo el rango no está en el celular: está en 768, donde el hero ya
+es de dos columnas y la del mosaico queda muy angosta. Ahí caían a 163×131 sin
+recibir la simplificación. Ahora lo deciden container queries sobre el ancho real
+del mosaico y de la celda; a 768 la celda pasa a 163×163. Se agregó una prueba
+que recorre los cinco anchos y falla si algún hijo sobresale del recorte.
+
+Validación **desde `main`** después del merge: `npm run verify` aprobado
+(Prettier limpio, 0 errores y 0 advertencias de TypeScript en 43 archivos, 9
+unitarios, build de 9 páginas), **115 E2E aprobadas** y 3 omisiones previstas,
+sin overflow ni errores de consola en los cinco anchos, hero con `opacity: 1` y
+mosaico 4/4 ya en el primer render.
 
 ### Compactación comercial 2026-08-13 (Claude, `claude/compactar-conversion-final`)
 

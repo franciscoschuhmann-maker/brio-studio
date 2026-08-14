@@ -89,6 +89,15 @@ El agente que continúa:
 
 ## Integración a `main`
 
+> **Integrador designado: Claude Code.** El usuario lo reasignó explícitamente
+> en la tercera sesión (2026-08-13), reemplazando el criterio anterior de que
+> Codex decidiera la integración. La primera integración bajo esta designación
+> fue el merge `2deda91`, que llevó `main` de `ab8cf01` al rediseño de Codex más
+> la compactación de Claude.
+>
+> Sigue valiendo la regla de arriba: un solo agente integra o despliega a la vez.
+> Si el usuario reasigna el rol, se anota acá.
+
 El integrador designado:
 
 1. Confirma que nadie más esté integrando o desplegando.

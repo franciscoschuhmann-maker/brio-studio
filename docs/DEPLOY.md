@@ -125,10 +125,15 @@ sobrescribe a la otra: Cloudflare mantiene una URL por rama.
 | Proyecto      | `landing-proyecto-preview`                                  |
 | Entorno       | `Preview`                                                   |
 | Rama          | `claude-preview`                                            |
-| Deployment ID | `3e6ef7a6-1a8b-40a9-8414-f90d5674f2c7`                      |
+| Deployment ID | `ae2fd50c-0429-45f1-acc6-32b2a47872bf`                      |
 | URL de rama   | `https://claude-preview.landing-proyecto-preview.pages.dev` |
-| URL inmutable | `https://3e6ef7a6.landing-proyecto-preview.pages.dev`       |
-| Source        | `1d7da83` (rama `claude/compactar-conversion-final`)        |
+| URL inmutable | `https://ae2fd50c.landing-proyecto-preview.pages.dev`       |
+| Source        | `afb692d`, ya integrado en `main` (`2deda91`)               |
+
+El deployment anterior (`3e6ef7a6`, source `1d7da83`) sigue accesible en
+`https://3e6ef7a6.landing-proyecto-preview.pages.dev`. Se republicó porque la
+revisión final encontró el recorte de las maquetas a 768 px: dejar la preview
+mostrando un bug ya corregido en `main` habría sido engañoso.
 
 Comando usado:
 

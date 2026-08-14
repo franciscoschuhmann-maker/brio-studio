@@ -3,101 +3,114 @@
 Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
-- **Fecha y hora:** 2026-08-13, cierre de la compactación comercial
-- **Worktree:** `E:\APPS\LANDING PROYECTO` (checkout principal)
-- **Rama:** `claude/compactar-conversion-final`
-- **Commit base tomado de Codex:** `3f1a052` (tip de
-  `codex/redisenio-identidad-humana`, verificado limpio y sin commits
-  posteriores antes de ramificar)
-- **Commits creados:**
-  - `5edde31` — refactor: compactar la home para conversión
-  - `1d7da83` — fix: ajustar jerarquía y espaciado tras la revisión visual
-  - este commit — docs: registrar la preview de Claude
-- **Tarea:** última compactación comercial de la home, sin rediseño integral.
-  Identidad editorial de Codex conservada.
+- **Rol:** **integrador designado.** El usuario reasignó explícitamente la
+  integración final a Claude en la tercera sesión, reemplazando el pendiente
+  anterior que la dejaba en manos de Codex.
+- **Fecha:** 2026-08-13
+- **Worktree:** `E:\APPS\LANDING PROYECTO` (checkout principal). No se creó un
+  Worktree aparte: el principal estaba limpio y no hacía falta.
+- **Rama de trabajo:** `claude/compactar-conversion-final` (tip `afb692d`)
+- **Rama actual del checkout:** `main`
+- **Estado:** limpio
 
-## Qué se hizo
+## Integración
 
-**Arquitectura final:** navegación · hero · dos soluciones · portfolio ·
-proceso · FAQ · contacto · footer.
+|              |                                         |
+| ------------ | --------------------------------------- |
+| `main` antes | `ab8cf01`                               |
+| `main` ahora | **`2deda91`**                           |
+| Merge commit | `2deda91`, padres `ab8cf01` + `afb692d` |
+| Tipo         | `--no-ff`, sin conflictos               |
 
-**Eliminado**
+Se usó `--no-ff` a propósito: `main` era ancestro directo de la rama y un
+fast-forward no dejaría un punto de integración trazable.
 
-- Sección independiente de resultados (`Problems.astro`): repetía el mensaje
-  del hero.
-- Sección independiente de precios (`Pricing.astro`): repetía los importes que
-  ya estaban en los paquetes. El ancla `#precios` vive ahora dentro de
-  Soluciones y el enlace de la navegación sigue funcionando.
+**No se usó** `reset --hard`, rebase, squash, cherry-pick ni force push. No se
+borró ninguna rama ni Worktree.
 
-**Corregido**
+### Verificación previa a integrar
 
-- El hero dejó de usar `reveal`. Ese era el origen del destello de contraste
-  bajo y de la columna derecha vacía: `.js .reveal` arranca en `opacity: 0` y la
-  clase `.js` se agrega antes del primer paint, así que el contenido crítico
-  quedaba invisible hasta que corría el `IntersectionObserver`.
-- H1 nuevo y concreto, calibrado para entrar en tres líneas a 1440.
-- Portfolio: "Decisión de diseño" pasó a "Qué resuelve", con copy en idioma del
-  cliente. La aclaración conceptual aparece una vez, no cuatro.
-- Proceso convertido en franja compacta; FAQ reducida a cuatro preguntas de
-  decisión.
-- Precio y CTA de los paquetes se alineaban distinto entre columnas: ahora van
-  siempre apilados.
-- Faltaba un espacio antes de cuatro enlaces (`en la<a>política`), porque Astro
-  descarta el whitespace final antes de un elemento en línea nueva.
+- `git log codex/redisenio-identidad-humana ^claude/compactar-conversion-final`
+  → vacío: la rama contenía **todo** el trabajo de Codex.
+- `3f1a052` y `ab8cf01` confirmados como ancestros.
+- Worktree de Codex intacto y sin cambios sin commitear.
 
-## Métricas verificadas
+## Commits de Claude
 
-|                   | Antes (Codex) | Ahora         | Objetivo     |
-| ----------------- | ------------- | ------------- | ------------ |
-| Alto desktop 1440 | 9.899 px      | **6.236 px**  | 6.500–7.500  |
-| Alto mobile 390   | 14.088 px     | **10.005 px** | 9.500–11.000 |
-| Palabras desktop  | 1.042         | **794**       | —            |
-| Hero desktop      | 1.001 px      | **618 px**    | 750–850      |
+| Commit    | Qué                                          |
+| --------- | -------------------------------------------- |
+| `5edde31` | compactación comercial                       |
+| `1d7da83` | ajustes visuales                             |
+| `c202db4` | documentación                                |
+| `481245b` | corrección de la doc del deployment          |
+| `afb692d` | **fix del recorte de las maquetas a 768 px** |
 
-Quedó por debajo del objetivo en desktop y en el hero. No se rellenó con
-espacio vacío para alcanzar el rango: la consigna era compactar y no hay
-superficie muerta que agregar sin contradecirla.
+## Bug encontrado en la revisión final
 
-Alturas por sección a 1440: soluciones 1.228 · portfolio 1.724 · proceso 376 ·
-FAQ 473 · contacto 1.296.
+Las maquetas del hero recortaban 7 px del bloque de Nodal a **768 px**. La
+simplificación de las celdas estaba atada a `@media (max-width: 420px)`, o sea
+al ancho del viewport, pero la celda más chica de todo el rango no está en el
+celular: está en 768, donde el hero ya es de dos columnas y la del mosaico queda
+muy angosta. Ahí caían a 163×131 sin recibir la simplificación.
 
-## Pruebas ejecutadas
+Ahora lo deciden container queries sobre el ancho real del mosaico y de la
+celda. A 768 la celda pasa a 163×163. Se agregó una prueba que recorre los cinco
+anchos y falla si algún hijo sobresale del recorte.
 
-- `npm run verify`: aprobado (Prettier limpio, 0 errores de TypeScript en 43
-  archivos, 9 unitarios, build de 9 páginas).
-- Playwright: **113 aprobadas**, 3 omisiones previstas. La cobertura subió: se
-  agregaron 3 tests (hero sin `reveal`, portfolio sin jerga de diseño, home sin
-  mensajes ni precios repetidos) por proyecto.
-- Responsive sin overflow horizontal ni errores de consola en 360, 390, 768,
-  1024 y 1440.
-- Verificación pública: nueve rutas 200, `noindex, nofollow` en todas, 404
-  personalizado, formulario sin transmitir datos reales.
+## Validación desde `main`
+
+| Suite      | Resultado                                |
+| ---------- | ---------------------------------------- |
+| Prettier   | limpio                                   |
+| TypeScript | 0 errores, 0 advertencias (43 archivos)  |
+| Unitarios  | 9/9                                      |
+| Build      | 9 páginas                                |
+| Playwright | **115 aprobadas**, 3 omisiones previstas |
+
+La cobertura subió de 107 → 113 → **115**. Ninguna prueba se borró ni se
+debilitó.
+
+Responsive en 360, 390, 768, 1024 y 1440: sin overflow horizontal, sin errores
+de consola, sin recursos rotos, sin imágenes rotas, hero con `opacity: 1` y
+mosaico 4/4 ya en el primer render, y `prefers-reduced-motion` con cero reveals
+pendientes.
+
+Métricas idénticas a lo informado: desktop 1440 **6.236 px**, mobile 390
+**10.005 px**, **794 palabras**, hero **618 px**, portfolio **1.724 px**.
 
 ## Deployment
 
-- **Realizado:** sí
-- **Proyecto:** `landing-proyecto-preview` (el mismo de Codex, sin crear otro)
-- **Rama de preview:** `claude-preview`
-- **Deployment ID:** `3e6ef7a6-1a8b-40a9-8414-f90d5674f2c7`
-- **Source:** `1d7da83`
-- **URL de rama:** https://claude-preview.landing-proyecto-preview.pages.dev
-- **URL inmutable:** https://3e6ef7a6.landing-proyecto-preview.pages.dev
-- **`X-Robots-Tag: noindex, nofollow`:** confirmado en las nueve rutas
-- La preview de Codex (`codex-preview`) **no se tocó**.
+|               |                                                           |
+| ------------- | --------------------------------------------------------- |
+| Proyecto      | `landing-proyecto-preview`                                |
+| Rama          | `claude-preview`                                          |
+| Deployment ID | `ae2fd50c-0429-45f1-acc6-32b2a47872bf`                    |
+| Source        | `afb692d`                                                 |
+| URL           | https://claude-preview.landing-proyecto-preview.pages.dev |
+| Inmutable     | https://ae2fd50c.landing-proyecto-preview.pages.dev       |
 
-## Estado actual
+Se republicó porque el fix de 768 px cambió el código: dejar la preview
+mostrando un bug ya corregido en `main` habría sido engañoso. El deployment
+anterior (`3e6ef7a6`) sigue accesible. `codex-preview` y sus deployments
+inmutables no se tocaron. `registro-capacitaciones-sigeos` tampoco.
 
-`main` sigue en `ab8cf01`, sin modificar. La rama de Codex
-`codex/redisenio-identidad-humana` sigue en `3f1a052` y su Worktree
-(`C:\Users\Francisco\.codex\worktrees\06ff\LANDING PROYECTO`) no fue tocado.
+**Producción no se publicó.** No se configuró dominio ni DNS.
 
 ## Siguiente acción
 
-Que Codex revise `claude-preview` contra `codex-preview` y decida la
-integración a `main`. Nada está integrado todavía.
+Definir los datos comerciales reales. Hasta entonces producción queda bloqueada.
 
-## Bloqueos
+## Bloqueos para producción
 
-Ninguno técnico. Producción sigue bloqueada por los datos comerciales
-pendientes de `src/config/site.ts` (nombre, dominio, WhatsApp, mail, Instagram,
-razón social, CUIT, GTM), que no se pueden inventar.
+Todos en `src/config/site.ts`, listados en `PENDIENTES`:
+
+- `site.name` — hoy `Estudio Web`
+- `site.url` — hoy `https://estudioweb.example`
+- `contact.whatsapp` — hoy `5490000000000`
+- `contact.email` — hoy `hola@estudioweb.example`
+- `contact.instagram` — hoy `estudioweb`
+- `legal.razonSocial` y `legal.cuit` — hoy `Estudio Web` y `00-00000000-0`
+- `analytics.gtmId` — sigue en `null`, sin GTM ni Analytics
+- `forms.endpoint` — sigue en `null`, el formulario deriva a WhatsApp
+
+Son aceptables en una preview `noindex`. No pueden llegar a producción.
