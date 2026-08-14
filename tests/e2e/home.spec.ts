@@ -80,6 +80,34 @@ test.describe('Home', () => {
     }
   });
 
+  test('las maquetas del hero no recortan su contenido en ningún ancho', async ({ page }) => {
+    // La celda más chica de todo el rango aparece a 768px, no en el celular:
+    // ahí el hero ya es de dos columnas y la del mosaico queda muy angosta.
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+
+      const recortes = await page.evaluate(() => {
+        const problemas: string[] = [];
+        for (const celda of document.querySelectorAll('.demo-cut')) {
+          const limite = celda.getBoundingClientRect().bottom;
+          for (const hijo of celda.querySelectorAll('strong, dl, p, small, .barber-price')) {
+            const caja = hijo.getBoundingClientRect();
+            if (caja.height === 0) continue;
+            const exceso = Math.round(caja.bottom - limite);
+            // 1px de tolerancia por redondeo de subpíxel.
+            if (exceso > 1) {
+              problemas.push(`${celda.className.split('--')[1]} recorta ${exceso}px`);
+            }
+          }
+        }
+        return problemas;
+      });
+
+      expect(recortes, `recortes a ${width}px`).toEqual([]);
+    }
+  });
+
   test('los CTAs principales apuntan a las secciones correctas', async ({ page }) => {
     await page.goto('/');
 

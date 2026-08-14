@@ -123,6 +123,9 @@ import { contact } from '@/config/site';
     overflow: hidden;
     border: 1px solid var(--color-border-strong);
     background: var(--color-border-strong);
+    /* Contenedor con nombre: las celdas no pueden consultarse a sí mismas, así
+       que el alto de la celda se decide mirando el ancho del mosaico. */
+    container: demo-mosaico / inline-size;
   }
 
   .demo-cut {
@@ -456,11 +459,24 @@ import { contact } from '@/config/site';
     line-height: 1.2;
   }
 
-  @media (max-width: 420px) {
+  /*
+    OJO: estas simplificaciones antes estaban atadas a `@media (max-width: 420px)`,
+    es decir al ancho del VIEWPORT. Pero la celda más chica de todo el rango no
+    está en el celular: está en 768px, donde el hero ya es de dos columnas y la
+    del mosaico queda muy angosta. Ahí las celdas caían a 163×131 sin recibir la
+    simplificación y el bloque de Nodal se recortaba 7px.
+
+    Ahora deciden el ancho real del mosaico y el de la celda, que es lo que
+    verdaderamente importa.
+  */
+  @container demo-mosaico (max-width: 400px) {
     .demo-cut {
+      /* Cuadradas: cuando el mosaico es angosto hace falta ganar altura. */
       aspect-ratio: 1 / 1;
     }
+  }
 
+  @container (max-width: 185px) {
     .barber-body {
       grid-template-columns: 1fr 24%;
     }
