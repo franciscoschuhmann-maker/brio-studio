@@ -15,10 +15,16 @@ import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import { services, currency } from '@/config/site';
 
-/** Imagen y acento por solución. La captura muestra un caso de ese perfil. */
+/**
+ * Imagen y acento por solución. La captura muestra un caso de ese perfil.
+ *
+ * Son las mismas capturas que el portfolio, pero acá se ven en una franja
+ * 16/7 anclada arriba: el mismo archivo, otro recorte. Por eso no hacen falta
+ * cuatro juegos de imágenes distintos.
+ */
 const arte = {
-  empresa: { img: '/portfolio/empresa.png', caso: 'Nodal Ingeniería', tono: 'empresa' },
-  personal: { img: '/portfolio/escritor.png', caso: 'Elena Vidal', tono: 'personal' },
+  empresa: { id: 'empresa', caso: 'Nodal Ingeniería', tono: 'empresa' },
+  personal: { id: 'escritor', caso: 'Elena Vidal', tono: 'personal' },
 } as const;
 ---
 
@@ -41,7 +47,16 @@ const arte = {
             style={`--reveal-delay: ${index * 80}ms`}
           >
             <div class="solucion__art" aria-hidden="true">
-              <img src={a.img} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+              <img
+                src={`/portfolio/${a.id}-720.webp`}
+                srcset={`/portfolio/${a.id}-720.webp 720w, /portfolio/${a.id}-1440.webp 1440w`}
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                alt=""
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="solucion__caso">{a.caso}</span>
             </div>
 
@@ -138,7 +153,11 @@ const arte = {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
+    /* No arranca en el borde superior: ahí está la nav de la propia demo, y el
+       rótulo del caso le caía justo encima de la marca. La franja muestra 70 %
+       del alto de la captura, así que 24 % la baja lo justo para saltear la
+       nav y quedarse en el hero. */
+    object-position: center 24%;
     transition: transform var(--duration-slow) var(--ease-out-quart);
   }
 
@@ -154,14 +173,16 @@ const arte = {
     background: #f3ece2;
   }
 
-  /* Arriba: abajo tapaba un botón de la propia captura. */
+  /* Arriba: abajo tapaba un botón de la propia captura. Opaco y con filete,
+     porque translúcido se confundía con el hero oscuro de Nodal. */
   .solucion__caso {
     position: absolute;
     top: 0.85rem;
     left: 0.85rem;
     padding: 0.3rem 0.7rem;
+    border: 1px solid var(--color-border-inverse);
     border-radius: 999px;
-    background: color-mix(in oklab, var(--color-night-900) 88%, transparent);
+    background: var(--color-night-900);
     color: var(--color-text-inverse);
     font-size: 0.9375rem;
     font-weight: 600;

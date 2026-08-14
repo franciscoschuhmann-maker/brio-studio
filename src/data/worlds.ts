@@ -38,6 +38,15 @@ export interface World {
   rationale: string;
   /** Las 3 diferencias estructurales frente a los otros mundos. Uso interno. */
   contrasts: readonly string[];
+  /**
+   * Dominio ficticio para la barra de las maquetas de navegador.
+   *
+   * Vive acá y no en el componente porque estaba escrito a mano en el hero y en
+   * el portfolio: al cambiar qué demo protagoniza el hero, la barra seguía
+   * diciendo el dominio de la anterior. Va en `.example`, que la RFC 2606
+   * reserva justamente para ejemplos y no se puede registrar.
+   */
+  demoDomain: `${string}.example`;
   demoPath: `/demos/${WorldId}`;
 }
 
@@ -57,6 +66,7 @@ export const worlds: readonly World[] = [
       'Esquinas rectas y retícula compacta',
       'Display condensado en mayúsculas',
     ],
+    demoDomain: 'filo-barberia.example',
     demoPath: '/demos/barberia',
   },
   {
@@ -74,6 +84,7 @@ export const worlds: readonly World[] = [
       'Serif cálida para el producto',
       'El menú antes que los servicios',
     ],
+    demoDomain: 'mora-cafe.example',
     demoPath: '/demos/cafeteria',
   },
   {
@@ -91,6 +102,7 @@ export const worlds: readonly World[] = [
       'Serif editorial en todo el cuerpo',
       'Fragmento de obra como protagonista',
     ],
+    demoDomain: 'elenavidal.example',
     demoPath: '/demos/escritor',
   },
   {
@@ -108,6 +120,7 @@ export const worlds: readonly World[] = [
       'Proceso y alcance por delante',
       'Sans neutra, cero decoración',
     ],
+    demoDomain: 'nodal-ingenieria.example',
     demoPath: '/demos/empresa',
   },
 ] as const;

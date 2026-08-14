@@ -13,8 +13,18 @@
 import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 
-const principal = worlds.find((w) => w.id === 'empresa')!;
-const secundario = worlds.find((w) => w.id === 'barberia')!;
+/**
+ * Quién protagoniza la pila.
+ *
+ * Sobre fondo nocturno la pieza de adelante tiene que ser CLARA para leerse
+ * como una pantalla encendida; una captura oscura se funde con el fondo y la
+ * composición se aplana. De las cuatro demos, Mora es la más clara y la más
+ * atractiva como imagen. Nodal, en azul medio, queda detrás: separa tonalmente
+ * sin competir. Antes iba Nodal adelante y Filo (casi negro) atrás, y las dos
+ * se comían con el fondo.
+ */
+const principal = worlds.find((w) => w.id === 'cafeteria')!;
+const secundario = worlds.find((w) => w.id === 'empresa')!;
 ---
 
 <section class="surface-inverse grain bg-night-900 relative overflow-hidden">
@@ -62,12 +72,13 @@ const secundario = worlds.find((w) => w.id === 'barberia')!;
             <div class="browser__dots"><span></span><span></span><span></span></div>
           </div>
           <img
-            src={`/portfolio/${secundario.id}.png`}
+            src={`/portfolio/${secundario.id}-720.webp`}
+            srcset={`/portfolio/${secundario.id}-720.webp 720w, /portfolio/${secundario.id}-1440.webp 1440w`}
+            sizes="(min-width: 1024px) 30vw, 60vw"
             alt=""
             width="1440"
             height="900"
             loading="eager"
-            fetchpriority="high"
             decoding="async"
           />
         </div>
@@ -75,10 +86,12 @@ const secundario = worlds.find((w) => w.id === 'barberia')!;
         <div class="hero-comp__front browser browser--light">
           <div class="browser__bar">
             <div class="browser__dots"><span></span><span></span><span></span></div>
-            <span class="browser__url">nodal-ingenieria.example</span>
+            <span class="browser__url">{principal.demoDomain}</span>
           </div>
           <img
-            src={`/portfolio/${principal.id}.png`}
+            src={`/portfolio/${principal.id}-1440.webp`}
+            srcset={`/portfolio/${principal.id}-720.webp 720w, /portfolio/${principal.id}-1440.webp 1440w`}
+            sizes="(min-width: 1024px) 46vw, 90vw"
             alt=""
             width="1440"
             height="900"

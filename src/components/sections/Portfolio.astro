@@ -43,10 +43,12 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
       <a href={destacado.demoPath} class="caso__marco browser browser--light">
         <div class="browser__bar">
           <div class="browser__dots"><span></span><span></span><span></span></div>
-          <span class="browser__url">nodal-ingenieria.example</span>
+          <span class="browser__url">{destacado.demoDomain}</span>
         </div>
         <img
-          src={`/portfolio/${destacado.id}.png`}
+          src={`/portfolio/${destacado.id}-1440.webp`}
+          srcset={`/portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
+          sizes="(min-width: 1024px) 58vw, 92vw"
           alt={`Página conceptual de ${destacado.brand}`}
           width="1440"
           height="900"
@@ -90,7 +92,9 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
                 </div>
               </div>
               <img
-                src={`/portfolio/${world.id}.png`}
+                src={`/portfolio/${world.id}-720.webp`}
+                srcset={`/portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
+                sizes="(min-width: 1024px) 30vw, 92vw"
                 alt={`Página conceptual de ${world.brand}`}
                 width="1440"
                 height="900"
