@@ -13,7 +13,71 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 ---
 
-## Etapa: auditoría final previa al lanzamiento
+## Etapa: cierre de pendientes (última)
+
+### Datos placeholder
+
+Se buscaron en todo el repositorio: WhatsApp, correo, dominio, Instagram,
+nombre, CUIT, URLs `.example`, metadata, JSON-LD, privacidad, pie, fallback del
+formulario y marcadores `TODO` / `FIXME` / `PLACEHOLDER`.
+
+**Resultado: no hay ninguno fuera de `src/config/site.ts`.** La centralización
+estaba bien hecha y sigue intacta. Los `TODO` que aparecían en `global.css` y en
+las demos son la palabra "TODO" en castellano, en mayúsculas por énfasis
+("Serif en TODO el cuerpo"), no marcadores olvidados.
+
+No se inventó ningún dato. Lo que faltaba no era limpieza: era una **puerta**.
+
+### `scripts/listo-para-produccion.mjs`
+
+Nada impedía publicar producción con `estudioweb.example` y un WhatsApp de
+ceros. Estar centralizado no es estar completo, y darse cuenta a tiempo no puede
+depender de la memoria de nadie.
+
+```bash
+npm run listo-produccion
+```
+
+Recorre el sitio **construido** —no la config, porque `dist/` es lo que se
+sube— y falla listando qué falta y dónde se completa. Hoy reporta 5 datos
+faltantes en 188 apariciones.
+
+**No está dentro de `verify`**: en preview los placeholders son aceptables y
+están declarados. Es la puerta previa al merge a producción.
+
+### Presencia humana
+
+Resuelta en la **columna de contacto**, no en una sección aparte: es el momento
+exacto en que alguien se pregunta "¿quién va a leer esto?", justo antes de
+enviar. Una sección "Sobre mí" en otro lado no contesta esa pregunta cuando
+aparece.
+
+Es una entrada más en el `<dl>` que ya existe, con el mismo patrón que "Horario".
+Sin CV, sin biografía, sin foto de stock.
+
+`persona.nombre` en `null` significa que **el bloque no se renderiza**. Así no
+hay placeholder que se escape a producción ni hace falta inventar una
+trayectoria para que el sitio se vea completo. Cuando cargues el nombre,
+aparece solo. Hay dos pruebas: una verifica que sin dato no se muestre nada, la
+otra queda saltada hasta que el dato exista.
+
+### Privacidad
+
+Decía que los datos van "a la casilla de correo del estudio". Si el destino
+termina siendo un webhook, eso es falso. Ahora dice "al canal donde el estudio
+recibe las consultas".
+
+**Queda pendiente nombrar el servicio** en cuanto se elija: la Ley 25.326 exige
+declarar a quién se ceden los datos.
+
+### Lo que NO cambió
+
+Ni diseño, ni arquitectura de medición, ni la implementación del formulario, ni
+SEO. Se verificó que siguen consistentes y nada más.
+
+---
+
+## Etapa anterior: auditoría final previa al lanzamiento
 
 No hubo rediseño. El diseño estaba aprobado y se respetó: sólo se tocó lo que
 afectaba comprensión, confianza, conversión, contacto, SEO, medición,
@@ -196,15 +260,29 @@ directas. Es el comportamiento correcto, no un error.
 
 ## Pendientes reales
 
-Los de `PENDIENTES` en `src/config/site.ts`: nombre comercial, dominio,
-WhatsApp, correo, Instagram y datos fiscales. `analytics.gtmId` sigue en `null`
-a propósito.
+Todos son datos que sólo puede aportar el estudio. Ninguno es trabajo de código
+pendiente: la implementación está completa y esperando el valor.
 
-Uno nuevo, comercial: **no hay ninguna sección sobre quién está detrás del
-estudio**. Para un servicio de este precio es una señal de confianza que falta.
-No se agregó porque los datos reales todavía no existen.
+| Qué                              | Dónde se carga                     | Bloquea                             |
+| -------------------------------- | ---------------------------------- | ----------------------------------- |
+| Destino del formulario           | Variables de entorno de Pages      | **Recibir consultas**               |
+| Nombre comercial                 | `site.name`                        | Producción                          |
+| Dominio                          | `site.url`                         | Producción (canonical, OG, sitemap) |
+| WhatsApp                         | `contact.whatsapp`                 | Producción                          |
+| Correo                           | `contact.email`                    | Producción                          |
+| Instagram                        | `contact.instagram`                | Producción                          |
+| Razón social y CUIT              | `legal.razonSocial` / `legal.cuit` | Producción (páginas legales)        |
+| Nombre y rol de quien responde   | `persona.nombre` / `persona.rol`   | Nada: el bloque no se muestra       |
+| Contenedor de GTM                | `analytics.gtmId`                  | Nada: sin ID no se mide             |
+| Servicio a nombrar en privacidad | `src/pages/privacidad.astro`       | Producción, al elegir destino       |
+
+`npm run listo-produccion` los detecta sobre el sitio construido y falla hasta
+que estén todos.
 
 ## Siguiente acción
 
 Revisar la preview. Si se aprueba, integrar a `main` con merge `--no-ff`.
 **No se integró ni se publicó producción.**
+
+Antes de producción, además del merge: cargar los datos de la tabla y correr
+`npm run listo-produccion` hasta que dé verde.

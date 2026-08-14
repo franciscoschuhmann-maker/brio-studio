@@ -16,8 +16,10 @@ export const PENDIENTES = [
   'contact.email — casilla real',
   'contact.instagram — usuario real',
   'legal.razonSocial / legal.cuit — datos fiscales',
+  'persona.nombre / persona.rol — quién responde las consultas; sin esto el bloque de presencia humana no se muestra',
   'analytics.gtmId — contenedor de Google Tag Manager',
   'LEAD_WEBHOOK_URL o RESEND_API_KEY — destino del formulario, en las variables de entorno del proyecto de Pages (ver docs/DEPLOY.md)',
+  'privacidad — al elegir el destino del formulario hay que nombrar el servicio en la política, si es de terceros (Ley 25.326)',
 ] as const;
 
 export const site = {
@@ -45,6 +47,24 @@ export const contact = {
   instagramUrl: 'https://instagram.com/estudioweb',
   /** Horario declarado de respuesta, no una promesa de SLA. */
   responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
+} as const;
+
+/**
+ * Quién está detrás del estudio.
+ *
+ * Era la señal de confianza que faltaba: para un servicio de este precio, no
+ * saber quién va a leer tu consulta pesa.
+ *
+ * `nombre` en `null` significa "todavía no hay dato real", y entonces el bloque
+ * **no se renderiza**. No hay placeholder que se pueda escapar a producción, y
+ * tampoco hay que inventar una biografía para que el sitio se vea completo.
+ * Cuando el dato exista, se completa acá y aparece solo.
+ */
+export const persona = {
+  /** PENDIENTE: nombre que se quiere mostrar. Con esto alcanza para activarlo. */
+  nombre: null as string | null,
+  /** Cómo describirse en dos o tres palabras: "diseño y desarrollo", por ejemplo. */
+  rol: null as string | null,
 } as const;
 
 export const legal = {

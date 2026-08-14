@@ -53,9 +53,18 @@ const trackingActivo = analytics.gtmId !== null;
     viajan cifrados a una función que corre en la infraestructura de{' '}
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">
       Cloudflare</a
-    >, donde está alojado el sitio. Esa función no los almacena: los reenvía en el momento a la
-    casilla de correo del estudio y después los descarta.
+    >, donde está alojado el sitio. Esa función no los almacena: los reenvía en el momento al canal
+    donde el estudio recibe las consultas y no guarda ninguna copia.
   </p>
+  <!--
+    "al canal donde el estudio recibe las consultas" y no "a la casilla de
+    correo": el destino se configura por variable de entorno y puede ser correo
+    o una herramienta de gestión. Decir cuál antes de que esté decidido sería
+    afirmar algo que no sabemos.
+
+    PENDIENTE al elegir el destino: si es un servicio de terceros, hay que
+    nombrarlo acá. La Ley 25.326 exige declarar a quién se le ceden los datos.
+  -->
   <p>
     Si en lugar del formulario elegís escribirnos por WhatsApp o por correo, la conversación queda
     en ese servicio y sujeta a sus propias condiciones (<a

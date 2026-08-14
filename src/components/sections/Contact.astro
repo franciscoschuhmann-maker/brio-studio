@@ -18,7 +18,7 @@
  * dice.
  */
 import Button from '@/components/ui/Button.astro';
-import { contact, forms, services } from '@/config/site';
+import { contact, forms, persona, services } from '@/config/site';
 
 const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál necesito'];
 ---
@@ -64,6 +64,30 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
             <dt class="text-text-inverse-subtle text-base">Horario</dt>
             <dd class="mt-1.5 text-lg">{contact.responseWindow}</dd>
           </div>
+
+          {
+            /*
+            Presencia humana, acá y no en una sección aparte.
+
+            Este es el momento en que alguien se pregunta "¿quién va a leer
+            esto?", justo antes de mandar el formulario. Una sección "Sobre mí"
+            en otro lado no contesta esa pregunta en el momento en que aparece.
+
+            Sólo se muestra si `persona.nombre` tiene un valor real: sin dato no
+            se renderiza nada, en vez de dejar un placeholder suelto.
+          */
+          }
+          {
+            persona.nombre && (
+              <div>
+                <dt class="text-text-inverse-subtle text-base">Quién responde</dt>
+                <dd class="mt-1.5 text-lg">
+                  {persona.rol ? `${persona.nombre}, ${persona.rol}.` : `${persona.nombre}.`} Te
+                  contesta la misma persona que va a diseñar tu sitio.
+                </dd>
+              </div>
+            )
+          }
         </dl>
       </div>
 

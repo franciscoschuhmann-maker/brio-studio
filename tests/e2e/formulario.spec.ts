@@ -365,3 +365,33 @@ test.describe('Formulario sin JavaScript', () => {
     await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
   });
 });
+
+/**
+ * Presencia humana en la sección de contacto.
+ *
+ * Es la señal de confianza que faltaba: quién va a leer la consulta. Se
+ * muestra ahí y no en una sección aparte porque es el momento exacto en que
+ * alguien se hace esa pregunta, justo antes de enviar.
+ *
+ * La regla que protege esta prueba: **sin dato real no se renderiza nada.** Un
+ * bloque con un nombre inventado sería peor que no tenerlo.
+ */
+test.describe('Quién responde', () => {
+  test('no aparece mientras no haya un nombre real configurado', async ({ page }) => {
+    const { persona } = await import('../../src/config/site.ts');
+    test.skip(persona.nombre !== null, 'Ya hay un nombre configurado: aplica la otra prueba.');
+
+    await page.goto('/#contacto');
+    await expect(page.locator('#contacto').getByText('Quién responde')).toHaveCount(0);
+  });
+
+  test('aparece con el nombre configurado, sin inventar nada', async ({ page }) => {
+    const { persona } = await import('../../src/config/site.ts');
+    test.skip(persona.nombre === null, 'Todavía no hay nombre real: es un pendiente declarado.');
+
+    await page.goto('/#contacto');
+    const bloque = page.locator('#contacto').getByText('Quién responde');
+    await expect(bloque).toBeVisible();
+    await expect(page.locator('#contacto')).toContainText(persona.nombre!);
+  });
+});
