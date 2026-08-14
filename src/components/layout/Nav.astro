@@ -49,12 +49,23 @@ import Wordmark from '@/components/ui/Wordmark.astro';
         <span class="min-[400px]:hidden">Cotizar</span>
         <span class="hidden min-[400px]:inline">Pedir propuesta</span>
       </a>
+      <!--
+        Sin utilidad de color a propósito: el color lo decide `[data-nav-tone]`
+        en global.css, que se invierte según la nav esté sobre el hero oscuro o
+        sobre papel.
+
+        Acá había un `text-ink-900`. Como las utilidades de Tailwind viven en
+        `@layer utilities` y la regla de tono en `@layer components`, la
+        utilidad ganaba SIEMPRE por capa, sin importar la especificidad. El
+        botón quedaba casi negro sobre el hero casi negro: **1.03 de
+        contraste**, o sea invisible. Y en móvil es la única puerta al menú.
+      -->
       <button
         type="button"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="menu-movil"
-        class="text-ink-900 -mr-2 inline-flex size-11 items-center justify-center rounded-sm lg:hidden"
+        class="-mr-2 inline-flex size-11 items-center justify-center rounded-sm lg:hidden"
       >
         <span class="sr-only">Abrir menú</span>
         <svg

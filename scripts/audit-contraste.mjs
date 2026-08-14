@@ -123,6 +123,54 @@ for (const vp of ANCHOS) {
           },
         });
       }
+      /*
+       * Segunda pasada: controles que sólo tienen un ícono.
+       *
+       * La pasada de texto no los ve, porque su etiqueta es `sr-only`. Y son
+       * justamente los que más duelen cuando fallan: el botón del menú móvil
+       * estuvo con 1.03 de contraste — invisible — y era la única puerta a la
+       * navegación en celular.
+       *
+       * WCAG 1.4.11 pide 3:1 para componentes de interfaz no textuales.
+       */
+      for (const control of document.querySelectorAll('a, button, [role="button"]')) {
+        const estilo = getComputedStyle(control);
+        if (estilo.visibility === 'hidden' || estilo.display === 'none') continue;
+        if (Number(estilo.opacity) < 0.99) continue;
+
+        const svg = control.querySelector('svg');
+        if (!svg) continue;
+
+        // Si el control tiene texto visible, ya lo cubrió la pasada anterior.
+        const visible = Array.from(control.childNodes).some(
+          (n) =>
+            n.nodeType === Node.TEXT_NODE &&
+            n.textContent.trim().length > 1 &&
+            !(n.parentElement?.classList.contains('sr-only') ?? false),
+        );
+        const textoInterno = control.textContent.trim();
+        const soloLector = control.querySelector('.sr-only')?.textContent?.trim() ?? '';
+        if (visible || (textoInterno.length > 1 && textoInterno !== soloLector)) continue;
+
+        const caja = svg.getBoundingClientRect();
+        if (caja.width < 4 || caja.height < 4) continue;
+
+        items.push({
+          texto: (soloLector || control.getAttribute('aria-label') || '(ícono)').slice(0, 44),
+          icono: true,
+          minimo: 3,
+          selector:
+            control.tagName.toLowerCase() +
+            (control.className ? '.' + String(control.className).split(/\s+/)[0] : ''),
+          caja: {
+            x: Math.round(caja.x + window.scrollX),
+            y: Math.round(caja.y + window.scrollY),
+            w: Math.round(caja.width),
+            h: Math.round(caja.height),
+          },
+        });
+      }
+
       return items;
     });
 
@@ -146,8 +194,24 @@ for (const vp of ANCHOS) {
       px.sort((a, b) => luminancia(a) - luminancia(b));
       const fondo = px[Math.floor(px.length / 2)];
 
-      const efectivo = c.alfa < 1 ? sobre(c.color, c.alfa, fondo) : c.color;
-      const ratio = contraste(efectivo, fondo);
+      let ratio;
+      if (c.icono) {
+        /*
+         * Para un ícono no hay `color` que componer: el trazo puede venir de
+         * `stroke`, de `fill` o de varios a la vez. Se comparan los dos
+         * extremos de la caja contra la mediana y se toma el mayor. Si el
+         * ícono es invisible, los extremos son casi la mediana y da ~1.
+         *
+         * Los percentiles 2 y 98 y no el mínimo y el máximo absolutos, porque
+         * un solo píxel de antialiasing inflaría el resultado.
+         */
+        const oscuro = px[Math.floor(px.length * 0.02)];
+        const claro = px[Math.floor(px.length * 0.98)];
+        ratio = Math.max(contraste(oscuro, fondo), contraste(claro, fondo));
+      } else {
+        const efectivo = c.alfa < 1 ? sobre(c.color, c.alfa, fondo) : c.color;
+        ratio = contraste(efectivo, fondo);
+      }
 
       medidos += 1;
       if (ratio < c.minimo) {
@@ -161,10 +225,10 @@ for (const vp of ANCHOS) {
 
 await browser.close();
 
-console.log(`${medidos} nodos de texto medidos sobre píxeles reales.\n`);
+console.log(`${medidos} elementos medidos sobre píxeles reales (texto e íconos).\n`);
 
 if (fallas.length === 0) {
-  console.log('✓ Ningún texto queda por debajo del mínimo WCAG AA.');
+  console.log('✓ Nada por debajo del mínimo WCAG AA: texto 4.5, texto grande 3, íconos 3.');
 } else {
   // Un mismo texto repetido en dos anchos es un solo problema.
   const vistos = new Set();
@@ -173,8 +237,9 @@ if (fallas.length === 0) {
     const clave = f.ruta + f.selector + f.texto;
     if (vistos.has(clave)) continue;
     vistos.add(clave);
+    const tamaño = f.icono ? 'ícono' : `${f.px}px`;
     console.log(
-      `✗ ${f.ratio.toFixed(2)} < ${f.minimo}  ${f.ruta}  ${f.selector}  ${f.px}px  "${f.texto}"`,
+      `✗ ${f.ratio.toFixed(2)} < ${f.minimo}  ${f.ruta}  ${f.selector}  ${tamaño}  "${f.texto}"`,
     );
   }
 }

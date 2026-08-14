@@ -54,9 +54,16 @@ const world = getWorld(worldId);
         {world.brand} es un proyecto conceptual. No es un negocio real: los nombres, textos, precios y
         datos de contacto son inventados para mostrar cómo trabajamos.
       </p>
+      <!--
+        A `/#contacto`, no a `/`. Este es el CTA de mayor intención de compra
+        del sitio: aparece justo después de que alguien recorrió una demo
+        entera y le gustó. Llevaba al principio de la home, así que había que
+        volver a bajar toda la página para encontrar el formulario. Fuga en el
+        momento exacto en que la persona quiere escribirnos.
+      -->
       <a
-        href="/"
-        class="text-bone-50 mt-4 inline-flex min-h-11 items-center rounded-md border border-white/20 px-5 text-sm transition-colors duration-[160ms] hover:border-white/45"
+        href="/#contacto"
+        class="bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 mt-4 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition-colors duration-[160ms]"
       >
         Quiero una página así
       </a>

@@ -14,6 +14,7 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync, readFileSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createBrotliCompress, createGzip, constants as zlibConstants } from 'node:zlib';
 
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 4321);
@@ -74,7 +75,56 @@ function compresor(accept, ext) {
   return null;
 }
 
+/**
+ * Ejecuta las Pages Functions localmente.
+ *
+ * En producción las corre Cloudflare. Acá se importan a mano para que las
+ * pruebas end-to-end recorran el MISMO código que atiende en el borde, en vez
+ * de un simulacro que puede divergir sin que nadie se entere.
+ *
+ * El entorno sale de `process.env`, así que por defecto no hay destino
+ * configurado y la función responde 503: es exactamente el caso que el
+ * formulario tiene que manejar sin mentir.
+ */
+async function atenderFuncion(req, res) {
+  const ruta = (req.url ?? '/').split('?')[0];
+  if (!ruta.startsWith('/api/')) return false;
+
+  const modulo = join(process.cwd(), 'functions', ruta.replace(/^\//, '') + '.ts');
+  if (!existsSync(modulo)) return false;
+
+  const cuerpo = [];
+  for await (const trozo of req) cuerpo.push(trozo);
+
+  const { onRequest } = await import(pathToFileURL(modulo).href);
+  const origen = `http://${req.headers.host ?? `localhost:${PORT}`}`;
+  const peticion = new Request(new URL(req.url ?? '/', origen).toString(), {
+    method: req.method,
+    headers: req.headers,
+    body: ['GET', 'HEAD'].includes(req.method ?? '') ? undefined : Buffer.concat(cuerpo),
+  });
+
+  const respuesta = await onRequest({ request: peticion, env: process.env });
+  res.writeHead(respuesta.status, Object.fromEntries(respuesta.headers.entries()));
+  res.end(Buffer.from(await respuesta.arrayBuffer()));
+  return true;
+}
+
 const server = createServer((req, res) => {
+  if ((req.url ?? '').startsWith('/api/')) {
+    atenderFuncion(req, res)
+      .then((atendida) => {
+        if (atendida) return;
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('404');
+      })
+      .catch((error) => {
+        res.writeHead(500, { 'Content-Type': 'text/plain' });
+        res.end(String(error));
+      });
+    return;
+  }
+
   const archivo = resolver(req.url ?? '/');
 
   if (!archivo) {

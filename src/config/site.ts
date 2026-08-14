@@ -17,7 +17,7 @@ export const PENDIENTES = [
   'contact.instagram — usuario real',
   'legal.razonSocial / legal.cuit — datos fiscales',
   'analytics.gtmId — contenedor de Google Tag Manager',
-  'forms.endpoint — endpoint del formulario (si se decide backend)',
+  'LEAD_WEBHOOK_URL o RESEND_API_KEY — destino del formulario, en las variables de entorno del proyecto de Pages (ver docs/DEPLOY.md)',
 ] as const;
 
 export const site = {
@@ -76,11 +76,15 @@ export const analytics = {
 
 export const forms = {
   /**
-   * PENDIENTE: endpoint HTTPS que reciba el POST del formulario.
-   * Mientras sea `null`, el formulario valida y deriva a WhatsApp con el
-   * mensaje ya armado. No se guarda nada del lado del cliente.
+   * Función de Cloudflare Pages incluida en este mismo proyecto
+   * (`functions/api/consulta.ts`). No es configurable ni opcional: el
+   * formulario tiene que tener a dónde postear siempre.
+   *
+   * A DÓNDE reenvía la consulta sí se configura, pero por variables de entorno
+   * del proyecto de Pages, no acá: un secreto nunca va en el repositorio.
+   * Están documentadas en `docs/DEPLOY.md`.
    */
-  endpoint: null as string | null,
+  endpoint: '/api/consulta',
   thanksPath: '/gracias',
 } as const;
 

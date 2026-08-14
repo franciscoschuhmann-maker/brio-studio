@@ -5,6 +5,21 @@ import { test, expect } from '@playwright/test';
  * Se quitaron "nombre del negocio", "¿a qué te dedicás?" y "¿ya tenés página?":
  * eran un relevamiento, no un primer contacto. Estos tests protegen esa
  * decisión: si alguien vuelve a agregar campos obligatorios, fallan.
+ *
+ * ── Cambio de comportamiento ────────────────────────────────────────────
+ *
+ * Tres pruebas de este archivo verificaban que un envío válido abriera
+ * WhatsApp con `window.open` y terminara en /gracias. Eso era EL BUG, no el
+ * contrato: como el `window.open` ocurre después de un `await`, deja de contar
+ * como gesto del usuario y los navegadores lo bloquean seguido; la persona
+ * terminaba igual en una pantalla que decía "recibimos tu consulta" sin que se
+ * hubiera enviado nada.
+ *
+ * Se reescribieron para verificar lo MISMO que verificaban —que se llega a la
+ * confirmación, que las UTMs viajan, que el honeypot descarta— pero contra el
+ * flujo correcto: POST a /api/consulta y confirmación sólo si el servidor
+ * confirma. No se debilitó ninguna: hay más cobertura que antes, incluida la
+ * de los caminos de error, que no existía.
  */
 test.describe('Formulario de consulta', () => {
   test.beforeEach(async ({ page }) => {
@@ -78,55 +93,211 @@ test.describe('Formulario de consulta', () => {
     }
   });
 
-  test('un envío válido deriva a WhatsApp y termina en /gracias', async ({ page, context }) => {
+  test('un envío válido postea la consulta y sólo entonces va a /gracias', async ({ page }) => {
+    let cuerpo: Record<string, string> | null = null;
+
+    await page.route('**/api/consulta', async (route) => {
+      cuerpo = JSON.parse(route.request().postData() ?? '{}');
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/gracias\?ok=1$/);
+
+    expect(cuerpo, 'no llegó ningún POST al endpoint').not.toBeNull();
+    expect(cuerpo!.nombre).toBe('Francisco');
+    expect(cuerpo!.contacto).toBe('hola@ejemplo.com');
+    expect(cuerpo!.necesidad).toBe('Web para mi empresa o negocio');
+  });
+
+  test('si el servidor no confirma, NO dice que se envió', async ({ page }) => {
+    // Es el bug que originó todo esto: antes se redirigía a /gracias pasara lo
+    // que pasara, y la persona leía "recibimos tu consulta" sin que existiera.
+    await page.route('**/api/consulta', (route) =>
+      route.fulfill({ status: 503, json: { ok: false, code: 'sin-destino' } }),
+    );
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+
+    await expect(page.locator('[data-form-status]')).toContainText('No pudimos enviar');
+    await expect(page.locator('[data-form-fallback]')).toBeVisible();
+    await expect(page).not.toHaveURL(/\/gracias/);
+  });
+
+  test('si se cae la conexión tampoco miente', async ({ page }) => {
+    await page.route('**/api/consulta', (route) => route.abort('failed'));
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+
+    await expect(page.locator('[data-form-status]')).toContainText('conexión');
+    await expect(page.locator('[data-form-fallback]')).toBeVisible();
+    await expect(page).not.toHaveURL(/\/gracias/);
+  });
+
+  test('al fallar ofrece vías directas que la persona toca', async ({ page }) => {
+    // Enlaces, no `window.open`: un click real nunca lo bloquea el navegador.
+    await page.route('**/api/consulta', (route) =>
+      route.fulfill({ status: 502, json: { ok: false, code: 'entrega-fallida' } }),
+    );
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+
+    const alternativas = page.locator('[data-form-fallback]');
+    await expect(alternativas).toBeVisible();
+    await expect(alternativas.locator('a[href^="https://wa.me/"]')).toBeVisible();
+    await expect(alternativas.locator('a[href^="mailto:"]')).toBeVisible();
+  });
+
+  test('no se puede enviar dos veces', async ({ page }) => {
+    let envios = 0;
+    await page.route('**/api/consulta', async (route) => {
+      envios += 1;
+      await new Promise((r) => setTimeout(r, 400));
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
     await page.locator('#f-nombre').fill('Francisco');
     await page.locator('#f-contacto').fill('hola@ejemplo.com');
 
-    const [popup] = await Promise.all([
-      context.waitForEvent('page'),
-      page.locator('[data-lead-form] button[type="submit"]').click(),
-    ]);
+    const boton = page.locator('[data-lead-form] button[type="submit"]');
+    await boton.click();
+    // Mientras está enviando, el botón queda deshabilitado: el segundo click
+    // no llega a disparar nada.
+    await expect(boton).toBeDisabled();
 
-    const url = decodeURIComponent(popup.url()).replace(/\+/g, ' ');
-    expect(url).toMatch(/wa\.me|api\.whatsapp\.com/);
-    expect(url).toContain('Nombre: Francisco');
-    expect(url).toContain('Contacto: hola@ejemplo.com');
-    expect(url).toContain('Proyecto: Web para mi empresa o negocio');
-
-    await expect(page).toHaveURL(/\/gracias/);
+    await expect(page).toHaveURL(/\/gracias\?ok=1$/);
+    expect(envios).toBe(1);
   });
 
-  test('preserva las UTMs de la campaña en el mensaje', async ({ page, context }) => {
+  test('avisa que está enviando', async ({ page }) => {
+    await page.route('**/api/consulta', async (route) => {
+      await new Promise((r) => setTimeout(r, 500));
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+
+    await expect(page.locator('[data-form-status]')).toContainText('Enviando');
+  });
+
+  test('preserva las UTMs de la campaña en el envío', async ({ page }) => {
+    let cuerpo: Record<string, string> | null = null;
+    await page.route('**/api/consulta', async (route) => {
+      cuerpo = JSON.parse(route.request().postData() ?? '{}');
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
     await page.goto('/?utm_source=google&utm_campaign=empresas&gclid=abc123');
     await page.locator('[data-lead-form]').scrollIntoViewIfNeeded();
-
     await page.locator('#f-nombre').fill('Francisco');
     await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
 
-    const [popup] = await Promise.all([
-      context.waitForEvent('page'),
-      page.locator('[data-lead-form] button[type="submit"]').click(),
-    ]);
-
-    const url = decodeURIComponent(popup.url()).replace(/\+/g, ' ');
-    expect(url).toContain('utm_source=google');
-    expect(url).toContain('utm_campaign=empresas');
-    expect(url).toContain('gclid=abc123');
+    await expect(page).toHaveURL(/\/gracias\?ok=1$/);
+    expect(cuerpo!.origen).toContain('utm_source');
+    expect(cuerpo!.origen).toContain('google');
+    expect(cuerpo!.origen).toContain('empresas');
+    expect(cuerpo!.origen).toContain('abc123');
   });
 
-  test('el honeypot descarta bots sin abrir WhatsApp', async ({ page, context }) => {
-    let abrioPopup = false;
-    context.on('page', () => {
-      abrioPopup = true;
+  test('el honeypot viaja al servidor, que es quien descarta', async ({ page }) => {
+    // El descarte tiene que pasar en el servidor: si lo hiciera el cliente, un
+    // bot que no ejecuta nuestro JavaScript entraría igual.
+    //
+    // El valor se pone por DOM y no con `fill`, porque `fill` —incluso con
+    // `force`— NO escribe en un input con `display: none`: necesita enfocarlo.
+    // La versión anterior de esta prueba usaba `fill` y por eso pasaba con el
+    // campo vacío, o sea sin probar el honeypot en absoluto.
+    let cuerpo: Record<string, string> | null = null;
+    await page.route('**/api/consulta', async (route) => {
+      cuerpo = JSON.parse(route.request().postData() ?? '{}');
+      await route.fulfill({ status: 200, json: { ok: true } });
     });
 
     await page.locator('#f-nombre').fill('Bot');
     await page.locator('#f-contacto').fill('bot@spam.com');
-    await page.locator('#f-website').fill('http://spam.example', { force: true });
+    await page.$eval('#f-website', (el: HTMLInputElement) => {
+      el.value = 'http://spam.example';
+    });
+    // Guarda contra el mismo error: si el valor no quedó, la prueba no sirve.
+    expect(await page.inputValue('#f-website')).toBe('http://spam.example');
 
     await page.locator('[data-lead-form] button[type="submit"]').click();
+
     await expect(page).toHaveURL(/\/gracias/);
-    expect(abrioPopup).toBe(false);
+    expect(cuerpo!.website).toBe('http://spam.example');
+  });
+
+  test('el servidor descarta el honeypot sin entregar nada', async ({ request }) => {
+    // Contra la función real: responde 200 para no enseñarle al que escribió
+    // el bot que lo detectamos, pero no hay entrega ni destino involucrado.
+    const respuesta = await request.post('/api/consulta', {
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      data: {
+        nombre: 'Bot',
+        contacto: 'bot@spam.com',
+        website: 'http://spam.example',
+        ts: String(Date.now() - 5000),
+      },
+    });
+
+    expect(respuesta.status()).toBe(200);
+    expect(await respuesta.json()).toEqual({ ok: true });
+  });
+
+  test('manda una marca de tiempo para descartar envíos de bot', async ({ page }) => {
+    let cuerpo: Record<string, string> | null = null;
+    await page.route('**/api/consulta', async (route) => {
+      cuerpo = JSON.parse(route.request().postData() ?? '{}');
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
+    await page.locator('#f-nombre').fill('Francisco');
+    await page.locator('#f-contacto').fill('hola@ejemplo.com');
+    await page.locator('[data-lead-form] button[type="submit"]').click();
+    await expect(page).toHaveURL(/\/gracias\?ok=1$/);
+
+    expect(Number(cuerpo!.ts)).toBeGreaterThan(0);
+  });
+
+  test('el endpoint real existe y responde sin fingir un envío', async ({ request }) => {
+    // Sin interceptar: llama a la función de Pages de verdad. En el entorno de
+    // pruebas no hay destino configurado, así que tiene que decirlo.
+    const respuesta = await request.post('/api/consulta', {
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      data: {
+        nombre: 'Francisco',
+        contacto: 'hola@ejemplo.com',
+        ts: String(Date.now() - 5000),
+      },
+    });
+
+    expect(respuesta.status()).toBe(503);
+    expect(await respuesta.json()).toMatchObject({ ok: false, code: 'sin-destino' });
+  });
+
+  test('el servidor rechaza lo que el cliente rechazaría', async ({ request }) => {
+    const respuesta = await request.post('/api/consulta', {
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      data: { nombre: '', contacto: 'no-es-nada' },
+    });
+
+    expect(respuesta.status()).toBe(400);
+    const cuerpo = await respuesta.json();
+    expect(cuerpo.code).toBe('invalido');
+    expect(cuerpo.errores.nombre).toBeTruthy();
+    expect(cuerpo.errores.contacto).toBeTruthy();
   });
 
   test('la solución elegida en los paquetes llega preseleccionada', async ({ page }) => {

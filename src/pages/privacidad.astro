@@ -20,12 +20,16 @@ const trackingActivo = analytics.gtmId !== null;
 
   <h2>Qué datos recogemos</h2>
   <p>Sólo los que nos das voluntariamente al completar el formulario de consulta:</p>
+  <!--
+    Esta lista tiene que coincidir con los campos que el formulario pide de
+    verdad. Enumeraba tres que la versión anterior tenía y la actual ya no
+    ("nombre del negocio", "rubro", "¿ya tenés página?"): una política que
+    declara de más también es una política que miente.
+  -->
   <ul>
     <li>Tu nombre.</li>
-    <li>El nombre de tu negocio, proyecto o actividad profesional.</li>
-    <li>Tu rubro o actividad.</li>
-    <li>Qué tipo de página necesitás y si ya tenés una.</li>
     <li>Un dato de contacto: un correo electrónico o un teléfono.</li>
+    <li>Qué tipo de proyecto es, entre las tres opciones del formulario.</li>
     <li>El comentario que quieras agregar, si completás ese campo.</li>
   </ul>
   <p>
@@ -45,17 +49,22 @@ const trackingActivo = analytics.gtmId !== null;
 
   <h2>Cómo llegan hasta nosotros</h2>
   <p>
-    Este sitio no tiene base de datos propia. Cuando enviás el formulario, los datos viajan {
-      trackingActivo ? 'a nuestro sistema de gestión de consultas y' : ''
-    }
-    a WhatsApp, en un mensaje que se abre en tu dispositivo y que enviás vos. Eso significa que el envío
-    también queda sujeto a las condiciones de WhatsApp (<a
+    Este sitio no tiene base de datos: no guardamos nada acá. Cuando enviás el formulario, los datos
+    viajan cifrados a una función que corre en la infraestructura de{' '}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">
+      Cloudflare</a
+    >, donde está alojado el sitio. Esa función no los almacena: los reenvía en el momento a la
+    casilla de correo del estudio y después los descarta.
+  </p>
+  <p>
+    Si en lugar del formulario elegís escribirnos por WhatsApp o por correo, la conversación queda
+    en ese servicio y sujeta a sus propias condiciones (<a
       href="https://www.whatsapp.com/legal/privacy-policy"
       rel="noopener noreferrer"
       target="_blank"
     >
       política de privacidad de WhatsApp</a
-    >).
+    >). Es tu elección: el formulario no abre WhatsApp por su cuenta.
   </p>
 
   <h2>Cookies y medición</h2>
@@ -74,6 +83,13 @@ const trackingActivo = analytics.gtmId !== null;
       </p>
     )
   }
+
+  <h2>Cómo evitamos el spam</h2>
+  <p>
+    El formulario tiene un campo oculto que sólo completan los programas automáticos, y mide cuánto
+    tardaste en enviarlo: un envío instantáneo no es de una persona. No usamos CAPTCHA, no te
+    seguimos entre sitios y no analizamos tu comportamiento para decidir si sos humano.
+  </p>
 
   <h2>Cuánto tiempo los conservamos</h2>
   <p>

@@ -35,15 +35,15 @@ import { worlds } from '@/data/worlds';
         </svg>
       </div>
 
-      <h1 class="mt-7 text-4xl md:text-5xl">Listo, recibimos tu consulta.</h1>
+      <h1 class="mt-7 text-4xl md:text-5xl" data-titulo>Listo, recibimos tu consulta.</h1>
 
-      <p class="text-text-muted mt-5 text-lg">
+      <p class="text-text-muted mt-5 text-lg" data-detalle>
         Te vamos a responder dentro del próximo día hábil con las preguntas que nos falten y, si ya
         está claro el alcance, con una propuesta.
         {contact.responseWindow}
       </p>
 
-      <p class="text-text-muted mt-4">
+      <p class="text-text-muted mt-4" data-extra>
         Si es urgente o preferís hablarlo ahora, escribinos directo por WhatsApp.
       </p>
 
@@ -80,4 +80,31 @@ import { worlds } from '@/data/worlds';
       </div>
     </div>
   </section>
+
+  <script>
+    /*
+     * Quien llega acá sin haber enviado nada —un marcador, el botón de atrás,
+     * un enlace compartido— estaba leyendo "recibimos tu consulta", que era
+     * mentira.
+     *
+     * La marca `?ok=1` la ponen los dos caminos de envío: el `fetch` del
+     * formulario y la redirección 303 de la función para navegadores sin JS.
+     * Sin marca, se cambia el texto por uno neutro.
+     *
+     * El HTML se sirve con la confirmación y se degrada, no al revés: si no
+     * hay JavaScript, quien envió de verdad tiene que ver la confirmación.
+     */
+    const enviado = new URLSearchParams(window.location.search).get('ok') === '1';
+    if (!enviado) {
+      const titulo = document.querySelector('[data-titulo]');
+      const detalle = document.querySelector('[data-detalle]');
+      const extra = document.querySelector('[data-extra]');
+      if (titulo) titulo.textContent = 'Esta es la página de confirmación.';
+      if (detalle) {
+        detalle.textContent =
+          'Llegaste sin pasar por el formulario, así que todavía no tenemos tu consulta. Si querés escribirnos, el formulario está en la home.';
+      }
+      if (extra) extra.textContent = 'También podés escribirnos directo por WhatsApp.';
+    }
+  </script>
 </BaseLayout>

@@ -60,10 +60,15 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
         </dl>
       </div>
 
+      <!--
+        `action` apunta a la función de Pages, no a un endpoint configurable.
+        Vive en el mismo proyecto (functions/api/consulta.ts), así que sin JS
+        el navegador igual hace el POST y la función responde.
+      -->
       <form
         data-lead-form
         novalidate
-        action={forms.endpoint ?? undefined}
+        action={forms.endpoint}
         method="post"
         class="reveal formulario"
         style="--reveal-delay: 90ms"
@@ -124,6 +129,9 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
         </div>
 
         <input type="hidden" name="origen" data-utm-field />
+        <!-- Momento en que el formulario quedó listo. El servidor descarta los
+             envíos instantáneos, que son de bots. Lo completa el script. -->
+        <input type="hidden" name="ts" data-ts-field />
 
         <div class="mt-7">
           <Button type="submit" size="lg" class="w-full">Solicitar cotización</Button>
@@ -135,6 +143,24 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
           aria-live="polite"
           class="text-text-inverse-muted mt-4 text-base"
         >
+        </p>
+
+        <!--
+          Aparece sólo si el envío falla. Son enlaces que la persona toca: un
+          click real nunca lo bloquea el navegador, a diferencia del
+          `window.open` automático que había antes.
+        -->
+        <p data-form-fallback hidden class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-base">
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            data-whatsapp
+            data-wa-base={`https://wa.me/${contact.whatsapp}`}
+            data-source="fallback"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contacto__link">Escribinos por WhatsApp</a
+          >
+          <a href={`mailto:${contact.email}`} class="contacto__link">{contact.email}</a>
         </p>
 
         <p class="text-text-inverse-subtle mt-4 text-base">
