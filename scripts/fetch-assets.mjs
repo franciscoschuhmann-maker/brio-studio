@@ -38,8 +38,8 @@ const ASSETS = [
   // ── Nodal Ingeniería ───────────────────────────────────────────────
   { demo: 'nodal', nombre: 'hero', id: '1487958449943-2429e8be8625', anchos: [960, 1600] },
   { demo: 'nodal', nombre: 'obra', id: '1504307651254-35680f356dfd', anchos: [720, 1200] },
-  { demo: 'nodal', nombre: 'logistica', id: '1590247813693-5541d1c609fd', anchos: [560, 900] },
-  { demo: 'nodal', nombre: 'plano', id: '1503387762-592deb58ef4e', anchos: [560, 900] },
+  { demo: 'nodal', nombre: 'logistica', id: '1587293852726-70cdb56c2866', anchos: [560, 900] },
+  { demo: 'nodal', nombre: 'estructura', id: '1508450859948-4e04fabaa4ea', anchos: [560, 900] },
 ];
 
 const existe = async (ruta) =>

@@ -59,12 +59,17 @@ Cada entrada lista el ID de Unsplash. La URL original es
 
 ### Nodal Ingeniería — `public/demos/nodal/`
 
-| Archivo            | ID de Unsplash               | Qué muestra                              | Anchos    |
-| ------------------ | ---------------------------- | ---------------------------------------- | --------- |
-| `hero-*.webp`      | `1487958449943-2429e8be8625` | Arquitectura geométrica contra el cielo  | 960, 1600 |
-| `obra-*.webp`      | `1504307651254-35680f356dfd` | Obra con armaduras de hierro y operarios | 720, 1200 |
-| `logistica-*.webp` | `1590247813693-5541d1c609fd` | Depósito logístico con estanterías       | 560, 900  |
-| `plano-*.webp`     | `1503387762-592deb58ef4e`    | Profesional trabajando sobre un plano    | 560, 900  |
+| Archivo             | ID de Unsplash               | Qué muestra                              | Anchos    |
+| ------------------- | ---------------------------- | ---------------------------------------- | --------- |
+| `hero-*.webp`       | `1487958449943-2429e8be8625` | Arquitectura geométrica contra el cielo  | 960, 1600 |
+| `obra-*.webp`       | `1504307651254-35680f356dfd` | Obra con armaduras de hierro y operarios | 720, 1200 |
+| `logistica-*.webp`  | `1587293852726-70cdb56c2866` | Depósito con racks cargados de pallets   | 560, 900  |
+| `estructura-*.webp` | `1508450859948-4e04fabaa4ea` | Pórtico de hormigón apuntalado en obra   | 560, 900  |
+
+Dos candidatas se descartaron después de mirarlas al tamaño real, no por el
+encuadre sino por **marcas comerciales legibles**: una tenía el logo de un
+fabricante bordado en la camisa y otra una caja de herramientas con la marca en
+grande. La regla no admite excepciones "porque casi no se ve".
 
 ---
 
@@ -81,6 +86,8 @@ Cada entrada lista el ID de Unsplash. La URL original es
 6. `alt` descriptivo y en castellano. Si la imagen es puramente decorativa,
    `alt=""` y el contenedor con `aria-hidden`.
 7. Anotar el ID y qué muestra en la tabla de arriba.
+8. **Mirarla al tamaño real antes de aceptarla.** Una miniatura no alcanza para
+   detectar un logo comercial, un rostro reconocible o un cartel legible.
 
 ## Peso por demo
 
@@ -89,10 +96,10 @@ Medido sobre los `.webp` generados:
 | Demo      | Archivos | Peso total   |
 | --------- | -------- | ------------ |
 | Filo      | 4        | 223 KB       |
-| Mora      | 6        | 299 KB       |
+| Mora      | 6        | 298 KB       |
 | Elena     | 6        | 179 KB       |
-| Nodal     | 8        | 512 KB       |
-| **Total** | **24**   | **1.214 KB** |
+| Nodal     | 8        | 623 KB       |
+| **Total** | **24**   | **1.324 KB** |
 
 Ese es el peso en disco de todas las variantes. Cada página carga sólo las que
 le corresponden por `srcset` y viewport, así que el peso real transferido es
