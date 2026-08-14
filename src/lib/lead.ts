@@ -21,8 +21,19 @@ export interface CamposLead {
   mensaje: string;
   /** Honeypot: un campo escondido que sólo completa un bot. */
   website: string;
-  /** Milisegundos desde epoch en que se pintó el formulario. */
-  ts: string;
+  /**
+   * Milisegundos que el formulario estuvo en pantalla antes de enviarse.
+   *
+   * Una DURACIÓN, no un instante. Antes viajaba un `Date.now()` del navegador
+   * y el servidor lo restaba de SU propio reloj, que es otra máquina: bastaba
+   * que el reloj del visitante estuviera un segundo adelantado para que la
+   * cuenta diera negativa y no pudiera enviar nunca. Encima los Workers de
+   * Cloudflare congelan `Date.now()` en la última operación de E/S.
+   *
+   * Medido con `performance.now()`, que es monótono: no lo afecta ni el
+   * desfasaje entre máquinas ni que el sistema cambie la hora.
+   */
+  duracion: string;
   /** UTMs serializadas, si las hay. */
   origen: string;
 }
@@ -49,7 +60,7 @@ export const LIMITES = {
  */
 export const ESPERA_MINIMA_MS = 2500;
 
-/** Más de un día abierto: la pestaña quedó olvidada, el `ts` ya no dice nada. */
+/** Más de un día en pantalla: la pestaña quedó olvidada y conviene recargar. */
 export const ESPERA_MAXIMA_MS = 24 * 60 * 60 * 1000;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -103,17 +114,25 @@ export type MotivoRechazo = 'honeypot' | 'demasiado-rapido' | 'formulario-vencid
 /**
  * Chequeos que el visitante no ve. Se corren SÓLO en el servidor: si el cliente
  * los aplicara, un bot leería el umbral en el JS y lo esquivaría.
+ *
+ * No recibe "ahora" a propósito: la duración ya viene medida por el navegador
+ * contra su propio reloj monótono. Restarle el reloj del servidor era el bug
+ * que impedía enviar el formulario a cualquiera con la hora corrida.
  */
-export function motivoRechazo(campos: Partial<CamposLead>, ahora: number): MotivoRechazo | null {
+export function motivoRechazo(campos: Partial<CamposLead>): MotivoRechazo | null {
   if (normalizar(campos.website).length > 0) return 'honeypot';
 
-  const ts = Number(campos.ts);
-  // Sin `ts` no rechazamos: puede ser un navegador sin JS completando el POST.
-  if (!Number.isFinite(ts) || ts <= 0) return null;
+  // Se mira el texto crudo ANTES de convertir: `Number('')` es 0, y un cero
+  // parece "envío instantáneo" cuando en realidad significa "no hay medición".
+  // Un navegador sin JavaScript manda el campo vacío y tiene que pasar.
+  const crudo = normalizar(campos.duracion);
+  if (crudo.length === 0) return null;
 
-  const transcurrido = ahora - ts;
-  if (transcurrido < ESPERA_MINIMA_MS) return 'demasiado-rapido';
-  if (transcurrido > ESPERA_MAXIMA_MS) return 'formulario-vencido';
+  const duracion = Number(crudo);
+  if (!Number.isFinite(duracion) || duracion < 0) return null;
+
+  if (duracion < ESPERA_MINIMA_MS) return 'demasiado-rapido';
+  if (duracion > ESPERA_MAXIMA_MS) return 'formulario-vencido';
   return null;
 }
 

@@ -206,7 +206,7 @@ async function recibir(context: Contexto): Promise<Response> {
     return json({ ok: false, code: 'invalido', errores }, 400);
   }
 
-  const motivo = motivoRechazo(campos, Date.now());
+  const motivo = motivoRechazo(campos);
   if (motivo === 'honeypot') {
     // Al bot se le responde que sí. Si le devolviéramos un error, el que lo
     // escribió lo corregiría. Ningún humano puede completar un campo oculto.

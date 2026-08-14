@@ -248,7 +248,7 @@ test.describe('Formulario de consulta', () => {
         nombre: 'Bot',
         contacto: 'bot@spam.com',
         website: 'http://spam.example',
-        ts: String(Date.now() - 5000),
+        duracion: '5000',
       },
     });
 
@@ -256,7 +256,7 @@ test.describe('Formulario de consulta', () => {
     expect(await respuesta.json()).toEqual({ ok: true });
   });
 
-  test('manda una marca de tiempo para descartar envíos de bot', async ({ page }) => {
+  test('manda cuánto tardó, para descartar envíos de bot', async ({ page }) => {
     let cuerpo: Record<string, string> | null = null;
     await page.route('**/api/consulta', async (route) => {
       cuerpo = JSON.parse(route.request().postData() ?? '{}');
@@ -268,7 +268,7 @@ test.describe('Formulario de consulta', () => {
     await page.locator('[data-lead-form] button[type="submit"]').click();
     await expect(page).toHaveURL(/\/gracias\?ok=1$/);
 
-    expect(Number(cuerpo!.ts)).toBeGreaterThan(0);
+    expect(Number(cuerpo!.duracion)).toBeGreaterThanOrEqual(0);
   });
 
   test('el endpoint real existe y responde sin fingir un envío', async ({ request }) => {
@@ -279,7 +279,7 @@ test.describe('Formulario de consulta', () => {
       data: {
         nombre: 'Francisco',
         contacto: 'hola@ejemplo.com',
-        ts: String(Date.now() - 5000),
+        duracion: '5000',
       },
     });
 

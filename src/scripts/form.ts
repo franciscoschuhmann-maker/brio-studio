@@ -50,7 +50,7 @@ function leerCampos(form: HTMLFormElement): Partial<CamposLead> {
     necesidad: get('necesidad'),
     mensaje: get('mensaje'),
     website: get('website'),
-    ts: get('ts'),
+    duracion: get('duracion'),
     origen: get('origen'),
   };
 }
@@ -69,12 +69,30 @@ function init(): void {
   const alternativas = form.querySelector<HTMLElement>('[data-form-fallback]');
   const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const utmField = form.querySelector<HTMLInputElement>('[data-utm-field]');
-  const tsField = form.querySelector<HTMLInputElement>('[data-ts-field]');
+  const duracionField = form.querySelector<HTMLInputElement>('[data-duracion-field]');
 
   if (utmField) utmField.value = JSON.stringify(getUtms());
-  // Momento en que el formulario quedó utilizable. El servidor lo usa para
-  // descartar envíos instantáneos, que son de bots.
-  if (tsField) tsField.value = String(Date.now());
+
+  /*
+   * Se mide una DURACIÓN, no un instante, y con `performance.now()`.
+   *
+   * Antes viajaba un `Date.now()` del navegador y el servidor lo restaba de SU
+   * reloj. Son dos máquinas: con el reloj del visitante un segundo adelantado,
+   * la resta daba menos que el umbral y el envío se rechazaba SIEMPRE. Encima
+   * los Workers de Cloudflare congelan `Date.now()` en la última operación de
+   * E/S, así que el desfasaje era todavía mayor. Verificado contra el
+   * deployment: 3564 ms de espera real rechazados por "demasiado rápido".
+   *
+   * `performance.now()` es monótono y las dos lecturas salen del mismo reloj:
+   * el desfasaje entre máquinas deja de existir.
+   */
+  const inicio = performance.now();
+  const marcarDuracion = (): void => {
+    if (duracionField) duracionField.value = String(Math.round(performance.now() - inicio));
+  };
+  // También al vuelo, para el POST nativo de un navegador sin JavaScript de
+  // nuestro lado pero con el script ya cargado.
+  marcarDuracion();
 
   document.querySelectorAll<HTMLElement>('[data-project-choice]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -111,6 +129,10 @@ function init(): void {
     // Doble submit: además de deshabilitar el botón, se corta acá por si el
     // envío llega por Enter mientras el botón está en "Enviando…".
     if (enviando) return;
+
+    // Se actualiza justo antes de leer: es el tiempo que el formulario estuvo
+    // realmente en pantalla.
+    marcarDuracion();
 
     const campos = leerCampos(form);
     const errores = validarLead(campos);

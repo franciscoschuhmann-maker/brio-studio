@@ -71,33 +71,58 @@ test('el teléfono corta en 8 y en 15 dígitos', () => {
 });
 
 test('el honeypot descarta, aunque el resto esté perfecto', () => {
-  assert.equal(motivoRechazo({ ...base, website: 'http://spam' }, Date.now()), 'honeypot');
-  assert.equal(motivoRechazo({ ...base, website: '' }, Date.now()), null);
+  assert.equal(motivoRechazo({ ...base, website: 'http://spam' }), 'honeypot');
+  assert.equal(motivoRechazo({ ...base, website: '' }), null);
 });
 
 test('descarta el envío instantáneo y acepta el humano', () => {
-  const ahora = 1_000_000_000_000;
-  assert.equal(motivoRechazo({ ...base, ts: String(ahora) }, ahora), 'demasiado-rapido');
+  assert.equal(motivoRechazo({ ...base, duracion: '0' }), 'demasiado-rapido');
   assert.equal(
-    motivoRechazo({ ...base, ts: String(ahora - ESPERA_MINIMA_MS + 1) }, ahora),
+    motivoRechazo({ ...base, duracion: String(ESPERA_MINIMA_MS - 1) }),
     'demasiado-rapido',
   );
-  assert.equal(motivoRechazo({ ...base, ts: String(ahora - ESPERA_MINIMA_MS) }, ahora), null);
+  assert.equal(motivoRechazo({ ...base, duracion: String(ESPERA_MINIMA_MS) }), null);
 });
 
-test('descarta un formulario abierto hace más de un día', () => {
-  const ahora = 1_000_000_000_000;
+/**
+ * La regresión que motivó el cambio de instante a duración.
+ *
+ * Antes viajaba un `Date.now()` del navegador y el servidor lo restaba de SU
+ * reloj. Con el reloj del visitante adelantado, la resta daba negativa y el
+ * envío se rechazaba SIEMPRE: nadie con la hora corrida podía escribirnos.
+ *
+ * Al recibir una duración ya medida, `motivoRechazo` no tiene forma de mirar
+ * ningún reloj. Esta prueba lo fija: la firma no vuelve a aceptar un "ahora".
+ */
+test('la decisión no depende de ningún reloj', () => {
+  assert.equal(motivoRechazo.length, 1, 'motivoRechazo no debe recibir un segundo argumento');
+
+  const holgado = { ...base, duracion: String(ESPERA_MINIMA_MS + 1000) };
+  // Se llama dos veces con horas del sistema muy distintas: mismo resultado.
+  const real = Date.now;
+  try {
+    Date.now = () => 0;
+    const conRelojEnCero = motivoRechazo(holgado);
+    Date.now = () => 9_999_999_999_999;
+    const conRelojEnElFuturo = motivoRechazo(holgado);
+    assert.equal(conRelojEnCero, null);
+    assert.equal(conRelojEnElFuturo, null);
+  } finally {
+    Date.now = real;
+  }
+});
+
+test('descarta un formulario que estuvo más de un día en pantalla', () => {
   assert.equal(
-    motivoRechazo({ ...base, ts: String(ahora - ESPERA_MAXIMA_MS - 1) }, ahora),
+    motivoRechazo({ ...base, duracion: String(ESPERA_MAXIMA_MS + 1) }),
     'formulario-vencido',
   );
 });
 
-test('sin marca de tiempo no rechaza: puede ser un navegador sin JavaScript', () => {
-  const ahora = Date.now();
-  assert.equal(motivoRechazo(base, ahora), null);
-  assert.equal(motivoRechazo({ ...base, ts: '' }, ahora), null);
-  assert.equal(motivoRechazo({ ...base, ts: 'no-es-un-numero' }, ahora), null);
+test('sin duración no rechaza: puede ser un navegador sin JavaScript', () => {
+  assert.equal(motivoRechazo(base), null);
+  assert.equal(motivoRechazo({ ...base, duracion: '' }), null);
+  assert.equal(motivoRechazo({ ...base, duracion: 'no-es-un-numero' }), null);
 });
 
 test('recortar respeta el tope y marca que hubo corte', () => {
