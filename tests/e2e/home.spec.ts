@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Una web profesional para presentar lo que hacés y generar oportunidades.',
+      'Sitios web que muestran tu trabajo y traen consultas.',
     );
     expect(errors).toEqual([]);
   });
@@ -56,8 +56,8 @@ test.describe('Home', () => {
 
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
-    await expect(page.getByRole('heading', { name: /Contanos tu idea/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Tres pasos, sin vueltas/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Contanos tu proyecto/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Elegí por dónde empezás/ })).toBeVisible();
 
     await context.close();
   });
@@ -73,7 +73,7 @@ test.describe('Home', () => {
     // Y su opacidad real es 1 apenas se puede consultar el DOM.
     for (const locator of [
       page.getByRole('heading', { level: 1 }),
-      hero.getByRole('link', { name: 'Quiero mi propuesta' }),
+      hero.getByRole('link', { name: 'Solicitar cotización' }),
     ]) {
       const opacidad = await locator.evaluate((el) => getComputedStyle(el).opacity);
       expect(Number.parseFloat(opacidad)).toBe(1);
@@ -111,15 +111,26 @@ test.describe('Home', () => {
   test('los CTAs principales apuntan a las secciones correctas', async ({ page }) => {
     await page.goto('/');
 
-    const hero = page.locator('section').first();
-    await expect(hero.getByRole('link', { name: 'Quiero mi propuesta' })).toHaveAttribute(
+    const hero = page.locator('main section').first();
+    await expect(hero.getByRole('link', { name: 'Solicitar cotización' })).toHaveAttribute(
       'href',
       '/#contacto',
     );
-    await expect(hero.getByRole('link', { name: 'Ver ejemplos' })).toHaveAttribute(
+    await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveAttribute(
       'href',
       '/#portfolio',
     );
+  });
+
+  test('hay una única acción principal en toda la página', async ({ page }) => {
+    await page.goto('/');
+    // El CTA se repite a propósito en nav, hero, soluciones, portfolio y
+    // cierre, pero siempre con el MISMO nombre. Antes convivían "Quiero mi
+    // propuesta", "Quiero una web para mi negocio" y otras variantes sueltas.
+    await expect(page.getByRole('link', { name: 'Solicitar cotización' })).not.toHaveCount(0);
+    for (const viejo of ['Quiero mi propuesta', 'Quiero mi página', 'Quiero empezar']) {
+      await expect(page.getByRole('link', { name: viejo })).toHaveCount(0);
+    }
   });
 
   test('los precios salen de la config centralizada', async ({ page }) => {
@@ -160,7 +171,7 @@ test.describe('Home', () => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
     expect(texto).toContain(
-      'Proyectos conceptuales creados para mostrar diferentes tipos de sitios.',
+      'Proyectos conceptuales del estudio. Cada uno resuelve un tipo de cliente distinto.',
     );
   });
 
@@ -171,6 +182,8 @@ test.describe('Home', () => {
     // Estas dos secciones se eliminaron por repetir lo que ya estaba dicho.
     expect(texto).not.toContain('Una web tiene que hacer tres trabajos');
     expect(texto).not.toContain('Una referencia clara para empezar');
+    // v2: tampoco vuelven los pares etiqueta/valor del portfolio.
+    expect(texto).not.toContain('Decisión de diseño');
 
     // Cada importe aparece una sola vez, dentro de su paquete.
     // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que

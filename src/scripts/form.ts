@@ -38,9 +38,10 @@ const contactRule: Rule = (value) => {
 };
 
 const RULES: Record<string, Rule[]> = {
+  // v2: sólo dos campos obligatorios. El resto era un relevamiento que se
+  // puede hacer en la conversación; como formulario de primer contacto
+  // agregaba fricción sin aportar nada.
   nombre: [required('tu nombre'), minLength(2, 'El nombre parece muy corto.')],
-  proyecto: [required('el nombre del proyecto')],
-  rubro: [required('saber a qué te dedicás')],
   contacto: [contactRule],
 };
 
@@ -92,11 +93,8 @@ function buildMessage(data: FormData): string {
     'Hola. Quiero consultar por una página.',
     '',
     `Nombre: ${get('nombre')}`,
-    `Proyecto: ${get('proyecto')}`,
-    `Actividad: ${get('rubro')}`,
-    `Necesita: ${get('necesidad')}`,
-    `¿Tiene web?: ${get('tieneWeb')}`,
     `Contacto: ${get('contacto')}`,
+    `Proyecto: ${get('necesidad')}`,
   ];
 
   const mensaje = get('mensaje');
@@ -167,7 +165,6 @@ function init(): void {
     window.dataLayer?.push({
       event: 'lead_form_submit',
       necesidad: String(data.get('necesidad') ?? ''),
-      tiene_web: String(data.get('tieneWeb') ?? ''),
     });
 
     if (endpoint) {

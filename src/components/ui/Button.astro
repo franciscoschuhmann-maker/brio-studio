@@ -2,13 +2,17 @@
 /**
  * Botón/enlace único del sistema.
  *
- * Contraste medido: el relleno usa vermilion-600 (5.67:1 contra bone-50), no el
- * 500 (4.08:1, insuficiente para texto normal). Ver docs/DESIGN_SYSTEM.md.
+ * Contraste medido: el relleno usa brick-550 (4.92:1 con papel encima), no el
+ * 500 (4.14:1, insuficiente). Ver docs/DESIGN_SYSTEM.md.
  * Altura mínima 48px y cuerpo de 16px en todas las variantes.
+ *
+ * `quiet` es la secundaria sobre fondo oscuro: borde tenue que se enciende al
+ * pasar por encima. Sobre noche, un botón con borde fuerte compite con el
+ * primario y ninguno de los dos gana.
  */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'quiet';
   size?: 'sm' | 'md' | 'lg';
   type?: 'button' | 'submit';
   class?: string;
@@ -28,24 +32,25 @@ const {
 } = Astro.props;
 
 const base =
-  'studio-sans group relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold ' +
-  'transition-[background-color,color,border-color,transform] duration-[160ms] ' +
+  'studio-sans group relative inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
+  'transition-[background-color,color,border-color,box-shadow,transform] duration-[180ms] ' +
   'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
 const variants: Record<string, string> = {
   primary:
-    'bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 border border-vermilion-600 hover:border-vermilion-700',
-  secondary:
-    'bg-transparent text-ink-900 border border-ink-900/35 hover:border-ink-900 hover:bg-ink-900/4',
-  ghost: 'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-ink-900/5',
-  inverse: 'bg-bone-50 text-ink-950 hover:bg-white border border-bone-50',
+    'bg-brick-550 text-paper-50 border border-brick-550 hover:bg-brick-600 hover:border-brick-600 shadow-sm hover:shadow-md',
+  secondary: 'bg-transparent text-text border border-paper-300 hover:border-text hover:bg-text/4',
+  ghost: 'bg-transparent text-text-muted hover:text-text hover:bg-text/5',
+  inverse: 'bg-paper-50 text-night-900 hover:bg-white border border-paper-50',
+  quiet:
+    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse hover:bg-white/6',
 };
 
 const sizes: Record<string, string> = {
   sm: 'min-h-12 px-4 text-base',
   md: 'min-h-12 px-5 text-base',
-  lg: 'min-h-13 px-7 text-lg',
+  lg: 'min-h-14 px-8 text-lg',
 };
 
 const cls = [base, variants[variant], sizes[size], className].filter(Boolean).join(' ');

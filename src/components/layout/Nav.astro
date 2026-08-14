@@ -7,7 +7,8 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 <header
   id="site-nav"
   data-nav
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-[260ms]"
+  data-nav-tone="sobre-oscuro"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter,color] duration-[260ms]"
 >
   <div class="shell flex h-18 items-center justify-between gap-4">
     <a
@@ -23,7 +24,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
         nav.primary.map((item) => (
           <a
             href={item.href}
-            class="text-ink-600 hover:text-ink-950 hover:border-ink-900 rounded-sm border-b border-transparent px-1 py-2 text-base transition-[color,border-color] duration-[160ms]"
+            class="nav__link rounded-sm border-b border-transparent px-1 py-2 text-base transition-[color,border-color] duration-[160ms]"
           >
             {item.label}
           </a>
@@ -96,8 +97,11 @@ import Wordmark from '@/components/ui/Wordmark.astro';
   </div>
 </header>
 
-<!-- Reserva el alto de la nav fija para que el hero no quede tapado. -->
-<div class="h-18" aria-hidden="true"></div>
+<!--
+  Sin spacer: la nav se superpone al hero, que es oscuro y arranca en el borde
+  superior. El spacer dejaba una franja de papel arriba del hero.
+  Las paginas que no empiezan en oscuro compensan con padding propio.
+-->
 
 <script>
   import '@/scripts/nav';

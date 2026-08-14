@@ -1,42 +1,42 @@
 ---
 /**
- * Proceso, como franja compacta.
- *
- * Antes ocupaba una sección de pantalla completa con tarjetas de `min-h-72`
- * para decir tres cosas breves. Acá el título va a la izquierda y los tres
- * pasos ocupan la misma franja, en horizontal.
+ * Proceso v2. Franja compacta: tres pasos en una fila, sin protagonismo.
+ * Es información de respaldo, no un argumento de venta.
  */
 import Section from '@/components/ui/Section.astro';
-import Button from '@/components/ui/Button.astro';
 import { processSteps } from '@/data/content';
 ---
 
 <Section id="proceso" tone="sunken" space="band" aria-labelledby="proceso-titulo">
-  <div class="reveal grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:items-start lg:gap-14">
+  <div class="reveal grid gap-8 lg:grid-cols-[0.5fr_1.5fr] lg:items-start lg:gap-16">
     <div>
-      <p class="eyebrow mb-3">Cómo trabajamos</p>
-      <h2 id="proceso-titulo" class="text-3xl md:text-4xl">Tres pasos, sin vueltas.</h2>
-      <Button href="/#contacto" size="lg" class="mt-6">Quiero mi propuesta</Button>
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 id="proceso-titulo" class="mt-4 text-2xl">Tres pasos.</h2>
     </div>
 
-    <ol class="border-ink-950 grid border-t-2 sm:grid-cols-3">
+    <ol class="grid gap-6 sm:grid-cols-3 sm:gap-7">
       {
-        processSteps.map((step, index) => (
-          <li
-            class:list={[
-              'border-border border-b py-6 sm:py-7',
-              index === 0 && 'sm:border-b-0 sm:pr-6',
-              index === 1 && 'sm:border-b-0 sm:px-6',
-              index === 2 && 'sm:border-b-0 sm:pl-6',
-              index < processSteps.length - 1 && 'sm:border-r',
-            ]}
-          >
-            <span class="text-accent studio-sans text-sm font-semibold">{step.step}</span>
-            <h3 class="mt-3 text-xl md:text-2xl">{step.title}</h3>
-            <p class="text-text-muted mt-2.5 text-base leading-relaxed">{step.body}</p>
+        processSteps.map((step) => (
+          <li class="paso">
+            <span class="paso__n">{step.step}</span>
+            <h3 class="mt-3 text-xl">{step.title}</h3>
+            <p class="text-text-muted mt-2 text-base">{step.body}</p>
           </li>
         ))
       }
     </ol>
   </div>
 </Section>
+
+<style>
+  .paso {
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-text);
+  }
+
+  .paso__n {
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+</style>

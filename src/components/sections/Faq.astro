@@ -1,13 +1,18 @@
 ---
 /**
- * FAQ con <details>. Sin JavaScript: el navegador ya resuelve abrir/cerrar,
- * el foco y el anuncio del estado. Agregarle JS sería trabajo de más y una
- * accesibilidad peor.
+ * FAQ v2.
+ *
+ * Antes el título ocupaba media pantalla ("Lo que nos preguntan antes de
+ * decidir." en cuatro líneas gigantes) y las respuestas quedaban de secundarias.
+ * Ahora el título es corto, la lista pesa más que el encabezado y hay una
+ * salida al final.
+ *
+ * Sigue usando <details>: el navegador ya resuelve foco, teclado y anuncio.
  */
 import Section from '@/components/ui/Section.astro';
 import { faqs } from '@/data/content';
+import { contact } from '@/config/site';
 
-// El schema de FAQ se arma del mismo array: no puede desincronizarse del texto.
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -20,39 +25,102 @@ const faqSchema = {
 ---
 
 <Section id="faq" space="tight" aria-labelledby="faq-titulo">
-  <div class="grid gap-7 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
-    <header class="reveal lg:self-start">
-      <p class="eyebrow mb-3">Preguntas frecuentes</p>
-      <h2 id="faq-titulo" class="text-3xl md:text-4xl">Lo que nos preguntan antes de decidir.</h2>
-      <p class="text-text-muted mt-4">
-        Si te queda una duda que no está acá, escribinos y te la contestamos.
-      </p>
+  <div class="mx-auto max-w-3xl">
+    <header class="reveal text-center">
+      <p class="eyebrow justify-center">Preguntas</p>
+      <h2 id="faq-titulo" class="mt-4 text-3xl">Antes de escribirnos</h2>
     </header>
 
-    <div class="reveal divide-border border-border divide-y border-y">
+    <div class="reveal mt-9 grid gap-3">
       {
         faqs.map((faq) => (
-          <details class="group">
-            <summary class="hover:text-accent flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors duration-[160ms] [&::-webkit-details-marker]:hidden">
+          <details class="faq">
+            <summary>
               <span>{faq.q}</span>
-              <svg
-                viewBox="0 0 16 16"
-                class="text-ink-400 size-4 shrink-0 transition-transform duration-[260ms] group-open:rotate-45 motion-reduce:transition-none"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M8 2.5v11M2.5 8h11" />
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M10 4v12M4 10h12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                />
               </svg>
             </summary>
-            <p class="text-text-muted pr-10 pb-6">{faq.a}</p>
+            <p>{faq.a}</p>
           </details>
         ))
       }
     </div>
+
+    <p class="reveal text-text-muted mt-8 text-center text-base">
+      ¿Te queda otra duda? <a href="/#contacto" class="faq__link">Escribinos</a>. {
+        contact.responseWindow
+      }
+    </p>
   </div>
 </Section>
 
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
+
+<style>
+  .faq {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .faq:hover,
+  .faq[open] {
+    border-color: var(--color-border-strong);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.75rem;
+    padding: 1rem 1.25rem;
+    gap: 1.5rem;
+    cursor: pointer;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+
+  .faq[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  .faq p {
+    padding: 0 3.5rem 1.25rem 1.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .faq__link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq summary svg {
+      transition: none;
+    }
+  }
+</style>

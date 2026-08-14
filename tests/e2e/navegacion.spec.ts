@@ -47,7 +47,7 @@ test.describe('Navegación y teclado', () => {
   test('el foco es visible en los controles principales', async ({ page }) => {
     await page.goto('/');
 
-    const cta = page.getByRole('link', { name: 'Quiero mi propuesta' }).first();
+    const cta = page.getByRole('link', { name: 'Solicitar cotización' }).first();
     await cta.focus();
 
     const outline = await cta.evaluate((el) => {

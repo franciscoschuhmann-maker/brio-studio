@@ -79,14 +79,26 @@ function init(): void {
     if (event.matches && open) setOpen(false);
   });
 
-  // Fondo de la nav: sólo aparece cuando ya hay contenido detrás.
-  const SCROLLED = 'bg-surface/88 backdrop-blur-md border-border';
+  /*
+   * Fondo y tono de la nav.
+   *
+   * La nav se superpone al hero, que es oscuro: arriba del todo va en tono
+   * claro y sin fondo. Apenas hay scroll toma fondo de papel y cambia a tono
+   * oscuro, porque atrás ya viene contenido claro.
+   *
+   * El tono inicial lo decide el propio hero: si la primera sección no es
+   * oscura, la nav arranca directamente en 'sobre-claro'.
+   */
+  const SCROLLED = 'bg-surface/92 backdrop-blur-md border-border';
+  const heroOscuro =
+    document.querySelector('main section')?.classList.contains('surface-inverse') ?? false;
   let ticking = false;
 
   function syncScroll(): void {
-    const scrolled = window.scrollY > 12;
+    const scrolled = window.scrollY > 24;
     for (const cls of SCROLLED.split(' ')) header!.classList.toggle(cls, scrolled);
     header!.classList.toggle('border-transparent', !scrolled);
+    header!.dataset.navTone = !scrolled && heroOscuro ? 'sobre-oscuro' : 'sobre-claro';
     ticking = false;
   }
 

@@ -32,7 +32,7 @@ export const site = {
   timezone: 'America/Argentina/Buenos_Aires',
   description:
     'Diseñamos sitios web para empresas, negocios, profesionales y marcas personales que necesitan ser encontrados, entendidos y elegidos.',
-  tagline: 'Que te encuentren. Que te entiendan. Que te elijan.',
+  tagline: 'Sitios web que muestran tu trabajo y traen consultas.',
 } as const;
 
 export const contact = {
@@ -102,13 +102,21 @@ export type ServiceId = 'empresa' | 'personal';
 export interface Service {
   id: ServiceId;
   name: string;
-  /** Para qué sirve, en una línea. */
+  /** El resultado que obtiene, en una línea. Es el titular de la propuesta. */
   purpose: string;
-  /** Descripción larga, orientada al objetivo y no al rubro. */
+  /** Para quién es, en una sola línea corta. */
+  audience: string;
+  /**
+   * TRES beneficios como máximo. La versión anterior listaba cinco o seis
+   * componentes técnicos ("estructura preparada para campañas") y eso no es
+   * lo que se compra.
+   */
+  benefits: readonly string[];
+  /** Descripción larga. Uso interno y schema; no se muestra en la home. */
   description: string;
   priceFrom: number;
   priceNote: string;
-  /** A quién le sirve. Deliberadamente transversal. */
+  /** A quién le sirve, desglosado. Uso interno y schema. */
   para: string[];
   includes: string[];
   cta: string;
@@ -119,7 +127,13 @@ export const services: readonly Service[] = [
   {
     id: 'empresa',
     name: 'Web para empresas y negocios',
-    purpose: 'Una web clara para explicar qué hacés y convertir visitas en consultas.',
+    purpose: 'Que quien te compara entienda tu propuesta y te deje una consulta.',
+    audience: 'Empresas, pymes, comercios, estudios y servicios profesionales.',
+    benefits: [
+      'Tu propuesta explicada en una sola pantalla, sin jerga',
+      'Un camino claro desde la visita hasta la consulta',
+      'Lista para recibir tráfico de campañas',
+    ],
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
     priceFrom: 350000,
@@ -133,13 +147,19 @@ export const services: readonly Service[] = [
       'Formulario y vías de contacto',
       'Estructura preparada para campañas',
     ],
-    cta: 'Quiero una web para mi empresa',
+    cta: 'Cotizar una web para mi empresa',
     formChoice: 'Web para mi empresa o negocio',
   },
   {
     id: 'personal',
     name: 'Web para personas y marcas personales',
-    purpose: 'Un lugar propio para ordenar tu trabajo, tu trayectoria y tus proyectos.',
+    purpose: 'Un lugar propio donde tu obra y tu trayectoria se entiendan de una.',
+    audience: 'Profesionales, autores, artistas, creadores, docentes y conferencistas.',
+    benefits: [
+      'Tu trabajo ordenado en un lugar que controlás vos',
+      'Trayectoria y novedades listas para prensa y eventos',
+      'Contacto directo, sin depender de una red social',
+    ],
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
     priceFrom: 250000,
@@ -153,7 +173,7 @@ export const services: readonly Service[] = [
       'Enlaces y redes relevantes',
       'Formulario y vías de contacto',
     ],
-    cta: 'Quiero mi web personal',
+    cta: 'Cotizar mi web personal',
     formChoice: 'Web personal o marca personal',
   },
 ] as const;
@@ -165,7 +185,7 @@ export const nav = {
     { label: 'Precios', href: '/#precios' },
     { label: 'Preguntas', href: '/#faq' },
   ],
-  cta: { label: 'Quiero mi propuesta', href: '/#contacto' },
+  cta: { label: 'Solicitar cotización', href: '/#contacto' },
   footer: [
     { label: 'Privacidad', href: '/privacidad' },
     { label: 'Términos y condiciones', href: '/terminos' },

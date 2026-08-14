@@ -29,6 +29,11 @@ export interface World {
    * le sirve al estudio, no a quien está evaluando contratarnos.
    */
   solves: string;
+  /**
+   * Frase comercial de una línea para la home. Reemplaza el par
+   * `Objetivo` + `Qué resuelve`, que obligaba a leer dos etiquetas por caso.
+   */
+  headline: string;
   /** Qué decisión de diseño se tomó y por qué. Uso interno y demos. */
   rationale: string;
   /** Las 3 diferencias estructurales frente a los otros mundos. Uso interno. */
@@ -44,6 +49,7 @@ export const worlds: readonly World[] = [
     kind: 'Barbería de barrio',
     goal: 'Que reserven un turno sin tener que escribir para preguntar el precio.',
     solves: 'Precios y turnos visibles para reducir preguntas y facilitar reservas.',
+    headline: 'Turnos y precios visibles para convertir visitas en reservas.',
     rationale:
       'Todo lo que decide una reserva va arriba: servicios con precio, horarios y el botón de turno. Tipografía condensada, esquinas rectas y mucha densidad, porque el rubro se comunica con precisión y no con suavidad.',
     contrasts: [
@@ -60,6 +66,7 @@ export const worlds: readonly World[] = [
     kind: 'Cafetería de especialidad',
     goal: 'Que se den una idea del lugar y vengan, o pidan para llevar.',
     solves: 'Carta, ubicación y pedidos accesibles sin obligar al cliente a buscar.',
+    headline: 'Una experiencia cálida que lleva de la carta al local.',
     rationale:
       'Acá manda el ambiente. Espacios amplios, curvas generosas y una serif cálida en los textos de producto. El menú se lee como una carta, no como una tabla de precios.',
     contrasts: [
@@ -76,6 +83,7 @@ export const worlds: readonly World[] = [
     kind: 'Escritora',
     goal: 'Que conozcan la obra, la lean y se anoten al newsletter.',
     solves: 'Obra, trayectoria y novedades ordenadas para lectores, prensa y eventos.',
+    headline: 'Una identidad editorial que convierte obra y trayectoria en comunidad.',
     rationale:
       'Una web de autora no es una web de empresa recoloreada. Columna única, medida de lectura corta, serif editorial y un fragmento real de la obra como protagonista. La venta del libro va después de la voz, nunca antes.',
     contrasts: [
@@ -92,6 +100,7 @@ export const worlds: readonly World[] = [
     kind: 'Estudio de ingeniería',
     goal: 'Que una empresa que compara proveedores nos deje una consulta.',
     solves: 'Servicios técnicos explicados con claridad para generar solicitudes de propuesta.',
+    headline: 'Claridad técnica para generar solicitudes de propuesta.',
     rationale:
       'Confianza se construye con claridad: retícula estricta, jerarquía predecible, servicios y proceso explicados sin adornos. Nada de sorpresas visuales en un rubro donde la sorpresa es un riesgo.',
     contrasts: [

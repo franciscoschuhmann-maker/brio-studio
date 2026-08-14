@@ -14,7 +14,7 @@ export default defineConfig({
   timeout: 30_000,
 
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL: 'http://localhost:4322',
     locale: 'es-AR',
     timezoneId: 'America/Argentina/Buenos_Aires',
     trace: 'on-first-retry',
@@ -31,8 +31,8 @@ export default defineConfig({
   // `astro preview` se demoniza en Astro 7 y Playwright lo da por muerto.
   // scripts/serve-dist.mjs sirve el mismo dist/ pero se queda en primer plano.
   webServer: {
-    command: 'npm run build && node scripts/serve-dist.mjs 4321',
-    url: 'http://localhost:4321',
+    command: 'npm run build && node scripts/serve-dist.mjs 4322',
+    url: 'http://localhost:4322',
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },
