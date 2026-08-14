@@ -17,6 +17,7 @@
  * consulta" sin que se hubiera enviado nada. Ahora, si falla, se queda acá y lo
  * dice.
  */
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
 import { contact, forms, persona, services } from '@/config/site';
 
@@ -32,18 +33,26 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
   </div>
 
   <div class="shell relative z-10">
-    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <!--
+      El encabezado abre la sección a todo el ancho, fuera de la grilla.
+
+      Metido en la columna de 0.85fr, el título quedaba en SEIS renglones de
+      tipografía enorme dentro de una columna angosta: se leía roto, no
+      compuesto. Además, este es el cierre comercial: merece abrir a página
+      completa.
+    -->
+    <IndiceSeccion numero="06" label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
+      Contanos tu proyecto y te pasamos una cotización.
+    </IndiceSeccion>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div class="reveal">
-        <p class="eyebrow">Empecemos</p>
-        <h2 id="contacto-titulo" class="mt-5 text-3xl">
-          Contanos tu proyecto y te pasamos una cotización.
-        </h2>
-        <p class="text-text-inverse-muted mt-5 max-w-md text-lg">
+        <p class="text-text-inverse-muted max-w-md text-lg">
           Cuatro campos, dos obligatorios. Con eso alcanza para entender qué necesitás y responderte
           con el próximo paso.
         </p>
 
-        <dl class="border-border-inverse mt-9 grid gap-5 border-t pt-7">
+        <dl class="border-border-inverse mt-8 grid gap-5 border-t pt-7">
           <div>
             <dt class="text-text-inverse-subtle text-base">Si preferís, escribinos directo</dt>
             <dd class="mt-1.5 flex flex-wrap gap-x-5 gap-y-2">
@@ -55,9 +64,11 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
                 data-source="contacto"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="contacto__link">WhatsApp</a
+                class="contacto__link enlace-trazo">WhatsApp</a
               >
-              <a href={`mailto:${contact.email}`} class="contacto__link">{contact.email}</a>
+              <a href={`mailto:${contact.email}`} class="contacto__link enlace-trazo"
+                >{contact.email}</a
+              >
             </dd>
           </div>
           <div>
@@ -197,14 +208,15 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
             data-source="fallback"
             target="_blank"
             rel="noopener noreferrer"
-            class="contacto__link">Escribinos por WhatsApp</a
+            class="contacto__link enlace-trazo">Escribinos por WhatsApp</a
           >
-          <a href={`mailto:${contact.email}`} class="contacto__link">{contact.email}</a>
+          <a href={`mailto:${contact.email}`} class="contacto__link enlace-trazo">{contact.email}</a
+          >
         </p>
 
         <p class="text-text-inverse-subtle mt-4 text-base">
           Usamos tus datos sólo para responderte. Podés leer la{' '}
-          <a href="/privacidad" class="contacto__link">política de privacidad</a>.
+          <a href="/privacidad" class="contacto__link enlace-trazo">política de privacidad</a>.
         </p>
       </form>
     </div>
@@ -225,14 +237,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     min-height: 2.75rem;
     color: var(--color-text-inverse);
     font-size: var(--text-lg);
-    text-decoration: underline;
-    text-decoration-color: rgb(246 243 238 / 0.3);
-    text-underline-offset: 4px;
     transition: text-decoration-color var(--duration-fast) var(--ease-out-quart);
-  }
-
-  .contacto__link:hover {
-    text-decoration-color: currentColor;
   }
 
   .formulario {

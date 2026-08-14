@@ -569,6 +569,60 @@
 }
 
 /*
+ * La regla del índice se dibuja.
+ *
+ * Es el único movimiento con firma de toda la página, y es a propósito: la
+ * sección entra, y un instante después la regla se traza de izquierda a
+ * derecha, como una medición. Refuerza el lenguaje técnico de la marca y
+ * marca el avance de la página sin que haya que animar nada más.
+ *
+ * Cuesta una transformación compuesta —`scaleX` no dispara layout— y cero
+ * JavaScript: se engancha a la clase que ya pone el IntersectionObserver.
+ */
+.js .indice .indice__regla {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-deliberate) var(--ease-out-expo);
+  /* Arranca después del fundido de la sección: dos tiempos, no uno. */
+  transition-delay: 180ms;
+}
+
+.js .indice.is-visible .indice__regla {
+  transform: scaleX(1);
+}
+
+/*
+ * Subrayado que se traza en hover.
+ *
+ * Un `text-decoration` que aparece de golpe se siente barato. Este se dibuja
+ * desde la izquierda con la misma curva que la regla del índice, así el
+ * vocabulario de movimiento del sitio es uno solo.
+ */
+.enlace-trazo {
+  position: relative;
+  text-decoration: none;
+}
+
+.enlace-trazo::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.15em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+  content: '';
+}
+
+.enlace-trazo:hover::after,
+.enlace-trazo:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/*
  * Movimiento reducido: se desactiva TODO el movimiento y los reveals quedan en
  * su estado final. El contenido nunca depende de una animación para existir.
  */
@@ -589,6 +643,18 @@
   .js .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  /* Lo nuevo también se apaga: la regla queda trazada y el subrayado no se
+     dibuja, pero los dos siguen estando. Nada depende de la animación. */
+  .js .indice .indice__regla,
+  .js .indice.is-visible .indice__regla {
+    transform: none;
+    transition: none;
+  }
+
+  .enlace-trazo::after {
     transition: none;
   }
 }

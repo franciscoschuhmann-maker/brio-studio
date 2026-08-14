@@ -9,6 +9,7 @@
  *
  * Sigue usando <details>: el navegador ya resuelve foco, teclado y anuncio.
  */
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Section from '@/components/ui/Section.astro';
 import { faqs } from '@/data/content';
 import { contact } from '@/config/site';
@@ -25,13 +26,12 @@ const faqSchema = {
 ---
 
 <Section id="faq" space="tight" aria-labelledby="faq-titulo">
-  <div class="mx-auto max-w-3xl">
-    <header class="reveal text-center">
-      <p class="eyebrow justify-center">Preguntas</p>
-      <h2 id="faq-titulo" class="mt-4 text-3xl">Antes de escribirnos</h2>
-    </header>
+  <div class="faq-bloque">
+    <IndiceSeccion numero="05" label="Preguntas" titleId="faq-titulo">
+      Antes de escribirnos.
+    </IndiceSeccion>
 
-    <div class="reveal mt-9 grid gap-3">
+    <div class="reveal faq-lista">
       {
         faqs.map((faq) => (
           <details class="faq">
@@ -64,30 +64,50 @@ const faqSchema = {
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
 
 <style>
-  .faq {
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-raised);
-    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  /*
+   * El bloque va desplazado a la derecha, no centrado.
+   *
+   * Antes el FAQ era la única sección centrada de toda la home. Alinearlo a la
+   * izquierda, como todas las demás, lo integra al ritmo editorial.
+   *
+   * Se probó desplazarlo a la derecha para romper la simetría y se leía como
+   * un error de maquetado, no como una decisión. Se descartó.
+   */
+  .faq-bloque {
+    max-width: 46rem;
   }
 
-  .faq:hover,
-  .faq[open] {
-    border-color: var(--color-border-strong);
+  .faq-lista {
+    display: grid;
+    margin-top: 1rem;
+  }
+
+  /*
+   * Cuatro cajas con borde y radio apiladas eran una pared de acordeones.
+   * Ahora es una lista con reglas: la separación la da la línea y el aire, que
+   * es como se resuelve en un impreso.
+   */
+  .faq {
+    border-bottom: 1px solid var(--color-border-strong);
   }
 
   .faq summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 3.75rem;
-    padding: 1rem 1.25rem;
+    min-height: 4.25rem;
+    padding: 1.15rem 0;
     gap: 1.5rem;
     cursor: pointer;
-    font-size: var(--text-lg);
-    font-weight: 600;
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: -0.015em;
     list-style: none;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .faq summary:hover {
+    color: var(--color-accent);
   }
 
   .faq summary::-webkit-details-marker {
@@ -107,8 +127,10 @@ const faqSchema = {
   }
 
   .faq p {
-    padding: 0 3.5rem 1.25rem 1.25rem;
+    max-width: 60ch;
+    padding: 0 3.5rem 1.5rem 0;
     color: var(--color-text-muted);
+    font-size: var(--text-base);
   }
 
   .faq__link {

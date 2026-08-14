@@ -13,6 +13,7 @@
  * - Una sola frase comercial por caso en lugar de dos pares etiqueta/valor.
  * - La aclaración de que son conceptuales va una vez, arriba.
  */
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 
@@ -29,10 +30,9 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
 
   <div class="shell relative z-10">
     <div class="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Trabajos</p>
-        <h2 id="portfolio-titulo" class="mt-5 text-3xl">Cuatro proyectos, cuatro mundos.</h2>
-      </div>
+      <IndiceSeccion numero="03" label="Trabajos" titleId="portfolio-titulo" class="max-w-2xl">
+        Cuatro proyectos, cuatro mundos.
+      </IndiceSeccion>
       <!--
         Decir sólo "proyectos conceptuales" se lee como "no tenemos clientes" y
         deja al visitante sin saber qué está mirando. Sigue siendo igual de
@@ -68,7 +68,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
         <p class="caso__tipo">{destacado.kind}</p>
         <h3 class="mt-2 text-2xl">{destacado.brand}</h3>
         <p class="caso__frase">{destacado.headline}</p>
-        <a href={destacado.demoPath} class="caso__link">
+        <a href={destacado.demoPath} class="caso__link enlace-trazo">
           Ver el proyecto
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path
@@ -117,7 +117,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
               <p class="caso__tipo">{world.kind}</p>
               <h3 class="mt-1.5 text-xl">{world.brand}</h3>
               <p class="caso__frase caso__frase--chica">{world.headline}</p>
-              <a href={world.demoPath} class="caso__link">
+              <a href={world.demoPath} class="caso__link enlace-trazo">
                 Ver el proyecto
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path

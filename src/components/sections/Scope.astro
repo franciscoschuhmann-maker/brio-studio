@@ -12,6 +12,7 @@
  * - El ancla #precios sigue viviendo acá.
  */
 import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
 import { services, currency } from '@/config/site';
 
@@ -29,13 +30,13 @@ const arte = {
 ---
 
 <Section id="soluciones" space="tight" aria-labelledby="soluciones-titulo">
-  <header class="reveal max-w-2xl">
-    <p class="eyebrow">Dos maneras de trabajar</p>
-    <h2 id="soluciones-titulo" class="mt-5 text-3xl">Elegí por dónde empezás.</h2>
-    <p class="text-text-muted mt-4 text-lg">
-      El método es el mismo. Lo que cambia es qué tiene que lograr tu sitio.
-    </p>
-  </header>
+  <IndiceSeccion numero="02" label="Dos maneras de trabajar" titleId="soluciones-titulo">
+    Elegí por dónde empezás.
+  </IndiceSeccion>
+
+  <p class="reveal text-text-muted -mt-6 mb-2 max-w-xl text-lg">
+    El método es el mismo. Lo que cambia es qué tiene que lograr tu sitio.
+  </p>
 
   <div id="precios" class="mt-10 grid scroll-mt-28 gap-6 lg:grid-cols-2 lg:gap-7">
     {
@@ -103,8 +104,9 @@ const arte = {
     Precios orientativos en pesos. El número final sale de la propuesta, según el alcance.
   </p>
 
+  <!-- Una regla y aire, no otra caja gris con radio. -->
   <div
-    class="reveal bg-surface-sunken mt-8 flex flex-col items-start justify-between gap-5 rounded-lg p-6 md:flex-row md:items-center md:p-7"
+    class="reveal border-border-strong mt-10 flex flex-col items-start justify-between gap-5 border-t pt-7 md:flex-row md:items-center"
   >
     <div>
       <h3 class="text-xl">¿Todavía no sabés cuál te conviene?</h3>
@@ -123,22 +125,24 @@ const arte = {
 </Section>
 
 <style>
+  /*
+   * Sin caja.
+   *
+   * Antes cada solución era una tarjeta con borde, radio de 24px, fondo blanco
+   * y sombra, que además levitaba al pasar el mouse. Sumadas a las del
+   * portfolio, las del FAQ y el formulario, la home entera estaba construida
+   * con rectángulos flotantes.
+   *
+   * Acá lo único que separa una solución de la otra es una **regla superior**
+   * y el aire. La captura sangra al ancho completo de la columna. Es más
+   * difícil de componer y se lee mucho mejor: el contenido queda apoyado en la
+   * página en vez de metido en un recipiente.
+   */
   .solucion {
     display: flex;
-    overflow: hidden;
     flex-direction: column;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    background: var(--color-surface-raised);
-    box-shadow: var(--shadow-sm);
-    transition:
-      box-shadow var(--duration-base) var(--ease-out-quart),
-      transform var(--duration-base) var(--ease-out-quart);
-  }
-
-  .solucion:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-3px);
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--color-text);
   }
 
   /* La franja superior es la que diferencia visualmente las dos propuestas:
@@ -146,6 +150,8 @@ const arte = {
   .solucion__art {
     position: relative;
     overflow: hidden;
+    /* Radio chico, no de tarjeta: la imagen es una lámina, no un recipiente. */
+    border-radius: var(--radius-sm);
     aspect-ratio: 16 / 7;
   }
 
@@ -192,13 +198,8 @@ const arte = {
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 1.75rem 1.5rem 1.5rem;
-  }
-
-  @media (min-width: 768px) {
-    .solucion__cuerpo {
-      padding: 2rem 2rem 1.75rem;
-    }
+    /* Sin padding de tarjeta: el contenido se alinea con la regla de arriba. */
+    padding: 1.5rem 0 0;
   }
 
   .solucion__para {
@@ -253,6 +254,24 @@ const arte = {
     display: block;
     color: var(--color-text-subtle);
     font-size: var(--text-sm);
+  }
+
+  /*
+   * El precio con jerarquía de precio.
+   *
+   * Antes salía al mismo tamaño que un beneficio: es el dato que más se busca
+   * en toda la página y estaba tratado como una línea más. Ahora va en la
+   * serif de display, grande y con cifras tabulares. Sigue estando dentro del
+   * bloque, no en una tarjeta de pricing de SaaS.
+   */
+  .solucion__precio b {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: var(--text-4xl);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
   }
 
   .solucion__precio b {
