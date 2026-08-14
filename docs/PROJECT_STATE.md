@@ -44,7 +44,9 @@ estructuralmente distintos.
 
 **Fase 12 — Las cuatro demos rehechas. En preview, sin integrar.**
 
-> **Rama:** `claude/redisenio-conversion-v2`, tip `b219d3c`.
+> **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
+> `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
+> porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
 > Inmutable: https://ce963487.landing-proyecto-preview.pages.dev

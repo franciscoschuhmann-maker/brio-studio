@@ -7,7 +7,8 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
   integración final a Claude en la tercera sesión.
 - **Fecha:** 2026-08-14
 - **Worktree:** `E:\APPS\LANDING-PROYECTO-V2` (Worktree propio y limpio)
-- **Rama de trabajo:** `claude/redisenio-conversion-v2` (tip `b219d3c`)
+- **Rama de trabajo:** `claude/redisenio-conversion-v2`
+- **Último commit de código:** `6541e04` (lo posterior es documentación)
 - **`main`:** `a9223e3`, **sin tocar**
 - **Estado:** limpio
 
