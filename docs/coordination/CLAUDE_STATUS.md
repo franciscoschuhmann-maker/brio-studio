@@ -61,6 +61,29 @@ trayectoria para que el sitio se vea completo. Cuando cargues el nombre,
 aparece solo. Hay dos pruebas: una verifica que sin dato no se muestre nada, la
 otra queda saltada hasta que el dato exista.
 
+### Bug bloqueante encontrado al probar en la publicación real
+
+**Nadie con el reloj corrido podía enviar el formulario.**
+
+El filtro antispam mandaba un `Date.now()` del navegador y el servidor lo
+restaba de SU propio reloj. Son dos máquinas distintas, y encima los Workers de
+Cloudflare congelan `Date.now()` en la última operación de E/S. Con el reloj del
+visitante apenas un segundo adelantado, la cuenta daba menos que el umbral y el
+envío se rechazaba con "Esperá un segundo y volvé a intentar" **para siempre**.
+
+Verificado contra el deployment: 3564 ms de espera real, rechazados.
+
+En localhost no aparecía nunca, porque cliente y servidor eran la misma máquina
+con el mismo reloj. Sólo se ve probando contra el borde.
+
+Ahora se envía una **duración** medida con `performance.now()`, que es monótono
+y sale del mismo reloj en las dos lecturas. El servidor ya no mira ninguna hora:
+hay una prueba que falla si la firma vuelve a aceptar un "ahora".
+
+Un detalle que costó: `Number('')` es `0`, y un cero parecía "envío
+instantáneo" cuando en realidad significa "sin medición" —el caso de un
+navegador sin JavaScript—. Se mira el texto crudo antes de convertir.
+
 ### Privacidad
 
 Decía que los datos van "a la casilla de correo del estudio". Si el destino
@@ -226,7 +249,7 @@ antes de "corregir" nada:
 
 | Suite     | Antes | Ahora   |
 | --------- | ----- | ------- |
-| Unitarias | 9     | **24**  |
+| Unitarias | 9     | **25**  |
 | E2E       | 209   | **253** |
 | Omitidas  | 3     | 3       |
 
