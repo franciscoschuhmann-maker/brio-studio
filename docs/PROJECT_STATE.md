@@ -44,7 +44,7 @@ estructuralmente distintos.
 
 **Fase 12 — Las cuatro demos rehechas. En preview, sin integrar.**
 
-> **Rama:** `claude/redisenio-conversion-v2`, tip `bfd5df0`.
+> **Rama:** `claude/redisenio-conversion-v2`, tip `b219d3c`.
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
 > Inmutable: https://ce963487.landing-proyecto-preview.pages.dev
