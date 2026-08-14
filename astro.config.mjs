@@ -12,6 +12,19 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     inlineStylesheets: 'auto',
+    /**
+     * `file` emite `demos/barberia.html` en vez de `demos/barberia/index.html`.
+     *
+     * Con el formato `directory` por defecto, Cloudflare Pages ve un índice de
+     * directorio y responde `308` de `/demos/barberia` a `/demos/barberia/`.
+     * O sea: `trailingSlash: 'never'` acá, barra final servida allá, canonical
+     * sin barra que no coincide con la URL final, y una redirección de más en
+     * CADA enlace interno a una demo o a una página legal.
+     *
+     * Verificado sobre el deployment, no supuesto: `curl -I` devolvía
+     * `Location: /demos/barberia/`.
+     */
+    format: 'file',
   },
   integrations: [
     sitemap({
