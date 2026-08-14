@@ -76,7 +76,7 @@ se le puede contestar directo desde el cliente de correo.
 ### Cómo comprobar que quedó andando
 
 ```bash
-curl -i -X POST https://claude-v2.landing-proyecto-preview.pages.dev/api/consulta -H 'content-type: application/json' -H 'accept: application/json' -d '{"nombre":"Prueba","contacto":"prueba@example.com","ts":"1"}'
+curl -i -X POST https://claude-v2.landing-proyecto-preview.pages.dev/api/consulta -H 'content-type: application/json' -H 'accept: application/json' -d "{\"nombre\":\"Prueba\",\"contacto\":\"prueba@example.com\",\"ts\":\"$(( $(date +%s000) - 5000 ))\"}"
 ```
 
 - `200 {"ok":true}` → llegó al destino. Revisá la casilla o el webhook.
@@ -85,8 +85,10 @@ curl -i -X POST https://claude-v2.landing-proyecto-preview.pages.dev/api/consult
 - `502 {"ok":false,"code":"entrega-fallida"}` → hay destino pero rechazó el
   envío. En Resend suele ser el dominio del remitente sin verificar.
 
-El `ts` en `1` saltea la espera antimbot; con un valor reciente el servidor
-responde `demasiado-rapido`, que también es señal de que está funcionando.
+El `ts` va cinco segundos en el pasado a propósito: con la hora exacta el
+servidor responde `demasiado-rapido` y con un valor viejo, `formulario-vencido`.
+Las dos respuestas también confirman que la función está viva, pero no prueban
+la entrega.
 
 ---
 
