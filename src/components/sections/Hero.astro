@@ -111,12 +111,13 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
   }
 
   .hero__in {
-    /* El encabezado es `fixed` y mide 4.5rem: el relleno superior lo despeja. */
-    padding-block: 8rem 4rem;
+    /* Arriba despeja el encabezado fijo de 4.5rem. Abajo despeja la franja de
+       obra, que en celular ocupa el pie del hero. */
+    padding-block: 7rem 20rem;
     width: 100%;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .hero__in {
       padding-block: 9rem 5rem;
     }
@@ -234,14 +235,22 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
     gap: 1.15rem;
   }
 
-  /* Separadores entre elementos, sin sobrar al final. */
-  .hero__publicos li:not(:last-child)::after {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.55;
-    content: '';
+  /*
+   * Separadores sólo cuando la lista entra en una línea.
+   *
+   * Apilada, el punto queda colgando al final de cada renglón —"Empresas y
+   * comercios ·"— y se lee como un error de puntuación. Un separador separa
+   * cosas que están al lado; si están una debajo de otra, no separa nada.
+   */
+  @media (min-width: 560px) {
+    .hero__publicos li:not(:last-child)::after {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.55;
+      content: '';
+    }
   }
 
   .hero__pie {
@@ -251,27 +260,45 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
   }
 
   /* ── La obra, sangrando por el borde ───────────────────────────────── */
+  /*
+   * En celular la obra NO es un fondo aguado.
+   *
+   * Estaba al 14 % de opacidad detrás de todo, y quedaba como una mancha que
+   * ensuciaba la lista de públicos y la aclaración sin llegar a mostrar nada.
+   * Lo peor de los dos mundos: no se veía la obra y no se leía el texto.
+   *
+   * Ahora es una franja nítida al pie del hero, con el borde superior
+   * difuminado hacia la noche. Mobile tiene su propia composición —bloque
+   * tipográfico, acciones, y una banda de obra— en vez de ser el escritorio
+   * apilado.
+   */
   .hero__obra {
     position: absolute;
     z-index: 1;
-    /* Fuera del contenedor: se corta contra el viewport, no contra la grilla. */
     right: 0;
     bottom: 0;
-    width: 100%;
-    /* En celular queda de fondo, muy tenue, para no competir con el texto. */
-    opacity: 0.14;
+    left: 0;
+    height: 34vh;
+    max-height: 17rem;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
   }
 
   .hero__obra img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
   }
 
   @media (min-width: 1024px) {
     .hero__obra {
       top: 50%;
       bottom: auto;
+      height: auto;
+      max-height: none;
+      overflow: visible;
       /* Arranca pasada la mitad, donde termina la columna de texto, y se sale
          por el borde: la página sigue más allá del papel. */
       left: 55%;

@@ -49,6 +49,24 @@ const { numero, label, titleId, class: className = '' } = Astro.props;
       /* En celular el número no puede robarle ancho al título. */
       grid-column: 1 / -1;
       max-width: none;
+      /*
+       * Y baja de 48px a 34px.
+       *
+       * No es sólo estética: el encabezado de contacto medía 244px de alto y
+       * empujaba el primer campo del formulario a y=913 con el fold en 844.
+       * Al saltar a #contacto desde el menú, la persona llegaba a un título
+       * gigante y ningún formulario a la vista. Las pruebas de anclas lo
+       * detectaron.
+       *
+       * Un título de sección a 48px en una pantalla de 390 tampoco es una
+       * escala: es el tamaño de escritorio sin adaptar.
+       */
+      font-size: 2.125rem;
+      line-height: 1.06;
+    }
+
+    .indice {
+      margin-bottom: 1.75rem;
     }
   }
 </style>
