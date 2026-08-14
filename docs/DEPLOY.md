@@ -102,10 +102,14 @@ node scripts/verify-preview.mjs https://codex-preview.landing-proyecto-preview.p
 | Proyecto      | `landing-proyecto-preview`                                 |
 | Entorno       | `Preview`                                                  |
 | Rama          | `codex-preview`                                            |
-| Deployment ID | `2361487b-c368-475f-a938-6447238672e0`                     |
+| Deployment ID | `a3ebfac8-89e8-4c5b-bab5-d2649b6f6aa4`                     |
 | URL de rama   | `https://codex-preview.landing-proyecto-preview.pages.dev` |
-| URL inmutable | `https://2361487b.landing-proyecto-preview.pages.dev`      |
-| Source        | `aa41f09`                                                  |
+| URL inmutable | `https://a3ebfac8.landing-proyecto-preview.pages.dev`      |
+| Source        | `1165637`                                                  |
+
+> Corregido por Claude el 2026-08-13: la tabla apuntaba a `2361487b`, un
+> deployment anterior de la misma rama. El vigente de `codex-preview` es
+> `a3ebfac8`, verificado con `wrangler pages deployment list`.
 
 Resultado: nueve rutas HTTPS correctas, recursos sin fallos, consola limpia,
 formulario verificado sin transmitir datos, GTM ausente y
