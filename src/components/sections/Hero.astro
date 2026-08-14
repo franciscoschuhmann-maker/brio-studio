@@ -292,33 +292,61 @@ const pieza = worlds.find((w) => w.id === 'cafeteria')!;
     object-position: top center;
   }
 
+  /*
+   * Escritorio: una BANDA a altura completa, no un recorte flotando.
+   *
+   * La versión anterior difuminaba los cuatro lados —22 % a la izquierda, 12 %
+   * arriba y abajo— y el resultado parecía una captura cortada por la mitad,
+   * escondida, sin terminar de integrarse.
+   *
+   * Acá la pieza ocupa el alto entero del hero y la recorta la sección, no una
+   * máscara. Sólo se funde por la izquierda, que es el único borde donde la
+   * imagen se encuentra con la noche; a la derecha sangra fuera del viewport y
+   * arriba y abajo la corta el borde de la sección. Se lee como una página
+   * vista a través de una ventana alta: que es exactamente lo que vendemos.
+   */
   @media (min-width: 1024px) {
     .hero__obra {
       top: 50%;
+      right: 0;
       bottom: auto;
+      /* Arranca donde termina la columna de texto y sangra por el borde. */
+      left: 52%;
       height: auto;
       max-height: none;
-      overflow: visible;
-      /* Arranca pasada la mitad, donde termina la columna de texto, y se sale
-         por el borde: la página sigue más allá del papel. */
-      left: 55%;
-      right: -6%;
       width: auto;
       opacity: 1;
+      overflow: visible;
       transform: translateY(-50%);
-      /* La máscara la funde con la noche en vez de recortarla con un borde.
-         Sin borde ni sombra: no es una tarjeta, es una imagen. */
+      /*
+       * Fundido sólo donde la imagen se encuentra con la noche, y angosto.
+       *
+       * Antes eran cuatro lados: 22 % a la izquierda y 12 % arriba y abajo. Con
+       * esa cantidad de área borrosa la pieza parecía cortada y a medio
+       * esconder. Ahora la izquierda funde en 10 % —el único borde que de
+       * verdad toca el fondo— y arriba y abajo apenas 6 %, lo justo para que el
+       * canto no quede duro como una captura pegada.
+       *
+       * La derecha no lleva máscara: se corta contra el viewport, que es la
+       * idea.
+       */
+      /*
+       * Fundido asimétrico: nítido donde la pieza entra, suave donde sale.
+       *
+       * Arriba y a la izquierda apenas 5 % y 10 %, lo justo para que el canto
+       * no quede duro. Abajo 18 %, porque ahí la imagen corta contenido por la
+       * mitad y un borde limpio la haría ver truncada. Fundida, se lee como
+       * una página que sigue más allá del encuadre.
+       */
       mask-image:
-        linear-gradient(to right, transparent, #000 22%),
-        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+        linear-gradient(to right, transparent, #000 10%),
+        linear-gradient(to bottom, transparent, #000 5%, #000 82%, transparent);
       mask-composite: intersect;
     }
-  }
 
-  @media (min-width: 1280px) {
-    .hero__obra {
-      left: 53%;
-      right: -3%;
+    .hero__obra img {
+      height: auto;
+      object-fit: fill;
     }
   }
 </style>
