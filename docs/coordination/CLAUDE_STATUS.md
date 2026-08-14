@@ -13,7 +13,116 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 ---
 
-## Etapa: cierre de pendientes (última)
+## Etapa: dirección de arte de Brio Studio (última)
+
+Rediseño visual de la home. **Las cuatro demos no se tocaron.**
+
+### Diagnóstico
+
+Cinco de las siete secciones abrían con la misma figura: eyebrow rojo con
+guioncito, H2, párrafo, grilla de cajas. Ese eyebrow aparecía **seis veces
+idéntico**. Once contenedores con borde, radio y sombra. Nada rompía el
+contenedor de 1248px. Y el hero —la sección que más tenía que impresionar—
+usaba menos de la mitad del viewport, con el H1 en 56px y dos maquetas de
+navegador en perspectiva, que es el cliché exacto de la agencia SaaS.
+
+### Dirección: "Índice"
+
+La home se compone como un impreso técnico. Cada sección es una entrada
+numerada de un índice: número grande tratado como pieza gráfica, regla que
+corre hasta el borde, etiqueta. El número da progresión —la página avanza de
+01 a 06— y la regla ancla la sección a la página en vez de dejarla flotando.
+
+El brío se expresa como **avance y contraste de escala**, no con íconos.
+
+### Marca
+
+`Brio` en la serif de display con tracking negativo, `STUDIO` chiquito en
+versales con tracking abierto. Ese contraste entre una palabra comprimida y
+otra expandida es todo el gesto. El acento vive en la "o" final. Se sacó el
+cuadradito de color que había antes: es el recurso de marca más repetido que
+existe.
+
+### Hero
+
+La tipografía **es** la imagen: 84px, interlínea 0.94, medida corta para que el
+bloque se lea como una masa. Una sola palabra en itálica —"muestran"— porque es
+el verbo que carga la promesa. Y una sola pieza de obra que sangra por el borde
+derecho, fundida con la noche por una máscara: sin marco, sin sombra, sin
+radio. No es una tarjeta, es una imagen que se corta contra el viewport.
+
+El tope quedó en 84px y no en 104 porque a 104 el título ocupaba cuatro
+renglones y empujaba la aclaración de "proyecto conceptual" abajo del fold. Esa
+aclaración no se negocia por composición.
+
+### Menos cajas
+
+Soluciones y FAQ perdieron la tarjeta: ahora los separa una regla y el aire. El
+precio pasó de tener el peso de un beneficio a la escala de un precio, en la
+serif y con cifras tabulares.
+
+### Proceso
+
+Era tres columnas de texto chico con medio ancho vacío. Ahora es un recorrido
+con línea continua y marcas, como una regla graduada: comunica que hay una
+secuencia y no tres cosas sueltas. En celular la línea se pone vertical.
+
+### Movimiento
+
+Todo en CSS, enganchado al IntersectionObserver que ya existía. **Cero
+librerías: el JS quedó igual, en 6 KB.**
+
+- La regla del índice **se traza** de izquierda a derecha al entrar la sección.
+  Es el único movimiento con firma y refuerza el lenguaje de medición.
+- Subrayado que se dibuja en los enlaces, con la misma curva.
+
+`prefers-reduced-motion` apaga los dos y deja el estado final.
+
+### Mobile como diseño
+
+- Escala tipográfica propia: los títulos de sección bajan de 48px a 34px. Un
+  título de escritorio sin adaptar no es una escala.
+- El hero deja de tener la obra como mancha al 14 % detrás del texto —lo peor
+  de los dos mundos— y pasa a una franja nítida al pie, con el borde superior
+  difuminado.
+- Los separadores de la lista de públicos desaparecen cuando se apila: un punto
+  colgando al final de un renglón se lee como error de puntuación.
+
+### Lo que se rompió y se arregló durante el trabajo
+
+1. **El título del hero pisaba la obra**: "tu trabajo" y "consultas" caían
+   encima de la captura. Se reservó la mitad izquierda.
+2. **El wordmark quedó invisible**: las reglas de tono de la nav apuntaban a
+   `.wordmark__texto`, una clase que el rediseño renombró.
+3. **El título de contacto reventaba** en seis renglones dentro de una columna
+   de 0.85fr. El encabezado pasó a abrir a página completa.
+4. **El título del FAQ desbordaba** su columna y se superponía a las preguntas.
+   Se resolvió con una variante `compacto` del componente, no con un override
+   desde afuera: los estilos con alcance de Astro le ganan por orden a
+   cualquier regla del padre, y pelear eso termina en `!important`.
+5. **El formulario quedó fuera del viewport en móvil** al saltar a `#contacto`.
+   Lo detectaron las pruebas de anclas, y tenían razón.
+
+### Performance
+
+|                  | Antes  | Ahora      |
+| ---------------- | ------ | ---------- |
+| JS               | 6 KB   | **6 KB**   |
+| Transferido 1440 | 227 KB | 283 KB     |
+| LCP              | 128 ms | 132 ms     |
+| CLS              | 0.0014 | **0.0404** |
+
+El peso sube porque el hero ahora carga la captura grande. **El CLS empeoró y
+no lo dejé resuelto**: lo causa el cambio de métricas al cargar la serif de la
+marca en un encabezado fijo. Se probaron tres cosas —reservar ancho,
+`font-size-adjust`, y pasar la nav a grilla con `minmax(0,1fr)`— y bajó de 0.05
+a 0.0404, que sigue dentro del umbral "bueno" (<0.1) pero es peor que antes.
+Eliminarlo del todo pide overrides de métricas (`size-adjust`,
+`ascent-override`) en un `@font-face` de respaldo. Queda anotado.
+
+---
+
+## Etapa anterior: cierre de pendientes
 
 ### Datos placeholder
 
