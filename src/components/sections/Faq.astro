@@ -5,7 +5,6 @@
  * accesibilidad peor.
  */
 import Section from '@/components/ui/Section.astro';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { faqs } from '@/data/content';
 
 // El schema de FAQ se arma del mismo array: no puede desincronizarse del texto.
@@ -20,15 +19,15 @@ const faqSchema = {
 };
 ---
 
-<Section id="faq" aria-labelledby="faq-titulo">
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
-    <SectionHeader
-      eyebrow="Preguntas frecuentes"
-      titleId="faq-titulo"
-      title="Lo que nos preguntan antes de decidir."
-      lead="Si te queda alguna duda que no está acá, escribinos y te la contestamos sin compromiso."
-      class="lg:sticky lg:top-28 lg:self-start"
-    />
+<Section id="faq" space="tight" aria-labelledby="faq-titulo">
+  <div class="grid gap-7 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+    <header class="reveal lg:self-start">
+      <p class="eyebrow mb-3">Preguntas frecuentes</p>
+      <h2 id="faq-titulo" class="text-3xl md:text-4xl">Lo que nos preguntan antes de decidir.</h2>
+      <p class="text-text-muted mt-4">
+        Si te queda una duda que no está acá, escribinos y te la contestamos.
+      </p>
+    </header>
 
     <div class="reveal divide-border border-border divide-y border-y">
       {

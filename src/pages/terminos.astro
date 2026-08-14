@@ -24,7 +24,7 @@ import { site, contact, legal, services, currency } from '@/config/site';
       services.map((service) => (
         <li>
           <strong>{service.name}:</strong> {service.purpose} Precio orientativo desde{' '}
-          {currency.format(service.priceFrom)}. Plazo estimado: {service.timeline.toLowerCase()}
+          {currency.format(service.priceFrom)}. El alcance y el plazo se confirman en la propuesta.
         </li>
       ))
     }
@@ -118,7 +118,7 @@ import { site, contact, legal, services, currency } from '@/config/site';
 
   <h2>Contacto</h2>
   <p>
-    Cualquier consulta sobre estas condiciones podés hacerla a
+    Cualquier consulta sobre estas condiciones podés hacerla a{' '}
     <a href={`mailto:${contact.email}`}>{contact.email}</a>.
   </p>
 </LegalLayout>

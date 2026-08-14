@@ -3,7 +3,7 @@
  *
  *   node scripts/shot-region.mjs <path> <selector> <ancho> [salida]
  *
- * Ejemplo: node scripts/shot-region.mjs / "[data-switcher]" 1440 switcher
+ * Ejemplo: node scripts/shot-region.mjs / "#portfolio" 1440 portfolio
  */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -31,6 +31,12 @@ await page.evaluate(async () => {
   window.scrollTo({ top: 0, behavior: 'instant' });
 });
 await page.waitForTimeout(500);
+
+// En una captura de sección, los elementos fijos tapan el contenido que se
+// quiere revisar. Se ocultan sólo para la imagen; la página no se modifica.
+await page.locator('[data-nav], [data-source="fab"]').evaluateAll((elements) => {
+  for (const element of elements) element.setAttribute('hidden', '');
+});
 
 const file = `.shots/${out}-${width}.png`;
 await page.locator(selector).first().screenshot({ path: file });

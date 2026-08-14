@@ -52,7 +52,8 @@ Antipatrón a evitar: más de dos botones compitiendo en la misma pantalla.
 - [x] Todo lo interactivo se alcanza con Tab
 - [x] Foco visible en todos los controles, con `outline` de 2px — _test_
 - [x] El foco nunca se remueve con `outline: none`
-- [x] El switcher implementa el patrón `tablist` del APG: flechas, Home, End — _test_
+- [x] El portfolio expone cuatro casos visibles, imágenes con `alt` y enlaces a
+      las demos completas — _test_
 - [x] Roving tabindex: sólo la pestaña activa es tabulable — _test_
 - [x] El menú móvil atrapa el foco mientras está abierto — _test_
 - [x] Escape cierra el menú y devuelve el foco al botón — _test_

@@ -1,10 +1,9 @@
 /**
- * Captura las cuatro maquetas del switcher, en escritorio y en celular.
+ * Compatibilidad para capturar las maquetas si la home vuelve a usar switcher.
  *
  *   node scripts/shot-panels.mjs
  *
- * Hace el recorrido de scroll ANTES de capturar: el switcher es un `.reveal` y
- * sin pasar por el viewport queda en opacity 0 y la captura sale en blanco.
+ * En la arquitectura actual termina sin error porque el portfolio usa capturas.
  */
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -22,6 +21,12 @@ const page = await browser.newPage({
 });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
+
+if ((await page.locator('[data-switcher]').count()) === 0) {
+  console.log('Sin switcher interactivo: el portfolio usa cuatro capturas estáticas.');
+  await browser.close();
+  process.exit(0);
+}
 
 // Dispara todos los reveals y vuelve al switcher.
 await page.evaluate(async () => {

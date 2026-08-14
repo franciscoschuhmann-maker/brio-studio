@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Una web que haga justicia a lo que ofrecés.',
+      'Una web profesional para presentar lo que hacés y generar oportunidades.',
     );
     expect(errors).toEqual([]);
   });
@@ -56,17 +56,63 @@ test.describe('Home', () => {
 
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
-    await expect(page.getByRole('heading', { name: /Contanos qué necesitás/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Cuánto cuesta/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Contanos tu idea/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Tres pasos, sin vueltas/ })).toBeVisible();
 
     await context.close();
+  });
+
+  test('el hero se ve sin esperar a que corra JavaScript', async ({ page }) => {
+    await page.goto('/');
+
+    // El hero no puede usar `reveal`: esa clase arranca en opacity 0 y el
+    // contenido crítico quedaría invisible hasta que cargue el observer.
+    const hero = page.locator('main section').first();
+    await expect(hero.locator('.reveal')).toHaveCount(0);
+
+    // Y su opacidad real es 1 apenas se puede consultar el DOM.
+    for (const locator of [
+      page.getByRole('heading', { level: 1 }),
+      hero.getByRole('link', { name: 'Quiero mi propuesta' }),
+    ]) {
+      const opacidad = await locator.evaluate((el) => getComputedStyle(el).opacity);
+      expect(Number.parseFloat(opacidad)).toBe(1);
+    }
+  });
+
+  test('las maquetas del hero no recortan su contenido en ningún ancho', async ({ page }) => {
+    // La celda más chica de todo el rango aparece a 768px, no en el celular:
+    // ahí el hero ya es de dos columnas y la del mosaico queda muy angosta.
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+
+      const recortes = await page.evaluate(() => {
+        const problemas: string[] = [];
+        for (const celda of document.querySelectorAll('.demo-cut')) {
+          const limite = celda.getBoundingClientRect().bottom;
+          for (const hijo of celda.querySelectorAll('strong, dl, p, small, .barber-price')) {
+            const caja = hijo.getBoundingClientRect();
+            if (caja.height === 0) continue;
+            const exceso = Math.round(caja.bottom - limite);
+            // 1px de tolerancia por redondeo de subpíxel.
+            if (exceso > 1) {
+              problemas.push(`${celda.className.split('--')[1]} recorta ${exceso}px`);
+            }
+          }
+        }
+        return problemas;
+      });
+
+      expect(recortes, `recortes a ${width}px`).toEqual([]);
+    }
   });
 
   test('los CTAs principales apuntan a las secciones correctas', async ({ page }) => {
     await page.goto('/');
 
     const hero = page.locator('section').first();
-    await expect(hero.getByRole('link', { name: 'Quiero mi página' })).toHaveAttribute(
+    await expect(hero.getByRole('link', { name: 'Quiero mi propuesta' })).toHaveAttribute(
       'href',
       '/#contacto',
     );
@@ -80,9 +126,9 @@ test.describe('Home', () => {
     await page.goto('/');
     await revealAll(page);
 
-    // Los dos precios aparecen en Servicios y otra vez en Precios.
-    await expect(page.getByText('$ 250.000').first()).toBeVisible();
-    await expect(page.getByText('$ 350.000').first()).toBeVisible();
+    // Los dos precios viven sólo dentro de los paquetes de Soluciones.
+    await expect(page.locator('#precios').getByText('$ 250.000')).toBeVisible();
+    await expect(page.locator('#precios').getByText('$ 350.000')).toBeVisible();
   });
 
   test('no se declaran clientes, testimonios ni métricas inventadas', async ({ page }) => {
@@ -113,7 +159,26 @@ test.describe('Home', () => {
   test('los ejemplos se declaran conceptuales en la propia home', async ({ page }) => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
-    expect(texto).toContain('Proyecto conceptual');
-    expect(texto.toLowerCase()).toContain('no son clientes reales');
+    expect(texto).toContain(
+      'Proyectos conceptuales creados para mostrar diferentes tipos de sitios.',
+    );
+  });
+
+  test('la home no repite el mensaje del hero ni los precios', async ({ page }) => {
+    await page.goto('/');
+    const texto = await page.locator('body').innerText();
+
+    // Estas dos secciones se eliminaron por repetir lo que ya estaba dicho.
+    expect(texto).not.toContain('Una web tiene que hacer tres trabajos');
+    expect(texto).not.toContain('Una referencia clara para empezar');
+
+    // Cada importe aparece una sola vez, dentro de su paquete.
+    // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que
+    // hay que normalizar antes de comparar o la búsqueda nunca encuentra nada.
+    const plano = texto.replace(/ /g, ' ');
+    for (const precio of ['$ 350.000', '$ 250.000']) {
+      const ocurrencias = plano.split(precio).length - 1;
+      expect(ocurrencias, `"${precio}" debería aparecer una sola vez`).toBe(1);
+    }
   });
 });

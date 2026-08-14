@@ -17,7 +17,7 @@ test.describe('Navegación y teclado', () => {
     await expect(panel).toBeVisible();
 
     // El primer enlace del panel recibe el foco al abrir.
-    await expect(panel.getByRole('link', { name: 'Servicios' })).toBeFocused();
+    await expect(panel.getByRole('link', { name: 'Soluciones' })).toBeFocused();
 
     // Escape cierra y devuelve el foco al botón.
     await page.keyboard.press('Escape');
@@ -47,7 +47,7 @@ test.describe('Navegación y teclado', () => {
   test('el foco es visible en los controles principales', async ({ page }) => {
     await page.goto('/');
 
-    const cta = page.getByRole('link', { name: 'Quiero mi página' }).first();
+    const cta = page.getByRole('link', { name: 'Quiero mi propuesta' }).first();
     await cta.focus();
 
     const outline = await cta.evaluate((el) => {

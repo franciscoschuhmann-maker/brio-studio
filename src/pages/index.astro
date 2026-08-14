@@ -1,12 +1,19 @@
 ---
+/**
+ * Home comercial compacta.
+ *
+ * Arquitectura: hero → soluciones → portfolio → proceso → FAQ → contacto.
+ *
+ * Se quitaron dos secciones que repetían mensaje:
+ * - "Resultados" repetía lo que el hero ya dice (encontrar, entender, contactar).
+ * - "Precios" repetía los importes que ya están dentro de los dos paquetes.
+ *   El ancla `#precios` vive ahora dentro de Soluciones.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Scope from '@/components/sections/Scope.astro';
-import Problems from '@/components/sections/Problems.astro';
-import Services from '@/components/sections/Services.astro';
 import Portfolio from '@/components/sections/Portfolio.astro';
 import Process from '@/components/sections/Process.astro';
-import Pricing from '@/components/sections/Pricing.astro';
 import Faq from '@/components/sections/Faq.astro';
 import Contact from '@/components/sections/Contact.astro';
 import { site } from '@/config/site';
@@ -20,11 +27,8 @@ import { site } from '@/config/site';
 >
   <Hero />
   <Scope />
-  <Problems />
-  <Services />
   <Portfolio />
   <Process />
-  <Pricing />
   <Faq />
   <Contact />
 </BaseLayout>

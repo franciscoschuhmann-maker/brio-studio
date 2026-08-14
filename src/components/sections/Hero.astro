@@ -1,60 +1,492 @@
 ---
 import Button from '@/components/ui/Button.astro';
-import WorldSwitcher from '@/components/sections/WorldSwitcher.astro';
 import { contact } from '@/config/site';
 ---
 
-<section class="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28">
-  <!--
-    Fondo: una sola iluminación radial muy suave arriba a la derecha. No hay
-    gradientes en el resto del sitio; este es el único, y marca el punto de
-    entrada de la mirada.
-  -->
-  <div
-    class="pointer-events-none absolute -top-40 -right-32 -z-10 size-[42rem] rounded-full opacity-[0.07] blur-3xl"
-    style="background: radial-gradient(circle, var(--color-vermilion-500), transparent 62%)"
-    aria-hidden="true"
-  >
-  </div>
+{
+  /*
+  El hero NO usa `reveal` en ningún elemento.
 
+  `.js .reveal` arranca en `opacity: 0` y la clase `.js` se agrega en <head>
+  antes del primer paint, así que el contenido crítico quedaba invisible hasta
+  que cargaba y corría el IntersectionObserver. Eso producía el destello de
+  contraste bajo y la columna derecha vacía al abrir la página.
+
+  Regla: lo que está sobre el fold se pinta con el HTML. Los reveals empiezan
+  recién en la sección siguiente.
+*/
+}
+<section class="border-border relative overflow-hidden border-b pt-10 pb-14 md:pt-14 md:pb-18">
   <div class="shell">
-    <div class="max-w-3xl">
-      <p class="eyebrow reveal">Estudio de diseño y desarrollo web</p>
+    <div
+      class="grid items-center gap-10 md:grid-cols-[minmax(0,1.02fr)_minmax(20rem,0.98fr)] md:gap-8 lg:gap-12 xl:gap-14"
+    >
+      <div class="max-w-2xl">
+        <p class="eyebrow text-base tracking-normal normal-case">
+          Sitios web para empresas y personas
+        </p>
 
-      <h1 class="reveal mt-5 text-5xl md:text-6xl" style="--reveal-delay: 70ms">
-        Una web que haga justicia a lo que ofrecés.
-      </h1>
+        {
+          /* El tope de 3rem está calibrado para que el H1 entre en 3 líneas a
+            1440 en esta columna. Si cambia el texto, volver a medirlo. */
+        }
+        <h1 class="mt-4 text-[clamp(2.25rem,3.28vw,3rem)] leading-[1.06]">
+          Una web profesional para presentar lo que hacés y generar oportunidades.
+        </h1>
 
-      <p
-        class="reveal text-text-muted mt-6 max-w-2xl text-lg md:text-xl"
-        style="--reveal-delay: 140ms"
-      >
-        Diseñamos páginas modernas para negocios, profesionales, autores, creadores y proyectos que
-        necesitan presentarse mejor, recibir consultas o impulsar una campaña.
-      </p>
+        <p class="text-text-muted mt-5 max-w-xl text-lg md:text-xl">
+          Diseñamos sitios para empresas y personas que necesitan explicar su propuesta, transmitir
+          confianza y recibir consultas.
+        </p>
 
-      <div
-        class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-        style="--reveal-delay: 210ms"
-      >
-        <Button href="/#contacto" size="lg">Quiero mi página</Button>
-        <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
+        <div
+          class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center md:flex-col md:items-start lg:flex-row lg:items-center"
+        >
+          <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
+          <Button href="/#portfolio" variant="secondary" size="lg">Ver ejemplos</Button>
+        </div>
+
+        <p class="text-text-subtle mt-6 text-sm">
+          {contact.responseWindow}
+        </p>
       </div>
 
-      <p class="reveal text-text-subtle mt-5 text-sm" style="--reveal-delay: 260ms">
-        {contact.responseWindow}
-      </p>
-    </div>
+      <figure>
+        <figcaption class="border-ink-950 mb-3 border-t-2 pt-2.5">
+          <span class="studio-sans text-base font-semibold">
+            Cuatro ejemplos. Ninguna plantilla repetida.
+          </span>
+        </figcaption>
 
-    <div class="mt-16 md:mt-20" style="--reveal-delay: 320ms">
-      <WorldSwitcher />
+        <div class="demo-mosaic" aria-hidden="true">
+          <div class="demo-cut demo-cut--barberia">
+            <div class="barber-nav"><b>FILO</b><span>RESERVAR</span></div>
+            <div class="barber-body">
+              <div>
+                <small>VILLA CRESPO · DESDE 2019</small>
+                <strong>CORTE<br />CON<br />CRITERIO</strong>
+              </div>
+              <i></i>
+            </div>
+            <div class="barber-price"><span>Corte clásico</span><b>$14.000</b></div>
+            <span class="demo-index">01 · FILO</span>
+          </div>
+
+          <div class="demo-cut demo-cut--cafeteria">
+            <div class="coffee-nav"><b>Mora</b><span>Pedir</span></div>
+            <div class="coffee-body">
+              <i></i>
+              <strong>Café de especialidad,<br /><em>sin solemnidad</em></strong>
+              <small>Flat white · Filtrado V60 · Medialunas</small>
+            </div>
+            <span class="demo-index">02 · MORA</span>
+          </div>
+
+          <div class="demo-cut demo-cut--escritora">
+            <div class="writer-nav">Elena Vidal</div>
+            <div class="writer-body">
+              <small>Novela · 2026</small>
+              <strong>El invierno<br />de los relojes</strong>
+              <p><b>M</b>i abuela guardaba los relojes rotos en una lata de galletas.</p>
+            </div>
+            <span class="demo-index">03 · ELENA</span>
+          </div>
+
+          <div class="demo-cut demo-cut--empresa">
+            <div class="company-nav"><b><i></i>Nodal</b><span>Propuesta</span></div>
+            <div class="company-body">
+              <div>
+                <small>INGENIERÍA ESTRUCTURAL</small>
+                <strong>Cálculo y dirección<br />de obra</strong>
+              </div>
+              <dl>
+                <div><dt>Sector</dt><dd>Industrial y logístico</dd></div>
+                <div><dt>Respuesta</dt><dd>5 días hábiles</dd></div>
+              </dl>
+            </div>
+            <span class="demo-index">04 · NODAL</span>
+          </div>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
 
-<!--
-  Marca dónde termina el hero: el botón flotante de WhatsApp aparece después.
-  Tiene 1px de alto a propósito: un elemento de altura 0 nunca "intersecta" y
-  el IntersectionObserver no dispara nunca.
--->
+<!-- Marca dónde termina el hero para el botón flotante de WhatsApp. -->
 <div data-hero-end aria-hidden="true" class="h-px w-full"></div>
+
+<style>
+  .demo-mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-border-strong);
+    /* Contenedor con nombre: las celdas no pueden consultarse a sí mismas, así
+       que el alto de la celda se decide mirando el ancho del mosaico. */
+    container: demo-mosaico / inline-size;
+  }
+
+  .demo-cut {
+    position: relative;
+    /* 5:4 en vez de 4:3: da más presencia al mosaico en escritorio sin cambiar
+       la composición de cada recorte. */
+    aspect-ratio: 5 / 4;
+    min-width: 0;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .demo-index {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0.35rem 0.5rem;
+    background: var(--color-bone-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-studio-sans);
+    font-size: clamp(0.45rem, 2.8cqw, 0.625rem);
+    font-weight: 650;
+    letter-spacing: 0.04em;
+  }
+
+  .demo-cut--barberia {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: #121110;
+    color: #ece7dd;
+    font-family: var(--font-sans);
+  }
+
+  .barber-nav,
+  .coffee-nav,
+  .company-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .barber-nav {
+    padding: 4cqw 5cqw;
+    border-bottom: 1px solid rgb(236 231 221 / 0.15);
+  }
+
+  .barber-nav b {
+    color: #c8a344;
+    font-family: var(--font-display);
+    font-size: clamp(0.55rem, 4.5cqw, 0.875rem);
+    letter-spacing: 0.24em;
+  }
+
+  .barber-nav span {
+    border: 1px solid #c8a344;
+    padding: 1.4cqw 2.2cqw;
+    color: #c8a344;
+    font-size: clamp(0.4rem, 2.4cqw, 0.55rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .barber-body {
+    display: grid;
+    grid-template-columns: 1fr 30%;
+    min-height: 0;
+  }
+
+  .barber-body > div {
+    align-self: center;
+    padding: 4cqw 5cqw 8cqw;
+  }
+
+  .barber-body small {
+    display: block;
+    margin-bottom: 3cqw;
+    color: #c8a344;
+    font-family: var(--font-mono);
+    font-size: clamp(0.38rem, 2.2cqw, 0.52rem);
+    letter-spacing: 0.12em;
+  }
+
+  .barber-body strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 11cqw, 2.3rem);
+    font-stretch: 80%;
+    font-weight: 800;
+    line-height: 0.82;
+  }
+
+  .barber-body i {
+    position: relative;
+    overflow: hidden;
+    border-left: 1px solid rgb(236 231 221 / 0.14);
+    background: #211e17;
+  }
+
+  .barber-body i::before {
+    position: absolute;
+    top: -30%;
+    left: 15%;
+    width: 5px;
+    height: 170%;
+    background: rgb(200 163 68 / 0.26);
+    box-shadow:
+      18px 0 rgb(200 163 68 / 0.26),
+      36px 0 rgb(200 163 68 / 0.26),
+      54px 0 rgb(200 163 68 / 0.26),
+      72px 0 rgb(200 163 68 / 0.26);
+    content: '';
+    transform: rotate(38deg);
+  }
+
+  .barber-price {
+    display: flex;
+    align-items: center;
+    gap: 4cqw;
+    padding: 3cqw 5cqw;
+    border-top: 1px solid rgb(236 231 221 / 0.14);
+    font-size: clamp(0.45rem, 3cqw, 0.65rem);
+  }
+
+  .barber-price span {
+    color: rgb(236 231 221 / 0.72);
+  }
+
+  .barber-price b {
+    color: #c8a344;
+    font-family: var(--font-mono);
+  }
+
+  .demo-cut--cafeteria {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #f6efe4;
+    color: #3a2a21;
+    font-family: var(--font-sans);
+  }
+
+  .coffee-nav {
+    padding: 4cqw 5cqw;
+  }
+
+  .coffee-nav b {
+    font-family: var(--font-editorial);
+    font-size: clamp(0.75rem, 6cqw, 1.2rem);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .coffee-nav span {
+    border-radius: 999px;
+    background: #3a2a21;
+    padding: 1.5cqw 3cqw;
+    color: #f6efe4;
+    font-size: clamp(0.4rem, 2.6cqw, 0.55rem);
+  }
+
+  .coffee-body {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1cqw 7cqw 8cqw;
+    text-align: center;
+  }
+
+  .coffee-body i {
+    width: 14cqw;
+    aspect-ratio: 1;
+    margin-bottom: 3cqw;
+    border: 3cqw solid rgb(157 74 42 / 0.16);
+    border-radius: 50%;
+    background: rgb(157 74 42 / 0.35);
+  }
+
+  .coffee-body strong {
+    font-family: var(--font-editorial);
+    font-size: clamp(0.9rem, 7.4cqw, 1.55rem);
+    font-weight: 450;
+    line-height: 1.02;
+  }
+
+  .coffee-body em {
+    color: #9d4a2a;
+  }
+
+  .coffee-body small {
+    margin-top: 4cqw;
+    color: rgb(58 42 33 / 0.72);
+    font-size: clamp(0.42rem, 2.8cqw, 0.6rem);
+  }
+
+  .demo-cut--escritora {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #fcfaf6;
+    color: #1b1917;
+    font-family: var(--font-editorial);
+  }
+
+  .writer-nav {
+    padding: 4cqw 6cqw 3cqw;
+    border-bottom: 1px solid rgb(27 25 23 / 0.12);
+    font-size: clamp(0.55rem, 4cqw, 0.85rem);
+    font-weight: 500;
+  }
+
+  .writer-body {
+    padding: 5cqw 7cqw 8cqw 10cqw;
+  }
+
+  .writer-body small {
+    color: #7a2233;
+    font-size: clamp(0.43rem, 2.8cqw, 0.6rem);
+    font-style: italic;
+  }
+
+  .writer-body strong {
+    display: block;
+    margin-top: 2cqw;
+    font-size: clamp(1rem, 8.7cqw, 1.8rem);
+    font-weight: 400;
+    line-height: 0.98;
+  }
+
+  .writer-body p {
+    margin: 4cqw 0 0;
+    padding-left: 3cqw;
+    border-left: 1px solid #7a2233;
+    font-size: clamp(0.45rem, 3.2cqw, 0.67rem);
+    line-height: 1.45;
+  }
+
+  .writer-body p b {
+    float: left;
+    padding-right: 0.05em;
+    color: #7a2233;
+    font-size: 2.5em;
+    font-weight: 400;
+    line-height: 0.78;
+  }
+
+  .demo-cut--empresa {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: #f7f8fa;
+    color: #12213b;
+    font-family: var(--font-sans);
+  }
+
+  .company-nav {
+    padding: 4cqw 5cqw;
+    border-bottom: 1px solid #dfe3ea;
+    background: #fff;
+  }
+
+  .company-nav b {
+    display: flex;
+    align-items: center;
+    gap: 2cqw;
+    font-size: clamp(0.58rem, 4.2cqw, 0.9rem);
+  }
+
+  .company-nav b i {
+    width: 4cqw;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: #1e56e0;
+  }
+
+  .company-nav span {
+    border-radius: 3px;
+    background: #1e56e0;
+    padding: 1.5cqw 2.5cqw;
+    color: #fff;
+    font-size: clamp(0.4rem, 2.5cqw, 0.55rem);
+    font-weight: 600;
+  }
+
+  .company-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 4cqw;
+    align-items: center;
+    padding: 5cqw 5cqw 8cqw;
+  }
+
+  .company-body small {
+    color: #1e56e0;
+    font-size: clamp(0.38rem, 2.2cqw, 0.5rem);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+
+  .company-body strong {
+    display: block;
+    margin-top: 2cqw;
+    font-size: clamp(0.82rem, 7cqw, 1.45rem);
+    line-height: 1.04;
+  }
+
+  .company-body dl {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    border: 1px solid #dfe3ea;
+    background: #dfe3ea;
+  }
+
+  .company-body dl > div {
+    padding: 2.5cqw;
+    background: #fff;
+  }
+
+  .company-body dt {
+    color: rgb(18 33 59 / 0.62);
+    font-size: clamp(0.35rem, 2cqw, 0.45rem);
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .company-body dd {
+    margin: 1cqw 0 0;
+    font-size: clamp(0.4rem, 2.6cqw, 0.56rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /*
+    OJO: estas simplificaciones antes estaban atadas a `@media (max-width: 420px)`,
+    es decir al ancho del VIEWPORT. Pero la celda más chica de todo el rango no
+    está en el celular: está en 768px, donde el hero ya es de dos columnas y la
+    del mosaico queda muy angosta. Ahí las celdas caían a 163×131 sin recibir la
+    simplificación y el bloque de Nodal se recortaba 7px.
+
+    Ahora deciden el ancho real del mosaico y el de la celda, que es lo que
+    verdaderamente importa.
+  */
+  @container demo-mosaico (max-width: 400px) {
+    .demo-cut {
+      /* Cuadradas: cuando el mosaico es angosto hace falta ganar altura. */
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @container (max-width: 185px) {
+    .barber-body {
+      grid-template-columns: 1fr 24%;
+    }
+
+    .company-body {
+      grid-template-columns: 1fr;
+    }
+
+    .company-body dl {
+      display: none;
+    }
+  }
+</style>

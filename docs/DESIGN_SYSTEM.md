@@ -8,14 +8,23 @@ documento y se corrige el código. Los tokens viven en
 
 ## 1. Dirección artística
 
-**Nombre:** _Tinta y Bermellón sobre Hueso._
+**Nombre:** _Tinta y ladrillo sobre papel._
 
-**La idea:** un estudio editorial-técnico. Papel cálido como base, tinta fría
-para el contraste, un único acento cálido y saturado. La restricción es el flex:
-un estudio que vende diseño demuestra criterio quitando, no agregando.
+**La idea:** un taller editorial que construye sitios. Papel cálido como base,
+tinta fría para el contraste y bermellón como marca de corrección. La identidad
+se apoya en tipografía, reglas, numeración y ritmo: el estudio demuestra criterio
+ordenando información real, no decorándola.
 
-**Qué debe transmitir:** premium, moderno, técnico, confiable, ágil, memorable.
-Cercano a un estudio boutique, no a una agencia de stock.
+**Qué debe transmitir:** humano, preciso, culto, directo y confiable. Cercano a
+un estudio boutique con oficio, no a una agencia de stock ni a un producto SaaS.
+
+### Firma visual de la home
+
+- Titulares editoriales en serif y texto operativo en sans humanista.
+- Reglas horizontales, índices y columnas antes que tarjetas flotantes.
+- Una retícula 2×2 de recortes editoriales de las demos como evidencia en el hero.
+- Secciones oscuras reservadas para diagnóstico, alcance y contacto.
+- El cuadrado bermellón del wordmark es provisional hasta definir el nombre real.
 
 ### Por qué NO fondo oscuro con acento neón
 
@@ -30,9 +39,8 @@ bento grids sin función · glassmorphism · el mismo radio en todo · tarjetas
 flotantes sin jerarquía · números grandes inventados · emojis como iconos ·
 mayúsculas de más · brillos permanentes · partículas · todo moviéndose a la vez.
 
-**Excepción documentada:** hay **un solo** gradiente en todo el sitio, la
-iluminación radial del hero ([`Hero.astro`](../src/components/sections/Hero.astro)).
-Existe para marcar el punto de entrada de la mirada. No se replica en ningún lado.
+La home no usa gradientes. Si aparece uno en el futuro debe tener una función
+informativa concreta y quedar documentado acá.
 
 ---
 
@@ -91,27 +99,30 @@ bermellón y con neutros. Agregar un segundo acento requiere justificarlo acá.
 
 ## 3. Tipografía
 
-Cuatro familias, todas OFL y **servidas localmente** desde `node_modules`
+Seis familias, todas OFL y **servidas localmente** desde `node_modules`
 (paquetes `@fontsource-variable/*`). Cero pedidos a dominios externos.
 
-| Rol       | Familia             | Cuándo                                     |
-| --------- | ------------------- | ------------------------------------------ |
-| Display   | Bricolage Grotesque | h1–h4, cifras destacadas                   |
-| Cuerpo    | Public Sans         | Todo el texto corrido                      |
-| Editorial | Newsreader          | **Sólo** los mundos escritor y cafetería   |
-| Mono      | JetBrains Mono      | Eyebrows, códigos, precios en las maquetas |
+| Rol                  | Familia             | Cuándo                                      |
+| -------------------- | ------------------- | ------------------------------------------- |
+| Display del estudio  | Source Serif 4      | h1–h4 de la home y páginas del estudio      |
+| Sans del estudio     | IBM Plex Sans       | cuerpo, navegación, botones y formularios   |
+| Display de las demos | Bricolage Grotesque | barbería y recursos propios de las demos    |
+| Sans de las demos    | Public Sans         | cuerpo de barbería, cafetería y empresa     |
+| Editorial de demos   | Newsreader          | **Sólo** los mundos escritor y cafetería    |
+| Mono de demos        | JetBrains Mono      | eyebrows, códigos y precios de las maquetas |
 
-**Bricolage Grotesque** es variable con eje de ancho: `font-stretch: 80%` es lo
-que da el display condensado de la barbería. Ninguna otra fuente del sistema hace
-eso, y por eso está.
+Source Serif 4 e IBM Plex Sans forman la voz propia del estudio. Las cuatro
+familias anteriores se conservan para que las demos sigan probando mundos
+estructuralmente distintos. **Bricolage Grotesque** mantiene su eje de ancho:
+`font-stretch: 80%` produce el display condensado de la barbería.
 
 ### Escala
 
 Fluida con `clamp()`, definida en `@theme`. Del `--text-xs` al `--text-6xl`.
 No inventar tamaños sueltos: si falta un paso, se agrega al `@theme`.
 
-Los títulos llevan `letter-spacing: -0.022em` y `text-wrap: balance`. Los párrafos
-llevan `text-wrap: pretty`.
+Los títulos del estudio llevan `letter-spacing: -0.03em`, altura de línea corta y
+`text-wrap: balance`. Los párrafos llevan `text-wrap: pretty`.
 
 ---
 
@@ -123,22 +134,23 @@ llevan `text-wrap: pretty`.
 
 **Radios escalonados a propósito** — no todo tiene el mismo:
 
-| Token         | Valor    | Uso                          |
-| ------------- | -------- | ---------------------------- |
-| `--radius-xs` | 0.25rem  | Foco, chips                  |
-| `--radius-sm` | 0.375rem | Etiquetas                    |
-| `--radius-md` | 0.625rem | Botones, campos              |
-| `--radius-lg` | 1rem     | Tarjetas chicas              |
-| `--radius-xl` | 1.5rem   | Tarjetas grandes, marco demo |
+| Token         | Valor    | Uso                                    |
+| ------------- | -------- | -------------------------------------- |
+| `--radius-xs` | 0.25rem  | foco y detalles mínimos                |
+| `--radius-sm` | 0.375rem | etiquetas, botones y campos            |
+| `--radius-md` | 0.375rem | superficies operativas                 |
+| `--radius-lg` | 0.375rem | reservado para compatibilidad de demos |
+| `--radius-xl` | 0.375rem | reservado para compatibilidad de demos |
 
-**Sombras:** derivadas del color tinta (`rgb(13 15 18 / …)`), nunca gris neutro.
-Cinco pasos, de `xs` a `xl`. El marco del switcher es el único `xl`.
+**Sombras:** existen como tokens para las demos, pero la identidad del estudio no
+las usa como recurso de jerarquía. Sus marcos se resuelven con contraste, borde y
+posición. El portfolio y el formulario son planos.
 
 ---
 
 ## 5. Movimiento
 
-**Presupuesto:** una interacción memorable (el switcher) y microinteracciones
+**Presupuesto:** una composición memorable (el mosaico del hero) y microinteracciones
 secundarias. Nada más.
 
 | Token                   | Valor | Uso                           |
@@ -192,20 +204,17 @@ Un test verifica que los cuatro fondos sean distintos y que la tipografía de ca
 h1 sea la que corresponde:
 [`switcher.spec.ts`](../tests/e2e/switcher.spec.ts).
 
-### Cómo se escalan las maquetas del hero
+### Cómo se presentan las demos
 
-Las previews se maquetan a un **lienzo fijo** (1280×800 escritorio, 390×780
-celular) y `src/scripts/switcher.ts` las escala con `transform: scale()` para que
-entren en el marco.
+El hero usa cuatro recortes compactos, construidos específicamente para la
+retícula 2×2. Cada uno conserva el recurso reconocible de su mundo —franjas,
+carta, capitular o ficha técnica— sin comprimir una página completa. La retícula
+mantiene `aspect-ratio` estable y el hero mide entre 900 y 1.100 px en los anchos
+de escritorio verificados.
 
-Es deliberado: una maqueta "responsive" estirada a 1166px se ve como un
-componente vacío, no como un sitio. Escalada se lee como una web real. Además
-hace que el conmutador escritorio/celular sea honesto: en celular la maqueta se
-vuelve a maquetar a 390px y se ven las decisiones móviles reales, no un
-escritorio achicado.
-
-Dentro de cada preview, los estilos base son la versión de 390px y el bloque
-`@container (min-width: 30rem)` es la de 1280px.
+El portfolio presenta capturas locales 1440×900 tomadas de las demos completas.
+Cada caso muestra nombre, tipo, objetivo y una decisión de diseño; la experiencia
+responsive se comprueba entrando a la demo, no comprimiéndola dentro de la home.
 
 ---
 

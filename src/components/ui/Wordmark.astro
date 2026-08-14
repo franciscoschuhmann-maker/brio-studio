@@ -13,22 +13,12 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<span class={`inline-flex items-center gap-2.5 ${className}`}>
-  <svg
-    viewBox="0 0 24 24"
-    class="text-vermilion-600 [.surface-inverse_&]:text-vermilion-400 size-6 shrink-0"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.25"
-    stroke-linecap="square"
-    aria-hidden="true"
-  >
-    <path d="M8.5 3.5h-5v17h5"></path>
-    <path d="M15.5 3.5h5v17h-5"></path>
-    <path d="M12 9.5v5" stroke-width="2.75"></path>
-  </svg>
+<span class={`inline-flex items-center gap-3 ${className}`}>
   <span
-    class="font-display text-ink-950 [.surface-inverse_&]:text-bone-50 text-lg leading-none font-semibold tracking-tight"
+    class="bg-vermilion-600 [.surface-inverse_&]:bg-vermilion-400 block size-2.5 shrink-0"
+    aria-hidden="true"></span>
+  <span
+    class="studio-sans text-ink-950 [.surface-inverse_&]:text-bone-50 text-xl leading-none font-semibold tracking-[-0.01em]"
   >
     {site.name}
   </span>

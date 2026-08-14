@@ -15,7 +15,7 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('bloquea el envío vacío y marca los campos', async ({ page }) => {
-    await page.getByRole('button', { name: 'Enviar consulta' }).click();
+    await page.getByRole('button', { name: 'Quiero mi propuesta' }).click();
 
     await expect(page.locator('#f-nombre')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#e-nombre')).toBeVisible();
@@ -28,7 +28,7 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('el error se limpia al corregir el campo', async ({ page }) => {
-    await page.getByRole('button', { name: 'Enviar consulta' }).click();
+    await page.getByRole('button', { name: 'Quiero mi propuesta' }).click();
     await expect(page.locator('#f-nombre')).toHaveAttribute('aria-invalid', 'true');
 
     await page.locator('#f-nombre').fill('Francisco');
@@ -42,7 +42,7 @@ test.describe('Formulario de consulta', () => {
     await page.locator('#f-rubro').fill('Diseño');
     await page.locator('#f-contacto').fill('no-es-nada');
 
-    await page.getByRole('button', { name: 'Enviar consulta' }).click();
+    await page.getByRole('button', { name: 'Quiero mi propuesta' }).click();
 
     await expect(page.locator('#f-contacto')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#e-contacto')).toContainText('mail válido o un teléfono');
@@ -61,6 +61,13 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('un envío válido deriva a WhatsApp y termina en /gracias', async ({ page, context }) => {
+    // La prueba inspecciona la URL armada, pero nunca debe transmitir el lead.
+    // Respondemos localmente para que Chromium conserve la URL aunque la red
+    // del entorno bloquee wa.me.
+    await context.route(/https:\/\/(?:wa\.me|api\.whatsapp\.com)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }),
+    );
+
     await page.locator('#f-nombre').fill('Francisco');
     await page.locator('#f-proyecto').fill('Barbería Test');
     await page.locator('#f-rubro').fill('Barbería');
@@ -68,7 +75,7 @@ test.describe('Formulario de consulta', () => {
 
     const [popup] = await Promise.all([
       context.waitForEvent('page'),
-      page.getByRole('button', { name: 'Enviar consulta' }).click(),
+      page.getByRole('button', { name: 'Quiero mi propuesta' }).click(),
     ]);
 
     // OJO: wa.me redirige a api.whatsapp.com, así que la URL final del popup
@@ -85,6 +92,10 @@ test.describe('Formulario de consulta', () => {
   });
 
   test('preserva las UTMs de la campaña en el mensaje', async ({ page, context }) => {
+    await context.route(/https:\/\/(?:wa\.me|api\.whatsapp\.com)\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }),
+    );
+
     await page.goto('/?utm_source=google&utm_campaign=barberias&gclid=abc123');
     await page.locator('[data-lead-form]').scrollIntoViewIfNeeded();
 
@@ -95,7 +106,7 @@ test.describe('Formulario de consulta', () => {
 
     const [popup] = await Promise.all([
       context.waitForEvent('page'),
-      page.getByRole('button', { name: 'Enviar consulta' }).click(),
+      page.getByRole('button', { name: 'Quiero mi propuesta' }).click(),
     ]);
 
     const url = decodeURIComponent(popup.url()).replace(/\+/g, ' ');
@@ -116,7 +127,7 @@ test.describe('Formulario de consulta', () => {
     await page.locator('#f-contacto').fill('bot@spam.com');
     await page.locator('#f-website').fill('http://spam.example', { force: true });
 
-    await page.getByRole('button', { name: 'Enviar consulta' }).click();
+    await page.getByRole('button', { name: 'Quiero mi propuesta' }).click();
     await expect(page).toHaveURL(/\/gracias/);
 
     // Se finge éxito, pero NO se manda el mensaje.

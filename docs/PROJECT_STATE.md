@@ -18,6 +18,15 @@ estructuralmente distintos.
 
 ## Estado Git verificado
 
+- El rediseño integral está en la rama `codex/redisenio-identidad-humana`, creada
+  desde `ab8cf01`, en el Worktree
+  `C:\Users\Francisco\.codex\worktrees\06ff\LANDING PROYECTO`.
+- La rama está en revisión y **no está integrada a `main`**. La base estable no
+  se modificó.
+- La nueva dirección es _Tinta y ladrillo sobre papel_: Source Serif 4 + IBM
+  Plex Sans para el estudio, con las familias anteriores preservadas en las
+  cuatro demos conceptuales.
+
 - `main` integró el ecosistema mediante el merge trazable `46dd2e9`.
 - La rama `codex/bootstrap-ecosistema` se conserva en `795d17f`; incluye los
   checkpoints `1cac45d`, `9655ea7` y `795d17f`. El deployment preview fue
@@ -33,9 +42,14 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 7 — Cloudflare y handoff.** El MVP está completo, verificado y publicado
-en una preview no indexable. Producción sigue bloqueada por los datos
-comerciales reales.
+**Fase 9 — Compactación comercial en revisión.** Sobre el rediseño editorial de
+Codex, Claude eliminó las dos secciones repetidas, sacó el retardo del hero y
+redujo la home a la mitad de su altura original. Publicado en una preview propia
+que convive con la de Codex.
+
+> **Dos ramas en revisión, ninguna integrada.** `codex/redisenio-identidad-humana`
+> (`3f1a052`, preview `codex-preview`) y `claude/compactar-conversion-final`
+> (`1d7da83`, preview `claude-preview`). `main` sigue en `ab8cf01`.
 
 | Fase                                         | Estado                           |
 | -------------------------------------------- | -------------------------------- |
@@ -47,6 +61,60 @@ comerciales reales.
 | 5 · SEO, legales y medición                  | ✅ (medición preparada, apagada) |
 | 6 · Revisión visual y técnica                | ✅ (Lighthouse medido)           |
 | 7 · Cloudflare y handoff                     | ✅ preview desplegada            |
+| 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
+| 9 · Compactación comercial                   | ✅ listo para revisión           |
+
+### Compactación comercial 2026-08-13 (Claude, `claude/compactar-conversion-final`)
+
+Arquitectura final: navegación · hero · dos soluciones · portfolio · proceso ·
+FAQ · contacto · footer.
+
+- **Se eliminó la sección de resultados**: repetía el mensaje del hero.
+- **Se eliminó la sección independiente de precios**: repetía los importes de
+  los paquetes. El ancla `#precios` vive ahora dentro de Soluciones, así el
+  enlace de la navegación sigue funcionando.
+- **El hero dejó de usar `reveal`.** Esa era la causa del destello de contraste
+  bajo al cargar: `.js .reveal` arranca en `opacity: 0` y `.js` se agrega antes
+  del primer paint, así que el contenido crítico esperaba al
+  `IntersectionObserver`. Regla nueva: lo que está sobre el fold se pinta con el
+  HTML.
+- El portfolio muestra **"Qué resuelve"** en lugar de decisiones de diseño, y
+  aclara una sola vez que son proyectos conceptuales.
+- Proceso convertido en franja compacta; FAQ reducida a cuatro preguntas de
+  decisión.
+
+| Medida             | Antes     | Después       | Objetivo pedido |
+| ------------------ | --------- | ------------- | --------------- |
+| Alto desktop 1440  | 9.899 px  | **6.236 px**  | 6.500–7.500     |
+| Alto mobile 390    | 14.088 px | **10.005 px** | 9.500–11.000    |
+| Palabras (desktop) | 1.042     | **794**       | —               |
+| Hero desktop       | 1.001 px  | **618 px**    | 750–850         |
+
+Desktop y hero quedaron **por debajo** del rango pedido. No se rellenó con
+espacio vacío para alcanzarlo: la consigna era compactar y no hay superficie
+muerta que agregar sin contradecirla.
+
+Playwright pasó de 107 a **113 aprobadas** (3 tests nuevos por proyecto): hero
+sin `reveal`, portfolio sin jerga de diseño y home sin mensajes ni precios
+repetidos.
+
+### Rediseño 2026-08-13
+
+- Hero editorial de dos columnas con una retícula compacta 2×2: cuatro recortes
+  reconocibles, sin páginas comprimidas ni superficies vacías. Mide 927 px a
+  1024 y 1.020 px a 1440.
+- La oferta se organiza en dos caminos comerciales: empresa/negocio y
+  persona/marca personal, con los mismos precios existentes.
+- Los seis problemas se condensaron en tres resultados y el proceso pasó de
+  cinco pasos a tres. La sección repetida de servicios fue eliminada.
+- Portfolio muestra los cuatro proyectos con capturas 1440×900, objetivo,
+  decisión de diseño y acceso a la demo completa. Ya no usa switcher.
+- Navegación, CTA móvil, wordmark, formulario y footer comparten una jerarquía
+  mínima de 16 px y objetivos principales de al menos 48 px.
+- El formulario conserva validación, UTMs, honeypot, WhatsApp y `/gracias`; los
+  tests interceptan la navegación externa para no transmitir datos durante E2E.
+- Medición local del build: 14 pedidos, 302.660 bytes transferidos, LCP 164 ms y
+  CLS 0 en el entorno de prueba. No reemplaza una medición Lighthouse pública.
 
 ---
 
@@ -77,8 +145,8 @@ estado anterior.
 
 ### Sitio
 
-- **Home** con 9 secciones: hero, switcher, alcance, problemas, servicios,
-  portfolio, proceso, precios, FAQ y contacto
+- **Home** con 8 secciones: hero, soluciones, resultados, portfolio, proceso,
+  precios, FAQ y contacto
 - **Cuatro demos conceptuales**: `/demos/barberia`, `/demos/cafeteria`,
   `/demos/escritor`, `/demos/empresa`
 - **Legales y utilitarias**: `/privacidad`, `/terminos`, `/gracias`, `/404`
@@ -87,10 +155,9 @@ estado anterior.
 
 ### Pieza protagonista
 
-El switcher del hero renderiza cuatro maquetas a un lienzo fijo (1280×800 y
-390×780) y las escala con `transform`. El conmutador escritorio/celular vuelve a
-maquetar a 390px, así que muestra decisiones móviles reales y no un escritorio
-achicado. Es un `tablist` accesible con navegación por flechas.
+El hero presenta cuatro recortes editoriales compactos. El portfolio usa cuatro
+capturas locales a 1440×900 tomadas de las demos reales y enlaza a cada proyecto
+completo. La home no intenta comprimir páginas enteras en un panel interactivo.
 
 ### Medición
 
@@ -216,19 +283,20 @@ Publicada el 2026-08-13 sin conectar dominio ni habilitar producción:
 
 - Proyecto: `landing-proyecto-preview`
 - Entorno y rama: `Preview` · `codex-preview`
-- Deployment ID: `4c2d271a-38f8-423f-846e-eb1775b76216`
+- Deployment ID vigente: `a3ebfac8-89e8-4c5b-bab5-d2649b6f6aa4`
 - URL estable de rama:
   `https://codex-preview.landing-proyecto-preview.pages.dev`
 - URL inmutable:
-  `https://4c2d271a.landing-proyecto-preview.pages.dev`
-- Artefacto: 40 archivos de `dist`, más `dist/_headers`
+  `https://a3ebfac8.landing-proyecto-preview.pages.dev`
+- Source publicado: `9934058`.
+- Artefacto: 52 archivos de `dist`, incluido `dist/_headers`
 - Wrangler: OAuth limitado a `account:read`, `user:read` y `pages:write`
 
 El inventario previo contenía sólo `registro-capacitaciones-sigeos`; se listó
 para evitar colisiones y **no se modificó**. Se creó exclusivamente
 `landing-proyecto-preview`.
 
-La auditoría pública con `scripts/verify-preview.mjs` confirmó:
+La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 - las nueve rutas por HTTPS y sin recursos fallidos;
 - cero errores de consola y cero pedidos o nodos de GTM/Google Analytics;
@@ -291,7 +359,7 @@ presupone su estado desde Codex.
 | `src/data/content.ts`                         | Copy estructurado de la home                     |
 | `src/styles/global.css`                       | Tokens del sistema de diseño (`@theme`)          |
 | `src/components/sections/WorldSwitcher.astro` | La pieza protagonista                            |
-| `src/scripts/switcher.ts`                     | Escalado de maquetas y patrón tablist            |
+| `scripts/capture-portfolio.mjs`               | Capturas reproducibles de las cuatro demos       |
 | `src/scripts/form.ts`                         | Validación y derivación a WhatsApp               |
 | `src/scripts/utm.ts`                          | Preservación de UTMs                             |
 | `scripts/shots.mjs`                           | Capturas de revisión visual                      |
@@ -304,12 +372,10 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Claude puede retomar desde el checkout original en `main`: primero lee este
-archivo, `docs/coordination/PROTOCOL.md` y
-`docs/coordination/CLAUDE_STATUS.md`, confirma Engram y crea una rama
-`claude/<tarea>` para el próximo trabajo. No hace falta volver a desplegar: la
-URL estable de `codex-preview` ya está verificada y el merge no cambió el código
-público respecto del deployment.
+Revisar el hero compacto de la nueva preview desde escritorio y celular. Si la
+corrección se aprueba, integrar `codex/redisenio-identidad-humana` mediante el
+protocolo de `docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar
+directamente sobre `main`.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
 reales de `src/config/site.ts`. Antes de producción hay que completar esos

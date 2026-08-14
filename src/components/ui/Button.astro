@@ -4,8 +4,7 @@
  *
  * Contraste medido: el relleno usa vermilion-600 (5.67:1 contra bone-50), no el
  * 500 (4.08:1, insuficiente para texto normal). Ver docs/DESIGN_SYSTEM.md.
- * Altura mínima 44px en todas las variantes salvo `size="sm"`, que igual llega
- * a 40px y sólo se usa dentro de la nav de escritorio.
+ * Altura mínima 48px y cuerpo de 16px en todas las variantes.
  */
 interface Props {
   href?: string;
@@ -15,6 +14,7 @@ interface Props {
   class?: string;
   id?: string;
   'data-event'?: string;
+  'data-project-choice'?: string;
   'aria-label'?: string;
 }
 
@@ -28,23 +28,23 @@ const {
 } = Astro.props;
 
 const base =
-  'group relative inline-flex items-center justify-center gap-2 rounded-md font-medium ' +
+  'studio-sans group relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold ' +
   'transition-[background-color,color,border-color,transform] duration-[160ms] ' +
   'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
 const variants: Record<string, string> = {
-  primary: 'bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 shadow-sm hover:shadow-md',
+  primary:
+    'bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 border border-vermilion-600 hover:border-vermilion-700',
   secondary:
-    'bg-transparent text-ink-900 border border-ink-900/22 hover:border-ink-900/55 hover:bg-ink-900/4',
+    'bg-transparent text-ink-900 border border-ink-900/35 hover:border-ink-900 hover:bg-ink-900/4',
   ghost: 'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-ink-900/5',
-  inverse:
-    'bg-bone-50 text-ink-950 hover:bg-white border border-transparent shadow-sm hover:shadow-md',
+  inverse: 'bg-bone-50 text-ink-950 hover:bg-white border border-bone-50',
 };
 
 const sizes: Record<string, string> = {
-  sm: 'min-h-10 px-4 text-sm',
-  md: 'min-h-11 px-5 text-base',
+  sm: 'min-h-12 px-4 text-base',
+  md: 'min-h-12 px-5 text-base',
   lg: 'min-h-13 px-7 text-lg',
 };
 

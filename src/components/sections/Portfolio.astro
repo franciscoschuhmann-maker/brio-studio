@@ -1,75 +1,94 @@
 ---
 /**
- * Portfolio conceptual. Cada tarjeta declara el objetivo comercial del proyecto
- * y las decisiones estructurales que lo diferencian. El rótulo "proyecto
- * conceptual" aparece en la tarjeta, no en una nota al pie escondida.
+ * Portfolio conceptual, compacto.
+ *
+ * Decisiones de esta pasada:
+ * - La introducción entra en una franja de dos columnas, así la primera fila de
+ *   proyectos ya se ve en la misma pantalla que el título.
+ * - Se muestra `solves` (qué resuelve para el cliente) en lugar de `contrasts`
+ *   (decisiones de diseño). "Curvas de 24px" no ayuda a decidir una contratación.
+ * - La aclaración de que son proyectos conceptuales va UNA vez, arriba, en vez
+ *   de repetirse en las cuatro tarjetas.
  */
 import Section from '@/components/ui/Section.astro';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 ---
 
-<Section id="portfolio" tone="sunken" aria-labelledby="portfolio-titulo">
-  <SectionHeader
-    eyebrow="Ejemplos"
-    titleId="portfolio-titulo"
-    title="Cuatro mundos distintos, cuatro diseños distintos."
-    lead="Los hicimos para mostrar cómo cambia una página cuando cambia el objetivo. Entrá a cualquiera: no vas a encontrar la misma estructura pintada de otro color."
-  />
+<Section id="portfolio" space="tight" aria-labelledby="portfolio-titulo">
+  <div class="reveal grid gap-6 lg:grid-cols-[1.45fr_0.85fr] lg:items-end lg:gap-14">
+    <div>
+      <p class="eyebrow mb-3">Ejemplos</p>
+      {
+        /* La columna es ancha a propósito: con menos espacio el título se
+          partía en cuatro líneas y perdía fuerza. */
+      }
+      <h2 id="portfolio-titulo" class="text-3xl md:text-4xl">
+        Ejemplos de lo que podemos hacer por tu proyecto.
+      </h2>
+    </div>
+    <div class="lg:pb-1">
+      <p class="text-text-muted text-lg">
+        Cada sitio cambia según la persona, el negocio y la acción que necesita generar.
+      </p>
+      <p class="text-text-subtle mt-3 text-sm">
+        Proyectos conceptuales creados para mostrar diferentes tipos de sitios.
+      </p>
+    </div>
+  </div>
 
-  <div class="mt-12 grid gap-6 md:grid-cols-2">
+  <div class="mt-9 grid gap-x-8 gap-y-10 lg:grid-cols-2">
     {
       worlds.map((world, index) => (
-        <a
-          href={world.demoPath}
-          class="reveal group border-border bg-surface-raised hover:border-border-strong flex flex-col rounded-xl border p-7 transition-[box-shadow,border-color,transform] duration-[260ms] ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-0.5 hover:shadow-lg md:p-8"
-          style={`--reveal-delay: ${(index % 2) * 80}ms`}
+        <article
+          class="reveal border-ink-950 border-t-2 pt-4"
+          style={`--reveal-delay: ${(index % 2) * 70}ms`}
         >
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-ink-400 font-mono text-[0.7rem] tracking-widest uppercase">
-                {world.kind}
-              </p>
-              <h3 class="mt-2 text-2xl">{world.brand}</h3>
-            </div>
-            <span class="border-border-strong text-ink-500 shrink-0 rounded-sm border px-2 py-1 text-[0.6875rem] tracking-wide">
-              Proyecto conceptual
-            </span>
+          <a
+            href={world.demoPath}
+            class="group border-ink-900/20 block overflow-hidden border bg-white"
+          >
+            <img
+              src={`/portfolio/${world.id}.png`}
+              alt={`Vista de la página conceptual ${world.brand}`}
+              width="1440"
+              height="900"
+              loading={index < 2 ? 'eager' : 'lazy'}
+              class="aspect-[16/10] w-full object-cover object-top transition-transform duration-[420ms] group-hover:scale-[1.015] motion-reduce:transition-none"
+            />
+          </a>
+
+          <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+            <h3 class="text-2xl md:text-3xl">{world.brand}</h3>
+            <p class="text-accent studio-sans text-sm font-semibold">{world.kind}</p>
           </div>
 
-          <p class="text-text-muted mt-5">
-            <span class="text-ink-800 font-medium">Objetivo:</span> {world.goal}
-          </p>
+          <dl class="mt-3 space-y-3">
+            <div>
+              <dt class="text-text-subtle text-sm font-semibold">Objetivo</dt>
+              <dd class="text-text-muted mt-1 text-base">{world.goal}</dd>
+            </div>
+            <div>
+              <dt class="text-text-subtle text-sm font-semibold">Qué resuelve</dt>
+              <dd class="text-text-muted mt-1 text-base">{world.solves}</dd>
+            </div>
+          </dl>
 
-          <ul class="mt-5 space-y-2">
-            {world.contrasts.map((contrast) => (
-              <li class="text-text-muted flex gap-2.5 text-[0.9375rem]">
-                <span
-                  class="bg-vermilion-600 mt-2 size-1 shrink-0 rounded-full"
-                  aria-hidden="true"
-                />
-                <span>{contrast}</span>
-              </li>
-            ))}
-          </ul>
-
-          <span class="text-accent mt-7 inline-flex items-center gap-1.5 text-sm font-medium">
-            Ver el ejemplo
-            <span
-              class="transition-transform duration-[160ms] group-hover:translate-x-1 motion-reduce:transition-none"
-              aria-hidden="true"
-            >
+          <a
+            href={world.demoPath}
+            class="text-accent decoration-vermilion-600/30 hover:decoration-vermilion-600 mt-4 inline-flex min-h-12 items-center rounded-sm text-base font-semibold underline underline-offset-4"
+          >
+            Ver ejemplo completo{' '}
+            <span class="ml-2" aria-hidden="true">
               →
             </span>
-          </span>
-        </a>
+          </a>
+        </article>
       ))
     }
   </div>
 
-  <p class="reveal text-text-subtle mt-8 max-w-3xl text-sm">
-    Las marcas, los nombres y los textos de estos ejemplos son ficticios y fueron creados por el
-    estudio. No representan clientes reales ni resultados obtenidos, y no se atribuyen testimonios
-    ni métricas a ninguna persona.
-  </p>
+  <div class="reveal mt-8">
+    <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
+  </div>
 </Section>

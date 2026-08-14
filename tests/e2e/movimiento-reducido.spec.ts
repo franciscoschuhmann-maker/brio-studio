@@ -44,20 +44,21 @@ test('las transiciones quedan en cero', async ({ page }) => {
   await page.goto('/');
 
   const duracion = await page
-    .getByRole('link', { name: 'Quiero mi página' })
+    .getByRole('link', { name: 'Quiero mi propuesta' })
     .first()
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 
   expect(parseFloat(duracion)).toBeLessThan(0.05);
 });
 
-test('el switcher sigue cambiando de panel', async ({ page }) => {
+test('el portfolio sigue completo sin animación', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-switcher]').scrollIntoViewIfNeeded();
+  await page.locator('#portfolio').scrollIntoViewIfNeeded();
 
-  await page.getByRole('tab', { name: 'Gastronomía' }).click();
-  await expect(page.locator('[data-panel="cafeteria"]')).toBeVisible();
-  await expect(page.locator('[data-panel="barberia"]')).toBeHidden();
+  const images = page.locator('#portfolio img');
+  await expect(images).toHaveCount(4);
+  const duration = await images.first().evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(parseFloat(duration)).toBeLessThan(0.05);
 });
 
 test('las demos también respetan la preferencia', async ({ page }) => {

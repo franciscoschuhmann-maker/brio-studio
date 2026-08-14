@@ -14,22 +14,25 @@ import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import { contact, forms } from '@/config/site';
 
-const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé cuál necesito'];
+const necesidades = [
+  'Web para mi empresa o negocio',
+  'Web personal o marca personal',
+  'Todavía no sé cuál necesito',
+];
 ---
 
-<Section id="contacto" tone="inverse" space="loose" aria-labelledby="contacto-titulo">
-  <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+<Section id="contacto" tone="inverse" space="tight" aria-labelledby="contacto-titulo">
+  <div class="grid gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
     <div class="reveal">
       <p class="eyebrow">Hablemos</p>
-      <h2 id="contacto-titulo" class="mt-4 text-4xl md:text-5xl">
-        Contanos qué necesitás y te decimos si podemos ayudarte.
+      <h2 id="contacto-titulo" class="mt-4 text-3xl md:text-4xl">
+        Contanos tu idea. Te devolvemos una propuesta clara.
       </h2>
-      <p class="text-ink-300 mt-6 max-w-lg text-lg">
-        No hay formulario de doce campos ni llamada de descubrimiento. Nos escribís, entendemos el
-        proyecto y te pasamos una propuesta con precio cerrado.
+      <p class="text-ink-300 mt-4 max-w-lg text-lg">
+        Compartinos lo esencial del proyecto. Lo revisamos y te respondemos con el próximo paso.
       </p>
 
-      <dl class="mt-10 space-y-6 border-t border-white/12 pt-8">
+      <dl class="mt-8 space-y-5 border-t border-white/12 pt-6">
         <div>
           <dt class="text-ink-400 text-sm">Escribinos directo</dt>
           <dd class="mt-1.5">
@@ -70,12 +73,13 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
       novalidate
       action={forms.endpoint ?? undefined}
       method="post"
-      class="reveal rounded-xl border border-white/12 bg-white/[0.04] p-6 md:p-8"
+      class="reveal border-t-vermilion-400 rounded-none border border-t-2 border-white/16 bg-transparent p-6 md:p-8"
       style="--reveal-delay: 100ms"
     >
+      <h3 class="text-bone-50 mb-7 text-3xl">Quiero mi propuesta</h3>
       <div class="grid gap-5 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <label for="f-nombre" class="text-bone-50 block text-sm font-medium"> Tu nombre </label>
+          <label for="f-nombre" class="text-bone-50 block text-base font-medium"> Tu nombre </label>
           <input
             id="f-nombre"
             name="nombre"
@@ -83,13 +87,13 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="name"
             aria-describedby="e-nombre"
-            class="bg-ink-900 text-bone-50 placeholder:text-ink-500 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 placeholder:text-ink-500 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="e-nombre" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
         </div>
 
         <div class="sm:col-span-2">
-          <label for="f-proyecto" class="text-bone-50 block text-sm font-medium">
+          <label for="f-proyecto" class="text-bone-50 block text-base font-medium">
             Nombre del negocio, proyecto o tu nombre profesional
           </label>
           <input
@@ -99,13 +103,13 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="organization"
             aria-describedby="e-proyecto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="e-proyecto" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
         </div>
 
         <div class="sm:col-span-2">
-          <label for="f-rubro" class="text-bone-50 block text-sm font-medium">
+          <label for="f-rubro" class="text-bone-50 block text-base font-medium">
             ¿A qué te dedicás?
           </label>
           <input
@@ -114,7 +118,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             type="text"
             required
             aria-describedby="e-rubro ayuda-rubro"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="ayuda-rubro" class="text-ink-400 mt-1.5 text-sm">
             Por ejemplo: barbería, estudio contable, escritora, curso online.
@@ -123,11 +127,11 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
         </div>
 
         <fieldset class="sm:col-span-2">
-          <legend class="text-bone-50 text-sm font-medium">¿Qué necesitás?</legend>
+          <legend class="text-bone-50 text-base font-medium">¿Qué necesitás?</legend>
           <div class="mt-3 grid gap-2.5 sm:grid-cols-3">
             {
               necesidades.map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md border border-white/16 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/32">
+                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-base transition-colors duration-[160ms] hover:border-white/40">
                   <input
                     type="radio"
                     name="necesidad"
@@ -143,11 +147,11 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
         </fieldset>
 
         <fieldset class="sm:col-span-2">
-          <legend class="text-bone-50 text-sm font-medium">¿Ya tenés página?</legend>
+          <legend class="text-bone-50 text-base font-medium">¿Ya tenés página?</legend>
           <div class="mt-3 flex gap-2.5">
             {
               ['Sí', 'No'].map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 flex-1 cursor-pointer items-center gap-2.5 rounded-md border border-white/16 px-3.5 py-2.5 text-[0.9375rem] transition-colors duration-[160ms] hover:border-white/32">
+                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 flex-1 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-base transition-colors duration-[160ms] hover:border-white/40">
                   <input
                     type="radio"
                     name="tieneWeb"
@@ -163,7 +167,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
         </fieldset>
 
         <div class="sm:col-span-2">
-          <label for="f-contacto" class="text-bone-50 block text-sm font-medium">
+          <label for="f-contacto" class="text-bone-50 block text-base font-medium">
             ¿Cómo te contactamos?
           </label>
           <input
@@ -173,7 +177,7 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
             required
             autocomplete="email"
             aria-describedby="e-contacto ayuda-contacto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-md border border-white/16 px-3.5 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
           />
           <p id="ayuda-contacto" class="text-ink-400 mt-1.5 text-sm">
             Un mail o un teléfono. El que prefieras.
@@ -182,14 +186,14 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
         </div>
 
         <div class="sm:col-span-2">
-          <label for="f-mensaje" class="text-bone-50 block text-sm font-medium">
+          <label for="f-mensaje" class="text-bone-50 block text-base font-medium">
             Contanos un poco más <span class="text-ink-400 font-normal">(opcional)</span>
           </label>
           <textarea
             id="f-mensaje"
             name="mensaje"
             rows="3"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 mt-2 w-full resize-y rounded-md border border-white/16 px-3.5 py-3 transition-colors duration-[160ms]"
+            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 mt-2 w-full resize-y rounded-sm border border-white/20 px-3.5 py-3 transition-colors duration-[160ms]"
           ></textarea>
         </div>
       </div>
@@ -204,16 +208,16 @@ const necesidades = ['Web Presencia', 'Landing de Conversión', 'Todavía no sé
       <input type="hidden" name="origen" data-utm-field />
 
       <div class="mt-7">
-        <Button type="submit" size="lg" class="w-full">Enviar consulta</Button>
+        <Button type="submit" size="lg" class="w-full">Quiero mi propuesta</Button>
       </div>
 
       <p data-form-status role="status" aria-live="polite" class="text-ink-300 mt-4 text-sm"></p>
 
-      <p class="text-ink-400 mt-4 text-xs leading-relaxed">
+      <p class="text-ink-400 mt-4 text-sm leading-relaxed">
         Al enviar aceptás que usemos tus datos únicamente para responderte esta consulta. No los
-        compartimos con terceros. Podés leer más en la
-        <a href="/privacidad" class="hover:text-bone-50 rounded-sm underline underline-offset-2">
-          política de privacidad</a
+        compartimos con terceros. Podés leer más en la{' '}
+        <a href="/privacidad" class="hover:text-bone-50 rounded-sm underline underline-offset-2"
+          >política de privacidad</a
         >.
       </p>
     </form>
