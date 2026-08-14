@@ -26,8 +26,23 @@ const faqSchema = {
 ---
 
 <Section id="faq" space="tight" aria-labelledby="faq-titulo">
+  <!--
+    Dos columnas: el encabezado sostiene la izquierda, las preguntas ocupan la
+    derecha.
+
+    En una sola columna, el título quedaba partido en dos renglones y medio
+    ancho de la sección se iba en blanco. No era espacio: era vacío. Con el
+    encabezado al costado, la sección se compone y las preguntas quedan en una
+    medida de lectura cómoda.
+  -->
   <div class="faq-bloque">
-    <IndiceSeccion numero="05" label="Preguntas" titleId="faq-titulo">
+    <IndiceSeccion
+      numero="05"
+      label="Preguntas"
+      titleId="faq-titulo"
+      tamano="compacto"
+      class="faq-cabeza"
+    >
       Antes de escribirnos.
     </IndiceSeccion>
 
@@ -53,7 +68,9 @@ const faqSchema = {
       }
     </div>
 
-    <p class="reveal text-text-muted mt-8 text-center text-base">
+    <!-- Cae bajo la columna de preguntas, no centrada: es la salida de la
+         lista, no un pie de sección. -->
+    <p class="reveal text-text-muted faq-cierre text-base">
       ¿Te queda otra duda? <a href="/#contacto" class="faq__link">Escribinos</a>. {
         contact.responseWindow
       }
@@ -80,6 +97,38 @@ const faqSchema = {
   .faq-lista {
     display: grid;
     margin-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .faq-bloque {
+      display: grid;
+      /* La columna del encabezado es angosta: el título respira en tres o
+         cuatro renglones cortos, que es como se compone un título al margen. */
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      max-width: none;
+      gap: 0 4rem;
+      align-items: start;
+    }
+
+    .faq-cabeza {
+      /* Acompaña el scroll mientras se recorren las preguntas. */
+      position: sticky;
+      top: 7rem;
+      margin-bottom: 0;
+    }
+
+    .faq-lista {
+      margin-top: 0;
+    }
+
+    .faq-cierre {
+      /* Debajo de las preguntas, alineada con ellas. */
+      grid-column: 2;
+    }
+  }
+
+  .faq-cierre {
+    margin-top: 1.75rem;
   }
 
   /*

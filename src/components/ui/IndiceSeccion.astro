@@ -14,13 +14,23 @@ interface Props {
   numero: string;
   label: string;
   titleId?: string;
+  /**
+   * `compacto` para cuando el encabezado vive en una columna angosta.
+   *
+   * Es una variante del componente y no un override desde afuera a propósito:
+   * los estilos con alcance de Astro le ganan por orden a cualquier regla que
+   * intente pisarlos desde el componente padre, y pelear esa especificidad
+   * termina en `!important`. El componente conoce sus tamaños; el que lo usa
+   * elige cuál.
+   */
+  tamano?: 'normal' | 'compacto';
   class?: string;
 }
 
-const { numero, label, titleId, class: className = '' } = Astro.props;
+const { numero, label, titleId, tamano = 'normal', class: className = '' } = Astro.props;
 ---
 
-<header class:list={['indice reveal', className]}>
+<header class:list={['indice reveal', `indice--${tamano}`, className]}>
   <span class="indice__num" aria-hidden="true">{numero}</span>
   <span class="indice__label">{label}</span>
   <span class="indice__regla" aria-hidden="true"></span>
@@ -42,6 +52,19 @@ const { numero, label, titleId, class: className = '' } = Astro.props;
     line-height: 0.98;
     letter-spacing: -0.03em;
     text-wrap: balance;
+  }
+
+  /*
+   * Variante compacta: el título baja a escala de H2 y acorta la medida.
+   *
+   * A 76px una palabra como "escribirnos." mide más que la columna angosta del
+   * FAQ y se desbordaba encima de las preguntas de al lado. Un título en una
+   * columna angosta se compone más chico: forzar el tamaño de una sección a
+   * página completa sería aplicar la regla sin mirar el ancho.
+   */
+  .indice--compacto .indice__titulo {
+    font-size: var(--text-3xl);
+    max-width: 13ch;
   }
 
   @media (max-width: 640px) {
