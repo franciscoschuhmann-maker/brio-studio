@@ -36,35 +36,35 @@ Cada entrada lista el ID de Unsplash. La URL original es
 
 ### Filo Barbería — `public/demos/filo/`
 
-| Archivo        | ID de Unsplash               | Qué muestra                                  | Anchos    |
-| -------------- | ---------------------------- | -------------------------------------------- | --------- |
-| `hero-*.webp`  | `1503951914875-452162b0f3f1` | Barbero afeitando a un cliente, luz baja     | 960, 1600 |
-| `salon-*.webp` | `1585747860715-2ba37e788b70` | Interior de barbería con sillones y ladrillo | 720, 1200 |
+| Archivo        | ID de Unsplash               | Qué muestra                                  | Anchos         |
+| -------------- | ---------------------------- | -------------------------------------------- | -------------- |
+| `hero-*.webp`  | `1503951914875-452162b0f3f1` | Barbero afeitando a un cliente, luz baja     | 400, 960, 1600 |
+| `salon-*.webp` | `1585747860715-2ba37e788b70` | Interior de barbería con sillones y ladrillo | 400, 720, 1200 |
 
 ### Mora Café — `public/demos/mora/`
 
-| Archivo        | ID de Unsplash               | Qué muestra                                  | Anchos    |
-| -------------- | ---------------------------- | -------------------------------------------- | --------- |
-| `hero-*.webp`  | `1495474472287-4d71bcdd2085` | Manos brindando con café con leche           | 960, 1600 |
-| `grano-*.webp` | `1447933601403-0c6688de566e` | Granos de café tostado en primer plano       | 560, 900  |
-| `salon-*.webp` | `1501339847302-ac426a4a7cbb` | Interior de cafetería con lámparas colgantes | 720, 1200 |
+| Archivo        | ID de Unsplash               | Qué muestra                                  | Anchos         |
+| -------------- | ---------------------------- | -------------------------------------------- | -------------- |
+| `hero-*.webp`  | `1495474472287-4d71bcdd2085` | Manos brindando con café con leche           | 400, 960, 1600 |
+| `grano-*.webp` | `1447933601403-0c6688de566e` | Granos de café tostado en primer plano       | 400, 560, 900  |
+| `salon-*.webp` | `1501339847302-ac426a4a7cbb` | Interior de cafetería con lámparas colgantes | 400, 720, 1200 |
 
 ### Elena Vidal — `public/demos/elena/`
 
-| Archivo             | ID de Unsplash               | Qué muestra                                | Anchos    |
-| ------------------- | ---------------------------- | ------------------------------------------ | --------- |
-| `hero-*.webp`       | `1519791883288-dc8bd696e667` | Libro abierto iluminado entre las manos    | 720, 1200 |
-| `biblioteca-*.webp` | `1481627834876-b7833e8f5570` | Estantería de biblioteca con luces cálidas | 720, 1200 |
-| `lectura-*.webp`    | `1544716278-ca5e3f4abd8c`    | Libro abierto con café y anteojos          | 560, 900  |
+| Archivo             | ID de Unsplash               | Qué muestra                                | Anchos         |
+| ------------------- | ---------------------------- | ------------------------------------------ | -------------- |
+| `hero-*.webp`       | `1519791883288-dc8bd696e667` | Libro abierto iluminado entre las manos    | 400, 720, 1200 |
+| `biblioteca-*.webp` | `1481627834876-b7833e8f5570` | Estantería de biblioteca con luces cálidas | 400, 720, 1200 |
+| `lectura-*.webp`    | `1544716278-ca5e3f4abd8c`    | Libro abierto con café y anteojos          | 400, 560, 900  |
 
 ### Nodal Ingeniería — `public/demos/nodal/`
 
-| Archivo             | ID de Unsplash               | Qué muestra                              | Anchos    |
-| ------------------- | ---------------------------- | ---------------------------------------- | --------- |
-| `hero-*.webp`       | `1487958449943-2429e8be8625` | Arquitectura geométrica contra el cielo  | 960, 1600 |
-| `obra-*.webp`       | `1504307651254-35680f356dfd` | Obra con armaduras de hierro y operarios | 720, 1200 |
-| `logistica-*.webp`  | `1587293852726-70cdb56c2866` | Depósito con racks cargados de pallets   | 560, 900  |
-| `estructura-*.webp` | `1508450859948-4e04fabaa4ea` | Pórtico de hormigón apuntalado en obra   | 560, 900  |
+| Archivo             | ID de Unsplash               | Qué muestra                              | Anchos         |
+| ------------------- | ---------------------------- | ---------------------------------------- | -------------- |
+| `hero-*.webp`       | `1487958449943-2429e8be8625` | Arquitectura geométrica contra el cielo  | 400, 960, 1600 |
+| `obra-*.webp`       | `1504307651254-35680f356dfd` | Obra con armaduras de hierro y operarios | 400, 720, 1200 |
+| `logistica-*.webp`  | `1587293852726-70cdb56c2866` | Depósito con racks cargados de pallets   | 400, 560, 900  |
+| `estructura-*.webp` | `1508450859948-4e04fabaa4ea` | Pórtico de hormigón apuntalado en obra   | 400, 560, 900  |
 
 Dos candidatas se descartaron después de mirarlas al tamaño real, no por el
 encuadre sino por **marcas comerciales legibles**: una tenía el logo de un
@@ -78,7 +78,7 @@ grande. La regla no admite excepciones "porque casi no se ve".
 1. Descargarla con `scripts/fetch-assets.mjs`, no a mano.
 2. Formato **WebP**, calidad 74. Se pide el doble del ancho final y se reescala
    local: el recorte y la compresión los controlamos nosotros.
-3. Dos anchos por imagen, para `srcset`.
+3. **Tres anchos por imagen**, incluido uno de 400 px.
 4. `width` y `height` explícitos en el markup, siempre, para no provocar
    layout shift.
 5. `loading="eager"` + `fetchpriority="high"` sólo en la imagen del hero de cada
@@ -88,22 +88,69 @@ grande. La regla no admite excepciones "porque casi no se ve".
 7. Anotar el ID y qué muestra en la tabla de arriba.
 8. **Mirarla al tamaño real antes de aceptarla.** Una miniatura no alcanza para
    detectar un logo comercial, un rostro reconocible o un cartel legible.
+9. **`sizes` se MIDE, no se estima.** Ver abajo.
+
+## `sizes` medido, y por qué importa
+
+Los `sizes` estaban puestos a ojo y todas las imágenes del sitio se servían
+entre un **60 % y un 290 %** más grandes de lo que se mostraban. El caso más
+caro: `estructura` se veía a 504 px y el navegador bajaba la variante de 900
+—133 KB— porque el `sizes` declaraba 40vw en vez de los 35vw reales.
+
+También faltaba un ancho chico: con sólo 720 y 1200, un celular que muestra la
+imagen a 350 px no tenía nada mejor que 720.
+
+Para medirlo, con el sitio construido y servido:
+
+```bash
+node scripts/medir-imagenes.mjs
+```
+
+Compara, para cada imagen y en cada ancho de viewport, el ancho servido contra
+el ancho realmente pintado. Todo lo que pase de +40 % es un `sizes` mal puesto
+o un ancho que falta.
 
 ## Peso por demo
 
 Medido sobre los `.webp` generados:
 
-| Demo      | Archivos | Peso total   |
+| Demo      | Archivos | En disco     |
 | --------- | -------- | ------------ |
-| Filo      | 4        | 223 KB       |
-| Mora      | 6        | 298 KB       |
-| Elena     | 6        | 179 KB       |
-| Nodal     | 8        | 623 KB       |
-| **Total** | **24**   | **1.324 KB** |
+| Filo      | 6        | 250 KB       |
+| Mora      | 9        | 345 KB       |
+| Elena     | 9        | 207 KB       |
+| Nodal     | 12       | 712 KB       |
+| **Total** | **36**   | **1.513 KB** |
 
-Ese es el peso en disco de todas las variantes. Cada página carga sólo las que
-le corresponden por `srcset` y viewport, así que el peso real transferido es
-bastante menor.
+En disco pesa más que antes porque hay una variante más por imagen. Lo que
+importa es lo **transferido**, que bajó en todas las páginas:
+
+| Página | Antes 1440 | Ahora 1440 | Antes 390 | Ahora 390  |
+| ------ | ---------- | ---------- | --------- | ---------- |
+| Home   | 263 KB     | **227 KB** | 178 KB    | **162 KB** |
+| Filo   | 331 KB     | **265 KB** | 249 KB    | **206 KB** |
+| Mora   | 302 KB     | **253 KB** | 230 KB    | **202 KB** |
+| Elena  | 227 KB     | **211 KB** | 218 KB    | **197 KB** |
+| Nodal  | 511 KB     | **426 KB** | 288 KB    | **277 KB** |
+
+Sólo en imágenes, la baja va del 26 % (Nodal) al 44 % (Filo), **sin tocar la
+calidad**: la compresión y los anchos originales son los mismos.
+
+### Lo que queda, y por qué no se hizo
+
+`medir-imagenes.mjs` todavía reporta unos pocos excesos, casi todos a **1024
+px**. El patrón es siempre el mismo: el salto entre la variante de 400 y la de
+720 es grande, así que cuando una imagen se pinta a 470 px el navegador tiene
+que elegir la de 720.
+
+Cerrarlo pide **una variante intermedia de 560 en cada imagen**, y eso son 16
+`srcset` editados a mano. Son unos 150 KB repartidos entre cuatro combinaciones
+de página y viewport, no un problema concentrado.
+
+Si se decide hacerlo, el orden correcto es primero **sacar los `srcset` del
+markup a un componente** con los anchos en un solo lugar. Editar 16 listas a
+mano es exactamente lo que hizo que los `sizes` se desincronizaran la primera
+vez.
 
 ## Capturas del portfolio
 

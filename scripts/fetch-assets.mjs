@@ -22,24 +22,34 @@ const UNSPLASH = 'https://images.unsplash.com/photo-';
  */
 const ASSETS = [
   // ── Filo Barbería ──────────────────────────────────────────────────
-  { demo: 'filo', nombre: 'hero', id: '1503951914875-452162b0f3f1', anchos: [960, 1600] },
-  { demo: 'filo', nombre: 'salon', id: '1585747860715-2ba37e788b70', anchos: [720, 1200] },
+  { demo: 'filo', nombre: 'hero', id: '1503951914875-452162b0f3f1', anchos: [400, 960, 1600] },
+  { demo: 'filo', nombre: 'salon', id: '1585747860715-2ba37e788b70', anchos: [400, 720, 1200] },
 
   // ── Mora Café ──────────────────────────────────────────────────────
-  { demo: 'mora', nombre: 'hero', id: '1495474472287-4d71bcdd2085', anchos: [960, 1600] },
-  { demo: 'mora', nombre: 'grano', id: '1447933601403-0c6688de566e', anchos: [560, 900] },
-  { demo: 'mora', nombre: 'salon', id: '1501339847302-ac426a4a7cbb', anchos: [720, 1200] },
+  { demo: 'mora', nombre: 'hero', id: '1495474472287-4d71bcdd2085', anchos: [400, 960, 1600] },
+  { demo: 'mora', nombre: 'grano', id: '1447933601403-0c6688de566e', anchos: [400, 560, 900] },
+  { demo: 'mora', nombre: 'salon', id: '1501339847302-ac426a4a7cbb', anchos: [400, 720, 1200] },
 
   // ── Elena Vidal ────────────────────────────────────────────────────
-  { demo: 'elena', nombre: 'hero', id: '1519791883288-dc8bd696e667', anchos: [720, 1200] },
-  { demo: 'elena', nombre: 'biblioteca', id: '1481627834876-b7833e8f5570', anchos: [720, 1200] },
-  { demo: 'elena', nombre: 'lectura', id: '1544716278-ca5e3f4abd8c', anchos: [560, 900] },
+  { demo: 'elena', nombre: 'hero', id: '1519791883288-dc8bd696e667', anchos: [400, 720, 1200] },
+  {
+    demo: 'elena',
+    nombre: 'biblioteca',
+    id: '1481627834876-b7833e8f5570',
+    anchos: [400, 720, 1200],
+  },
+  { demo: 'elena', nombre: 'lectura', id: '1544716278-ca5e3f4abd8c', anchos: [400, 560, 900] },
 
   // ── Nodal Ingeniería ───────────────────────────────────────────────
-  { demo: 'nodal', nombre: 'hero', id: '1487958449943-2429e8be8625', anchos: [960, 1600] },
-  { demo: 'nodal', nombre: 'obra', id: '1504307651254-35680f356dfd', anchos: [720, 1200] },
-  { demo: 'nodal', nombre: 'logistica', id: '1587293852726-70cdb56c2866', anchos: [560, 900] },
-  { demo: 'nodal', nombre: 'estructura', id: '1508450859948-4e04fabaa4ea', anchos: [560, 900] },
+  { demo: 'nodal', nombre: 'hero', id: '1487958449943-2429e8be8625', anchos: [400, 960, 1600] },
+  { demo: 'nodal', nombre: 'obra', id: '1504307651254-35680f356dfd', anchos: [400, 720, 1200] },
+  { demo: 'nodal', nombre: 'logistica', id: '1587293852726-70cdb56c2866', anchos: [400, 560, 900] },
+  {
+    demo: 'nodal',
+    nombre: 'estructura',
+    id: '1508450859948-4e04fabaa4ea',
+    anchos: [400, 560, 900],
+  },
 ];
 
 const existe = async (ruta) =>

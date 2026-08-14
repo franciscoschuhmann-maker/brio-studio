@@ -25,7 +25,15 @@ import sharp from 'sharp';
 const base = process.env.PORTFOLIO_BASE_URL ?? 'http://127.0.0.1:4322';
 const ids = ['barberia', 'cafeteria', 'escritor', 'empresa'];
 const salida = resolve('public/portfolio');
-const ANCHOS = [720, 1440];
+/**
+ * Tres anchos, no dos.
+ *
+ * Con sólo 720 y 1440, en un celular —donde la tarjeta mide unos 350 px— el
+ * navegador no tenía nada mejor que la de 720 y se bajaba el doble de lo
+ * necesario. Se midió: era entre un 93 % y un 107 % de exceso en TODAS las
+ * capturas de la home.
+ */
+const ANCHOS = [400, 720, 1440];
 
 await mkdir(salida, { recursive: true });
 

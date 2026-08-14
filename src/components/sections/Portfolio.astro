@@ -47,8 +47,8 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
         </div>
         <img
           src={`/portfolio/${destacado.id}-1440.webp`}
-          srcset={`/portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
-          sizes="(min-width: 1024px) 58vw, 92vw"
+          srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
+          sizes="(min-width: 1024px) 50vw, 92vw"
           alt={`Página conceptual de ${destacado.brand}`}
           width="1440"
           height="900"
@@ -91,10 +91,13 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
                   </>
                 </div>
               </div>
+              {/* En `sizes`, el tramo de 768 hace falta: ahí ya son tres
+                  columnas, cada tarjeta mide 219px, y sin ese escalón el
+                  navegador pedía la variante de 720 para pintar 219. */}
               <img
                 src={`/portfolio/${world.id}-720.webp`}
-                srcset={`/portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
-                sizes="(min-width: 1024px) 30vw, 92vw"
+                srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
+                sizes="(min-width: 1024px) 26vw, (min-width: 768px) 30vw, 90vw"
                 alt={`Página conceptual de ${world.brand}`}
                 width="1440"
                 height="900"
