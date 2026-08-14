@@ -10,7 +10,20 @@ import Wordmark from '@/components/ui/Wordmark.astro';
   data-nav-tone="sobre-oscuro"
   class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter,color] duration-[260ms]"
 >
-  <div class="shell flex h-18 items-center justify-between gap-4">
+  <!--
+    Grilla de tres columnas, no `flex justify-between`.
+
+    Con flex, el ancho de la marca definía dónde arrancaba todo lo demás. La
+    marca combina dos familias tipográficas, y hasta que cargan las fuentes el
+    navegador usa las de respaldo, que son MÁS ANCHAS: al terminar la carga la
+    marca se encogía y arrastraba la navegación y el botón. Era el 100 % del
+    CLS de la home (0.0404).
+
+    Con `1fr auto 1fr` las columnas no dependen del contenido de la marca: el
+    centro lo fija la navegación y los costados se reparten lo que sobra. El
+    cambio de fuente ya no mueve nada.
+  -->
+  <div class="shell grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
     <a
       href="/"
       class="-mx-2 inline-flex min-h-12 items-center rounded-sm px-2 py-1.5"
@@ -19,7 +32,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       <Wordmark />
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-5 lg:flex">
+    <nav aria-label="Principal" class="col-start-2 hidden items-center gap-5 lg:flex">
       {
         nav.primary.map((item) => (
           <a
@@ -32,11 +45,11 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       }
     </nav>
 
-    <div class="hidden lg:block">
+    <div class="hidden justify-self-end lg:block">
       <Button href={nav.cta.href} size="sm">{nav.cta.label}</Button>
     </div>
 
-    <div class="ml-auto flex shrink-0 items-center gap-1 lg:hidden">
+    <div class="col-start-3 flex shrink-0 items-center gap-1 justify-self-end lg:hidden">
       <!--
         Dos etiquetas para el mismo botón. Abajo de 400 px, la marca, "Pedir
         propuesta" y el menú no entran juntos: el flex encogía la marca y la

@@ -45,6 +45,18 @@ const { class: className = '', size = 'nav' } = Astro.props;
 
   .wordmark__brio {
     font-family: var(--font-studio-display);
+    /*
+     * Iguala la altura de x de la fuente de respaldo con la de Source Serif 4.
+     *
+     * Hasta que la serif carga, el navegador dibuja la marca con la de
+     * respaldo, que es MÁS ANCHA. Al terminar la carga la marca se encogía y
+     * arrastraba toda la navegación: era el 100 % del CLS de la home.
+     *
+     * font-size-adjust reescala la de respaldo para que ocupe casi lo mismo,
+     * así el cambio de fuente deja de mover el layout. Es una línea y no cuesta
+     * ningún byte de JavaScript.
+     */
+    font-size-adjust: 0.48;
     /* Tracking negativo: comprime la palabra y la empuja hacia adelante. */
     letter-spacing: -0.035em;
     font-weight: 600;
