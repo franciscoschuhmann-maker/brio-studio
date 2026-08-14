@@ -1,0 +1,54 @@
+---
+/**
+ * Encabezado de sección: una entrada de índice.
+ *
+ * Reemplaza al par eyebrow + H2 que abría CINCO secciones de la home con
+ * exactamente la misma figura. Acá cada sección se numera, y ese número es lo
+ * que le da progresión a la página: se avanza de 01 a 06.
+ *
+ * El título va en `slot` y no como prop de texto para poder componerlo: casi
+ * siempre hay una palabra que carga el sentido y merece otro tratamiento.
+ */
+interface Props {
+  /** Se escribe con cero adelante: "01". Es una pieza gráfica. */
+  numero: string;
+  label: string;
+  titleId?: string;
+  class?: string;
+}
+
+const { numero, label, titleId, class: className = '' } = Astro.props;
+---
+
+<header class:list={['indice reveal', className]}>
+  <span class="indice__num" aria-hidden="true">{numero}</span>
+  <span class="indice__label">{label}</span>
+  <span class="indice__regla" aria-hidden="true"></span>
+
+  <h2 {...titleId ? { id: titleId } : {}} class="indice__titulo">
+    <slot />
+  </h2>
+</header>
+
+<style>
+  /* El título ocupa las dos columnas y arranca alineado con la etiqueta, no
+     con el número: el número queda colgando en el margen, como una foliación.
+     Eso es lo que hace que la sección se lea impresa y no maquetada. */
+  .indice__titulo {
+    grid-column: 2 / -1;
+    margin-top: 1.25rem;
+    max-width: 22ch;
+    font-size: var(--text-5xl);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 640px) {
+    .indice__titulo {
+      /* En celular el número no puede robarle ancho al título. */
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+  }
+</style>

@@ -1,230 +1,297 @@
 ---
 /**
- * Hero v2.
+ * Hero v3.
  *
- * Qué cambió y por qué:
- * - Fondo nocturno. Sobre papel plano las maquetas no tenían contraste y todo
- *   leía como un documento. Sobre noche el trabajo se ve.
- * - Una composición en capas en vez de cuatro miniaturas ilegibles: una pieza
- *   principal grande, una segunda detrás y en ángulo, y un detalle de interfaz
- *   al frente. El objetivo es que se entienda el nivel antes de leer nada.
- * - Ningún `reveal` ni opacidad inicial: todo el hero se pinta con el HTML.
+ * ── Por qué se rehízo ────────────────────────────────────────────────────
+ *
+ * La versión anterior era correcta y no impresionaba, que para la home de un
+ * estudio que vende diseño es el peor resultado posible. Tres problemas:
+ *
+ * 1. **Dos maquetas de navegador flotando en perspectiva.** Es el cliché
+ *    exacto de la agencia SaaS. Cualquiera lo tiene.
+ * 2. **Ocupaba menos de la mitad del viewport** (390 px de 900) y el H1 medía
+ *    56 px. Un hero que no se apropia de la primera pantalla no genera deseo.
+ * 3. **Todo adentro del contenedor centrado.** Nada rompía la grilla, así que
+ *    no había tensión.
+ *
+ * ── Qué hace esta versión ────────────────────────────────────────────────
+ *
+ * **La tipografía es la imagen.** El H1 sube hasta 6.5rem en la serif de
+ * display, con interlínea de 0.92 para que el bloque de texto se lea como una
+ * masa, no como renglones. Una sola palabra en itálica —"muestran"— porque es
+ * el verbo que carga la promesa. Ese contraste romana/itálica es el gesto de
+ * la marca: energía dentro de una estructura seria.
+ *
+ * **Una sola pieza de obra, sangrando.** En vez de dos ventanitas, una captura
+ * grande que se corta contra el borde derecho del viewport y se funde con la
+ * noche por una máscara. Sangrar es lo que la vuelve editorial: la página
+ * sigue más allá del papel.
+ *
+ * **Contraste de escala extremo.** El número "01" y la etiqueta miden 15 px al
+ * lado de un título de 104. Esa distancia es lo que se percibe como criterio.
  */
 import Button from '@/components/ui/Button.astro';
 import { worlds } from '@/data/worlds';
 
 /**
- * Quién protagoniza la pila.
- *
- * Sobre fondo nocturno la pieza de adelante tiene que ser CLARA para leerse
- * como una pantalla encendida; una captura oscura se funde con el fondo y la
- * composición se aplana. De las cuatro demos, Mora es la más clara y la más
- * atractiva como imagen. Nodal, en azul medio, queda detrás: separa tonalmente
- * sin competir. Antes iba Nodal adelante y Filo (casi negro) atrás, y las dos
- * se comían con el fondo.
+ * Mora es la captura más clara de las cuatro y la más atractiva como imagen.
+ * Sobre fondo nocturno tiene que ser clara: una captura oscura se funde con el
+ * fondo y la composición se aplana.
  */
-const principal = worlds.find((w) => w.id === 'cafeteria')!;
-const secundario = worlds.find((w) => w.id === 'empresa')!;
+const pieza = worlds.find((w) => w.id === 'cafeteria')!;
 ---
 
-<section class="surface-inverse grain bg-night-900 relative overflow-hidden">
-  <!-- Una sola fuente de luz, detrás de la pieza principal. -->
-  <div class="halo top-[-18rem] right-[-14rem] h-[46rem] w-[46rem]" aria-hidden="true"></div>
+<section class="hero surface-inverse grain bg-night-950 relative overflow-hidden">
+  <!-- Una sola fuente de luz, detrás de la obra. -->
+  <div class="halo top-[-22rem] right-[-18rem] h-[52rem] w-[52rem]" aria-hidden="true"></div>
 
   <!--
-    El encabezado es `fixed` y mide 4.5rem (72 px). El relleno superior de acá
-    tiene que despejarlo SIEMPRE: con `pt-12` el eyebrow arrancaba en y=54 y
-    quedaba detrás de la barra en 360, 390 y 768; en escritorio sobraban 7 px.
-    Se veía sólo porque la barra es transparente arriba de todo.
+    La obra sangra por el borde derecho: no es una tarjeta flotando, es una
+    imagen que se corta contra el viewport. Va fuera del contenedor a propósito.
+    Decorativa en conjunto: los proyectos se presentan con texto propio abajo.
   -->
-  <div class="shell relative z-10 pt-24 pb-16 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24">
-    <div
-      class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16"
-    >
-      <div>
-        <p class="eyebrow">Estudio de diseño y desarrollo web</p>
+  <div class="hero__obra" aria-hidden="true">
+    <img
+      src={`/portfolio/${pieza.id}-1440.webp`}
+      srcset={`/portfolio/${pieza.id}-720.webp 720w, /portfolio/${pieza.id}-1440.webp 1440w`}
+      sizes="(min-width: 1024px) 58vw, 100vw"
+      alt=""
+      width="1440"
+      height="900"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
 
-        <h1 class="mt-6 text-[clamp(2.5rem,1.5rem+2.75vw,3.5rem)] leading-[1.04] text-balance">
-          Sitios web que muestran tu trabajo y traen consultas.
-        </h1>
+  <div class="shell hero__in relative z-10">
+    <p class="hero__marca">
+      <span class="hero__num">01</span>
+      <span class="hero__label">Estudio de diseño y desarrollo web</span>
+    </p>
 
-        <p class="text-text-inverse-muted mt-6 max-w-xl text-lg">
-          Diseñamos y construimos el sitio completo: mensaje, diseño, desarrollo y publicación.
-          Pensado para que quien entra entienda qué hacés y te escriba.
-        </p>
+    <h1 class="hero__titulo">
+      Sitios web que <em>muestran</em> tu trabajo<br class="hero__br" /> y traen consultas.
+    </h1>
 
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href="/#contacto" size="lg">Solicitar cotización</Button>
-          <Button href="/#portfolio" variant="quiet" size="lg">Ver trabajos</Button>
-        </div>
+    <p class="hero__bajada">
+      Diseñamos y construimos el sitio completo: mensaje, diseño, desarrollo y publicación. Pensado
+      para que quien entra entienda qué hacés y te escriba.
+    </p>
 
-        <ul
-          class="border-border-inverse text-text-inverse-subtle mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-base"
-        >
-          <li>Empresas y comercios</li>
-          <li>Profesionales y estudios</li>
-          <li>Autores y creadores</li>
-        </ul>
-      </div>
-
-      <!--
-        La composición es decorativa en su conjunto: los proyectos reales ya se
-        presentan con texto propio en la sección de trabajos. Acá lo que importa
-        es el nivel visual, no que un lector de pantalla recorra dos capturas.
-      -->
-      <div class="hero-comp" aria-hidden="true">
-        <div class="hero-comp__back browser">
-          <div class="browser__bar">
-            <div class="browser__dots"><span></span><span></span><span></span></div>
-          </div>
-          <img
-            src={`/portfolio/${secundario.id}-720.webp`}
-            srcset={`/portfolio/${secundario.id}-400.webp 400w, /portfolio/${secundario.id}-720.webp 720w, /portfolio/${secundario.id}-1440.webp 1440w`}
-            sizes="(min-width: 1024px) 26vw, 62vw"
-            alt=""
-            width="1440"
-            height="900"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-
-        <div class="hero-comp__front browser browser--light">
-          <div class="browser__bar">
-            <div class="browser__dots"><span></span><span></span><span></span></div>
-            <span class="browser__url">{principal.demoDomain}</span>
-          </div>
-          <img
-            src={`/portfolio/${principal.id}-1440.webp`}
-            srcset={`/portfolio/${principal.id}-400.webp 400w, /portfolio/${principal.id}-720.webp 720w, /portfolio/${principal.id}-1440.webp 1440w`}
-            sizes="(min-width: 1024px) 50vw, 90vw"
-            alt=""
-            width="1440"
-            height="900"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-
-        <!--
-          Etiqueta al frente. Da escala a la pila y, sobre todo, declara desde
-          la primera pantalla que lo que se ve es un proyecto conceptual.
-          Acá había un chip de "nueva consulta hace 2 min": lo saqué porque
-          insinuaba actividad real que no existe, que es justo lo que este
-          proyecto no hace.
-        -->
-        <div class="hero-comp__chip">
-          <span class="hero-comp__dot"></span>
-          <div>
-            <b>{principal.brand}</b>
-            <i>Proyecto conceptual del estudio</i>
-          </div>
-        </div>
-      </div>
+    <div class="hero__acciones">
+      <Button href="/#contacto" size="lg">Solicitar cotización</Button>
+      <Button href="/#portfolio" variant="quiet" size="lg">Ver trabajos</Button>
     </div>
+
+    <ul class="hero__publicos">
+      <li>Empresas y comercios</li>
+      <li>Profesionales y estudios</li>
+      <li>Autores y creadores</li>
+    </ul>
+
+    <!--
+      Declara desde la primera pantalla que la pieza que se ve es un proyecto
+      conceptual. Es requisito del proyecto y no se negocia por composición.
+    -->
+    <p class="hero__pie">
+      La pieza es {pieza.brand}, un proyecto conceptual del estudio.
+    </p>
   </div>
 </section>
 
 <div data-hero-end aria-hidden="true" class="h-px w-full"></div>
 
 <style>
-  .hero-comp {
-    position: relative;
-    padding-block: 2.5rem 3.5rem;
-    padding-inline: 1rem 0;
+  .hero {
+    /* Se apropia de la primera pantalla. Antes usaba menos de la mitad. */
+    min-height: max(38rem, 88svh);
+    display: flex;
+    align-items: center;
   }
 
-  .hero-comp img {
+  .hero__in {
+    /* El encabezado es `fixed` y mide 4.5rem: el relleno superior lo despeja. */
+    padding-block: 8rem 4rem;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .hero__in {
+      padding-block: 9rem 5rem;
+    }
+  }
+
+  /*
+   * El texto NO puede invadir la mitad donde vive la obra.
+   *
+   * La primera versión dejaba correr el título a todo el ancho y "tu trabajo"
+   * y "consultas" caían encima de la captura: ilegibles. Sangrar la imagen
+   * está bien; pisar el texto con ella, no. Se reserva la mitad izquierda.
+   */
+  @media (min-width: 1024px) {
+    .hero__in > * {
+      max-width: min(52%, 40rem);
+    }
+  }
+
+  /* ── Marca de sección ──────────────────────────────────────────────── */
+  .hero__marca {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+
+  .hero__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    font-weight: 500;
+    color: var(--color-brick-400);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__label {
+    font-family: var(--font-studio-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+  }
+
+  /* ── El título es la imagen ────────────────────────────────────────── */
+  .hero__titulo {
+    margin-top: 1.75rem;
+    /*
+     * Tope en 84px, no en 104.
+     *
+     * A 104 el título ocupaba CUATRO renglones y el hero se pasaba del
+     * viewport: la línea de públicos y la aclaración de proyecto conceptual
+     * quedaban abajo del fold. La aclaración no puede quedar fuera de la
+     * primera pantalla, así que manda ella y no el tamaño.
+     *
+     * Sigue siendo cinco veces la etiqueta que tiene encima: el salto de
+     * escala, que es el gesto, se conserva entero.
+     */
+    font-size: clamp(2.75rem, 1.2rem + 4vw, 5.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    /* Medida corta a propósito: el bloque se lee como una masa, no como
+       renglones sueltos. */
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  /* La itálica cae sobre el verbo que carga la promesa. Es el único punto
+     donde la tipografía cambia de voz, y por eso se nota. */
+  .hero__titulo em {
+    font-style: italic;
+    color: var(--color-brick-400);
+  }
+
+  /* Sin salto manual: con la columna acotada a la mitad izquierda, el título
+     ya rompe donde tiene que romper. Un <br> forzado peleaba con la medida. */
+  .hero__br {
+    display: none;
+  }
+
+  .hero__bajada {
+    max-width: 34rem;
+    margin-top: 2rem;
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .hero__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero__acciones {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  /* ── Públicos: una línea con separadores, no una lista ─────────────── */
+  .hero__publicos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.15rem;
+    margin-top: 3rem;
+    color: var(--color-text-inverse-subtle);
+    font-size: var(--text-base);
+  }
+
+  .hero__publicos li {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  /* Separadores entre elementos, sin sobrar al final. */
+  .hero__publicos li:not(:last-child)::after {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    content: '';
+  }
+
+  .hero__pie {
+    margin-top: 1.25rem;
+    color: var(--color-text-inverse-subtle);
+    font-size: var(--text-xs);
+  }
+
+  /* ── La obra, sangrando por el borde ───────────────────────────────── */
+  .hero__obra {
+    position: absolute;
+    z-index: 1;
+    /* Fuera del contenedor: se corta contra el viewport, no contra la grilla. */
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    /* En celular queda de fondo, muy tenue, para no competir con el texto. */
+    opacity: 0.14;
+  }
+
+  .hero__obra img {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  /* Pieza secundaria: atrás y en ángulo, pero entera. Antes se salía tanto
-     del borde que sólo se veía una mancha oscura. */
-  .hero-comp__back {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    right: 0;
-    width: 66%;
-    transform: rotate(2.2deg);
-    transform-origin: top right;
-  }
-
-  /* Pieza principal: al frente, descentrada hacia la izquierda. */
-  .hero-comp__front {
-    position: relative;
-    z-index: 2;
-    width: 86%;
-    margin-top: 4.5rem;
-  }
-
-  .hero-comp__chip {
-    position: absolute;
-    z-index: 3;
-    right: 0;
-    bottom: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--color-border-inverse-strong);
-    border-radius: var(--radius-md);
-    /* Opaco a propósito: translúcido dejaba pasar el mockup claro de atrás y la
-       segunda línea caía a 3.39. Un rótulo tiene que leerse sin depender de lo
-       que le toque tener debajo. */
-    background: var(--color-night-800);
-    box-shadow: var(--shadow-night-sm);
-  }
-
-  /* Marca del estudio, no un indicador de estado. Era un punto verde y leía
-     como "en línea ahora", que no significa nada acá. */
-  .hero-comp__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex-shrink: 0;
-    border-radius: 2px;
-    background: var(--color-brick-400);
-  }
-
-  .hero-comp__chip b {
-    display: block;
-    color: var(--color-text-inverse);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-
-  .hero-comp__chip i {
-    display: block;
-    margin-top: 0.1rem;
-    color: var(--color-text-inverse-subtle);
-    font-size: 0.9375rem;
-    font-style: normal;
-  }
-
-  /* En pantallas chicas la pila se aplana: superponer piezas de 300px las
-     vuelve ilegibles. Se muestra una sola maqueta, completa. */
-  @media (max-width: 767px) {
-    .hero-comp {
-      padding: 0;
+  @media (min-width: 1024px) {
+    .hero__obra {
+      top: 50%;
+      bottom: auto;
+      /* Arranca pasada la mitad, donde termina la columna de texto, y se sale
+         por el borde: la página sigue más allá del papel. */
+      left: 55%;
+      right: -6%;
+      width: auto;
+      opacity: 1;
+      transform: translateY(-50%);
+      /* La máscara la funde con la noche en vez de recortarla con un borde.
+         Sin borde ni sombra: no es una tarjeta, es una imagen. */
+      mask-image:
+        linear-gradient(to right, transparent, #000 22%),
+        linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
     }
+  }
 
-    .hero-comp__back {
-      display: none;
-    }
-
-    .hero-comp__front {
-      width: 100%;
-      margin-top: 0;
-    }
-
-    .hero-comp__chip {
-      right: auto;
-      bottom: -1.1rem;
-      left: 1rem;
+  @media (min-width: 1280px) {
+    .hero__obra {
+      left: 53%;
+      right: -3%;
     }
   }
 </style>

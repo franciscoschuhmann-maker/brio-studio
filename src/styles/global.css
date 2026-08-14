@@ -145,6 +145,10 @@
   --text-eyebrow--line-height: 1.2;
   --text-eyebrow--letter-spacing: 0.02em;
 
+  /* Número del índice de sección. Grande a propósito: es una pieza gráfica,
+     no una etiqueta. Es lo que da progresión a la página. */
+  --text-indice-num: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+
   /* --- Radios: vuelven a escalonarse. Todos a 6px era parte de la rigidez. --- */
   --radius-xs: 0.25rem;
   --radius-sm: 0.5rem;
@@ -360,6 +364,67 @@
     opacity: 0.8;
   }
 
+  /* ── Índice de secciones ──────────────────────────────────────────────
+     Reemplaza al eyebrow, que aparecía SEIS VECES idéntico en la home
+     —guioncito rojo, versales, mismo tamaño— y hacía que cada sección
+     arrancara igual que la anterior. Una plantilla aplicada seis veces no es
+     un sistema.
+
+     Acá cada sección es una entrada de índice: un número tratado como pieza
+     gráfica, una regla que corre hasta el borde y la etiqueta. El número da
+     progresión —la página avanza— y la regla ancla la sección a la grilla en
+     vez de dejarla flotando dentro de una caja centrada.
+
+     El brío está en ese avance, no en un ícono. */
+  .indice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .indice__num {
+    grid-row: 1 / 3;
+    align-self: start;
+    font-family: var(--font-mono);
+    font-size: var(--text-indice-num);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface-inverse .indice__num {
+    color: var(--color-brick-400);
+  }
+
+  .indice__label {
+    font-family: var(--font-studio-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .surface-inverse .indice__label {
+    color: var(--color-text-inverse-subtle);
+  }
+
+  /* La regla corre hasta donde la deje el contenedor: es lo que hace que la
+     sección se apoye en la página en lugar de flotar. */
+  .indice__regla {
+    height: 1px;
+    margin-top: 0.55rem;
+    background: var(--color-border-strong);
+  }
+
+  .surface-inverse .indice__regla {
+    background: var(--color-border-inverse-strong);
+  }
+
   /* ── Maqueta de navegador ─────────────────────────────────────────────
      Antes las capturas eran rectángulos planos con borde. Un marco con
      barra de navegador las lee como "un sitio", no como "una imagen". */
@@ -440,7 +505,7 @@
      Antes reservaba su alto con un div y eso dejaba una franja de papel
      encima del hero. */
   [data-nav-tone='sobre-oscuro'] .nav__link,
-  [data-nav-tone='sobre-oscuro'] .wordmark__texto {
+  [data-nav-tone='sobre-oscuro'] .wordmark {
     color: var(--color-text-inverse);
   }
 
@@ -454,7 +519,7 @@
   }
 
   [data-nav-tone='sobre-claro'] .nav__link,
-  [data-nav-tone='sobre-claro'] .wordmark__texto {
+  [data-nav-tone='sobre-claro'] .wordmark {
     color: var(--color-text-muted);
   }
 
@@ -463,7 +528,7 @@
     color: var(--color-text);
   }
 
-  [data-nav-tone='sobre-claro'] .wordmark__texto {
+  [data-nav-tone='sobre-claro'] .wordmark {
     color: var(--color-text);
   }
 

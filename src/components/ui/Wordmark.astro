@@ -1,27 +1,89 @@
 ---
 /**
- * Marca tipográfica. El símbolo es un "corchete de composición": dos ángulos
- * que encuadran, que es literalmente lo que hace el estudio con el contenido
- * de un cliente. Es SVG inline: cero pedidos de red, escala sin perder nitidez
- * y hereda `currentColor` para funcionar sobre papel y sobre tinta.
+ * Marca tipográfica de Brio Studio.
+ *
+ * No hay logotipo dibujado y no hace falta: la marca es la palabra.
+ *
+ * Tres decisiones:
+ *
+ * 1. **BRIO y STUDIO no pesan igual.** "Brío" es energía, carácter, impulso.
+ *    Esa carga está en la primera palabra; la segunda sólo dice qué somos. Van
+ *    en la misma línea pero en jerarquías distintas: BRIO en la display serif,
+ *    STUDIO chiquito, en versales y con tracking abierto, apoyado en la línea
+ *    de base. Leído rápido dice "BRIO"; leído despacio, "Brio Studio".
+ *
+ * 2. **El brío se muestra con ritmo, no con un ícono.** Nada de rayos ni
+ *    flechas. La energía está en el salto de escala entre las dos palabras y
+ *    en el tracking negativo de BRIO, que la comprime y la empuja hacia
+ *    adelante.
+ *
+ * 3. **Sin cuadrito de color.** Antes había un cuadrado bermellón antes del
+ *    nombre: es el recurso de marca más repetido que existe y no decía nada.
+ *    El acento ahora vive en la "o" final, que es donde la palabra respira.
  */
-import { site } from '@/config/site';
-
 interface Props {
   class?: string;
+  /** En el pie la marca puede ir más grande. */
+  size?: 'nav' | 'grande';
 }
-const { class: className = '' } = Astro.props;
+const { class: className = '', size = 'nav' } = Astro.props;
 ---
 
-<span class={`inline-flex items-center gap-3 ${className}`}>
-  <span
-    class="bg-vermilion-600 [.surface-inverse_&]:bg-vermilion-400 block size-2.5 shrink-0"
-    aria-hidden="true"></span>
-  <!-- `whitespace-nowrap`: a 360 px el nombre partía en dos renglones, se salía
-       del alto del encabezado y se montaba sobre el hero. -->
-  <span
-    class="wordmark__texto studio-sans text-xl leading-none font-semibold tracking-[-0.01em] whitespace-nowrap"
-  >
-    {site.name}
-  </span>
+<span class:list={['wordmark', `wordmark--${size}`, className]}>
+  <span class="wordmark__brio">Bri<span class="wordmark__o">o</span></span>
+  <span class="wordmark__studio">Studio</span>
 </span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    /* La marca nunca parte en dos renglones. */
+    white-space: nowrap;
+  }
+
+  .wordmark__brio {
+    font-family: var(--font-studio-display);
+    /* Tracking negativo: comprime la palabra y la empuja hacia adelante. */
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* El único punto de color de la marca, en la letra donde la palabra abre. */
+  .wordmark__o {
+    color: var(--color-accent);
+  }
+
+  .surface-inverse .wordmark__o {
+    color: var(--color-brick-400);
+  }
+
+  .wordmark__studio {
+    font-family: var(--font-studio-sans);
+    font-weight: 500;
+    text-transform: uppercase;
+    /* Tracking abierto contra el tracking cerrado de BRIO: ese contraste es
+       todo el gesto de la marca. */
+    letter-spacing: 0.22em;
+    line-height: 1;
+    opacity: 0.75;
+  }
+
+  .wordmark--nav .wordmark__brio {
+    font-size: 1.5rem;
+  }
+
+  .wordmark--nav .wordmark__studio {
+    font-size: 0.625rem;
+  }
+
+  .wordmark--grande .wordmark__brio {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  }
+
+  .wordmark--grande .wordmark__studio {
+    font-size: 0.75rem;
+  }
+</style>

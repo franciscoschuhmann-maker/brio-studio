@@ -10,7 +10,6 @@
 
 /** Datos que el cliente todavía no definió. Revisar antes de publicar. */
 export const PENDIENTES = [
-  'site.name — nombre comercial definitivo del estudio',
   'site.url — dominio real (hoy: placeholder)',
   'contact.whatsapp — número real de WhatsApp',
   'contact.email — casilla real',
@@ -23,9 +22,9 @@ export const PENDIENTES = [
 ] as const;
 
 export const site = {
-  /** PENDIENTE: nombre comercial definitivo. */
-  name: 'Estudio Web',
-  shortName: 'Estudio Web',
+  name: 'Brio Studio',
+  /** Para la marca en la navegación: "BRIO" solo, sin "STUDIO". */
+  shortName: 'Brio',
   /** PENDIENTE: dominio real. Se usa para canonical, OG y sitemap. */
   url: 'https://estudioweb.example',
   locale: 'es-AR',
@@ -69,7 +68,7 @@ export const persona = {
 
 export const legal = {
   /** PENDIENTE: razón social. */
-  razonSocial: 'Estudio Web',
+  razonSocial: 'Brio Studio',
   /** PENDIENTE: CUIT. */
   cuit: '00-00000000-0',
   jurisdiccion: 'Ciudad Autónoma de Buenos Aires, Argentina',
