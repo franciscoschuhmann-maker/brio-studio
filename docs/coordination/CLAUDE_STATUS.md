@@ -13,7 +13,110 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 ---
 
-## Etapa: dirección de arte de Brio Studio (última)
+## Etapa: pulido visual y precios de lanzamiento (última)
+
+Refinamiento sobre la dirección aprobada. Sin rediseño, sin tocar demos, sin
+tocar formulario ni SEO.
+
+### Hero
+
+El fundido difuminaba los **cuatro** lados —22 % a la izquierda, 12 % arriba y
+abajo— y la pieza parecía cortada y a medio esconder. Se probaron tres
+composiciones:
+
+1. Banda a altura completa con `object-fit: cover`: la pieza se ampliaba tanto
+   que su tipografía competía con el H1 y encima tapaba la nav. Descartada.
+2. Escala natural con fundido parejo: mejor, pero el canto inferior quedaba
+   duro y cortaba contenido por la mitad.
+3. **La que quedó**: escala natural, fundido asimétrico. 10 % a la izquierda y
+   5 % arriba —lo justo para que el canto no quede duro— y 18 % abajo, donde la
+   imagen corta contenido y hay que sugerir que la página sigue.
+
+### Microtipografía
+
+`ESTUDIO DE DISEÑO Y DESARROLLO WEB` en versales de 15px con 0.12em de tracking
+daba una estética de anotación técnica que no dialogaba con la serif. Ahora va
+en **caja normal, peso medio, sin tracking forzado y en gris de texto**, no en
+el gris más claro. Se lee como un descriptor editorial.
+
+### Numeración
+
+El `01` del hero medía 15px y los de sección 56px: no parecían del mismo
+sistema, y los grandes competían con el título. Ahora **número y descriptor
+comparten tamaño y línea de base** y forman una sola marca discreta, idéntica
+en el hero y en las seis secciones. El número queda en acento; el descriptor,
+en gris.
+
+### Escala
+
+|                        | Antes  | Ahora      |
+| ---------------------- | ------ | ---------- |
+| H1                     | 84px   | **72px**   |
+| Título de sección      | 76px   | **56px**   |
+| H2                     | 46px   | **40px**   |
+| Precio                 | 64px   | **40px**   |
+| Alto de la home a 1440 | 7132px | **6789px** |
+
+Bajó un 5 % de alto **agregando** la línea de qué incluye y la nota de dominio:
+la densidad real mejoró más que ese número.
+
+### Navegación entre secciones
+
+El script sumaba 12px de "aire" al offset, y ese aire cae **antes** del borde
+de la sección: lo que se veía era el fondo de la anterior. Al saltar a
+Soluciones quedaba una franja negra del hero colgando bajo la barra.
+
+Ahora el offset es el alto exacto de la nav y el margen lo da el relleno de la
+sección destino. Además el script **respeta `scroll-margin-top`**, que es el
+contrato que ya usa el navegador y que estaba ignorando: el mismo enlace
+encuadraba distinto con y sin JavaScript.
+
+Verificado enlace por enlace en 1440, 1280, 768, 390 y 360: los cuatro caen
+exactamente en el borde inferior de la barra. Precios queda 32px más abajo por
+su propio `scroll-margin-top`, que es aire dentro de la sección, no fondo
+anterior.
+
+### Lenguaje de interacción
+
+Una sola idea repetida en todo lo tocable: **el relleno y el trazo avanzan
+desde la izquierda**, con la misma curva que la regla del índice.
+
+- Los botones no cambian de color: se rellenan. La capa entra detrás del texto,
+  así que la etiqueta no parpadea ni se mueve. Al soltar, se retira hacia la
+  derecha.
+- El secundario se invierte; el `quiet` sobre noche usa una veladura clara para
+  no competir con el primario.
+- Los enlaces de la nav usan el mismo subrayado trazado que el resto del sitio.
+
+Todo en CSS. `prefers-reduced-motion` deja el estado puesto sin recorrido.
+
+### Precios y propuesta
+
+$350.000 / $250.000 → **$100.000 / $80.000**, con "Desde" y la nota **Precio de
+lanzamiento** en chico bajo la cifra. Sin tachados, sin porcentajes, sin
+contador: no hay un precio anterior que tachar y fabricarlo sería mentir.
+
+Qué incluye va en una línea corrida —"Diseño y desarrollo · Adaptada a celular ·
+Publicada y con hosting · Dominio conectado"— y no en otra lista con tildes:
+arriba ya hay tres beneficios con check y repetir la figura habría convertido
+el bloque en una tabla de planes.
+
+Bajo los dos paquetes, una sola frase resuelve la objeción del dominio sin
+letra chica ni jerga técnica: _"Si todavía no tenés dominio, también nos
+encargamos de dejarlo resuelto."_ No dice "gratis" y no promete condiciones que
+no podamos sostener.
+
+### Pruebas
+
+Dos pruebas fijaban los importes viejos en el código. Se reescribieron para
+**leerlos de `site.ts`**: siguen atrapando el error real —un precio escrito a
+mano en un componente— y ya no fallan cuando cambia la estrategia comercial.
+
+255 E2E · 25 unitarias · contraste 1190 elementos, todo en verde.
+
+---
+
+## Etapa anterior: dirección de arte de Brio Studio
 
 Rediseño visual de la home. **Las cuatro demos no se tocaron.**
 
