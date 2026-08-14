@@ -488,13 +488,21 @@ const proceso = [
     }
   }
 
+  /* El caso normal es el kicker sobre fondo claro: cuatro de las cinco
+     secciones. El azul claro es la excepción del hero, no el valor por defecto.
+     Al revés, cualquier sección nueva nace ilegible y hay que acordarse de
+     pisarla — que es exactamente lo que pasó con "Sectores". */
   .kicker {
     margin-bottom: 1rem;
-    color: #93b4fb;
+    color: var(--azul);
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+
+  .hero .kicker {
+    color: #93b4fb;
   }
 
   .nodal h1 {
@@ -567,10 +575,6 @@ const proceso = [
   .cabeza {
     max-width: 46rem;
     margin-bottom: 2.5rem;
-  }
-
-  .cabeza .kicker {
-    color: var(--azul);
   }
 
   .nodal h2 {
@@ -832,10 +836,6 @@ const proceso = [
     margin-top: 1.15rem;
     color: rgb(15 28 51 / 0.74);
     line-height: 1.65;
-  }
-
-  .caso .kicker {
-    color: var(--azul);
   }
 
   .caso__datos {
