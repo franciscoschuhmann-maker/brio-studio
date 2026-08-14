@@ -3,175 +3,208 @@
 Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
-- **Rol:** **integrador designado.** El usuario reasignó explícitamente la
-  integración final a Claude en la tercera sesión.
+- **Rol:** integrador designado
 - **Fecha:** 2026-08-14
-- **Worktree:** `E:\APPS\LANDING-PROYECTO-V2` (Worktree propio y limpio)
-- **Rama de trabajo:** `claude/redisenio-conversion-v2`
-- **Último commit de código:** `6541e04` (lo posterior es documentación)
+- **Worktree:** `E:\APPS\LANDING-PROYECTO-V2`
+- **Rama de git:** `claude/redisenio-conversion-v2` (`claude-v2` es la rama de
+  Cloudflare Pages, no de git)
 - **`main`:** `a9223e3`, **sin tocar**
 - **Estado:** limpio
 
-## Qué se hizo en esta etapa
+---
 
-La V2 quedó aprobada como base, pero con una deuda declarada: **las cuatro
-demos seguían siendo las anteriores**. Esta etapa las rehízo.
+## Etapa: auditoría final previa al lanzamiento
 
-| #   | Trabajo                                             | Commit    |
-| --- | --------------------------------------------------- | --------- |
-| 1   | Navegación por anclas inmediata, sin viewport vacío | `d8f1761` |
-| 2   | Fotografía local para las cuatro demos              | `8c78c37` |
-| 3   | Filo Barbería                                       | `7fb851a` |
-| 4   | Mora Café                                           | `13cd0a4` |
-| 5   | Elena Vidal                                         | `0af8863` |
-| 6   | Nodal Ingeniería                                    | `b454b44` |
-| 7   | Auditoría de contraste y 32 correcciones            | `76ba49b` |
-| 8   | Capturas WebP, hero y portfolio                     | `4bcb38e` |
-| 9   | Despeje del encabezado fijo                         | `77617a1` |
+No hubo rediseño. El diseño estaba aprobado y se respetó: sólo se tocó lo que
+afectaba comprensión, confianza, conversión, contacto, SEO, medición,
+rendimiento, accesibilidad o comportamiento responsive.
 
-## Las cuatro demos no son una plantilla recoloreada
+## Lo que estaba roto
 
-Se compararon lado a lado a 1440. Lo que cambia entre ellas **no es el color**:
+### 1. El formulario no transmitía nada
 
-|       | Tipografía              | Radios         | Fondo         | Recurso propio                    |
-| ----- | ----------------------- | -------------- | ------------- | --------------------------------- |
-| Filo  | Mono en versales        | 0 en todo      | Carbón        | Tira de precios fija bajo el hero |
-| Mora  | Serif con itálicas      | Píldora, 20px  | Crema         | Carta con línea de puntos         |
-| Elena | Serif en todo el cuerpo | Chicos         | Papel         | Tapa de libro construida en CSS   |
-| Nodal | Sans neutra             | 4px constantes | Blanco y azul | Eje de cotas con marcas           |
+Abría WhatsApp con `window.open` hacia el número **placeholder** y redirigía a
+`/gracias` **pasara lo que pasara**. Como el `open` ocurre después de un
+`await`, deja de contar como gesto del usuario y los navegadores lo bloquean
+seguido: la persona leía "recibimos tu consulta" sin que existiera ninguna
+consulta.
 
-Lo único que comparten es el marco del estudio: barra de "proyecto conceptual",
-`DemoLayout` y pie. Eso es la firma del estudio, no el diseño de la demo.
+### 2. El menú móvil era invisible
 
-## Auditoría de contraste: `scripts/audit-contraste.mjs`
+El botón hamburguesa tenía **1.03 de contraste** sobre el hero oscuro: negro
+sobre negro. En celular es la única puerta a Soluciones, Ejemplos, Precios y
+Preguntas.
 
-Herramienta nueva. **No lee el CSS ni deduce el fondo subiendo por los
-ancestros**: eso miente cada vez que el texto va sobre una foto, un degradado o
-una capa con `z-index` negativo. Mide los píxeles realmente pintados y toma la
-mediana de la caja del texto como fondo.
+La causa no era la falta de una regla —la regla de tono existía— sino que el
+botón traía un `text-ink-900` de Tailwind. Las utilidades viven en
+`@layer utilities` y la regla de tono en `@layer components`: **la utilidad
+gana siempre por capa**, sin importar la especificidad.
 
-La primera versión, la que sí subía por los ancestros, reportó 45 fallas de las
-cuales **13 eran falsos positivos** (todo el hero de Nodal, la nav de la home,
-la tapa del libro de Elena). Medir el píxel las eliminó y dejó 32 reales.
+### 3. El CTA de mayor intención de compra iba al lugar equivocado
 
-**1150 nodos de texto, 8 páginas, 2 anchos: todos por encima del mínimo AA.**
+"Quiero una página así", al pie de cada demo, apuntaba a `/` en vez de
+`/#contacto`. Aparece justo cuando alguien recorrió una demo entera y le gustó,
+y lo devolvía al principio de la home a buscar el formulario de nuevo.
 
-Se corrigieron:
+### 4. Todas las imágenes se servían de más
 
-- Mora: 5 declaraciones por debajo del piso. Mínimo medido sobre `crema-2`:
-  0.66. Se llevaron a 0.68.
-- Elena: 8 declaraciones. Mínimo sobre `papel-2`: 0.61. Se llevaron a 0.64.
-- Nodal: el kicker de "Sectores" salía en azul claro sobre blanco, 2.07. Se
-  invirtió el valor por defecto de `.kicker`: ahora el caso normal es fondo
-  claro y la excepción es el hero. Con el patrón anterior, cualquier sección
-  nueva nacía ilegible.
-- Home: el chip del hero era translúcido y dejaba pasar el mockup claro de
-  atrás; la segunda línea caía a 3.39. Se hizo opaco.
+Entre **+60 % y +290 %** más grandes de lo que se muestran, en todo el sitio.
+Dos causas: los `sizes` estaban estimados a ojo y faltaba un ancho chico, así
+que en celular —donde se pintan a ~350 px— el navegador no tenía nada mejor que
+560 o 720.
 
-## Bugs encontrados mirando, no ejecutando
+### 5. Una prueba que pasaba sin probar nada
 
-1. **El contenido quedaba detrás del encabezado fijo.** La barra mide 73 px y
-   el eyebrow del hero arrancaba en y=54 a 360, 390 y 768; en escritorio
-   sobraban 7 px. El título de las páginas legales arrancaba en y=64. Se veía
-   igual porque la barra es transparente arriba de todo, y el problema aparecía
-   recién al scrollear. Hay prueba nueva que lo cubre.
-2. **El encabezado se pisaba a 360 px.** "Estudio Web" partía en dos renglones
-   y se montaba sobre el hero. El botón móvil ahora dice "Cotizar" abajo de
-   400 px.
-3. **Dos fotos descartadas por marcas comerciales legibles**: una camisa con el
-   logo de un fabricante bordado y una caja de herramientas con la marca en
-   grande. Ninguna de las dos se detectaba en miniatura.
-4. **El dominio de las maquetas estaba escrito a mano en dos componentes.** Al
-   cambiar qué demo protagoniza el hero, la barra seguía diciendo el dominio de
-   la anterior. Ahora es `demoDomain` en `worlds.ts`, con prueba.
-5. **`.caso__fotos figure` (0,1,1) le ganaba a `.caso__detalle` (0,1,0)**, así
-   que el `margin-left: auto` no aplicaba y había un `!important` tapándolo.
-   Se resolvió con especificidad, no con parche.
+La del honeypot usaba `fill()` sobre un input con `display: none`. `fill` no
+escribe ahí ni con `force`: necesita enfocar el elemento. El campo quedaba
+vacío y el aserto se cumplía por casualidad.
 
-## Home
+## Lo que se corrigió
 
-- **Protagonista del hero: Mora**, no Nodal. Sobre fondo nocturno la pieza de
-  adelante tiene que ser clara para leerse como pantalla encendida; las dos
-  anteriores (Nodal adelante, Filo atrás) se fundían con el fondo.
-- Capturas del portfolio en **WebP y dos anchos**, sin la barra del estudio:
-  en un mosaico esa barra aparecía cuatro veces y tapaba el diseño. Pasaron de
-  345 KB en PNG a 290 KB en ocho archivos.
-- El mismo archivo se recorta distinto en cada lugar: franja 16/7 anclada en
-  24 % en soluciones, 4/3 en el portfolio, maqueta completa en el hero.
+### Formulario — transmite de verdad
 
-## Validación
+`functions/api/consulta.ts`, una **Cloudflare Pages Function** en este mismo
+proyecto. Sin servidor propio ni servicio pago.
 
-| Suite      | Resultado                                |
-| ---------- | ---------------------------------------- |
-| Prettier   | limpio                                   |
-| TypeScript | 0 errores, 0 advertencias (44 archivos)  |
-| Unitarios  | 9/9                                      |
-| Build      | 9 páginas                                |
-| Playwright | **209 aprobadas**, 3 omisiones previstas |
-| Contraste  | 1150 nodos, 0 por debajo del mínimo      |
+- Valida en el servidor además del cliente, con las **mismas reglas**
+  (`src/lib/lead.ts`, compartido por los tres: cliente, función y pruebas).
+- Antispam sin CAPTCHA: honeypot, tiempo mínimo de 2,5 s, topes de longitud por
+  campo y del cuerpo.
+- Reintenta contra dos destinos posibles y alcanza con que uno responda.
+- **Si no se envía, no lo dice.** Se queda en la página, lo explica y ofrece
+  WhatsApp y correo como enlaces que la persona toca: un click real nunca lo
+  bloquea el navegador.
+- Sin JavaScript funciona igual: POST nativo, `303` a `/gracias?ok=1` si se
+  entregó, y una página que explica el fallo si no. `novalidate` pasó a
+  ponerse desde el script, así sin JS valida el navegador en vez de nadie.
+- `/gracias` sólo afirma haber recibido la consulta si hay marca de envío real.
 
-Cobertura: 115 → 145 → **209**. Ninguna prueba se borró ni se debilitó.
+**Verificado de punta a punta**: con un webhook local configurado, el lead llega
+completo y la función responde `200 {"ok":true}`.
 
-Las 9 rutas responden 200. Demos, `/gracias` y `/404` con
-`noindex, nofollow`. El formulario **no transmite**: deriva a `/gracias` sin un
-solo pedido externo. Sin overflow horizontal, sin errores de consola y sin
-imágenes rotas en 360, 390, 768 y 1440.
+### Accesibilidad
 
-### Medidas
+- Botón del menú: **1.03 → 4.85** de contraste. Se sacó la utilidad que pisaba
+  la regla de tono.
+- El auditor de contraste ahora **también mide íconos** (WCAG 1.4.11, 3:1). No
+  los veía porque sólo recorría nodos de texto, que es justo por lo que este bug
+  sobrevivió. Se comprobó contra el deployment anterior: lo detecta.
+- Objetivos táctiles de las listas de navegación a ≥24 px (WCAG 2.5.8). Los
+  enlaces dentro de oraciones quedan como están: la norma los exime.
+- "Volver al estudio" de 36 → 44 px.
 
-| Página | 1440 px  | Transferido | 390 px   |
-| ------ | -------- | ----------- | -------- |
-| Home   | 6.097 px | 263 KB      | 9.807 px |
-| Filo   | 3.007 px | 330 KB      | 4.102 px |
-| Mora   | 3.714 px | 301 KB      | 5.425 px |
-| Elena  | 3.832 px | 227 KB      | 5.857 px |
-| Nodal  | 3.911 px | **510 KB**  | 6.926 px |
+**1166 elementos medidos, ninguno por debajo del mínimo.**
 
-Nodal es el más pesado: carga cuatro fotos, una de ellas el hero a 1600 px. Es
-el único por encima de 500 KB y queda anotado como candidato a un tercer ancho
-en `srcset` si molesta.
+### Rendimiento
 
-## Deployment
+`sizes` medido en vez de estimado, y un ancho de 400 px en todas las imágenes.
 
-|                     |                                                      |
-| ------------------- | ---------------------------------------------------- |
-| Proyecto            | `landing-proyecto-preview`                           |
-| Rama                | `claude-v2`                                          |
-| URL                 | https://claude-v2.landing-proyecto-preview.pages.dev |
-| Inmutable           | https://ce963487.landing-proyecto-preview.pages.dev  |
-| Anterior conservado | `ada1c719` (source `a1a965e`), responde 200          |
+| Página | Antes 1440 | Ahora      | Antes 390 | Ahora      |
+| ------ | ---------- | ---------- | --------- | ---------- |
+| Home   | 263 KB     | **227 KB** | 178 KB    | **162 KB** |
+| Filo   | 331 KB     | **265 KB** | 249 KB    | **206 KB** |
+| Mora   | 302 KB     | **253 KB** | 230 KB    | **202 KB** |
+| Elena  | 227 KB     | **211 KB** | 218 KB    | **197 KB** |
+| Nodal  | 511 KB     | **426 KB** | 288 KB    | **277 KB** |
 
-Se publicó dos veces: la primera (`1ede94ad`) sirvió para descubrir que
-Cloudflare devolvía `308` de `/demos/barberia` a `/demos/barberia/`, contra el
-`trailingSlash: 'never'` de la config y un canonical sin barra. Con
-`build.format: 'file'` las nueve rutas responden **200 directo, sin
-redirecciones**. Una ruta inexistente devuelve 404.
+Sólo en imágenes: entre 26 % y 44 % menos, **sin tocar la calidad**. LCP es una
+imagen ya marcada `eager` + `fetchpriority="high"` en todas las páginas; CLS
+máximo 0.022.
 
-Cloudflare Pages responde `x-robots-tag: noindex, nofollow` en toda preview, así
-que la publicación entera es no indexable a nivel HTTP, además del `meta` por
-página.
+### Medición
 
-**Producción no se publicó.** No se configuró dominio, DNS, GTM ni Analytics.
-`gtmId` sigue en `null`. No se tocaron `codex-preview`, sus deployments
-inmutables ni `registro-capacitaciones-sigeos`.
+Taxonomía de **cuatro eventos**, resuelta con un listener delegado que deduce
+todo del `href` y de la sección: no hay que sembrar `data-*` ni acordarse de
+etiquetar cada botón nuevo.
+
+`cta_click` · `lead_form_submit` · `lead_whatsapp_click` · `demo_view`
+
+`lead_form_submit` se emite **sólo si el servidor confirmó**. Si se emitiera
+igual, las métricas contarían consultas que nunca llegaron.
+
+Sin `gtmId` no se carga ningún script de terceros. Hay prueba que lo verifica.
+
+### SEO
+
+`noindex, nofollow` → **`noindex, follow`**. Las demos siguen sin indexarse —son
+negocios ficticios y confunden en una búsqueda— pero `nofollow` además impedía
+seguir los enlaces que salen de ellas, incluido el que vuelve a la home.
+
+## Lo que se decidió NO tocar, y por qué
+
+- **La maqueta del hero por debajo del fold en móvil.** Medido: a 390×844 ya
+  asoma 23 px arriba del fold; a 360×800 faltan 21. Está en el límite y 390 es
+  el ancho dominante.
+- **95 KB de fuentes del estudio en las demos.** Las usan la barra superior y el
+  pie, que son la identidad del estudio. Están bien configuradas: `swap`,
+  subconjuntos por `unicode-range`, variables y propias. No bloquean el render.
+- **`preload` de la imagen LCP.** Ya va con `eager` + `fetchpriority="high"` y
+  está arriba del HTML. Un `preload` mal apareado descarga dos variantes: riesgo
+  real por ganancia marginal.
+- **~150 KB de imágenes todavía sobredimensionadas a 1024 px.** Cerrarlo pide
+  una variante de 560 en 16 `srcset` editados a mano. Antes conviene sacar los
+  `srcset` a un componente. Queda documentado en `docs/ASSETS.md`.
+- **Todo el diseño visual.** Ni un color, ni una tipografía, ni una sección.
+
+## Falsos positivos que investigué y descarté
+
+Dos barridos automáticos míos reportaron problemas que no existían. Los verifico
+antes de "corregir" nada:
+
+- **"392 elementos con transición activa con `prefers-reduced-motion`."** La
+  regla pone `transition-duration: 0.01ms !important`. Mi chequeo comparaba
+  contra `0s`. El producto estaba bien.
+- **"El CTA móvil no muestra foco."** Con tabulación real, todos los controles
+  muestran outline de 2 px y matchean `:focus-visible`. El artefacto era usar
+  `.focus()` programático.
+
+## Pruebas
+
+| Suite     | Antes | Ahora   |
+| --------- | ----- | ------- |
+| Unitarias | 9     | **24**  |
+| E2E       | 209   | **253** |
+| Omitidas  | 3     | 3       |
+
+Ninguna se borró ni se debilitó. Tres del formulario **cambiaron de contrato a
+propósito**: verificaban que se abriera WhatsApp y se llegara a `/gracias`
+siempre, que era exactamente el bug. Se reescribieron para verificar lo mismo
+—llegada a confirmación, UTMs, honeypot— contra el flujo correcto, y se sumó
+la cobertura de los caminos de error, que no existía.
+
+Dos pruebas que fijaban una frase literal pasaron a verificar el sentido, así
+el copy se puede mejorar sin romperlas.
+
+Herramientas nuevas: `scripts/medir-imagenes.mjs` (compara ancho servido contra
+ancho pintado) y la pasada de íconos del auditor de contraste.
+
+## Qué necesita configuración tuya
+
+El formulario **no entrega nada hasta que cargues las variables**. Está todo
+implementado y documentado en `docs/DEPLOY.md`; hace falta al menos una de las
+dos opciones:
+
+- `LEAD_WEBHOOK_URL` — cualquier endpoint que acepte un POST.
+- `RESEND_API_KEY` + `LEAD_TO_EMAIL` + `LEAD_FROM_EMAIL` — correo.
+
+Van en Cloudflare → Workers & Pages → `landing-proyecto-preview` → Settings →
+Variables and Secrets, **en los dos entornos** (Production y Preview), y hay que
+volver a desplegar.
+
+Sin ellas la función responde `503 sin-destino` y el formulario muestra las vías
+directas. Es el comportamiento correcto, no un error.
+
+## Pendientes reales
+
+Los de `PENDIENTES` en `src/config/site.ts`: nombre comercial, dominio,
+WhatsApp, correo, Instagram y datos fiscales. `analytics.gtmId` sigue en `null`
+a propósito.
+
+Uno nuevo, comercial: **no hay ninguna sección sobre quién está detrás del
+estudio**. Para un servicio de este precio es una señal de confianza que falta.
+No se agregó porque los datos reales todavía no existen.
 
 ## Siguiente acción
 
-Decidir si la V2 con las cuatro demos se integra a `main`. La integración está
-autorizada y asignada a Claude, pero **todavía no se hizo**: el usuario pidió
-revisar la preview primero.
-
-## Bloqueos para producción
-
-Todos en `src/config/site.ts`, listados en `PENDIENTES`:
-
-- `site.name` — hoy `Estudio Web`
-- `site.url` — hoy `https://estudioweb.example`
-- `contact.whatsapp` — hoy `5490000000000`
-- `contact.email` — hoy `hola@estudioweb.example`
-- `contact.instagram` — hoy `estudioweb`
-- `legal.razonSocial` y `legal.cuit` — hoy `Estudio Web` y `00-00000000-0`
-- `analytics.gtmId` — sigue en `null`, sin GTM ni Analytics
-- `forms.endpoint` — sigue en `null`, el formulario deriva a WhatsApp
-
-Son aceptables en una preview `noindex`. No pueden llegar a producción.
+Revisar la preview. Si se aprueba, integrar a `main` con merge `--no-ff`.
+**No se integró ni se publicó producción.**
