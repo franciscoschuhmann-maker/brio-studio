@@ -139,6 +139,14 @@ export interface Service {
   description: string;
   priceFrom: number;
   priceNote: string;
+  /**
+   * Lo que entra en el precio, en cuatro entradas cortas.
+   *
+   * Se muestra como una línea corrida, no como una lista con tildes: la idea
+   * es que se perciba simple y completo, no que parezca una tabla de
+   * comparación de planes.
+   */
+  incluye: readonly string[];
   /** A quién le sirve, desglosado. Uso interno y schema. */
   para: string[];
   includes: string[];
@@ -159,9 +167,15 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
-    priceFrom: 350000,
+    priceFrom: 100000,
     priceNote:
-      'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
+      'Precio de lanzamiento. El número final depende del alcance y la cantidad de secciones.',
+    incluye: [
+      'Diseño y desarrollo',
+      'Adaptada a celular',
+      'Publicada y con hosting',
+      'Dominio conectado',
+    ],
     para: ['Empresas y pymes', 'Comercios y negocios', 'Estudios profesionales'],
     includes: [
       'Presentación y diferenciales',
@@ -185,9 +199,15 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
-    priceFrom: 250000,
+    priceFrom: 80000,
     priceNote:
-      'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
+      'Precio de lanzamiento. El número final depende del alcance y la cantidad de secciones.',
+    incluye: [
+      'Diseño y desarrollo',
+      'Adaptada a celular',
+      'Publicada y con hosting',
+      'Dominio conectado',
+    ],
     para: ['Profesionales independientes', 'Autores y artistas', 'Creadores y marcas personales'],
     includes: [
       'Biografía y propuesta profesional',

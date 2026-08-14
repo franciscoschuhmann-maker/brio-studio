@@ -31,20 +31,34 @@ const {
   ...rest
 } = Astro.props;
 
+/*
+ * `btn-brio` aporta el relleno que avanza desde la izquierda, definido una
+ * sola vez en global.css. Cada variante sólo declara CON QUÉ se rellena
+ * (`--btn-relleno`) y qué pasa con su borde.
+ *
+ * Antes todas las variantes cambiaban de color de golpe con `hover:bg-*`: un
+ * botón que salta de un color a otro se siente estático justamente porque no
+ * hay gesto, sólo un estado nuevo.
+ */
 const base =
-  'studio-sans group relative inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
-  'transition-[background-color,color,border-color,box-shadow,transform] duration-[180ms] ' +
+  'btn-brio studio-sans group inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
+  'transition-[color,border-color,box-shadow,transform] duration-[180ms] ' +
   'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
 const variants: Record<string, string> = {
+  // El relleno entra en el tono más oscuro: el botón se "asienta", no se aclara.
   primary:
-    'bg-brick-550 text-paper-50 border border-brick-550 hover:bg-brick-600 hover:border-brick-600 shadow-sm hover:shadow-md',
-  secondary: 'bg-transparent text-text border border-paper-300 hover:border-text hover:bg-text/4',
-  ghost: 'bg-transparent text-text-muted hover:text-text hover:bg-text/5',
-  inverse: 'bg-paper-50 text-night-900 hover:bg-white border border-paper-50',
+    'bg-brick-550 text-paper-50 border border-brick-550 hover:border-brick-600 shadow-sm hover:shadow-md [--btn-relleno:var(--color-brick-600)]',
+  // Secundario: se invierte. El relleno oscuro entra y el texto pasa a papel.
+  secondary:
+    'bg-transparent text-text border border-paper-300 hover:border-text hover:text-paper-50 [--btn-relleno:var(--color-text)]',
+  ghost: 'bg-transparent text-text-muted hover:text-text [--btn-relleno:rgb(20_22_26/0.06)]',
+  inverse:
+    'bg-paper-50 text-night-900 border border-paper-50 hover:border-white [--btn-relleno:#ffffff]',
+  // Sobre noche el relleno es una veladura clara: no compite con el primario.
   quiet:
-    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse hover:bg-white/6',
+    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse [--btn-relleno:rgb(246_243_238/0.1)]',
 };
 
 const sizes: Record<string, string> = {

@@ -620,6 +620,47 @@
  * desde la izquierda con la misma curva que la regla del índice, así el
  * vocabulario de movimiento del sitio es uno solo.
  */
+/*
+ * ── Lenguaje de interacción de Brio ───────────────────────────────────────
+ *
+ * Una sola idea, repetida en todo lo que se puede tocar: **el relleno y el
+ * trazo avanzan desde la izquierda**, con la misma curva que la regla del
+ * índice. No hay tres efectos distintos según el componente; hay uno, y por
+ * eso se percibe como sistema y no como una colección de trucos.
+ *
+ * Los botones no cambian de color de golpe: se rellenan. La capa que entra va
+ * DETRÁS del texto, así que la etiqueta no parpadea ni se mueve.
+ */
+.btn-brio {
+  position: relative;
+  overflow: hidden;
+  /* Contexto de apilado propio: el relleno queda detrás del texto del botón,
+     no detrás del fondo de la sección. */
+  isolation: isolate;
+}
+
+.btn-brio::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--btn-relleno, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+  content: '';
+}
+
+.btn-brio:hover::before,
+.btn-brio:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Al soltar se retira hacia la derecha: el gesto tiene ida y vuelta, no un
+   corte seco. */
+.btn-brio:not(:hover):not(:focus-visible)::before {
+  transform-origin: right center;
+}
+
 .enlace-trazo {
   position: relative;
   text-decoration: none;
@@ -677,6 +718,12 @@
   }
 
   .enlace-trazo::after {
+    transition: none;
+  }
+
+  /* El relleno de los botones queda puesto sin animarse: el estado hover
+     sigue existiendo, sólo que sin recorrido. */
+  .btn-brio::before {
     transition: none;
   }
 }
