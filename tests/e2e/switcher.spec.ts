@@ -100,7 +100,7 @@ test.describe('Demos conceptuales', () => {
       );
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',
-        'noindex, nofollow',
+        'noindex, follow',
       );
     });
   }

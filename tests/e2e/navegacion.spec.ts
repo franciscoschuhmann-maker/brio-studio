@@ -63,11 +63,27 @@ test.describe('Navegación y teclado', () => {
     for (const [ruta, encabezado] of [
       ['/privacidad', 'Política de privacidad'],
       ['/terminos', 'Términos y condiciones'],
-      ['/gracias', 'Listo, recibimos tu consulta.'],
     ] as const) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(encabezado);
     }
+  });
+
+  test('/gracias confirma sólo si de verdad se envió algo', async ({ page }) => {
+    // Entrar por la URL directa —un marcador, el botón de atrás, un enlace
+    // compartido— no puede afirmar "recibimos tu consulta". La marca `?ok=1`
+    // la ponen los dos caminos de envío: el `fetch` y la redirección 303 de
+    // la función para navegadores sin JavaScript.
+    await page.goto('/gracias?ok=1');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Listo, recibimos tu consulta.',
+    );
+
+    await page.goto('/gracias');
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(
+      'Listo, recibimos tu consulta.',
+    );
+    await expect(page.locator('[data-detalle]')).toContainText('sin pasar por el formulario');
   });
 
   test('la 404 responde 404 y ofrece salida', async ({ page }) => {
@@ -83,7 +99,7 @@ test.describe('Navegación y teclado', () => {
       await page.goto(ruta);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',
-        'noindex, nofollow',
+        'noindex, follow',
       );
     }
   });

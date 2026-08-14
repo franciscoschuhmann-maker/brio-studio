@@ -30,7 +30,22 @@ const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} 
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{
+  /*
+  `noindex, follow` y no `noindex, nofollow`.
+
+  Las demos NO se indexan, y esa decisión no cambia: son negocios ficticios con
+  precios y direcciones inventadas, y que "Filo Barbería" aparezca en una
+  búsqueda confunde a cualquiera. Pero `nofollow` además le dice a Google que
+  no siga los enlaces que SALEN de la página, incluido el "Quiero una página
+  así" que vuelve a la home. Si alguien comparte una demo, ese enlace no suma
+  nada.
+
+  `noindex, follow` es la directiva exacta para "no la muestres, pero seguí
+  circulando". Vale igual para /gracias y /404.
+*/
+}
+{noindex && <meta name="robots" content="noindex, follow" />}
 {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
 <meta property="og:type" content={ogType} />
