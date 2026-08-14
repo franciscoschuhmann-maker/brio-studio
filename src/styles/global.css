@@ -185,7 +185,9 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* SIN scroll-behavior: smooth. No permite fijar duración y en una página
+       larga el salto a un ancla tardaba ~1,5 s. Lo maneja src/scripts/anclas.ts
+       con una duración acotada. Si vuelve, pelea con ese scroll. */
     /* Compensa la nav fija cuando se salta a un ancla. */
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
