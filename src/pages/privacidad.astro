@@ -12,9 +12,20 @@ const trackingActivo = analytics.gtmId !== null;
   updated={legal.vigenciaDesde}
 >
   <h2>Quién trata tus datos</h2>
+  <!--
+    El responsable es una persona humana que trabaja bajo un nombre de
+    fantasía, no una sociedad. La Ley 25.326 pide identificar al responsable
+    del tratamiento, y "Brio Studio" solo no identifica a nadie: no hay
+    sociedad inscripta detrás de ese nombre.
+
+    `jurisdiccion` es la jurisdicción aplicable, NO un domicilio comercial. No
+    se declara domicilio porque no hay uno que declarar y no se inventa.
+  -->
   <p>
-    El responsable del tratamiento es <strong>{legal.razonSocial}</strong> (CUIT
-    {legal.cuit}), con domicilio en {legal.jurisdiccion}. Podés contactarnos en{' '}
+    El responsable del tratamiento es <strong>{legal.responsableLegal}</strong> (CUIT {legal.cuit}),
+    que presta servicios bajo el nombre comercial <strong>{site.name}</strong>. Podés contactarnos
+    en
+    {' '}
     <a href={`mailto:${contact.email}`}>{contact.email}</a>.
   </p>
 

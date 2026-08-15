@@ -2,18 +2,14 @@
  * Configuración comercial centralizada.
  *
  * REGLA: ningún componente debe hardcodear precios, teléfonos, mails, URLs ni
- * IDs de medición. Todo sale de acá. Si un dato todavía no está definido, se
- * marca en `PENDIENTES` y se usa un placeholder evidente.
+ * IDs de medición. Todo sale de acá. Si algún día vuelve a faltar un dato, se
+ * agrega `PENDIENTES` de nuevo con un placeholder evidente y se lo lista en
+ * `docs/PROJECT_STATE.md`.
  *
- * Los pendientes también están listados en `docs/PROJECT_STATE.md`.
+ * Al 2026-08-15 no queda ninguno: todos los datos son reales. La constante
+ * `PENDIENTES` se borró en vez de dejarla vacía, porque una lista vacía se
+ * revisa y no dice nada, mientras que su ausencia es una afirmación.
  */
-
-/** Datos que el cliente todavía no definió. Revisar antes de publicar. */
-export const PENDIENTES = [
-  'contact.whatsapp — número real de WhatsApp',
-  'legal.razonSocial / legal.cuit — datos fiscales',
-  'persona.nombre / persona.rol — quién responde las consultas; sin esto el bloque de presencia humana no se muestra',
-] as const;
 
 /**
  * Cosas que NO están pendientes: se decidieron así.
@@ -48,8 +44,8 @@ export const site = {
 } as const;
 
 export const contact = {
-  /** PENDIENTE: número real, formato internacional sin signos. */
-  whatsapp: '5490000000000',
+  /** Formato internacional sin signos ni espacios: lo exige `wa.me`. */
+  whatsapp: '5491158707302',
   /** Casilla que recibe las consultas del formulario y las respuestas. */
   email: 'briostudiocontacto@gmail.com',
   /**
@@ -76,17 +72,25 @@ export const contact = {
  * Cuando el dato exista, se completa acá y aparece solo.
  */
 export const persona = {
-  /** PENDIENTE: nombre que se quiere mostrar. Con esto alcanza para activarlo. */
-  nombre: null as string | null,
-  /** Cómo describirse en dos o tres palabras: "diseño y desarrollo", por ejemplo. */
-  rol: null as string | null,
+  nombre: 'Francisco Schuhmann' as string | null,
+  /** Dos o tres palabras. No es un cargo ni un título: es qué hace. */
+  rol: 'diseño y desarrollo' as string | null,
 } as const;
 
 export const legal = {
-  /** PENDIENTE: razón social. */
-  razonSocial: 'Brio Studio',
-  /** PENDIENTE: CUIT. */
-  cuit: '00-00000000-0',
+  /**
+   * Quién responde legalmente. Es una **persona humana**, no una sociedad.
+   *
+   * Antes este campo se llamaba `razonSocial`, que es el nombre registrado de
+   * una sociedad comercial. Acá no hay sociedad: Brio Studio es un nombre de
+   * fantasía y el responsable es una persona física. Usar el término jurídico
+   * equivocado en una política de privacidad sugiere una figura legal que no
+   * existe, y eso es exactamente el tipo de afirmación que este proyecto evita.
+   *
+   * `site.name` sigue siendo la marca comercial y no cambia.
+   */
+  responsableLegal: 'Francisco Ismael Schuhmann',
+  cuit: '20-43083645-6',
   jurisdiccion: 'Ciudad Autónoma de Buenos Aires, Argentina',
   /**
    * Fecha de la última versión de la política y los términos. La muestran las

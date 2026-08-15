@@ -45,8 +45,24 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
       Contanos tu proyecto y te pasamos una cotización.
     </IndiceSeccion>
 
-    <div class="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-      <div class="reveal">
+    <!--
+      En celular el formulario va PRIMERO. En escritorio, no.
+
+      Medido a 360, 390 y 412px: la columna de apoyo mide entre 325 y 405px, y
+      sumada al título dejaba el primer campo entre 130 y 318px por debajo del
+      fold. Alguien que toca "Solicitar cotización" y aterriza acá veía un
+      párrafo, dos enlaces y un horario, pero no el formulario que pidió.
+
+      No es sólo por el bloque de "quién responde": a 360px la sección ya se
+      pasaba 201px sin él. La prueba de anclas sólo cubría 412px, así que el
+      problema existía y no se veía. Activar la presencia humana lo empujó
+      también a 412 y ahí saltó.
+
+      En escritorio las dos columnas conviven y no hay nada que reordenar, así
+      que el cambio vive sólo abajo de `lg`.
+    -->
+    <div class="mt-8 flex flex-col gap-10 lg:mt-12 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="reveal order-2 lg:order-none">
         <p class="text-text-inverse-muted max-w-md text-lg">
           Cuatro campos, dos obligatorios. Con eso alcanza para entender qué necesitás y responderte
           con el próximo paso.
@@ -120,7 +136,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
         data-lead-form
         action={forms.endpoint}
         method="post"
-        class="reveal formulario"
+        class="reveal formulario order-1 lg:order-none"
         style="--reveal-delay: 90ms"
       >
         <div class="grid gap-5">
