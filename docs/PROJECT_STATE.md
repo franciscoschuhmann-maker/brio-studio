@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-15**
+> Actualizado: **2026-08-16**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -80,6 +80,47 @@ es exactamente ésta y nada más:
 
 El dominio **no** se conecta antes del paso 2: apuntarlo a un deployment de
 producción anterior publicaría una versión vieja bajo el dominio definitivo.
+
+### Fase 19 · Pulido de anclas, espaciado, casos y formulario (2026-08-16)
+
+- **Anclas.** El scroll ya caía en Δ 0 con JavaScript en 1440, 768, 412 y 360:
+  el defecto nunca fue la matemática del salto. Era que la sección abría con
+  96px de papel vacío y, siendo papel a los dos lados de la barra, esa franja
+  se leía igual que el resto de la sección anterior colgando bajo el header.
+  El relleno de sección pasó a ser **asimétrico** (menos arriba, más abajo) y
+  `scroll-padding-top` bajó de 88 a 73px, que es el alto real de la barra
+  medido en los cinco anchos. Ahora el mismo enlace encuadra igual con y sin
+  JavaScript.
+- **Huecos.** El vacío entre Soluciones y Casos de estudio bajó de ~230 a
+  100px. Alto total de la home a 1440: **8327 → 7913px**.
+- **Jerarquía en el portfolio.** Nodal queda como el caso desarrollado. Los
+  otros tres se compactan por tres vías —recorte 16/10 en la captura, columna
+  de imagen más angosta y texto condensado— y **se alternan de lado**, que es
+  lo que rompe la sensación de un componente repetido cuatro veces. La sección
+  bajó de 2420 a 2187px sin perder problema, solución ni enlace.
+- **Formulario con profundidad.** Antes era verde sobre verde sobre verde: los
+  campos usaban exactamente el mismo color que el fondo de la sección. Ahora
+  hay una escalera con sentido: sección `pino-900`, superficie del formulario
+  `pino-950` (se hunde), campos `pino-800` (suben, porque son lo que se
+  rellena). Se fue la sombra. Foco con halo de papel, autofill cubierto y
+  `accent-color` en papel, que antes era verde sobre verde y dejaba el punto
+  del radio invisible.
+- **Microtipografía.** Tracking de etiqueta 0.09 → 0.045em y peso 700 → 640.
+  Las versales muy abiertas son la firma de la ficha técnica, y este público
+  no es de diseño.
+- **Dos choques de especificidad corregidos.** `label.opcion` no alcanzaba
+  contra `.formulario label`: el scoping de Astro agrega un atributo a cada
+  compuesto, así que la regla del contenedor quedaba en (0,3,1) y la del
+  componente en (0,2,1). El radio no era `flex` y el punto quedaba pegado al
+  texto. Y el relleno de sección vive sólo en `Section.astro`.
+
+**Pendiente conocido, no abierto en esta fase:** sin JavaScript, en 3 de 25
+combinaciones de ancho y ancla el destino queda 58–87px más abajo. La causa
+está medida: el respaldo del titular es **31% más angosto** que la display
+expandida, así que al cargar la fuente cada sección crece entre 37 y 116px y
+empuja el ancla. Se arregla con un `@font-face` de respaldo con `size-adjust`,
+que es la misma corrección que cerraría el CLS. Con JavaScript —el camino real
+de casi todas las visitas— todas las anclas caen en Δ 0.
 
 ### Fase 17 · Datos reales y responsable legal (2026-08-15)
 
