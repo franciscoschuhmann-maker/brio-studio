@@ -116,7 +116,21 @@
   /* La display vive en DOS tamaños y nada en el medio. Ese salto es la firma
      tipográfica: enorme para los titulares, versalita para las etiquetas. */
   --tracking-display: -0.022em;
-  --tracking-etiqueta: 0.09em;
+
+  /*
+   * Tracking de etiqueta: 0.09em → 0.045em.
+   *
+   * Versales muy abiertas son la firma de la ficha técnica: planos, etiquetas
+   * de instrumento, anotación de ingeniería. Ese registro no lo pide el
+   * público de esta página, que son dueños de pymes y profesionales.
+   *
+   * Cerrando el tracking a la mitad y bajando el peso de 700 a 640, la misma
+   * versal pasa a leerse como el rótulo de un impreso editorial: sigue siendo
+   * inconfundiblemente una etiqueta —por caja, tamaño y color— pero deja de
+   * parecer una medición. La jerarquía no cambia; el registro sí.
+   */
+  --tracking-etiqueta: 0.045em;
+  --peso-etiqueta: 640;
 
   /* Escala de espaciado cerrada: Fibonacci redondeado, siete valores, sin
      excepciones. Con dos colores y dos fuentes el espaciado ES el diseño, y
@@ -221,8 +235,19 @@
     /* SIN scroll-behavior: smooth. No permite fijar duración y en una página
        larga el salto a un ancla tardaba ~1,5 s. Lo maneja src/scripts/anclas.ts
        con una duración acotada. Si vuelve, pelea con ese scroll. */
-    /* Compensa la nav fija cuando se salta a un ancla. */
-    scroll-padding-top: 5.5rem;
+    /*
+     * Compensa la nav fija cuando el navegador salta a un ancla por su cuenta
+     * (sin JavaScript, o al abrir una URL con hash).
+     *
+     * 4.5625rem = 73px = el alto EXACTO de la barra, medido a 1440, 768, 412,
+     * 390 y 360, donde da 73 en los cinco.
+     *
+     * Antes eran 5.5rem (88px), y esos 15px de más eran justamente el defecto
+     * que se veía: el mismo enlace encuadraba distinto con y sin JavaScript,
+     * porque el script sí usa el alto real de la barra. Un enlace no puede
+     * aterrizar en dos lugares distintos según si cargó un script.
+     */
+    scroll-padding-top: 4.5625rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -453,7 +478,7 @@
     font-family: var(--font-studio-display);
     font-stretch: 125%;
     font-size: var(--text-marca);
-    font-weight: 700;
+    font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
@@ -467,7 +492,7 @@
     font-family: var(--font-studio-display);
     font-stretch: 125%;
     font-size: var(--text-marca);
-    font-weight: 700;
+    font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     text-transform: uppercase;
     color: var(--color-text-muted);

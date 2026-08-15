@@ -139,7 +139,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
 
   .caso__filas {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
     margin-top: var(--space-6);
   }
 
@@ -174,7 +174,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     font-family: var(--font-studio-display);
     font-size: var(--text-xs);
     font-stretch: 125%;
-    font-weight: 700;
+    font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     text-transform: uppercase;
     color: var(--color-text-subtle);
@@ -202,7 +202,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     font-family: var(--font-studio-display);
     font-size: var(--text-xs);
     font-stretch: 125%;
-    font-weight: 700;
+    font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     text-transform: uppercase;
     color: var(--color-accent);
@@ -240,7 +240,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-4);
-    margin-top: var(--space-7);
+    margin-top: var(--space-6);
     border-top: 1px solid var(--color-border-strong);
     padding-top: var(--space-5);
   }
@@ -248,6 +248,54 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
   .caso__cierre p {
     font-size: var(--text-xl);
     font-weight: 500;
+  }
+
+  /*
+   * ── Jerarquía entre el caso principal y los tres secundarios ────────────
+   *
+   * Con los cuatro al mismo peso la sección medía 2420px y se leía como el
+   * mismo componente repetido cuatro veces: cuatro capturas del mismo alto,
+   * cuatro bloques de texto idénticos, cuatro veces la misma figura.
+   *
+   * Nodal queda como el caso desarrollado: captura grande a altura natural y
+   * el texto completo al lado. Los otros tres se comprimen por TRES vías, no
+   * por una:
+   *
+   * 1. La captura pasa a un recorte 16/10 anclado arriba, en vez de la imagen
+   *    entera. Muestra el hero de la demo, que es lo que importa, y ahorra
+   *    entre 90 y 140px por fila.
+   * 2. La columna de imagen se angosta (0.62fr contra 0.85fr).
+   * 3. El par problema/decisión se compacta: la etiqueta y su texto pegados,
+   *    y el nombre un paso más chico que el del destacado.
+   *
+   * Y se ALTERNAN de lado. Es lo que rompe la sensación de plantilla: leídos
+   * en scroll, tres filas iguales son una lista; tres filas que cambian de
+   * lado son tres casos.
+   */
+  .caso--fila .caso__marca {
+    font-size: var(--text-xl);
+  }
+
+  .caso--fila .caso__par {
+    margin-top: var(--space-3);
+    gap: var(--space-1);
+  }
+
+  .caso--fila .caso__par dd {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .caso--fila .caso__dominio {
+    margin-top: var(--space-3);
+  }
+
+  .caso--fila .caso__marco img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    /* Anclado arriba: ahí está el hero de la demo. Centrado cortaba justo por
+       la mitad del contenido y no se entendía qué se estaba mirando. */
+    object-position: top center;
   }
 
   @media (min-width: 768px) {
@@ -260,9 +308,24 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
 
     .caso--fila {
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      align-items: center;
       gap: var(--space-5);
+    }
+
+    /* Alternancia: la segunda fila invierte las columnas. */
+    .caso--fila:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    }
+
+    .caso--fila:nth-child(even) .caso__marco {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .caso--fila:nth-child(even) .caso__texto {
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .caso__texto {
