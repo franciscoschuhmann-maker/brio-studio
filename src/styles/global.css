@@ -59,6 +59,21 @@
   --color-cal-200: #e2e0d6;
   --color-cal-300: #cdcabd;
 
+  /*
+   * Papel entintado: el mismo papel con una gota del verde del estudio.
+   *
+   * NO es un tercer color: es `cal-100` desplazado hacia `pino-900`, o sea
+   * los dos colores que ya existen. Se usa en un solo capítulo, "Cómo
+   * trabajamos", para que el ojo registre un cambio de superficie al
+   * scrollear sin que la página se llene de bloques verdes.
+   *
+   * El `sunken` anterior (`cal-200`) sólo bajaba el brillo y la diferencia se
+   * perdía entre dos papeles claros: se leía como una sombra, no como otra
+   * superficie. Con la caída verde el cambio se nota de reojo y sigue siendo
+   * discreto si mirás la sección aislada.
+   */
+  --color-cal-tinta: #e6e9df;
+
   /* Semánticos sobre papel */
   --color-surface: var(--color-cal-100);
   --color-surface-raised: var(--color-cal-50);
@@ -173,8 +188,19 @@
   --text-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
   --text-3xl--line-height: 1.14;
 
-  /* H1 y títulos de sección: 36 → 56px. Antes llegaba a 64. */
-  --text-4xl: clamp(2.25rem, 1.55rem + 2.9vw, 3.5rem);
+  /*
+   * Títulos de sección: 34 → 56px, continuo.
+   *
+   * El rango arrancaba en 36px y una media query lo bajaba a 34 de golpe abajo
+   * de 640. Medido: a 767px el título daba 47px y a 600px daba 34. Trece
+   * píxeles de salto al cruzar un solo breakpoint, que es exactamente el
+   * cambio brusco que se nota al girar el teléfono o al probar en una tablet.
+   *
+   * Con la pendiente más empinada y el piso en 34, la escala llega sola al
+   * mismo tamaño en celular sin ningún escalón: 34px a 360, 44 a 640, 49 a
+   * 768 y 56 de 1024 para arriba.
+   */
+  --text-4xl: clamp(2.125rem, 1.05rem + 4.2vw, 3.5rem);
   --text-4xl--line-height: 1.06;
 
   /* Reservado para un único número o dato grande. */

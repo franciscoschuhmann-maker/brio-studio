@@ -79,18 +79,16 @@ const { numero, label, titleId, tamano = 'normal', class: className = '' } = Ast
     .indice__titulo {
       max-width: none;
       /*
-       * Y baja de 48px a 34px.
+       * Ya NO se fuerza el tamaño acá.
        *
-       * No es sólo estética: el encabezado de contacto medía 244px de alto y
-       * empujaba el primer campo del formulario a y=913 con el fold en 844.
-       * Al saltar a #contacto desde el menú, la persona llegaba a un título
-       * gigante y ningún formulario a la vista. Las pruebas de anclas lo
-       * detectaron.
+       * Había un `font-size: 2.125rem` fijo, y como la escala fluida llegaba a
+       * 47px justo por encima del breakpoint, cruzar 640 producía un salto de
+       * 13px. Ahora el piso de `--text-4xl` es ese mismo 34px y la escala baja
+       * sola: mismo tamaño en celular, sin escalón.
        *
-       * Un título de sección a 48px en una pantalla de 390 tampoco es una
-       * escala: es el tamaño de escritorio sin adaptar.
+       * Lo que sí se conserva es soltar la medida: en una columna angosta el
+       * límite de 22ch parte el título antes de tiempo.
        */
-      font-size: 2.125rem;
       line-height: 1.06;
     }
 

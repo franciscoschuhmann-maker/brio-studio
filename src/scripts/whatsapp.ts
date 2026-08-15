@@ -48,10 +48,28 @@ function watchFab(): void {
 
   let ticking = false;
 
+  /*
+   * El globo se esconde cuando el cierre está a la vista.
+   *
+   * Medido a 360, 390 y 412: el globo se apoyaba ENCIMA de las opciones del
+   * formulario ("Web personal o marca personal", "Todavía no sé cuál
+   * necesito"). Un botón flotante tapando un control es un defecto, no una
+   * molestia estética.
+   *
+   * Se resuelve escondiéndolo y no corriéndolo, porque ahí abajo el globo
+   * además sobra: la sección de contacto ya tiene el enlace de WhatsApp, el
+   * mail y el formulario entero. Flotar un cuarto acceso encima de los otros
+   * tres no agrega nada.
+   */
+  const cierre = document.querySelector<HTMLElement>('#contacto');
+
   function sync(): void {
     // offsetTop se mide contra el documento, así que no depende del scroll.
     const paso = window.scrollY > anchor!.offsetTop - window.innerHeight * 0.5;
-    if (paso) {
+    const enElCierre =
+      cierre !== null && cierre.getBoundingClientRect().top < window.innerHeight * 0.85;
+
+    if (paso && !enElCierre) {
       fab!.dataset.visible = '';
     } else {
       delete fab!.dataset.visible;

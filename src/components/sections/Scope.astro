@@ -210,8 +210,21 @@ const arte = {
     padding: 1.5rem 0 0;
   }
 
+  /*
+   * Medida de lectura acotada.
+   *
+   * Las dos columnas de paquetes recién aparecen en 1024. Entre ~980 y 1023 la
+   * sección va a una sola columna a todo el ancho del contenedor, y estas dos
+   * líneas llegaban a 90 caracteres: demasiado para leer de un tirón, y
+   * justamente en la franja de tablet apaisada.
+   *
+   * Se acota la medida en vez de bajar el breakpoint: a 768 dos paquetes con
+   * imagen, lista, precio y botón entran en 350px cada uno y quedarían
+   * apretados. El problema era la medida, no la cantidad de columnas.
+   */
   .solucion__para {
     margin-top: 0.5rem;
+    max-width: 60ch;
     color: var(--color-text-subtle);
     font-size: var(--text-sm);
   }
@@ -271,6 +284,7 @@ const arte = {
      convertiría el bloque en una tabla de planes. */
   .solucion__incluye {
     margin-top: 1.5rem;
+    max-width: 60ch;
     padding-top: 1.15rem;
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);

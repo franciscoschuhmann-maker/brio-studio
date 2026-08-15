@@ -37,110 +37,202 @@ const destacado = worlds.find((w) => w.id === 'empresa')!;
 const resto = worlds.filter((w) => w.id !== 'empresa');
 ---
 
-<!-- El espaciado vertical sale de `Section` y de ningún otro lado: acá NO se
-     declaran paddings de sección, que es donde se pisan los selectores. -->
-<Section id="portfolio" aria-labelledby="portfolio-titulo">
-  <IndiceSeccion label="Casos de estudio" titleId="portfolio-titulo" class="max-w-2xl">
-    Cuatro proyectos, cuatro mundos.
-  </IndiceSeccion>
+<!--
+  ── La entrada de capítulo va en VERDE ───────────────────────────────────
 
-  <p class="caso__intro">
-    El mismo estudio resolviendo cuatro problemas distintos. No es un tema de color: cambian la
-    estructura, la tipografía y el ritmo, porque cambia lo que la página tiene que lograr.
-  </p>
+  Mirando la home entera, entre el hero y el contacto había un 54 % de página
+  sobre exactamente el mismo papel, y el tramo más largo era Soluciones →
+  Casos: las dos secciones más grandes, una detrás de la otra, sin ningún
+  corte de superficie.
 
-  <!-- El destacado: imagen grande arriba, el caso desarrollado abajo. -->
-  <article class="caso caso--grande">
-    <a href={destacado.demoPath} class="caso__marco" aria-label={`Ver ${destacado.brand}`}>
-      <img
-        src={`/portfolio/${destacado.id}-1440.webp`}
-        srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
-        sizes="(min-width: 1024px) 62vw, 92vw"
-        alt={`Sitio de ${destacado.brand}, ${destacado.kind.toLowerCase()}`}
-        width="1440"
-        height="900"
-        loading="lazy"
-        decoding="async"
-      />
-    </a>
+  La banda parte ese tramo justo por el medio. Y no es un recurso decorativo:
+  usa la misma regla que ordena todo el sistema —verde para el estudio, papel
+  para el trabajo—, así que el estudio ANUNCIA el capítulo y después se corre
+  para que entren las obras.
 
-    <div class="caso__texto">
-      <p class="caso__tipo">{destacado.kind}</p>
-      <h3 class="caso__marca">{destacado.brand}</h3>
+  Altura proporcionada, no un segundo hero: sólo la marca de sección, el
+  título y la bajada. Sin botón, sin imagen, sin altura mínima.
 
-      <dl class="caso__par">
-        <dt>El problema</dt>
-        <dd>{destacado.goal}</dd>
-        <dt>Qué hicimos</dt>
-        <dd>{destacado.solucion}</dd>
-      </dl>
+  El id vive acá y no en el cuerpo: al tocar "Ejemplos" se aterriza en el
+  cambio de color, que es lo que hace sentir que empieza otro capítulo.
+-->
+<section id="portfolio" aria-labelledby="portfolio-titulo">
+  <div class="casos__banda surface-inverse bg-pino-900">
+    <div class="shell casos__entrada">
+      <IndiceSeccion label="Casos de estudio" titleId="portfolio-titulo" class="max-w-2xl">
+        Cuatro proyectos, cuatro mundos.
+      </IndiceSeccion>
 
-      <p class="caso__dominio">{destacado.demoDomain}</p>
-      <a href={destacado.demoPath} class="caso__link enlace-trazo">Ver el sitio completo</a>
+      <p class="caso__intro">
+        El mismo estudio resolviendo cuatro problemas distintos. No es un tema de color: cambian la
+        estructura, la tipografía y el ritmo, porque cambia lo que la página tiene que lograr.
+      </p>
     </div>
-  </article>
+  </div>
 
-  <!-- Los otros tres, en filas. -->
-  <div class="caso__filas">
-    {
-      resto.map((world) => (
-        <article class="caso caso--fila">
-          <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
-            <img
-              src={`/portfolio/${world.id}-720.webp`}
-              srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
-              sizes="(min-width: 768px) 38vw, 92vw"
-              alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
-              width="1440"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
+  <!--
+    El cuerpo vuelve al papel: acá manda el color de cada obra.
 
-          <div class="caso__texto">
-            <p class="caso__tipo">{world.kind}</p>
-            <h3 class="caso__marca">{world.brand}</h3>
+    Va DENTRO de `#portfolio` y no como sección hermana. El primer intento los
+    separó y las pruebas lo cazaron enseguida: cuatro casos que ya no estaban
+    dentro de `#portfolio`. Y tenían razón, no era un detalle de selector: el
+    ancla de "Ejemplos" tiene que abarcar el capítulo entero, no sólo su cartel
+    de entrada.
+  -->
+  <Section class="casos__cuerpo">
+    <!-- El destacado: imagen grande arriba, el caso desarrollado abajo. -->
+    <article class="caso caso--grande">
+      <a href={destacado.demoPath} class="caso__marco" aria-label={`Ver ${destacado.brand}`}>
+        <img
+          src={`/portfolio/${destacado.id}-1440.webp`}
+          srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
+          sizes="(min-width: 1024px) 62vw, 92vw"
+          alt={`Sitio de ${destacado.brand}, ${destacado.kind.toLowerCase()}`}
+          width="1440"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
 
-            <dl class="caso__par">
-              <dt>El problema</dt>
-              <dd>{world.goal}</dd>
-              <dt>Qué hicimos</dt>
-              <dd>{world.solucion}</dd>
-            </dl>
+      <div class="caso__texto">
+        <p class="caso__tipo">{destacado.kind}</p>
+        <h3 class="caso__marca">{destacado.brand}</h3>
 
-            <p class="caso__dominio">{world.demoDomain}</p>
-            <a href={world.demoPath} class="caso__link enlace-trazo">
-              Ver el sitio completo
+        <dl class="caso__par">
+          <dt>El problema</dt>
+          <dd>{destacado.goal}</dd>
+          <dt>Qué hicimos</dt>
+          <dd>{destacado.solucion}</dd>
+        </dl>
+
+        <p class="caso__dominio">{destacado.demoDomain}</p>
+        <a href={destacado.demoPath} class="caso__link enlace-trazo">Ver el sitio completo</a>
+      </div>
+    </article>
+
+    <!-- Los otros tres, en filas. -->
+    <div class="caso__filas">
+      {
+        resto.map((world) => (
+          <article class="caso caso--fila">
+            <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
+              <img
+                src={`/portfolio/${world.id}-720.webp`}
+                srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
+                sizes="(min-width: 768px) 38vw, 92vw"
+                alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
             </a>
-          </div>
-        </article>
-      ))
-    }
-  </div>
 
-  <div class="caso__cierre">
-    <p>¿Cuál se parece más a lo que necesitás?</p>
-    <Button href="/#contacto" size="lg">Solicitar cotización</Button>
-  </div>
-</Section>
+            <div class="caso__texto">
+              <p class="caso__tipo">{world.kind}</p>
+              <h3 class="caso__marca">{world.brand}</h3>
+
+              <dl class="caso__par">
+                <dt>El problema</dt>
+                <dd>{world.goal}</dd>
+                <dt>Qué hicimos</dt>
+                <dd>{world.solucion}</dd>
+              </dl>
+
+              <p class="caso__dominio">{world.demoDomain}</p>
+              <a href={world.demoPath} class="caso__link enlace-trazo">
+                Ver el sitio completo
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="caso__cierre">
+      <p>¿Cuál se parece más a lo que necesitás?</p>
+      <Button href="/#contacto" size="lg">Solicitar cotización</Button>
+    </div>
+  </Section>
+</section>
 
 <style>
+  /* Altura de la banda: la mínima que deja respirar al título y la bajada.
+     Con el relleno de `Section` habría quedado un bloque de más de 400px, que
+     ya es un hero secundario y no una entrada de capítulo. */
+  .casos__entrada {
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .casos__entrada {
+      padding-block: var(--space-7) var(--space-6);
+    }
+  }
+
+  /*
+   * El aire bajo el título se declara acá, no se resta de otro lado.
+   *
+   * Antes esto era `margin-top: calc(var(--space-5) * -1)`: un tirón de -32px
+   * para compensar el margen inferior del encabezado. En escritorio funcionaba
+   * de casualidad, pero en celular ese margen baja a 28px y el tirón se lo
+   * comía entero: el párrafo quedaba PEGADO al título, sin separación.
+   *
+   * Restarle margen a otro componente siempre es frágil, porque depende de un
+   * valor que ese componente puede cambiar. Se anula el margen del encabezado
+   * y el espacio se declara una sola vez, acá.
+   */
+  .casos__entrada :global(.indice) {
+    margin-bottom: 0;
+  }
+
   .caso__intro {
-    margin-top: calc(var(--space-5) * -1);
+    margin-top: var(--space-4);
     max-width: 52ch;
-    color: var(--color-text-muted);
+    /* Sobre el campo verde, no sobre papel. */
+    color: var(--color-text-inverse-muted);
     font-size: var(--text-lg);
   }
 
   .caso--grande {
-    margin-top: var(--space-6);
+    margin-top: 0;
   }
 
   .caso__filas {
     display: grid;
     gap: var(--space-5);
     margin-top: var(--space-6);
+  }
+
+  /*
+   * El capítulo de las obras se compone más ancho que el resto de la página.
+   *
+   * El contenedor general mide 78rem; acá pasa a 88rem. No es un capricho de
+   * layout: el sistema dice que el color pertenece al trabajo, y las capturas
+   * estaban centradas con papel a los dos lados, así que el marco se quedaba
+   * con más superficie que el cuadro. Diez rem más de contenedor son ~140px
+   * más de obra en pantalla.
+   *
+   * Sólo por encima de 1280: abajo de eso el contenedor ya no llega a 78rem y
+   * ensancharlo no cambia nada.
+   */
+  /*
+   * El override va sobre el CONTENEDOR, no sobre los hijos.
+   *
+   * Primer intento: `max-width: 88rem` en las tarjetas. No hizo nada, porque
+   * el `.shell` que las envuelve mide 78rem y un bloque no puede ser más ancho
+   * que su contenedor. Había que ensanchar el contenedor.
+   *
+   * `:global` porque `.shell` es una clase del sistema y vive en global.css.
+   * El scoping de Astro le agrega el atributo a `.casos__cuerpo`, así que la
+   * regla queda en (0,3,0) contra el (0,1,0) de `.shell` y gana sin
+   * `!important`.
+   */
+  @media (min-width: 1280px) {
+    .casos__cuerpo :global(.shell) {
+      max-width: 88rem;
+    }
   }
 
   /*
@@ -152,7 +244,7 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     display: block;
     overflow: hidden;
     border-radius: var(--radius-sm);
-    background: var(--color-surface-sunken);
+    background: var(--color-cal-200);
   }
 
   .caso__marco img {
@@ -298,6 +390,23 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     object-position: top center;
   }
 
+  /*
+   * ── Las obras sangran hacia el borde ────────────────────────────────────
+   *
+   * El sistema dice que el estudio es el marco y el color es del cliente, pero
+   * las capturas estaban centradas dentro del contenedor con papel a los dos
+   * lados: el marco se quedaba con más superficie que el cuadro.
+   *
+   * El primer intento fue sangrar cada captura hasta el borde del viewport con
+   * `margin-left: calc(50% - 50vw)`. **No funciona sobre un hijo de grid**: ese
+   * `50%` resuelve contra la celda y no contra el contenedor, así que el
+   * elemento termina más ancho que su columna y empuja la página. Medido:
+   * scrollWidth 1786 sobre un viewport de 1440.
+   *
+   * La vía que sí sirve es componer el capítulo entero MÁS ANCHO. Las obras
+   * ganan ~13 % de ancho, el texto conserva su medida de lectura, y no hay
+   * ninguna cuenta que se rompa al cambiar de ancho.
+   */
   @media (min-width: 768px) {
     .caso--grande {
       display: grid;
@@ -308,14 +417,14 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
 
     .caso--fila {
       display: grid;
-      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
       align-items: center;
       gap: var(--space-5);
     }
 
     /* Alternancia: la segunda fila invierte las columnas. */
     .caso--fila:nth-child(even) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
     }
 
     .caso--fila:nth-child(even) .caso__marco {
@@ -327,7 +436,9 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
       grid-column: 1;
       grid-row: 1;
     }
+  }
 
+  @media (min-width: 1024px) {
     .caso__texto {
       margin-top: 0;
     }
