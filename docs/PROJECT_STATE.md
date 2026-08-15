@@ -49,8 +49,13 @@ estructuralmente distintos.
 > porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://57d356ed.landing-proyecto-preview.pages.dev
+> Inmutable: https://ea24fac8.landing-proyecto-preview.pages.dev
 > Los deployments anteriores se conservan accesibles.
+>
+> **El formulario ya entrega de verdad.** Las variables de Resend están
+> cargadas en Preview y en Production, y el redespliegue del 2026-08-15 las
+> tomó: un POST real a `/api/consulta` contra la URL publicada devuelve
+> `200 {"ok":true}`, no el `503 sin-destino` de antes.
 
 ### Próxima acción exacta
 
@@ -465,12 +470,14 @@ aportar el usuario: no se inventan ni se estiman.
       el bloque de presencia humana no se muestra; con el nombre alcanza para
       activarlo.
 - [ ] `analytics.gtmId` — contenedor de GTM, si se quiere medir
-- [ ] Destino del formulario, en las variables de entorno del proyecto de Pages
-      (ver `docs/DEPLOY.md`): `LEAD_WEBHOOK_URL`, o bien `RESEND_API_KEY` +
-      `LEAD_TO_EMAIL` + `LEAD_FROM_EMAIL`. Sin ninguno de los dos, la función
-      responde 503 a propósito en lugar de fingir que el mensaje llegó.
-- [ ] Nombrar el servicio elegido en la política de privacidad, si es de
-      terceros (Ley 25.326).
+- [x] ~~Destino del formulario en las variables de entorno de Pages.~~
+      **Resend cargado en Preview y Production** (`RESEND_API_KEY`,
+      `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`) y verificado en vivo el 2026-08-15
+      contra `https://ea24fac8.landing-proyecto-preview.pages.dev/api/consulta`:
+      responde `200 {"ok":true}`. La entrada de `PENDIENTES` en
+      `src/config/site.ts` todavía lo lista y hay que sacarla.
+- [ ] Nombrar **Resend** en la política de privacidad: es un tercero que procesa
+      los datos del formulario (Ley 25.326).
 
 ### No bloqueante
 
