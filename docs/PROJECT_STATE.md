@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-14**
+> Actualizado: **2026-08-15**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
