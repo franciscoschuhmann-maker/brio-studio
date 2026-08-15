@@ -88,7 +88,16 @@ export const legal = {
   /** PENDIENTE: CUIT. */
   cuit: '00-00000000-0',
   jurisdiccion: 'Ciudad Autónoma de Buenos Aires, Argentina',
-  vigenciaDesde: '2026-08-13',
+  /**
+   * Fecha de la última versión de la política y los términos. La muestran las
+   * dos páginas legales.
+   *
+   * Se mueve CADA VEZ que cambia lo que esos textos dicen. El 15/08 se sumó la
+   * declaración de Resend y la transferencia internacional: dejar la fecha
+   * anterior habría mostrado condiciones nuevas con sello de viejas, y lo que
+   * se está pidiendo ahí es un consentimiento.
+   */
+  vigenciaDesde: '2026-08-15',
 } as const;
 
 export const analytics = {
