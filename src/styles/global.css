@@ -842,4 +842,22 @@
   .btn-brio::before {
     transition: none;
   }
+
+  /*
+   * El píxel de subida al pasar por encima no se aplica.
+   *
+   * Es movimiento puro: no comunica nada que el cambio de relleno no comunique
+   * ya. Quien pidió menos movimiento no gana nada con un salto de 1px, así que
+   * el botón se queda quieto y el estado se sigue viendo por el color.
+   *
+   * `active` sí se conserva: el hundido al apretar es respuesta táctil, no
+   * decoración, y sin él el botón deja de sentirse un objeto.
+   *
+   * OJO con la propiedad: Tailwind v4 compila `-translate-y-px` a la propiedad
+   * `translate`, no a `transform`. Un `transform: none` acá no cancelaba nada
+   * —y la sonda que leía `transform` tampoco veía el movimiento—.
+   */
+  .btn-brio:hover {
+    translate: none;
+  }
 }

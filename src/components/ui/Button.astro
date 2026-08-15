@@ -40,10 +40,25 @@ const {
  * botón que salta de un color a otro se siente estático justamente porque no
  * hay gesto, sólo un estado nuevo.
  */
+/*
+ * Plano en reposo.
+ *
+ * El primario llevaba `shadow-sm` en normal y `shadow-md` en hover, y eso lo
+ * dejaba flotando sobre el papel: un botón con relieve pertenece a un lenguaje
+ * de superficies elevadas, y acá todo lo demás —las láminas del portfolio, el
+ * visor, el formulario— está apoyado en la página, sin sombra.
+ *
+ * La definición no la necesita: es un bloque verde macizo sobre papel claro,
+ * con borde propio. La sombra no estaba separándolo de nada.
+ *
+ * El movimiento queda en un solo píxel: sube uno al pasar por encima, baja uno
+ * al apretar. Alcanza para que se sienta un objeto y no alcanza para que
+ * parezca que levita.
+ */
 const base =
   'btn-brio studio-sans group inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
-  'transition-[color,border-color,box-shadow,transform] duration-[180ms] ' +
-  'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
+  'transition-[color,border-color,transform] duration-[180ms] ' +
+  'ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-px active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
 /*
@@ -60,7 +75,7 @@ const base =
 const variants: Record<string, string> = {
   // Sobre papel, lo tocable es verde. Es la inversión que reemplaza al acento.
   primary:
-    'bg-accent text-cal-50 border border-accent hover:border-accent-strong shadow-sm hover:shadow-md [--btn-relleno:var(--color-accent-strong)]',
+    'bg-accent text-cal-50 border border-accent hover:border-accent-strong [--btn-relleno:var(--color-accent-strong)]',
   // Secundario: se invierte. El relleno verde entra y el texto pasa a papel.
   secondary:
     'bg-transparent text-text border border-border-strong hover:border-accent hover:text-cal-50 [--btn-relleno:var(--color-accent)]',
