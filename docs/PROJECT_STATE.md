@@ -42,15 +42,19 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 15 — Pulido visual y precios de lanzamiento. En preview, sin integrar.**
+**Fase 17 — Datos reales cargados. Listo para producción, en preview, sin
+integrar.**
 
 > **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
 > `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
 > porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://8d545d71.landing-proyecto-preview.pages.dev
+> Inmutable: https://ab957256.landing-proyecto-preview.pages.dev
 > Los deployments anteriores se conservan accesibles.
+>
+> **`npm run listo-produccion` pasa en verde.** No queda ningún placeholder en
+> el sitio construido.
 >
 > **El formulario entrega de verdad, confirmado de punta a punta.** El
 > 2026-08-15 se verificó la cadena completa
@@ -67,11 +71,33 @@ Abrir la preview y decidir **una** de estas dos:
    merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
 2. **Pedir cambios** → se sigue trabajando en la misma rama.
 
-**Producción sigue bloqueada por tres datos:** el WhatsApp real, la razón social
-y el CUIT. Nada más. El detalle está abajo, en _Pendiente · Bloqueante para
-publicar_.
+**Ya no hay ningún bloqueante de datos.** Después de la aprobación, la secuencia
+es exactamente ésta y nada más:
 
-### Fase 16 · Datos reales y proveedor declarado (2026-08-15)
+1. Merge `--no-ff` de `claude/redisenio-conversion-v2` a `main`.
+2. Deployment de producción desde `main`.
+3. Conectar y verificar `briostudio.com.ar` (ya registrado en NIC, delegado a
+   Cloudflare y con la zona activa).
+
+El dominio **no** se conecta antes del paso 2: apuntarlo a un deployment de
+producción anterior publicaría una versión vieja bajo el dominio definitivo.
+
+### Fase 17 · Datos reales y responsable legal (2026-08-15)
+
+- Todos los datos comerciales y legales cargados en `src/config/site.ts`. No
+  queda ningún placeholder: `PENDIENTES` se borró.
+- `legal.razonSocial` → **`legal.responsableLegal`**, con sus dos consumidores
+  y sus pruebas actualizados. El responsable es una persona humana; la marca
+  sigue siendo Brio Studio.
+- Bloque de presencia humana activo con Francisco Schuhmann · diseño y
+  desarrollo. Sin biografía ni cargo inflado: dos datos y una frase.
+- **En celular el formulario ahora va primero.** Medido a 360, 390 y 412px: la
+  columna de apoyo dejaba el primer campo entre 130 y 318px bajo el fold.
+  Alguien que tocaba "Solicitar cotización" no veía el formulario que pidió. A
+  360px ya pasaba antes de esta fase; la prueba de anclas sólo cubría 412px, y
+  activar la presencia humana lo empujó también ahí. En escritorio no cambia.
+
+### Fase 16 · Proveedor del formulario declarado (2026-08-15)
 
 - Dominio, nombre comercial y casilla cargados en `src/config/site.ts`:
   `briostudio.com.ar`, Brio Studio, `briostudiocontacto@gmail.com`.
@@ -475,40 +501,34 @@ La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 ### Bloqueante para publicar
 
-Está en `PENDIENTES` de `src/config/site.ts`. Son datos que sólo puede aportar el
-usuario: no se inventan ni se estiman.
+**Ninguno.** `npm run listo-produccion` pasa en verde: no queda un solo dato de
+mentira en `dist/`. La constante `PENDIENTES` de `src/config/site.ts` se borró,
+porque una lista vacía se revisa y no dice nada, mientras que su ausencia es una
+afirmación. Si algún día vuelve a faltar un dato, se agrega de nuevo.
 
-**Frena `npm run listo-produccion`:**
+Todo lo que estaba pendiente quedó cargado con valores reales:
 
-- [ ] `contact.whatsapp` — número real, formato internacional sin signos (hoy:
-      `5490000000000`). Aparece en el hero, en el pie, en el formulario y en la
-      página de error de la función.
-- [ ] `legal.cuit` — CUIT real (hoy: `00-00000000-0`).
+| Dato                     | Valor                                     |
+| ------------------------ | ----------------------------------------- |
+| `site.name`              | Brio Studio                               |
+| `site.url`               | `https://briostudio.com.ar`               |
+| `contact.email`          | `briostudiocontacto@gmail.com`            |
+| `contact.whatsapp`       | `5491158707302`                           |
+| `legal.responsableLegal` | Francisco Ismael Schuhmann                |
+| `legal.cuit`             | `20-43083645-6`                           |
+| `persona.nombre` / `rol` | Francisco Schuhmann · diseño y desarrollo |
+| `forms.endpoint`         | `/api/consulta`                           |
 
-**No frena la puerta, pero hay que resolverlo antes de publicar:**
+`legal.razonSocial` se renombró a **`legal.responsableLegal`**. Brio Studio es
+un nombre de fantasía y detrás no hay sociedad inscripta: llamar "razón social"
+a una persona humana sugiere una figura jurídica que no existe, y las dos
+páginas legales leen ese campo. Las dos ahora dicen quién responde y aclaran que
+Brio Studio es el nombre comercial. No se declara domicilio comercial porque no
+hay uno que declarar.
 
-- [ ] `legal.razonSocial` — hoy dice `Brio Studio`, que es el nombre comercial.
-      Si la facturación va a nombre de una persona física o de una sociedad, el
-      responsable del tratamiento declarado en la política tiene que ser ese.
-      El script no lo detecta porque es un valor plausible, no uno roto.
-- [ ] `persona.nombre` y `persona.rol` — quién responde las consultas. Sin esto
-      el bloque de presencia humana **no se renderiza**, así que no rompe nada;
-      con el nombre solo alcanza para activarlo.
-
-**Ya resuelto:**
-
-- [x] ~~`site.name`.~~ **Brio Studio.**
-- [x] ~~`site.url`.~~ **`https://briostudio.com.ar`.**
-- [x] ~~`contact.email`.~~ **`briostudiocontacto@gmail.com`.**
-- [x] ~~`forms.endpoint`.~~ **`/api/consulta`**, servido por
-      `functions/api/consulta.ts`.
-- [x] ~~Destino del formulario en las variables de entorno de Pages.~~
-      **Resend cargado en Preview y Production** (`RESEND_API_KEY`,
-      `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`) y confirmada la entrega real a Gmail
-      el 2026-08-15.
-- [x] ~~Nombrar el proveedor del formulario en la política de privacidad.~~
-      **Resend declarado**, junto con la transferencia internacional (art. 12,
-      Ley 25.326) y la casilla en Gmail.
+El destino del formulario (`RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`)
+está cargado en Preview y Production, con `send.briostudio.com.ar` verificado en
+Resend, y la entrega real a Gmail está confirmada.
 
 **Fuera de la lista por decisión, no por olvido** — en `DECIDIDO_SIN_USAR`:
 

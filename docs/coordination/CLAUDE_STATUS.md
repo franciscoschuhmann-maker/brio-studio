@@ -13,7 +13,64 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 ---
 
-## Etapa: entrega real confirmada y datos comerciales (última)
+## Etapa: datos reales y listo para producción (última)
+
+`npm run listo-produccion` pasa **en verde**. No queda ningún placeholder.
+
+### Lo que se cargó
+
+Brio Studio · `briostudio.com.ar` · `briostudiocontacto@gmail.com` ·
+`5491158707302` · Francisco Ismael Schuhmann, CUIT 20-43083645-6 · Francisco
+Schuhmann, diseño y desarrollo.
+
+`PENDIENTES` se borró en lugar de dejarla vacía. Una lista vacía se revisa y no
+dice nada; su ausencia es una afirmación. La prueba que contaba sus entradas se
+reemplazó por dos que miden los datos y no la lista: una falla si aparece
+cualquier valor de relleno, otra exige que los cinco datos publicables tengan
+forma real. Es la comprobación de `listo-produccion` movida a la fuente, así que
+salta en `verify` y no recién al publicar.
+
+### `razonSocial` → `responsableLegal`
+
+Brio Studio es un nombre de fantasía; detrás no hay sociedad inscripta. "Razón
+social" es el nombre registrado de una sociedad comercial, así que aplicado a
+una persona humana sugiere una figura jurídica que no existe — y ese campo lo
+leen las dos páginas legales, que es donde menos se puede insinuar algo falso.
+
+Se renombró con sus dos consumidores y se sumó una prueba que impide que vuelva.
+Ambas páginas ahora identifican a la persona y aclaran que Brio Studio es el
+nombre comercial. No se declara domicilio: `jurisdiccion` es la jurisdicción
+aplicable de los términos, no un domicilio, y no hay uno que declarar.
+
+### El formulario primero, en celular
+
+Activar la presencia humana rompió dos pruebas de anclas. La causa real, medida
+a 360, 390 y 412px: la columna de apoyo mide entre 325 y 405px y dejaba el
+primer campo entre 130 y 318px **por debajo del fold**. Quien tocaba "Solicitar
+cotización" aterrizaba en un párrafo, dos enlaces y un horario, pero no en el
+formulario que había pedido.
+
+El bloque de "quién responde" cuesta 117px, pero no es el culpable: **a 360px la
+sección ya se pasaba 201px sin él**. La prueba sólo cubría 412px, así que el
+defecto existía y no se veía; activar la presencia humana lo empujó también a
+412 y ahí saltó. Una prueba que pasa no demuestra que el rango esté cubierto.
+
+Se invirtió el orden abajo de `lg`: formulario primero, apoyo después. En
+escritorio las dos columnas conviven y no cambia nada. Después del cambio el
+primer campo entra con 245px de sobra en el peor caso.
+
+No toqué las pruebas: el producto estaba mal.
+
+### Verificado
+
+1210 elementos de contraste sobre píxeles reales, sin nada bajo el mínimo AA.
+Cero scripts de terceros, cero `sameAs`, cero rastro de Instagram o GTM en el
+sitio construido. Una única prueba real de `/api/consulta` contra el deployment
+publicado: `200 {"ok":true}`.
+
+---
+
+## Etapa anterior: entrega real confirmada y datos comerciales
 
 ### El formulario funciona de punta a punta
 
