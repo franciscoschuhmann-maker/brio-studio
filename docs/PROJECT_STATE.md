@@ -49,7 +49,7 @@ estructuralmente distintos.
 > porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://ea24fac8.landing-proyecto-preview.pages.dev
+> Inmutable: https://8d545d71.landing-proyecto-preview.pages.dev
 > Los deployments anteriores se conservan accesibles.
 >
 > **El formulario entrega de verdad, confirmado de punta a punta.** El
