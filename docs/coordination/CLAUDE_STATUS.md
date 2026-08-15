@@ -4,7 +4,7 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
 - **Rol:** integrador designado
-- **Fecha:** 2026-08-14
+- **Fecha:** 2026-08-15
 - **Worktree:** `E:\APPS\LANDING-PROYECTO-V2`
 - **Rama de git:** `claude/redisenio-conversion-v2` (`claude-v2` es la rama de
   Cloudflare Pages, no de git)
@@ -13,7 +13,92 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 ---
 
-## Etapa: pulido visual y precios de lanzamiento (última)
+## Etapa: entrega real confirmada y datos comerciales (última)
+
+### El formulario funciona de punta a punta
+
+Está verificada la cadena completa
+`formulario → Cloudflare Pages Function → Resend → Gmail`. Llegaron a
+`briostudiocontacto@gmail.com` **dos** mensajes: el POST automático que hice
+contra la URL publicada y una consulta que el usuario envió a mano desde el
+formulario de la preview.
+
+Esto cierra el hallazgo más grave de toda la auditoría. El sitio decía
+"recibimos tu consulta" sin haber recibido nada: el `window.open` a WhatsApp se
+bloqueaba y la redirección a `/gracias` pasaba igual. Ahora hay un destino real,
+y cuando no lo hay la función devuelve 503 en vez de fingir.
+
+Los tres estados siguen separados a propósito y se comprobaron contra la URL
+publicada: `200` entregado, `502 entrega-fallida` cuando hay destino y falla, y
+`503 sin-destino` cuando no hay nada configurado. En los logs no es lo mismo un
+problema de configuración que una caída.
+
+### Datos reales cargados
+
+Dominio `briostudio.com.ar`, nombre Brio Studio y casilla
+`briostudiocontacto@gmail.com`, todo en `src/config/site.ts`. Ningún componente
+los escribe a mano; los tests unitarios lo verifican.
+
+### Resend declarado en la política de privacidad
+
+La política decía "al canal donde el estudio recibe las consultas". Era honesto
+mientras el destino no estaba decidido —nombrar un servicio que todavía no se
+había elegido habría sido afirmar algo que no sabíamos—, y pasó a ser
+insuficiente en el momento en que se eligió.
+
+Ahora nombra a **Resend** como proveedor técnico de correo transaccional, dice
+que actúa por cuenta y orden del estudio, remite a su política, informa que el
+tratamiento ocurre en servidores fuera del país en los términos del **artículo
+12 de la Ley 25.326**, y aclara que el correo entregado queda en una casilla de
+Gmail.
+
+Además se corrigió una contradicción que quedaba: el sitio afirmaba "no los
+cedemos ni vendemos a terceros" y al mismo tiempo pasaba los datos por dos
+proveedores. Se distinguió entre ceder datos para que un tercero los use por su
+cuenta —que no pasa— y los proveedores técnicos necesarios para que el mensaje
+llegue, que están nombrados.
+
+### Pendiente ≠ decidido
+
+Instagram y GTM salieron de `PENDIENTES` y entraron en una constante nueva,
+`DECIDIDO_SIN_USAR`. La distinción importa: un `null` sin explicación se lee
+como un olvido, y la próxima sesión lo "arregla" inventando un dato. Estos dos
+son ausencias deliberadas.
+
+Con `contact.instagram` en `null`, el pie **no renderiza el enlace** y el JSON-LD
+**no declara `sameAs`**. El placeholder anterior era `instagram.com/estudioweb`:
+un enlace publicado a la cuenta de otra persona, declarada en datos
+estructurados como nuestra. Peor que no tener enlace.
+
+Con `analytics.gtmId` en `null` no se inyecta ningún script y la política declara
+que el sitio no instala cookies de análisis. Las dos cosas leen el mismo dato, así
+que no pueden desincronizarse.
+
+### Secretos
+
+Ninguna credencial está en el repositorio. `RESEND_API_KEY`, `LEAD_TO_EMAIL` y
+`LEAD_FROM_EMAIL` sólo aparecen como lecturas de `context.env` en
+`functions/api/consulta.ts`, más su documentación en `docs/DEPLOY.md`. Verificado
+con una búsqueda en todo el árbol.
+
+### Una prueba que había que corregir
+
+`config.test.js` exigía **5 o más** entradas en `PENDIENTES`. Ese número era la
+cantidad que había el día que se escribió, no un invariante: convertía _cerrar un
+pendiente_ en una falla. Su propio mensaje de error decía otra cosa —"PENDIENTES
+quedó vacío"—, así que la aserción pasó a comprobar exactamente eso: que la lista
+no quede vacía sin que se borre también de los docs.
+
+No es debilitarla. Es la misma corrección que se le hizo a las pruebas de precios:
+una prueba que fija el estado del día en que se escribió falla por
+desactualizada, no por un defecto, y esas fallas enseñan a ignorar la suite.
+
+Se sumó una prueba nueva: lo que está en `DECIDIDO_SIN_USAR` no puede volver a
+figurar en `PENDIENTES`.
+
+---
+
+## Etapa anterior: pulido visual y precios de lanzamiento
 
 Refinamiento sobre la dirección aprobada. Sin rediseño, sin tocar demos, sin
 tocar formulario ni SEO.

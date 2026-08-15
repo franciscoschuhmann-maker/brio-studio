@@ -10,23 +10,34 @@
 
 /** Datos que el cliente todavía no definió. Revisar antes de publicar. */
 export const PENDIENTES = [
-  'site.url — dominio real (hoy: placeholder)',
   'contact.whatsapp — número real de WhatsApp',
-  'contact.email — casilla real',
-  'contact.instagram — usuario real',
   'legal.razonSocial / legal.cuit — datos fiscales',
   'persona.nombre / persona.rol — quién responde las consultas; sin esto el bloque de presencia humana no se muestra',
-  'analytics.gtmId — contenedor de Google Tag Manager',
-  'LEAD_WEBHOOK_URL o RESEND_API_KEY — destino del formulario, en las variables de entorno del proyecto de Pages (ver docs/DEPLOY.md)',
-  'privacidad — al elegir el destino del formulario hay que nombrar el servicio en la política, si es de terceros (Ley 25.326)',
+] as const;
+
+/**
+ * Cosas que NO están pendientes: se decidieron así.
+ *
+ * Van escritas porque un `null` sin explicación se lee como un olvido, y la
+ * próxima sesión lo "arregla". Estas dos ausencias son deliberadas.
+ *
+ * - Instagram: el estudio no abre cuenta en esta etapa. El enlace del pie y el
+ *   `sameAs` del JSON-LD no se renderizan.
+ * - Google Tag Manager: no se activa medición al lanzar. Sin ID no se inyecta
+ *   ningún script y la política de privacidad declara que no hay cookies de
+ *   análisis. Las dos cosas están atadas al mismo dato.
+ */
+export const DECIDIDO_SIN_USAR = [
+  'contact.instagram — sin cuenta por ahora, por decisión',
+  'analytics.gtmId — sin medición al lanzar, por decisión',
 ] as const;
 
 export const site = {
   name: 'Brio Studio',
   /** Para la marca en la navegación: "BRIO" solo, sin "STUDIO". */
   shortName: 'Brio',
-  /** PENDIENTE: dominio real. Se usa para canonical, OG y sitemap. */
-  url: 'https://estudioweb.example',
+  /** Dominio real. Se usa para canonical, OG y sitemap. */
+  url: 'https://briostudio.com.ar',
   locale: 'es-AR',
   lang: 'es',
   country: 'AR',
@@ -39,11 +50,16 @@ export const site = {
 export const contact = {
   /** PENDIENTE: número real, formato internacional sin signos. */
   whatsapp: '5490000000000',
-  /** PENDIENTE: casilla real. */
-  email: 'hola@estudioweb.example',
-  /** PENDIENTE: usuario real. */
-  instagram: 'estudioweb',
-  instagramUrl: 'https://instagram.com/estudioweb',
+  /** Casilla que recibe las consultas del formulario y las respuestas. */
+  email: 'briostudiocontacto@gmail.com',
+  /**
+   * `null` a propósito: el estudio no abre Instagram en esta etapa. Ver
+   * `DECIDIDO_SIN_USAR`. Mientras sea `null`, el pie no muestra el enlace y el
+   * JSON-LD no declara `sameAs`. Un placeholder acá publicaba un enlace a una
+   * cuenta que no es nuestra, que es peor que no tener enlace.
+   */
+  instagram: null as string | null,
+  instagramUrl: null as string | null,
   /** Horario declarado de respuesta, no una promesa de SLA. */
   responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
 } as const;
@@ -77,9 +93,13 @@ export const legal = {
 
 export const analytics = {
   /**
-   * PENDIENTE: contenedor real (formato GTM-XXXXXXX).
-   * Mientras sea `null`, NO se inyecta ningún script de tracking. Esto es
-   * deliberado: sin ID real, cargar GTM sólo agrega peso y riesgo legal.
+   * `null` por decisión: no se activa medición al lanzar. Ver
+   * `DECIDIDO_SIN_USAR`.
+   *
+   * Mientras sea `null`, NO se inyecta ningún script de tracking, y la política
+   * de privacidad declara que el sitio no instala cookies de análisis. Las dos
+   * cosas leen este mismo dato, así que el día que se cargue un contenedor real
+   * (formato GTM-XXXXXXX) la política se actualiza sola.
    */
   gtmId: null as string | null,
   /** Nombres de eventos que el dataLayer va a emitir cuando GTM esté activo. */

@@ -52,10 +52,12 @@ estructuralmente distintos.
 > Inmutable: https://ea24fac8.landing-proyecto-preview.pages.dev
 > Los deployments anteriores se conservan accesibles.
 >
-> **El formulario ya entrega de verdad.** Las variables de Resend están
-> cargadas en Preview y en Production, y el redespliegue del 2026-08-15 las
-> tomó: un POST real a `/api/consulta` contra la URL publicada devuelve
-> `200 {"ok":true}`, no el `503 sin-destino` de antes.
+> **El formulario entrega de verdad, confirmado de punta a punta.** El
+> 2026-08-15 se verificó la cadena completa
+> `formulario → Pages Function → Resend → Gmail`: llegaron a
+> `briostudiocontacto@gmail.com` tanto el POST automático de verificación como
+> una consulta enviada a mano desde el formulario publicado. Antes esto
+> devolvía `503 sin-destino`.
 
 ### Próxima acción exacta
 
@@ -65,10 +67,28 @@ Abrir la preview y decidir **una** de estas dos:
    merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
 2. **Pedir cambios** → se sigue trabajando en la misma rama.
 
-**Producción sigue bloqueada** por los datos reales que sólo puede aportar el
-usuario: dominio, WhatsApp, mail, Instagram, datos legales, `persona.nombre`,
-`gtmId` y el destino del formulario. La lista exacta está abajo, en _Pendiente ·
-Bloqueante para publicar_.
+**Producción sigue bloqueada por tres datos:** el WhatsApp real, la razón social
+y el CUIT. Nada más. El detalle está abajo, en _Pendiente · Bloqueante para
+publicar_.
+
+### Fase 16 · Datos reales y proveedor declarado (2026-08-15)
+
+- Dominio, nombre comercial y casilla cargados en `src/config/site.ts`:
+  `briostudio.com.ar`, Brio Studio, `briostudiocontacto@gmail.com`.
+- La política de privacidad **nombra a Resend** como proveedor técnico de correo
+  transaccional, declara que el tratamiento ocurre fuera del país y remite al
+  artículo 12 de la Ley 25.326. Antes decía "el canal donde el estudio recibe
+  las consultas", que era honesto mientras el destino no estaba decidido y pasó
+  a ser insuficiente cuando se decidió.
+- **Instagram y GTM salieron de la lista de pendientes**: no se usan al lanzar,
+  y eso es una decisión, no un dato que falta. Están en la constante
+  `DECIDIDO_SIN_USAR`, separada de `PENDIENTES` a propósito, porque un `null`
+  sin explicar se lee como olvido y la próxima sesión lo "arregla" inventando
+  algo. Con Instagram en `null`, el pie no muestra el enlace y el JSON-LD no
+  declara `sameAs`: el placeholder anterior apuntaba a una cuenta ajena.
+- Ninguna credencial vive en el repositorio. `RESEND_API_KEY`, `LEAD_TO_EMAIL` y
+  `LEAD_FROM_EMAIL` se leen sólo de `context.env` dentro de
+  `functions/api/consulta.ts`.
 
 ### Fase 15 · Pulido visual y precios de lanzamiento (2026-08-14)
 
@@ -455,29 +475,47 @@ La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 ### Bloqueante para publicar
 
-Todo esto está en `PENDIENTES` de `src/config/site.ts`. Son datos que sólo puede
-aportar el usuario: no se inventan ni se estiman.
+Está en `PENDIENTES` de `src/config/site.ts`. Son datos que sólo puede aportar el
+usuario: no se inventan ni se estiman.
 
-- [x] ~~`site.name` — nombre comercial definitivo.~~ **Brio Studio.**
-- [x] ~~`forms.endpoint` — backend del formulario.~~ **`/api/consulta`**, servido
-      por `functions/api/consulta.ts`.
-- [ ] `site.url` — dominio real (hoy: `https://estudioweb.example`)
-- [ ] `contact.whatsapp` — número real (hoy: `5490000000000`)
-- [ ] `contact.email` — casilla real
-- [ ] `contact.instagram` — usuario real
-- [ ] `legal.razonSocial` y `legal.cuit`
+**Frena `npm run listo-produccion`:**
+
+- [ ] `contact.whatsapp` — número real, formato internacional sin signos (hoy:
+      `5490000000000`). Aparece en el hero, en el pie, en el formulario y en la
+      página de error de la función.
+- [ ] `legal.cuit` — CUIT real (hoy: `00-00000000-0`).
+
+**No frena la puerta, pero hay que resolverlo antes de publicar:**
+
+- [ ] `legal.razonSocial` — hoy dice `Brio Studio`, que es el nombre comercial.
+      Si la facturación va a nombre de una persona física o de una sociedad, el
+      responsable del tratamiento declarado en la política tiene que ser ese.
+      El script no lo detecta porque es un valor plausible, no uno roto.
 - [ ] `persona.nombre` y `persona.rol` — quién responde las consultas. Sin esto
-      el bloque de presencia humana no se muestra; con el nombre alcanza para
-      activarlo.
-- [ ] `analytics.gtmId` — contenedor de GTM, si se quiere medir
+      el bloque de presencia humana **no se renderiza**, así que no rompe nada;
+      con el nombre solo alcanza para activarlo.
+
+**Ya resuelto:**
+
+- [x] ~~`site.name`.~~ **Brio Studio.**
+- [x] ~~`site.url`.~~ **`https://briostudio.com.ar`.**
+- [x] ~~`contact.email`.~~ **`briostudiocontacto@gmail.com`.**
+- [x] ~~`forms.endpoint`.~~ **`/api/consulta`**, servido por
+      `functions/api/consulta.ts`.
 - [x] ~~Destino del formulario en las variables de entorno de Pages.~~
       **Resend cargado en Preview y Production** (`RESEND_API_KEY`,
-      `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`) y verificado en vivo el 2026-08-15
-      contra `https://ea24fac8.landing-proyecto-preview.pages.dev/api/consulta`:
-      responde `200 {"ok":true}`. La entrada de `PENDIENTES` en
-      `src/config/site.ts` todavía lo lista y hay que sacarla.
-- [ ] Nombrar **Resend** en la política de privacidad: es un tercero que procesa
-      los datos del formulario (Ley 25.326).
+      `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`) y confirmada la entrega real a Gmail
+      el 2026-08-15.
+- [x] ~~Nombrar el proveedor del formulario en la política de privacidad.~~
+      **Resend declarado**, junto con la transferencia internacional (art. 12,
+      Ley 25.326) y la casilla en Gmail.
+
+**Fuera de la lista por decisión, no por olvido** — en `DECIDIDO_SIN_USAR`:
+
+- `contact.instagram` — el estudio no abre cuenta al lanzar. En `null`, el pie
+  no muestra el enlace y el JSON-LD no declara `sameAs`.
+- `analytics.gtmId` — no se activa medición al lanzar. En `null`, no se inyecta
+  ningún script y la política declara que no hay cookies de análisis.
 
 ### No bloqueante
 

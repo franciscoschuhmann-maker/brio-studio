@@ -65,20 +65,44 @@ test('el dominio no está escrito a mano en ningún componente', () => {
 });
 
 test('el tracking está apagado mientras no haya un ID real', () => {
+  // Sigue en null, ahora por decisión: no se activa medición al lanzar. La
+  // política de privacidad lee este mismo dato para declarar que no hay
+  // cookies de análisis, así que activarlo sin actualizarla sería mentir.
   assert.match(
     CONFIG,
     /gtmId:\s*null as string \| null/,
-    'analytics.gtmId debe seguir en null hasta tener un contenedor real.',
+    'analytics.gtmId debe seguir en null: la política de privacidad depende de él.',
   );
 });
 
-test('la lista de pendientes sigue declarada', () => {
+test('la lista de pendientes sigue declarada y no quedó vacía', () => {
   assert.match(CONFIG, /export const PENDIENTES/);
   const pendientes = CONFIG.match(/PENDIENTES = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+  const cuantos = pendientes.split('\n').filter((l) => l.trim().startsWith("'")).length;
+  // Antes exigía 5 o más, que era la cantidad que había el día que se escribió.
+  // Eso convierte cerrar un pendiente en una falla, que es justo al revés de lo
+  // que queremos. Lo que hay que detectar es la lista VACÍA: si ya no queda
+  // nada, la constante y su sección en los docs tienen que desaparecer juntas.
   assert.ok(
-    pendientes.split('\n').filter((l) => l.trim().startsWith("'")).length >= 5,
+    cuantos >= 1,
     'PENDIENTES quedó vacío: si ya no hay pendientes, borralo también de docs/PROJECT_STATE.md.',
   );
+});
+
+test('lo que se decidió no usar está declarado y separado de los pendientes', () => {
+  // Un `null` sin explicación se lee como olvido y la próxima sesión lo
+  // "arregla" inventando un dato. Instagram y GTM están en null a propósito.
+  assert.match(CONFIG, /export const DECIDIDO_SIN_USAR/);
+  const decidido = CONFIG.match(/DECIDIDO_SIN_USAR = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+  const pendientes = CONFIG.match(/PENDIENTES = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+
+  for (const clave of ['contact.instagram', 'analytics.gtmId']) {
+    assert.ok(decidido.includes(clave), `${clave} tiene que estar en DECIDIDO_SIN_USAR.`);
+    assert.ok(
+      !pendientes.includes(clave),
+      `${clave} no puede figurar como pendiente: se decidió no usarlo.`,
+    );
+  }
 });
 
 test('las dos soluciones comerciales están definidas por tipo de cliente', () => {

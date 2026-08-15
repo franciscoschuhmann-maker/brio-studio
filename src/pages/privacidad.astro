@@ -44,7 +44,9 @@ const trackingActivo = analytics.gtmId !== null;
   <h2>Para qué los usamos</h2>
   <p>
     Únicamente para responder tu consulta y, si avanzamos, para gestionar el proyecto. No los usamos
-    para enviarte publicidad, no armamos perfiles y no los cedemos ni vendemos a terceros.
+    para enviarte publicidad, no armamos perfiles y no los vendemos ni los cedemos a nadie para que
+    los use por su cuenta. Los únicos terceros que intervienen son los proveedores técnicos que
+    hacen falta para que el mensaje nos llegue, y están nombrados más abajo.
   </p>
 
   <h2>Cómo llegan hasta nosotros</h2>
@@ -53,18 +55,38 @@ const trackingActivo = analytics.gtmId !== null;
     viajan cifrados a una función que corre en la infraestructura de{' '}
     <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">
       Cloudflare</a
-    >, donde está alojado el sitio. Esa función no los almacena: los reenvía en el momento al canal
-    donde el estudio recibe las consultas y no guarda ninguna copia.
+    >, donde está alojado el sitio. Esa función no los almacena: los convierte en un correo y lo
+    envía en el momento, sin guardar ninguna copia.
   </p>
   <!--
-    "al canal donde el estudio recibe las consultas" y no "a la casilla de
-    correo": el destino se configura por variable de entorno y puede ser correo
-    o una herramienta de gestión. Decir cuál antes de que esté decidido sería
-    afirmar algo que no sabemos.
+    El destino ya está decidido y verificado de punta a punta, así que la
+    política lo nombra. La Ley 25.326 exige declarar a qué terceros se les
+    ceden los datos, y "un proveedor de correo" no es declarar a nadie.
 
-    PENDIENTE al elegir el destino: si es un servicio de terceros, hay que
-    nombrarlo acá. La Ley 25.326 exige declarar a quién se le ceden los datos.
+    Los tres párrafos siguientes dicen QUIÉN es, DÓNDE está y QUÉ tratamiento
+    hace. Que el servidor esté fuera del país es un dato que corresponde
+    informar, no una letra chica.
   -->
+  <p>
+    Ese envío lo hace <strong>Resend</strong>, un proveedor técnico de correo transaccional (Resend
+    Labs, Inc., Estados Unidos). Actúa por cuenta y orden del estudio: recibe tu nombre, tu dato de
+    contacto y tu comentario únicamente para entregarnos ese correo, y no los usa para fines
+    propios. Podés leer su{' '}
+    <a href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">
+      política de privacidad</a
+    >.
+  </p>
+  <p>
+    Como Resend y Cloudflare procesan los datos en servidores fuera de la Argentina, al enviar el
+    formulario estás prestando tu consentimiento para esa transferencia internacional, en los
+    términos del artículo 12 de la Ley N.º 25.326. Si preferís no hacerla, escribinos directamente
+    por WhatsApp o a{' '}
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>: el formulario nunca es la única vía.
+  </p>
+  <p>
+    Una vez entregado, el correo con tu consulta queda en la casilla del estudio, alojada en Gmail
+    (Google LLC), y se conserva por el plazo indicado más abajo.
+  </p>
   <p>
     Si en lugar del formulario elegís escribirnos por WhatsApp o por correo, la conversación queda
     en ese servicio y sujeta a sus propias condiciones (<a

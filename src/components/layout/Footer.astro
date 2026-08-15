@@ -80,16 +80,25 @@ const year = new Date().getFullYear();
               WhatsApp
             </a>
           </li>
-          <li>
-            <a
-              href={contact.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
-            >
-              Instagram
-            </a>
-          </li>
+          {
+            /* Sólo si hay cuenta. Hoy no la hay y es una decisión, no un olvido:
+              un enlace a un usuario inventado manda a la gente a la cuenta de
+              otro. Ver `DECIDIDO_SIN_USAR` en la config. */
+          }
+          {
+            contact.instagramUrl && (
+              <li>
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                >
+                  Instagram
+                </a>
+              </li>
+            )
+          }
         </ul>
       </nav>
     </div>
