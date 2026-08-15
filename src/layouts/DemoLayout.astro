@@ -24,15 +24,15 @@ const world = getWorld(worldId);
 ---
 
 <BaseLayout title={title} description={description} path={world.demoPath} noindex bare>
-  <div class="bg-ink-950 text-bone-50 sticky top-0 z-50 border-b border-white/12" data-demo-bar>
+  <div class="bg-pino-950 text-cal-50 sticky top-0 z-50 border-b border-white/12" data-demo-bar>
     <div class="shell flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span
-          class="bg-vermilion-600 text-bone-50 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
+          class="bg-cal-50 text-pino-900 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
         >
           Proyecto conceptual
         </span>
-        <span class="text-ink-300">
+        <span class="text-text-inverse-muted">
           {world.brand} — {world.kind}. Marca ficticia creada por el estudio.
         </span>
       </p>
@@ -41,7 +41,7 @@ const world = getWorld(worldId);
            objetivos en línea. Estaba en 36. -->
       <a
         href="/#portfolio"
-        class="text-bone-50 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
+        class="text-cal-50 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
       >
         <span aria-hidden="true">←</span>
         Volver al estudio
@@ -51,9 +51,9 @@ const world = getWorld(worldId);
 
   <slot />
 
-  <footer class="bg-ink-950 border-t border-black/10 py-10 text-center">
+  <footer class="bg-pino-950 border-t border-black/10 py-10 text-center">
     <div class="shell">
-      <p class="text-ink-300 text-sm">
+      <p class="text-text-inverse-muted text-sm">
         {world.brand} es un proyecto conceptual. No es un negocio real: los nombres, textos, precios y
         datos de contacto son inventados para mostrar cómo trabajamos.
       </p>
@@ -66,7 +66,7 @@ const world = getWorld(worldId);
       -->
       <a
         href="/#contacto"
-        class="bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 mt-4 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition-colors duration-[160ms]"
+        class="bg-cal-50 text-pino-900 mt-4 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition-colors duration-[160ms] hover:bg-white"
       >
         Quiero una página así
       </a>

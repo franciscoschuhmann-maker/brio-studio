@@ -51,17 +51,22 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 
     <div class="col-start-3 flex shrink-0 items-center gap-1 justify-self-end lg:hidden">
       <!--
-        Dos etiquetas para el mismo botón. Abajo de 400 px, la marca, "Pedir
-        propuesta" y el menú no entran juntos: el flex encogía la marca y la
-        partía en dos renglones. "Cotizar" dice lo mismo y entra.
+        En celular la barra NO lleva botón.
+
+        Mirando el fold por primera vez desde un teléfono había tres maneras de
+        contactarnos antes de terminar de leer el titular: el botón de la
+        barra, el del hero tres centímetros más abajo y el globo de WhatsApp al
+        scrollear. Tres accesos al mismo lugar no son tres oportunidades: son
+        ruido que le come el ancho a la marca.
+
+        Encima el de la barra decía "Pedir propuesta" y el del hero "Solicitar
+        cotización": dos nombres para la misma acción, que es lo que este
+        proyecto persigue con una prueba desde hace tres fases.
+
+        Se queda el del hero, que es el que está donde se toma la decisión, y
+        el globo de WhatsApp, que aparece recién cuando el hero ya no se ve. En
+        escritorio sobra lugar y el botón de la barra sigue.
       -->
-      <a
-        href="/#contacto"
-        class="bg-vermilion-600 text-bone-50 inline-flex min-h-12 items-center rounded-sm px-3 text-base font-semibold whitespace-nowrap sm:px-4"
-      >
-        <span class="min-[400px]:hidden">Cotizar</span>
-        <span class="hidden min-[400px]:inline">Pedir propuesta</span>
-      </a>
       <!--
         Sin utilidad de color a propósito: el color lo decide `[data-nav-tone]`
         en global.css, que se invierte según la nav esté sobre el hero oscuro o
@@ -114,7 +119,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
           <a
             href={item.href}
             data-menu-link
-            class="text-ink-800 hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
+            class="text-text hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
           >
             {item.label}
           </a>

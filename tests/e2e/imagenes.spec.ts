@@ -116,9 +116,14 @@ test.describe('Capturas del portfolio', () => {
   test('el dominio de la maqueta coincide con la demo que muestra', async ({ page }) => {
     await page.goto('/');
 
-    // Estaba escrito a mano en dos componentes: al cambiar qué demo protagoniza
-    // el hero, la barra seguía diciendo el dominio de la anterior.
-    const barras = page.locator('.browser__url');
+    // El dominio estaba escrito a mano en dos componentes: al cambiar qué demo
+    // protagonizaba el hero, la barra seguía diciendo el de la anterior.
+    //
+    // La barra falsa de navegador se eliminó —los tres puntitos estilo macOS
+    // son la maqueta de agencia de siempre— y el dominio pasó a ser un pie de
+    // foto. El desfasaje que esta prueba atrapa sigue siendo posible, así que
+    // la prueba sigue: sólo cambió dónde mirar.
+    const barras = page.locator('.caso__dominio');
     // Sin esto la prueba pasa en vacío el día que cambie el nombre de la clase.
     expect(await barras.count()).toBeGreaterThan(0);
 
@@ -126,7 +131,7 @@ test.describe('Capturas del portfolio', () => {
       const dominio = (await barra.textContent())?.trim() ?? '';
       const captura =
         (await barra
-          .locator('xpath=ancestor::*[.//img][1]')
+          .locator('xpath=ancestor::article[1]')
           .locator('img')
           .first()
           .getAttribute('src')) ?? '';

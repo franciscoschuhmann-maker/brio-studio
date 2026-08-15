@@ -2,7 +2,7 @@
 /**
  * Botón/enlace único del sistema.
  *
- * Contraste medido: el relleno usa brick-550 (4.92:1 con papel encima), no el
+ * Contraste medido: el relleno usa el verde del campo (4.92:1 con papel encima), no el
  * 500 (4.14:1, insuficiente). Ver docs/DESIGN_SYSTEM.md.
  * Altura mínima 48px y cuerpo de 16px en todas las variantes.
  *
@@ -46,19 +46,30 @@ const base =
   'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
+/*
+ * OJO con esto, que ya rompió una vez.
+ *
+ * Acá conviven variables CSS (`var(--color-…)`) y clases de Tailwind
+ * (`bg-…`). Al renombrar los tokens de color, un reemplazo sobre las
+ * variables deja las CLASES apuntando a un token que ya no existe, y Tailwind
+ * simplemente no genera la regla: el botón primario se quedó SIN relleno y
+ * quedó invisible sobre papel. No hay error de compilación que avise.
+ *
+ * Regla: si cambia un nombre de color, hay que buscar las dos formas.
+ */
 const variants: Record<string, string> = {
-  // El relleno entra en el tono más oscuro: el botón se "asienta", no se aclara.
+  // Sobre papel, lo tocable es verde. Es la inversión que reemplaza al acento.
   primary:
-    'bg-brick-550 text-paper-50 border border-brick-550 hover:border-brick-600 shadow-sm hover:shadow-md [--btn-relleno:var(--color-brick-600)]',
-  // Secundario: se invierte. El relleno oscuro entra y el texto pasa a papel.
+    'bg-accent text-cal-50 border border-accent hover:border-accent-strong shadow-sm hover:shadow-md [--btn-relleno:var(--color-accent-strong)]',
+  // Secundario: se invierte. El relleno verde entra y el texto pasa a papel.
   secondary:
-    'bg-transparent text-text border border-paper-300 hover:border-text hover:text-paper-50 [--btn-relleno:var(--color-text)]',
-  ghost: 'bg-transparent text-text-muted hover:text-text [--btn-relleno:rgb(20_22_26/0.06)]',
+    'bg-transparent text-text border border-border-strong hover:border-accent hover:text-cal-50 [--btn-relleno:var(--color-accent)]',
+  ghost: 'bg-transparent text-text-muted hover:text-text [--btn-relleno:rgb(23_26_22/0.06)]',
+  // Sobre el campo verde, lo tocable es papel: la misma inversión al revés.
   inverse:
-    'bg-paper-50 text-night-900 border border-paper-50 hover:border-white [--btn-relleno:#ffffff]',
-  // Sobre noche el relleno es una veladura clara: no compite con el primario.
+    'bg-cal-50 text-pino-900 border border-cal-50 hover:border-white [--btn-relleno:#ffffff]',
   quiet:
-    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse [--btn-relleno:rgb(246_243_238/0.1)]',
+    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse [--btn-relleno:rgb(242_241_234/0.12)]',
 };
 
 const sizes: Record<string, string> = {
@@ -71,6 +82,6 @@ const cls = [base, variants[variant], sizes[size], className].filter(Boolean).jo
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag class={cls} {...href ? { href } : { type }} {...rest}>
+<Tag class={cls} data-variant={variant} {...href ? { href } : { type }} {...rest}>
   <slot />
 </Tag>

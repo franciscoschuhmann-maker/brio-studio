@@ -1,267 +1,278 @@
 ---
 /**
- * Trabajos v2.
+ * Casos de estudio.
  *
- * Antes: retícula 2×2 de capturas planas con "Objetivo" y "Qué resuelve"
- * debajo de cada una. Leía como un informe.
+ * ── Qué cambió y por qué ─────────────────────────────────────────────────
  *
- * Ahora:
- * - Fondo nocturno. Las capturas son claras y sobre papel no tenían contraste;
- *   sobre noche saltan.
- * - Un caso destacado grande arriba, en maqueta de navegador, con su detalle.
- * - Los otros tres en composiciones más chicas pero no idénticas entre sí.
- * - Una sola frase comercial por caso en lugar de dos pares etiqueta/valor.
- * - La aclaración de que son conceptuales va una vez, arriba.
+ * 1. **Se llaman casos de estudio, no "marcas ficticias".** Decir "marcas
+ *    ficticias" pone el foco en lo que NO son. Lo que son es trabajo completo:
+ *    cuatro sitios diseñados y construidos enteros. El rótulo de conceptual se
+ *    declara UNA vez, en el hero, y acá no se repite.
+ *
+ * 2. **Cada caso dice qué problema resolvía y cómo se resolvió.** Antes eran
+ *    cuatro capturas lindas con una frase comercial. Una captura demuestra que
+ *    sabemos hacer algo bonito; el par problema/decisión demuestra que sabemos
+ *    para qué sirve. Eso es lo que se está evaluando cuando alguien mira esta
+ *    página para decidir si nos contrata.
+ *
+ * 3. **Va sobre papel, no sobre el campo verde.** El verde ocupa dos bandas en
+ *    todo el sitio —el hero y el cierre— y nada más. Acá manda el color del
+ *    cliente: cuatro capturas con mostaza, vino, cobalto y hueso sobre papel
+ *    neutro. Es literalmente la regla del sistema, aplicada.
+ *
+ * 4. **Se fue el cromo de navegador.** Los tres puntitos estilo macOS son la
+ *    maqueta de agencia de siempre. El dominio queda, pero como pie de foto:
+ *    es un dato, no una decoración.
+ *
+ * 5. **Los tres secundarios dejaron de ser tres columnas angostas.** Eran la
+ *    parte más floja de la página: en 219px de ancho no entra un caso, entra
+ *    una miniatura. Ahora son tres filas y cada una tiene lugar para decir algo.
  */
-import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import { worlds } from '@/data/worlds';
 
 const destacado = worlds.find((w) => w.id === 'empresa')!;
 const resto = worlds.filter((w) => w.id !== 'empresa');
 ---
 
-<section
-  id="portfolio"
-  class="surface-inverse grain bg-night-950 relative overflow-hidden py-16 md:py-20 lg:py-24"
-  aria-labelledby="portfolio-titulo"
->
-  <div class="halo bottom-[-20rem] left-[-16rem] h-[42rem] w-[42rem]" aria-hidden="true"></div>
+<!-- El espaciado vertical sale de `Section` y de ningún otro lado: acá NO se
+     declaran paddings de sección, que es donde se pisan los selectores. -->
+<Section id="portfolio" aria-labelledby="portfolio-titulo">
+  <IndiceSeccion label="Casos de estudio" titleId="portfolio-titulo" class="max-w-2xl">
+    Cuatro proyectos, cuatro mundos.
+  </IndiceSeccion>
 
-  <div class="shell relative z-10">
-    <div class="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-      <IndiceSeccion numero="03" label="Trabajos" titleId="portfolio-titulo" class="max-w-2xl">
-        Cuatro proyectos, cuatro mundos.
-      </IndiceSeccion>
-      <!--
-        Decir sólo "proyectos conceptuales" se lee como "no tenemos clientes" y
-        deja al visitante sin saber qué está mirando. Sigue siendo igual de
-        honesto, pero ahora explica qué son y qué prueban: sitios COMPLETOS que
-        se pueden abrir y recorrer, no capturas ni maquetas.
-      -->
-      <p class="text-text-inverse-muted max-w-md text-lg lg:pb-1">
-        Marcas ficticias que diseñamos para mostrar cómo resolvemos cada tipo de cliente. Son sitios
-        completos: abrilos y recorrelos.
-      </p>
+  <p class="caso__intro">
+    El mismo estudio resolviendo cuatro problemas distintos. No es un tema de color: cambian la
+    estructura, la tipografía y el ritmo, porque cambia lo que la página tiene que lograr.
+  </p>
+
+  <!-- El destacado: imagen grande arriba, el caso desarrollado abajo. -->
+  <article class="caso caso--grande">
+    <a href={destacado.demoPath} class="caso__marco" aria-label={`Ver ${destacado.brand}`}>
+      <img
+        src={`/portfolio/${destacado.id}-1440.webp`}
+        srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
+        sizes="(min-width: 1024px) 62vw, 92vw"
+        alt={`Sitio de ${destacado.brand}, ${destacado.kind.toLowerCase()}`}
+        width="1440"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+
+    <div class="caso__texto">
+      <p class="caso__tipo">{destacado.kind}</p>
+      <h3 class="caso__marca">{destacado.brand}</h3>
+
+      <dl class="caso__par">
+        <dt>El problema</dt>
+        <dd>{destacado.goal}</dd>
+        <dt>Qué hicimos</dt>
+        <dd>{destacado.solucion}</dd>
+      </dl>
+
+      <p class="caso__dominio">{destacado.demoDomain}</p>
+      <a href={destacado.demoPath} class="caso__link enlace-trazo">Ver el sitio completo</a>
     </div>
+  </article>
 
-    <!-- Caso destacado -->
-    <article class="reveal caso caso--destacado mt-10">
-      <a href={destacado.demoPath} class="caso__marco browser browser--light">
-        <div class="browser__bar">
-          <div class="browser__dots"><span></span><span></span><span></span></div>
-          <span class="browser__url">{destacado.demoDomain}</span>
-        </div>
-        <img
-          src={`/portfolio/${destacado.id}-1440.webp`}
-          srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
-          sizes="(min-width: 1024px) 50vw, 92vw"
-          alt={`Página conceptual de ${destacado.brand}`}
-          width="1440"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
+  <!-- Los otros tres, en filas. -->
+  <div class="caso__filas">
+    {
+      resto.map((world) => (
+        <article class="caso caso--fila">
+          <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
+            <img
+              src={`/portfolio/${world.id}-720.webp`}
+              srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
+              sizes="(min-width: 768px) 38vw, 92vw"
+              alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
+              width="1440"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
 
-      <div class="caso__texto">
-        <p class="caso__tipo">{destacado.kind}</p>
-        <h3 class="mt-2 text-2xl">{destacado.brand}</h3>
-        <p class="caso__frase">{destacado.headline}</p>
-        <a href={destacado.demoPath} class="caso__link enlace-trazo">
-          Ver el proyecto
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path
-              d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </div>
-    </article>
+          <div class="caso__texto">
+            <p class="caso__tipo">{world.kind}</p>
+            <h3 class="caso__marca">{world.brand}</h3>
 
-    <!-- Los otros tres -->
-    <div class="mt-8 grid gap-6 md:grid-cols-3 md:gap-6">
-      {
-        resto.map((world, index) => (
-          <article class="reveal caso" style={`--reveal-delay: ${index * 70}ms`}>
-            <a href={world.demoPath} class="caso__marco browser browser--light">
-              <div class="browser__bar">
-                <div class="browser__dots">
-                  <>
-                    <span />
-                    <span />
-                    <span />
-                  </>
-                </div>
-              </div>
-              {/* En `sizes`, el tramo de 768 hace falta: ahí ya son tres
-                  columnas, cada tarjeta mide 219px, y sin ese escalón el
-                  navegador pedía la variante de 720 para pintar 219. */}
-              <img
-                src={`/portfolio/${world.id}-720.webp`}
-                srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
-                sizes="(min-width: 1024px) 26vw, (min-width: 768px) 30vw, 90vw"
-                alt={`Página conceptual de ${world.brand}`}
-                width="1440"
-                height="900"
-                loading="lazy"
-                decoding="async"
-              />
+            <dl class="caso__par">
+              <dt>El problema</dt>
+              <dd>{world.goal}</dd>
+              <dt>Qué hicimos</dt>
+              <dd>{world.solucion}</dd>
+            </dl>
+
+            <p class="caso__dominio">{world.demoDomain}</p>
+            <a href={world.demoPath} class="caso__link enlace-trazo">
+              Ver el sitio completo
             </a>
-
-            <div class="caso__texto">
-              <p class="caso__tipo">{world.kind}</p>
-              <h3 class="mt-1.5 text-xl">{world.brand}</h3>
-              <p class="caso__frase caso__frase--chica">{world.headline}</p>
-              <a href={world.demoPath} class="caso__link enlace-trazo">
-                Ver el proyecto
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="reveal mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-      <Button href="/#contacto" size="lg">Solicitar cotización</Button>
-      <p class="text-text-inverse-subtle text-base">
-        Contanos tu caso y te mostramos cómo lo resolveríamos.
-      </p>
-    </div>
+          </div>
+        </article>
+      ))
+    }
   </div>
-</section>
+
+  <div class="caso__cierre">
+    <p>¿Cuál se parece más a lo que necesitás?</p>
+    <Button href="/#contacto" size="lg">Solicitar cotización</Button>
+  </div>
+</Section>
 
 <style>
-  .caso {
+  .caso__intro {
+    margin-top: calc(var(--space-5) * -1);
+    max-width: 52ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .caso--grande {
+    margin-top: var(--space-6);
+  }
+
+  .caso__filas {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
   }
 
-  .caso--destacado {
-    align-items: center;
-    gap: 2rem;
-  }
-
-  /* Los tres secundarios comparten fila. Con el enlace pegado al final del
-     texto, frases de uno, dos y tres renglones lo dejan a tres alturas
-     distintas y la fila se ve desprolija. Se empuja al pie de la tarjeta. */
-  .caso:not(.caso--destacado) {
-    grid-template-rows: auto 1fr;
-  }
-
-  .caso:not(.caso--destacado) .caso__texto {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .caso:not(.caso--destacado) .caso__link {
-    margin-top: auto;
-    padding-top: 0.75rem;
-  }
-
-  @media (min-width: 1024px) {
-    .caso--destacado {
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
-      gap: 3.5rem;
-    }
-  }
-
+  /*
+   * Radio chico y sin sombra: la captura es una lámina apoyada en la página,
+   * no una tarjeta flotando. Es la misma forma del visor del hero, que es lo
+   * que hace que la firma se repita en lugar de aparecer una sola vez.
+   */
   .caso__marco {
     display: block;
-    transition:
-      transform var(--duration-base) var(--ease-out-quart),
-      box-shadow var(--duration-base) var(--ease-out-quart);
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
   }
 
   .caso__marco img {
     display: block;
     width: 100%;
     height: auto;
+    transition: transform var(--duration-slow) var(--ease-out-quart);
   }
 
-  /* Los tres secundarios recortan la captura: a ese tamaño la página entera
-     no se lee, y un encuadre del bloque principal comunica mucho más. */
-  .caso:not(.caso--destacado) .caso__marco img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: top center;
+  .caso__marco:hover img {
+    transform: scale(1.015);
   }
 
-  .caso__marco:hover {
-    box-shadow: var(--shadow-night);
-    transform: translateY(-4px);
+  .caso__texto {
+    margin-top: var(--space-4);
   }
 
   .caso__tipo {
-    color: var(--color-brick-400);
-    font-size: var(--text-sm);
-    font-weight: 600;
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
   }
 
-  .caso__frase {
-    margin-top: 0.9rem;
-    color: var(--color-text-inverse-muted);
-    font-size: var(--text-lg);
-    line-height: 1.5;
-    text-wrap: pretty;
+  .caso__marca {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
   }
 
-  .caso__frase--chica {
-    margin-top: 0.6rem;
+  /*
+   * El par problema/decisión.
+   *
+   * En `dl` y no en párrafos sueltos porque es exactamente eso: un término y
+   * su desarrollo. La etiqueta va en versalita chiquita para que el ojo salte
+   * directo al contenido y pueda comparar los cuatro casos leyendo en diagonal.
+   */
+  .caso__par {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .caso__par dt {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .caso__par dd {
+    margin-bottom: var(--space-3);
+    max-width: 58ch;
+    color: var(--color-text-muted);
     font-size: var(--text-base);
   }
 
+  .caso__par dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .caso__dominio {
+    margin-top: var(--space-4);
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  /* 44px de alto: es un enlace de navegación en una lista, no un enlace
+     dentro de una oración, así que no le aplica la excepción de WCAG 2.5.8. */
   .caso__link {
     display: inline-flex;
     align-items: center;
-    min-height: 3rem;
-    margin-top: 0.75rem;
-    gap: 0.5rem;
-    color: var(--color-text-inverse);
-    font-size: var(--text-base);
+    min-height: 2.75rem;
+    color: var(--color-accent);
     font-weight: 600;
   }
 
-  .caso__link svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    transition: transform var(--duration-fast) var(--ease-out-quart);
+  .caso__cierre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: var(--space-5);
   }
 
-  .caso:hover .caso__link svg {
-    transform: translateX(4px);
+  .caso__cierre p {
+    font-size: var(--text-xl);
+    font-weight: 500;
   }
 
-  .caso__link:hover {
-    color: var(--color-brick-400);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .caso__marco,
-    .caso__link svg {
-      transition: none;
+  @media (min-width: 768px) {
+    .caso--grande {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-6);
     }
 
-    .caso__marco:hover {
-      transform: none;
+    .caso--fila {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-5);
     }
 
-    .caso:hover .caso__link svg {
-      transform: none;
+    .caso__texto {
+      margin-top: 0;
+    }
+
+    .caso__cierre {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
     }
   }
 </style>

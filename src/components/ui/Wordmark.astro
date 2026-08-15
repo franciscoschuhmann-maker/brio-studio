@@ -17,9 +17,15 @@
  *    en el tracking negativo de BRIO, que la comprime y la empuja hacia
  *    adelante.
  *
- * 3. **Sin cuadrito de color.** Antes había un cuadrado bermellón antes del
- *    nombre: es el recurso de marca más repetido que existe y no decía nada.
- *    El acento ahora vive en la "o" final, que es donde la palabra respira.
+ * 3. **Sin color y sin cuadrito.** Antes había un cuadrado bermellón antes del
+ *    nombre —el recurso de marca más repetido que existe—, y después el acento
+ *    vivía en la "o" final. Las dos cosas se fueron: en este sistema el estudio
+ *    NO tiene color propio, así que una letra pintada de marca contradice la
+ *    regla que ordena toda la página. Sobre el campo verde, además, esa "o"
+ *    quedaba del color exacto del fondo y la marca se leía "Bri".
+ *
+ *    El gesto queda entero igual, porque nunca dependió del color: es el salto
+ *    de escala y el contraste entre una palabra comprimida y otra expandida.
  */
 interface Props {
   class?: string;
@@ -30,7 +36,7 @@ const { class: className = '', size = 'nav' } = Astro.props;
 ---
 
 <span class:list={['wordmark', `wordmark--${size}`, className]}>
-  <span class="wordmark__brio">Bri<span class="wordmark__o">o</span></span>
+  <span class="wordmark__brio">Brio</span>
   <span class="wordmark__studio">Studio</span>
 </span>
 
@@ -46,35 +52,26 @@ const { class: className = '', size = 'nav' } = Astro.props;
   .wordmark__brio {
     font-family: var(--font-studio-display);
     /*
-     * Iguala la altura de x de la fuente de respaldo con la de Source Serif 4.
+     * Iguala la altura de x de la fuente de respaldo con la de la display.
      *
-     * Hasta que la serif carga, el navegador dibuja la marca con la de
-     * respaldo, que es MÁS ANCHA. Al terminar la carga la marca se encogía y
-     * arrastraba toda la navegación: era el 100 % del CLS de la home.
-     *
-     * font-size-adjust reescala la de respaldo para que ocupe casi lo mismo,
-     * así el cambio de fuente deja de mover el layout. Es una línea y no cuesta
-     * ningún byte de JavaScript.
+     * Hasta que la display carga, el navegador dibuja la marca con la de
+     * respaldo. Si ocupan distinto, al terminar la carga la marca cambia de
+     * tamaño y arrastra toda la navegación: eso era el 100 % del CLS de la
+     * home. El valor pasó de 0.48 a 0.52 porque cambió la familia: 0.48 era la
+     * altura de x de Source Serif 4 y Archivo la tiene más alta.
      */
-    font-size-adjust: 0.48;
-    /* Tracking negativo: comprime la palabra y la empuja hacia adelante. */
+    font-size-adjust: 0.52;
+    /* Comprimida contra la STUDIO expandida: ése es todo el gesto. */
+    font-stretch: 100%;
     letter-spacing: -0.035em;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
   }
 
-  /* El único punto de color de la marca, en la letra donde la palabra abre. */
-  .wordmark__o {
-    color: var(--color-accent);
-  }
-
-  .surface-inverse .wordmark__o {
-    color: var(--color-brick-400);
-  }
-
   .wordmark__studio {
-    font-family: var(--font-studio-sans);
-    font-weight: 500;
+    font-family: var(--font-studio-display);
+    font-stretch: 125%;
+    font-weight: 700;
     text-transform: uppercase;
     /* Tracking abierto contra el tracking cerrado de BRIO: ese contraste es
        todo el gesto de la marca. */

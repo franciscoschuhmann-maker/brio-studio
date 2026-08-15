@@ -26,7 +26,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 
 <section
   id="contacto"
-  class="surface-inverse grain bg-night-900 relative overflow-hidden py-16 md:py-20 lg:py-24"
+  class="surface-inverse grain bg-pino-900 relative overflow-hidden py-16 md:py-20 lg:py-24"
   aria-labelledby="contacto-titulo"
 >
   <div class="halo top-[-16rem] left-1/2 h-[38rem] w-[38rem] -translate-x-1/2" aria-hidden="true">
@@ -41,7 +41,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
       compuesto. Además, este es el cierre comercial: merece abrir a página
       completa.
     -->
-    <IndiceSeccion numero="06" label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
+    <IndiceSeccion label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
       Contanos tu proyecto y te pasamos una cotización.
     </IndiceSeccion>
 
@@ -63,7 +63,37 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     -->
     <div class="mt-8 flex flex-col gap-10 lg:mt-12 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
       <div class="reveal order-2 lg:order-none">
-        <p class="text-text-inverse-muted max-w-md text-lg">
+        {
+          /*
+           * La presencia humana ARRIBA y con cuerpo propio.
+           *
+           * Estaba al final de la lista, en el mismo tamaño que el horario de
+           * atención: la señal de confianza más fuerte que tiene el sitio,
+           * tratada como un dato de pie de página. Para un servicio de este
+           * precio, saber que del otro lado hay una persona con nombre —y no
+           * un formulario que cae en un buzón— pesa más que cualquier
+           * argumento del copy.
+           *
+           * Sin foto, sin biografía y sin cargo: el nombre, qué hace y una
+           * frase. Inventarle una trayectoria sería exactamente lo que este
+           * proyecto no hace.
+           */
+        }
+        {
+          persona.nombre && (
+            <div class="quien">
+              <p class="quien__label">Quién te responde</p>
+              <p class="quien__nombre">{persona.nombre}</p>
+              {persona.rol && <p class="quien__rol">{persona.rol}</p>}
+              <p class="quien__frase">
+                Te contesta la misma persona que va a diseñar tu sitio. No hay equipo comercial en
+                el medio.
+              </p>
+            </div>
+          )
+        }
+
+        <p class="text-text-inverse-muted mt-8 max-w-md text-lg">
           Cuatro campos, dos obligatorios. Con eso alcanza para entender qué necesitás y responderte
           con el próximo paso.
         </p>
@@ -91,30 +121,6 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
             <dt class="text-text-inverse-subtle text-base">Horario</dt>
             <dd class="mt-1.5 text-lg">{contact.responseWindow}</dd>
           </div>
-
-          {
-            /*
-            Presencia humana, acá y no en una sección aparte.
-
-            Este es el momento en que alguien se pregunta "¿quién va a leer
-            esto?", justo antes de mandar el formulario. Una sección "Sobre mí"
-            en otro lado no contesta esa pregunta en el momento en que aparece.
-
-            Sólo se muestra si `persona.nombre` tiene un valor real: sin dato no
-            se renderiza nada, en vez de dejar un placeholder suelto.
-          */
-          }
-          {
-            persona.nombre && (
-              <div>
-                <dt class="text-text-inverse-subtle text-base">Quién responde</dt>
-                <dd class="mt-1.5 text-lg">
-                  {persona.rol ? `${persona.nombre}, ${persona.rol}.` : `${persona.nombre}.`} Te
-                  contesta la misma persona que va a diseñar tu sitio.
-                </dd>
-              </div>
-            )
-          }
         </dl>
       </div>
 
@@ -247,6 +253,52 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 </script>
 
 <style>
+  /*
+   * El bloque de quién responde.
+   *
+   * El nombre va en la display, al tamaño de un H3: es lo único de la columna
+   * que compite en peso con el formulario de al lado, y tiene que competir.
+   * La regla vertical de la izquierda lo separa sin meterlo en una tarjeta.
+   */
+  .quien {
+    border-left: 2px solid var(--color-text-inverse);
+    padding-left: var(--space-4);
+  }
+
+  .quien__label {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+  }
+
+  .quien__nombre {
+    margin-top: var(--space-2);
+    font-family: var(--font-studio-display);
+    font-size: var(--text-2xl);
+    font-stretch: 125%;
+    font-weight: 620;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.05;
+    color: var(--color-text-inverse);
+  }
+
+  .quien__rol {
+    margin-top: var(--space-1);
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-base);
+  }
+
+  .quien__frase {
+    margin-top: var(--space-3);
+    max-width: 38ch;
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-base);
+  }
+
   .contacto__link {
     display: inline-flex;
     align-items: center;
@@ -260,7 +312,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     padding: 1.75rem 1.5rem;
     border: 1px solid var(--color-border-inverse-strong);
     border-radius: var(--radius-xl);
-    background: color-mix(in oklab, var(--color-night-800) 82%, transparent);
+    background: color-mix(in oklab, var(--color-pino-800) 82%, transparent);
     box-shadow: var(--shadow-night);
   }
 
@@ -286,7 +338,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     padding: 0.75rem 1rem;
     border: 1px solid var(--color-border-inverse-strong);
     border-radius: var(--radius-sm);
-    background: var(--color-night-900);
+    background: var(--color-pino-900);
     color: var(--color-text-inverse);
     font-family: inherit;
     font-size: var(--text-base);
@@ -299,11 +351,11 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 
   .formulario input[type='text']:focus,
   .formulario textarea:focus {
-    border-color: var(--color-brick-400);
+    border-color: var(--color-text-inverse);
   }
 
   .formulario input[aria-invalid='true'] {
-    border-color: var(--color-brick-400);
+    border-color: var(--color-text-inverse);
   }
 
   .campo__ayuda,
@@ -358,8 +410,8 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
   }
 
   .opcion:has(input:checked) {
-    border-color: var(--color-brick-400);
-    background: color-mix(in oklab, var(--color-brick-500) 14%, transparent);
+    border-color: var(--color-text-inverse);
+    background: color-mix(in oklab, var(--color-accent) 14%, transparent);
     color: var(--color-text-inverse);
   }
 
@@ -367,7 +419,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     width: 1.05rem;
     height: 1.05rem;
     flex-shrink: 0;
-    accent-color: var(--color-brick-500);
+    accent-color: var(--color-accent);
   }
 
   .opcion span {

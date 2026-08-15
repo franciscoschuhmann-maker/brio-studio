@@ -16,17 +16,17 @@ const year = new Date().getFullYear();
  */
 ---
 
-<footer class="surface-inverse border-vermilion-400 bg-ink-950 border-t-2">
+<footer class="surface-inverse border-cal-300 bg-pino-950 border-t-2">
   <div class="shell py-16 md:py-20">
     <div class="grid gap-12 md:grid-cols-[1.6fr_0.7fr_0.7fr] md:gap-10">
       <div>
         <Wordmark />
-        <p class="text-ink-300 mt-5 max-w-sm">{site.description}</p>
-        <p class="text-ink-400 mt-6 text-sm">{contact.responseWindow}</p>
+        <p class="text-text-inverse-muted mt-5 max-w-sm">{site.description}</p>
+        <p class="text-text-inverse-subtle mt-6 text-sm">{contact.responseWindow}</p>
       </div>
 
       <nav aria-labelledby="footer-servicios">
-        <h2 id="footer-servicios" class="studio-sans text-bone-50 text-sm font-semibold">
+        <h2 id="footer-servicios" class="studio-sans text-cal-50 text-sm font-semibold">
           Soluciones
         </h2>
         <ul class="mt-4 space-y-1">
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
               <li>
                 <a
                   href={`/#soluciones`}
-                  class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                  class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   {service.name}
                 </a>
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href="/#portfolio"
-              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               Ejemplos conceptuales
             </a>
@@ -54,14 +54,12 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav aria-labelledby="footer-contacto">
-        <h2 id="footer-contacto" class="studio-sans text-bone-50 text-sm font-semibold">
-          Contacto
-        </h2>
+        <h2 id="footer-contacto" class="studio-sans text-cal-50 text-sm font-semibold">Contacto</h2>
         <ul class="mt-4 space-y-1">
           <li>
             <a
               href={`mailto:${contact.email}`}
-              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 break-all transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 break-all transition-colors duration-[160ms]"
             >
               {contact.email}
             </a>
@@ -75,7 +73,7 @@ const year = new Date().getFullYear();
               data-source="footer"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               WhatsApp
             </a>
@@ -92,7 +90,7 @@ const year = new Date().getFullYear();
                   href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-ink-300 hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                  class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   Instagram
                 </a>
@@ -104,7 +102,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div
-      class="text-ink-400 mt-14 flex flex-col gap-5 border-t border-white/12 pt-8 text-sm md:flex-row md:items-center md:justify-between"
+      class="text-text-inverse-subtle mt-14 flex flex-col gap-5 border-t border-white/12 pt-8 text-sm md:flex-row md:items-center md:justify-between"
     >
       <p>© {year} {site.name}. Hecho en Argentina.</p>
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
@@ -113,7 +111,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={item.href}
-                class="hover:text-bone-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                class="hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
               >
                 {item.label}
               </a>

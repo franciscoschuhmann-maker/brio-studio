@@ -21,7 +21,9 @@ const wrap = align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl';
   </h2>
   {
     lead && (
-      <p class="text-text-muted [.surface-inverse_&]:text-ink-300 mt-6 max-w-2xl text-lg">{lead}</p>
+      <p class="text-text-muted [.surface-inverse_&]:text-text-inverse-muted mt-6 max-w-2xl text-lg">
+        {lead}
+      </p>
     )
   }
 </header>

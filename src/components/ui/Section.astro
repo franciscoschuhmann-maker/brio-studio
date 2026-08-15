@@ -24,10 +24,18 @@ const {
   ...rest
 } = Astro.props;
 
+/*
+ * El ritmo vertical vive ACÁ y en ningún otro lado.
+ *
+ * Es la regla que evita el problema clásico de este tipo de sistema: paddings
+ * declarados a la vez en una clase de sección y en un override por elemento,
+ * que se pisan entre sí y terminan en `!important`. Si una sección necesita
+ * otro espaciado, se agrega un valor a `spaces`, no una excepción al componente.
+ */
 const tones: Record<string, string> = {
   default: 'bg-surface',
-  sunken: 'bg-bone-100',
-  inverse: 'surface-inverse bg-ink-950',
+  sunken: 'bg-surface-sunken',
+  inverse: 'surface-inverse bg-pino-900',
 };
 
 const spaces: Record<string, string> = {

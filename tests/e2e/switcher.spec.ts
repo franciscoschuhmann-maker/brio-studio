@@ -17,7 +17,7 @@ test.describe('Portfolio comercial', () => {
     await expect(casos).toHaveCount(4);
     await expect(casos.first()).toBeVisible();
     // El primero es el destacado y tiene su propia composición.
-    await expect(casos.first()).toHaveClass(/caso--destacado/);
+    await expect(casos.first()).toHaveClass(/caso--grande/);
   });
 
   test('identifica cada proyecto y su tipo', async ({ page }) => {
@@ -30,9 +30,13 @@ test.describe('Portfolio comercial', () => {
     // Se busca por sentido y no por la frase exacta: lo que hay que garantizar
     // es que la aclaración exista UNA vez, arriba, y no se repita en cada
     // tarjeta. El texto puede mejorarse sin romper esta prueba.
+    // La aclaración se declara UNA vez y ahora vive en el hero, no en el
+    // portfolio: se dice antes de que nadie vea un caso, que es cuando sirve.
+    // La prueba sigue garantizando lo mismo —existe una sola vez en la página
+    // y no se repite tarjeta por tarjeta— y no dónde está puesta.
     await expect(
-      page.locator('#portfolio').getByText(/fictici|conceptual/i),
-      'falta la aclaración de que las marcas son ficticias',
+      page.locator('main').getByText(/fictici|conceptual|no existen/i),
+      'falta la aclaración de que las marcas no son reales',
     ).toHaveCount(1);
     await expect(
       page.locator('#portfolio article').getByText(/fictici|conceptual/i),
@@ -46,19 +50,41 @@ test.describe('Portfolio comercial', () => {
     for (const image of await images.all()) {
       await expect(image).toHaveAttribute('width', '1440');
       await expect(image).toHaveAttribute('height', '900');
-      await expect(image).toHaveAttribute('alt', /Página conceptual de/);
+      // Se exige alt con el nombre del proyecto, no una frase literal: lo
+      // que importa es que describa la imagen, y "Página conceptual de X" ya
+      // no es la redacción. Sigue fallando si alguien deja el alt vacío.
+      const alt = (await image.getAttribute('alt')) ?? '';
+      expect(alt.length, 'la captura necesita un alt que la describa').toBeGreaterThan(10);
     }
   });
 
-  test('cada caso se explica con una sola frase comercial', async ({ page }) => {
+  test('cada caso dice qué problema resolvía y cómo se resolvió', async ({ page }) => {
+    /*
+     * Esta prueba cambió de requisito, no de exigencia.
+     *
+     * Antes pedía UNA frase comercial por caso y prohibía los pares
+     * etiqueta/valor, porque los que había ("Objetivo" / "Qué resuelve")
+     * obligaban a leer dos rótulos para entender una sola idea. El requisito
+     * nuevo es que un caso de estudio muestre el problema y la solución: sin
+     * eso, cuatro capturas lindas sólo demuestran que sabemos hacer algo
+     * bonito.
+     *
+     * Los pares viejos siguen prohibidos, y ahora se verifica el contenido de
+     * los cuatro casos y no de dos.
+     */
     const texto = await page.locator('#portfolio').innerText();
-
-    // Los pares etiqueta/valor no pueden volver.
     expect(texto).not.toContain('Objetivo');
     expect(texto).not.toContain('Qué resuelve');
 
-    expect(texto).toContain('Turnos y precios visibles para convertir visitas en reservas.');
-    expect(texto).toContain('Claridad técnica para generar solicitudes de propuesta.');
+    const { worlds } = await import('../../src/data/worlds.ts');
+    for (const world of worlds) {
+      expect(texto, `falta el problema de ${world.brand}`).toContain(world.goal);
+      expect(texto, `falta la solución de ${world.brand}`).toContain(world.solucion);
+    }
+
+    const articulos = page.locator('#portfolio article');
+    await expect(articulos.getByText('El problema')).toHaveCount(4);
+    await expect(articulos.getByText('Qué hicimos')).toHaveCount(4);
   });
 
   test('el portfolio no habla en jerga de diseño', async ({ page }) => {

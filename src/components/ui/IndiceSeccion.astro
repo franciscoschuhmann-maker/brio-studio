@@ -1,17 +1,25 @@
 ---
 /**
- * Encabezado de sección: una entrada de índice.
+ * Encabezado de sección.
  *
  * Reemplaza al par eyebrow + H2 que abría CINCO secciones de la home con
- * exactamente la misma figura. Acá cada sección se numera, y ese número es lo
- * que le da progresión a la página: se avanza de 01 a 06.
+ * exactamente la misma figura.
+ *
+ * v3: `numero` pasó a ser OPCIONAL, y ése es el cambio importante. Antes las
+ * seis secciones se numeraban 01…06 para "dar progresión", pero un número
+ * ordinal afirma que hay una secuencia. Elegir entre dos paquetes no es un
+ * paso, mirar trabajos no es un paso, leer preguntas no es un paso. En cuatro
+ * de las seis el número decoraba, y un recurso estructural que decora es
+ * exactamente lo que hace que una página se lea como plantilla.
+ *
+ * Queda sólo en "Cómo trabajamos", donde el orden ES el contenido.
  *
  * El título va en `slot` y no como prop de texto para poder componerlo: casi
  * siempre hay una palabra que carga el sentido y merece otro tratamiento.
  */
 interface Props {
-  /** Se escribe con cero adelante: "01". Es una pieza gráfica. */
-  numero: string;
+  /** Con cero adelante: "01". Sólo donde el orden es información. */
+  numero?: string;
   label: string;
   titleId?: string;
   /**
@@ -32,7 +40,7 @@ const { numero, label, titleId, tamano = 'normal', class: className = '' } = Ast
 
 <header class:list={['indice reveal', `indice--${tamano}`, className]}>
   <p class="indice__marca">
-    <span class="indice__num" aria-hidden="true">{numero}</span>
+    {numero && <span class="indice__num">{numero}</span>}
     <span class="indice__label">{label}</span>
   </p>
   <span class="indice__regla" aria-hidden="true"></span>

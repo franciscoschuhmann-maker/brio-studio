@@ -89,6 +89,26 @@ for (const vp of ANCHOS) {
         const el = nodo.parentElement;
         if (!el || el.closest('script, style, noscript, template')) continue;
 
+        /*
+         * El lienzo del visor queda afuera, y hay que explicar por qué antes
+         * de que parezca una excepción de conveniencia.
+         *
+         * Adentro corre el markup real de una demo, escalado con `transform`
+         * a 0.49 en escritorio. Un texto de 14px se pinta en 7: la mediana del
+         * rango cae entre trazos y esta auditoría lee el fondo, no la letra.
+         * Reportaba 1.15 sobre una cadena de color que es correcta —marrón
+         * #3a2a21 sobre crema #efe5d6, unos 9:1— o sea, un falso positivo del
+         * método de muestreo, no un defecto del sitio.
+         *
+         * Que sea un falso positivo NO significa que ese texto sea legible: a
+         * 7px no lo es. Por eso el lienzo va con `aria-hidden` y funciona como
+         * lo que es, la ilustración de una página, con el enlace al sitio de
+         * verdad al lado. Antes ese mismo lugar tenía una captura `<img>`, que
+         * esta auditoría tampoco medía. La demo se audita en su propia ruta,
+         * a tamaño real, y ahí sí tiene que pasar.
+         */
+        if (el.closest('[data-visor-lienzo]')) continue;
+
         const estilo = getComputedStyle(el);
         if (estilo.visibility === 'hidden' || estilo.display === 'none') continue;
         if (Number(estilo.opacity) < 0.99) continue;

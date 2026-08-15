@@ -382,7 +382,7 @@ test.describe('Quién responde', () => {
     test.skip(persona.nombre !== null, 'Ya hay un nombre configurado: aplica la otra prueba.');
 
     await page.goto('/#contacto');
-    await expect(page.locator('#contacto').getByText('Quién responde')).toHaveCount(0);
+    await expect(page.locator('#contacto').getByText(/Quién te responde/)).toHaveCount(0);
   });
 
   test('aparece con el nombre configurado, sin inventar nada', async ({ page }) => {
@@ -390,8 +390,11 @@ test.describe('Quién responde', () => {
     test.skip(persona.nombre === null, 'Todavía no hay nombre real: es un pendiente declarado.');
 
     await page.goto('/#contacto');
-    const bloque = page.locator('#contacto').getByText('Quién responde');
-    await expect(bloque).toBeVisible();
+    // El bloque dejó de ser un par dt/dd al final de la lista y pasó a ser
+    // una pieza con nombre propio: se busca por su clase Y por el texto, para
+    // que la prueba falle si vuelve a degradarse a un dato de pie de página.
+    await expect(page.locator('#contacto .quien')).toBeVisible();
+    await expect(page.locator('#contacto').getByText(/Quién te responde/)).toBeVisible();
     await expect(page.locator('#contacto')).toContainText(persona.nombre!);
   });
 });

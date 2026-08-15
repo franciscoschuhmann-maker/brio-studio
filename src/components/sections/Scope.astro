@@ -30,7 +30,7 @@ const arte = {
 ---
 
 <Section id="soluciones" space="tight" aria-labelledby="soluciones-titulo">
-  <IndiceSeccion numero="02" label="Dos maneras de trabajar" titleId="soluciones-titulo">
+  <IndiceSeccion label="Dos maneras de trabajar" titleId="soluciones-titulo">
     Elegí por dónde empezás.
   </IndiceSeccion>
 
@@ -93,7 +93,6 @@ const arte = {
                 <p class="solucion__precio">
                   <span>Desde</span>
                   <b class="studio-display">{currency.format(service.priceFrom)}</b>
-                  <em>Precio de lanzamiento</em>
                 </p>
                 <Button href="/#contacto" size="lg" data-project-choice={service.formChoice}>
                   {service.cta}
@@ -197,7 +196,7 @@ const arte = {
     padding: 0.3rem 0.7rem;
     border: 1px solid var(--color-border-inverse);
     border-radius: 999px;
-    background: var(--color-night-900);
+    background: var(--color-pino-900);
     color: var(--color-text-inverse);
     font-size: 0.9375rem;
     font-weight: 600;

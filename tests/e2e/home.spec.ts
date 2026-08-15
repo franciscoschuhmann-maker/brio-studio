@@ -116,10 +116,11 @@ test.describe('Home', () => {
       'href',
       '/#contacto',
     );
-    await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveAttribute(
-      'href',
-      '/#portfolio',
-    );
+    // "Ver trabajos" se eliminó a propósito: mandaba a mirar los trabajos
+    // cuando hay uno funcionando 40px más abajo, dentro del propio hero. Lo
+    // que hay que garantizar es que el hero tenga UNA sola acción.
+    await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveCount(0);
+    await expect(hero.locator('.hero__acciones a')).toHaveCount(1);
   });
 
   test('hay una única acción principal en toda la página', async ({ page }) => {

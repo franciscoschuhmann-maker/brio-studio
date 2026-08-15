@@ -201,8 +201,7 @@ export const services: readonly Service[] = [
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
     priceFrom: 100000,
-    priceNote:
-      'Precio de lanzamiento. El número final depende del alcance y la cantidad de secciones.',
+    priceNote: 'El número final depende del alcance y la cantidad de secciones.',
     incluye: [
       'Diseño y desarrollo',
       'Adaptada a celular',
@@ -233,8 +232,7 @@ export const services: readonly Service[] = [
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
     priceFrom: 80000,
-    priceNote:
-      'Precio de lanzamiento. El número final depende del alcance y la cantidad de secciones.',
+    priceNote: 'El número final depende del alcance y la cantidad de secciones.',
     incluye: [
       'Diseño y desarrollo',
       'Adaptada a celular',

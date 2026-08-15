@@ -5,100 +5,129 @@
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/source-serif-4/wght.css';
-@import '@fontsource-variable/ibm-plex-sans/wght.css';
+/* Del estudio. `wdth` y no `wght`: la display necesita el eje de ancho. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
 
 /* ==========================================================================
-   TOKENS — dirección artística "Tinta y Bermellón sobre Hueso".
+   TOKENS — dirección artística "El marco".
    La fuente de verdad conceptual es docs/DESIGN_SYSTEM.md.
    Nada de esto se redefine dentro de componentes.
    ========================================================================== */
 @theme {
-  /* --- Superficies claras: papel cálido, no blanco puro --- */
-  --color-bone-50: #fbfaf7;
-  --color-bone-100: #f3f0e9;
-  --color-bone-200: #e7e2d6;
-  --color-bone-300: #d4ccbb;
-  --color-bone-400: #b3a892;
+  /*
+   * Las paletas `bone`, `ink` y `vermilion` se BORRARON, no se dejaron por las
+   * dudas. Eran de la dirección anterior y ninguna demo las usa: cada mundo
+   * tiene su CSS propio con sus hex. Dejarlas definidas era dejar un bermellón
+   * a mano en un sistema que decidió no tener acento, y tarde o temprano
+   * alguien lo usa "porque estaba".
+   *
+   * --- Semánticos: se usan estos, no los crudos de arriba ---
+   */
+  /* ══ v3 · "El marco" ═══════════════════════════════════════════════════
+     El estudio NO tiene color propio. El color es del cliente.
 
-  /* --- Tinta: negros fríos con un toque azulado, nunca #000 --- */
-  --color-ink-950: #0d0f12;
-  --color-ink-900: #14171c;
-  --color-ink-800: #1f242c;
-  --color-ink-700: #2e3540;
-  --color-ink-600: #414a58;
-  --color-ink-500: #5d6773;
-  --color-ink-400: #7c8695;
-  --color-ink-300: #a9b1bd;
-  --color-ink-200: #ccd2da;
+     No es una idea poética, es una restricción real: las cuatro demos ya se
+     quedaron con el mostaza (#ddb63c), el vino (#92293d), el cobalto (#1740b0)
+     y el hueso. Si Brio se pinta de terracota o de azul, deja de ser el marco
+     y pasa a ser un quinto mundo compitiendo con los otros cuatro.
 
-  /* --- Acento único: bermellón. Un solo acento es la decisión, no una carencia.
-     CONTRASTE MEDIDO sobre bone-50: 500 = 4.08 (sólo texto grande),
-     600 = 5.67 (AA normal), 700 = 7.86. Por eso el semántico `accent` es el 600
-     y el 500 queda reservado para superficies grandes y elementos gráficos. --- */
-  --color-vermilion-300: #f79c86;
-  --color-vermilion-400: #f0654a;
-  --color-vermilion-500: #de4326;
-  --color-vermilion-600: #b9331a;
-  --color-vermilion-700: #942713;
+     De ahí salen las dos decisiones que ordenan todo el sistema:
 
-  /* --- Semánticos: se usan estos, no los crudos de arriba --- */
-  /* ══ v2 · "Taller nocturno" ═══════════════════════════════════════════
-     La versión anterior era papel plano con líneas divisorias: leía como un
-     documento, no como el sitio de un estudio. La decisión de esta versión es
-     ALTERNAR planos. El trabajo (hero, portfolio, cierre) se muestra sobre una
-     noche cálida, donde las maquetas tienen contraste y profundidad. Lo que se
-     lee (soluciones, proceso, FAQ) va sobre papel.
+     1. El campo del estudio es VERDE — el único hue que ninguna demo usa.
+        Verde con croma de verdad, no un casi-negro: el `#101116` anterior era
+        modo oscuro con un acento, que es el cliché más repetido del rubro.
+     2. NO HAY COLOR DE ACENTO. Lo tocable se marca por INVERSIÓN: sobre papel
+        es verde, sobre verde es papel. Todo color saturado que aparezca en la
+        página viene de una obra de un cliente, nunca de la marca.
 
-     Contraste medido con WCAG 2.1 sobre los hex reales, no estimado.
+     El verde ocupa DOS bandas —el hero y el cierre—, nunca el sitio entero.
+     En el medio hay papel, aire y reglas.
+
+     Contrastes MEDIDOS con WCAG 2.1 sobre los hex reales, no estimados.
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* Noche cálida: el fondo donde se luce el trabajo. */
-  --color-night-950: #0a0a0c;
-  --color-night-900: #101116;
-  --color-night-800: #191b22;
-  --color-night-700: #23262f;
-  --color-night-600: #31353f;
+  /* Pino: el campo del estudio. El marco, no el cuadro. */
+  --color-pino-950: #0c231c;
+  --color-pino-900: #143e2f;
+  --color-pino-800: #1c4f3c;
+  --color-pino-700: #26654c;
 
-  /* Papel cálido: el fondo donde se lee. */
-  --color-paper-50: #fbf9f6;
-  --color-paper-100: #f4f0ea;
-  --color-paper-200: #e9e3d9;
-  --color-paper-300: #d9d1c3;
-
-  /* Ladrillo: el acento. Tres pesos porque el fondo cambia. */
-  --color-brick-400: #ee7355; /* 6.48 sobre noche */
-  --color-brick-500: #d6482f; /* gráfico */
-  --color-brick-550: #c33f27; /* relleno de botón: papel encima da 4.92 */
-  --color-brick-600: #b33a22; /* 5.64 sobre papel */
+  /* Cal: el papel. Gris con caída verde — NO crema, que es el otro cliché. */
+  --color-cal-50: #fbfaf7;
+  --color-cal-100: #efede6;
+  --color-cal-200: #e2e0d6;
+  --color-cal-300: #cdcabd;
 
   /* Semánticos sobre papel */
-  --color-surface: var(--color-paper-50);
-  --color-surface-raised: #ffffff;
-  --color-surface-sunken: var(--color-paper-100);
-  --color-surface-inverse: var(--color-night-900);
-  --color-text: #14161a; /* 17.24 */
-  --color-text-muted: #4a4e57; /* 7.93 */
-  --color-text-subtle: #676c76; /* 5.02 — el piso, nunca más claro */
-  --color-accent: var(--color-brick-600);
-  --color-accent-strong: var(--color-brick-550);
-  --color-border: var(--color-paper-200);
-  --color-border-strong: var(--color-paper-300);
+  --color-surface: var(--color-cal-100);
+  --color-surface-raised: var(--color-cal-50);
+  --color-surface-sunken: var(--color-cal-200);
+  --color-surface-inverse: var(--color-pino-900);
+  --color-text: #171a16; /* 14.99 */
+  --color-text-muted: #474d45; /* 7.42 */
+  --color-text-subtle: #5a6157; /* 5.46 — el piso, nunca más claro */
 
-  /* Semánticos sobre noche */
-  --color-text-inverse: #f6f3ee; /* 17.03 */
-  --color-text-inverse-muted: #b6b2ab; /* 8.93 */
-  --color-text-inverse-subtle: #8d8880; /* 5.36 — el piso en oscuro */
-  --color-border-inverse: rgb(246 243 238 / 0.13);
-  --color-border-inverse-strong: rgb(246 243 238 / 0.24);
+  /* `accent` sigue existiendo como nombre porque medio sitio lo consume, pero
+     ya no es un color de marca: es el verde del campo usado como tinta. */
+  --color-accent: var(--color-pino-900); /* 11.30 sobre papel */
+  --color-accent-strong: var(--color-pino-950); /* 14.08 */
+  --color-border: var(--color-cal-200);
+  --color-border-strong: var(--color-cal-300);
 
-  /* --- Tipografía --- */
+  /* Semánticos sobre el campo verde */
+  --color-text-inverse: #f2f1ea; /* 11.11 */
+  --color-text-inverse-muted: #bcc4b9; /* 7.03 */
+  /*
+   * 6.39 sobre el verde plano, 5.00 sobre el verde MÁS CLARO que produce el
+   * halo del cierre. Ése es el número que manda.
+   *
+   * El valor anterior (#a3ada0) daba 5.14 calculado sobre el hex y 4.23 medido
+   * sobre los píxeles pintados: la diferencia es el halo, que aclara el fondo
+   * justo donde vive la letra chica del formulario. Es exactamente por esto
+   * que el contraste se mide sobre lo que se pinta y no sobre el token.
+   */
+  --color-text-inverse-subtle: #b8c0b5;
+  --color-border-inverse: rgb(242 241 234 / 0.16);
+  --color-border-inverse-strong: rgb(242 241 234 / 0.28);
+
+  /* --- Tipografía ---
+     Las cuatro primeras son de las DEMOS y no se tocan: cada mundo tiene su
+     familia y ahí está medio argumento del portfolio. Las dos del estudio sí
+     cambiaron enteras.
+
+     `studio-display` es una grotesca ANCHA (eje wdth al 125%), no una serif de
+     alto contraste: la serif elegante es el ingrediente número uno del cliché
+     crema-y-terracota, y la grotesca ancha lee cívica y de cartel, que es lo
+     que le sirve a una pyme.
+
+     `studio-sans` es humanista y un poco irregular: no tiene el default de
+     dashboard que tienen Inter o Plex.
+
+     Se fue la mono: etiquetas y datos en monoespaciada son el cliché del
+     "diario técnico". Ahora las etiquetas usan la display en chico. */
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-studio-display: 'Source Serif 4 Variable', Iowan Old Style, Baskerville, Georgia, serif;
-  --font-studio-sans: 'IBM Plex Sans Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-studio-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-studio-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* La display vive en DOS tamaños y nada en el medio. Ese salto es la firma
+     tipográfica: enorme para los titulares, versalita para las etiquetas. */
+  --tracking-display: -0.022em;
+  --tracking-etiqueta: 0.09em;
+
+  /* Escala de espaciado cerrada: Fibonacci redondeado, siete valores, sin
+     excepciones. Con dos colores y dos fuentes el espaciado ES el diseño, y
+     un padding improvisado se ve enseguida. */
+  --space-1: 0.25rem; /* 4  */
+  --space-2: 0.5rem; /* 8  */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1.25rem; /* 20 */
+  --space-5: 2rem; /* 32 */
+  --space-6: 3.25rem; /* 52 */
+  --space-7: 5.25rem; /* 84 */
 
   /* Escala fluida: cada paso ya trae su rango mobile→desktop. */
   /* ══ Escala tipográfica v2 ═════════════════════════════════════════════
@@ -216,13 +245,26 @@
     }
   }
 
+  /*
+   * La display es una grotesca de ancho variable y acá se usa EXPANDIDA.
+   *
+   * `font-stretch: 125%` es el tope del eje `wdth` de Archivo. Es la decisión
+   * tipográfica central: una ancha pesada lee como cartel de la vía pública,
+   * no como estudio boutique, y en celular llena la medida corta mucho mejor
+   * que una serif fina, que se adelgaza justo cuando más chica se ve.
+   *
+   * El peso baja de 560 a 620 porque una expandida necesita más cuerpo para no
+   * verse hueca, y el tracking se cierra a -0.022em porque al ensanchar las
+   * letras el espacio entre ellas crece solo.
+   */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-studio-display);
-    font-weight: 560;
-    letter-spacing: -0.028em;
+    font-stretch: 125%;
+    font-weight: 620;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
     color: var(--color-text);
   }
@@ -240,12 +282,12 @@
 
   /* En superficies oscuras el foco necesita otro color para verse. */
   .surface-inverse :focus-visible {
-    outline-color: var(--color-brick-400);
+    outline-color: var(--color-text-inverse);
   }
 
   ::selection {
-    background-color: var(--color-brick-500);
-    color: var(--color-paper-50);
+    background-color: var(--color-accent);
+    color: var(--color-cal-50);
   }
 
   img,
@@ -314,7 +356,7 @@
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      color-mix(in oklab, var(--color-brick-500) 70%, transparent),
+      color-mix(in oklab, var(--color-accent) 70%, transparent),
       transparent 68%
     );
     filter: blur(90px);
@@ -395,32 +437,39 @@
     margin-bottom: 2.25rem;
   }
 
+  /*
+   * El número SÓLO donde el orden es información.
+   *
+   * Antes las seis secciones abrían con 01…06. Pero elegir entre dos paquetes
+   * no es un paso, mirar trabajos no es un paso y leer preguntas tampoco: el
+   * número decoraba en cuatro de seis. Ahora lo lleva únicamente "Cómo
+   * trabajamos", donde la secuencia SÍ es el contenido. En el resto la sección
+   * abre con la etiqueta sola.
+   *
+   * Se fue la mono: número y etiqueta usan la display en versalita, que es el
+   * tamaño chico de los dos únicos que tiene la familia.
+   */
   .indice__num {
-    font-family: var(--font-mono);
+    font-family: var(--font-studio-display);
+    font-stretch: 125%;
     font-size: var(--text-marca);
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: var(--tracking-etiqueta);
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
   }
 
   .surface-inverse .indice__num {
-    color: var(--color-brick-400);
+    color: var(--color-text-inverse);
   }
 
-  /*
-   * Caja normal, no versales.
-   *
-   * Versales diminutas + tracking de 0.12em + gris claro daban una estética de
-   * anotación técnica que no dialogaba con la serif grande de al lado. En caja
-   * normal, con peso medio y sin tracking forzado, el descriptor se lee como
-   * un subtítulo editorial y no como una etiqueta de plano.
-   */
   .indice__label {
-    font-family: var(--font-studio-sans);
+    font-family: var(--font-studio-display);
+    font-stretch: 125%;
     font-size: var(--text-marca);
-    font-weight: 500;
-    letter-spacing: 0;
+    font-weight: 700;
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
     color: var(--color-text-muted);
   }
 
@@ -436,7 +485,10 @@
   }
 
   /* La regla corre hasta donde la deje el contenedor: es lo que hace que la
-     sección se apoye en la página en lugar de flotar. */
+     sección se apoye en la página en lugar de flotar.
+
+     Ya NO se traza al entrar. Era lindo y no codificaba nada: el movimiento de
+     esta versión vive en un solo lugar, el cambio de mundo del visor. */
   .indice__regla {
     height: 1px;
     margin-top: 1.1rem;
@@ -453,7 +505,7 @@
   .browser {
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: var(--color-night-800);
+    background: var(--color-pino-800);
     box-shadow: var(--shadow-night);
   }
 
@@ -496,12 +548,12 @@
   }
 
   .browser--light .browser__bar {
-    border-bottom-color: var(--color-paper-200);
-    background: var(--color-paper-100);
+    border-bottom-color: var(--color-cal-200);
+    background: var(--color-cal-100);
   }
 
   .browser--light .browser__dots span {
-    background: var(--color-paper-300);
+    background: var(--color-cal-300);
   }
 
   .browser--light .browser__url {
@@ -518,7 +570,7 @@
   }
 
   .surface-inverse .eyebrow {
-    color: var(--color-brick-400);
+    color: var(--color-text-inverse);
   }
 
   /* ── Navegación superpuesta ───────────────────────────────────────────
@@ -591,27 +643,14 @@
 }
 
 /*
- * La regla del índice se dibuja.
+ * La regla del índice ya NO se traza.
  *
- * Es el único movimiento con firma de toda la página, y es a propósito: la
- * sección entra, y un instante después la regla se traza de izquierda a
- * derecha, como una medición. Refuerza el lenguaje técnico de la marca y
- * marca el avance de la página sin que haya que animar nada más.
- *
- * Cuesta una transformación compuesta —`scaleX` no dispara layout— y cero
- * JavaScript: se engancha a la clase que ya pone el IntersectionObserver.
+ * Era el movimiento con más firma de la versión anterior y por eso costaba
+ * sacarlo. Pero no codificaba nada: una regla que se dibuja no dice nada que
+ * la regla quieta no diga. En esta versión el movimiento vive en UN solo
+ * lugar —el cambio de mundo del visor— porque efectos repartidos por toda la
+ * página son la señal más clara de diseño automático.
  */
-.js .indice .indice__regla {
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--duration-deliberate) var(--ease-out-expo);
-  /* Arranca después del fundido de la sección: dos tiempos, no uno. */
-  transition-delay: 180ms;
-}
-
-.js .indice.is-visible .indice__regla {
-  transform: scaleX(1);
-}
 
 /*
  * Subrayado que se traza en hover.
@@ -631,6 +670,40 @@
  * Los botones no cambian de color de golpe: se rellenan. La capa que entra va
  * DETRÁS del texto, así que la etiqueta no parpadea ni se mueve.
  */
+/*
+ * El botón primario se INVIERTE solo sobre el campo verde.
+ *
+ * Sin esto el primario se pinta de `--color-accent`, que en este sistema ES
+ * el verde del campo: sobre el hero quedaba verde sobre verde y sólo se veía
+ * el borde. Es el mismo error que apareció tres veces más en esta pasada
+ * —papel sobre papel en dos badges y en el botón de la barra—, y pasa porque
+ * acá el color de marca y el fondo son el mismo.
+ *
+ * La regla es del SISTEMA y no del componente: "lo tocable se marca por
+ * inversión". Puesta acá, nadie tiene que acordarse de elegir la variante
+ * correcta según el fondo; el fondo decide. Un `variant` distinto por sección
+ * es justo la clase de decisión que se olvida.
+ *
+ * ── Por qué va SIN capa ──────────────────────────────────────────────────
+ *
+ * El primer intento la puso en `@layer components` con dos clases de
+ * especificidad, y no pasó nada: `bg-accent` vive en `@layer utilities`, y
+ * entre capas de cascada gana la última declarada sin importar la
+ * especificidad. Es la trampa que este proyecto ya tiene registrada.
+ *
+ * El CSS sin capa le gana a TODAS las capas, así que la regla vive afuera.
+ */
+.surface-inverse .btn-brio[data-variant='primary'] {
+  border-color: var(--color-cal-50);
+  background: var(--color-cal-50);
+  color: var(--color-pino-900);
+  --btn-relleno: #ffffff;
+}
+
+.surface-inverse .btn-brio[data-variant='primary']:hover {
+  border-color: #ffffff;
+}
+
 .btn-brio {
   position: relative;
   overflow: hidden;
@@ -705,14 +778,6 @@
 
   .js .reveal {
     opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  /* Lo nuevo también se apaga: la regla queda trazada y el subrayado no se
-     dibuja, pero los dos siguen estando. Nada depende de la animación. */
-  .js .indice .indice__regla,
-  .js .indice.is-visible .indice__regla {
     transform: none;
     transition: none;
   }
