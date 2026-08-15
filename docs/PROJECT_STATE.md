@@ -42,15 +42,14 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 17 — Datos reales cargados. Listo para producción, en preview, sin
-integrar.**
+**Fase 18 — Rediseño visual "El marco". En preview, sin integrar.**
 
 > **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
 > `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
 > porque el commit que lo escribe ya mueve el tip).
 > **`main` sigue en `a9223e3` y no se tocó.**
 > **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://ab957256.landing-proyecto-preview.pages.dev
+> Inmutable: https://a19efd90.landing-proyecto-preview.pages.dev
 > Los deployments anteriores se conservan accesibles.
 >
 > **`npm run listo-produccion` pasa en verde.** No queda ningún placeholder en
