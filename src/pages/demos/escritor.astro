@@ -213,41 +213,56 @@ const agenda = [
           pasa a ser una landing de marca personal.
         */
         }
-        <picture>
-          <source
-            type="image/avif"
-            srcset="/demos/elena/retrato-400.avif 400w, /demos/elena/retrato-640.avif 640w, /demos/elena/retrato-900.avif 900w"
-            sizes="(min-width: 960px) 28vw, 90vw"
-          />
-          <img
-            src="/demos/elena/retrato-900.webp"
-            srcset="/demos/elena/retrato-400.webp 400w, /demos/elena/retrato-640.webp 640w, /demos/elena/retrato-900.webp 900w"
-            sizes="(min-width: 960px) 28vw, 90vw"
-            alt="Retrato de Elena Vidal sentada a su escritorio, entre libros y una lámpara encendida"
-            width="900"
-            height="1125"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </div>
+        {
+          /*
+          El `<picture>` va DENTRO de `figure.sobre__foto`, y el texto dentro
+          del mismo `.sobre__in`.
 
-      <div class="sobre__texto">
-        <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
-        <p>
-          Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
-          en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
-          escribir de noche.
-        </p>
-        <p>
-          No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
-          mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
-        </p>
-        <dl class="sobre__datos">
-          <div><dt>Publicados</dt><dd>Tres novelas, un libro de cuentos</dd></div>
-          <div><dt>Taller</dt><dd>Desde 2019</dd></div>
-          <div><dt>Columna</dt><dd>Mensual, sobre lecturas</dd></div>
-        </dl>
+          Al reemplazar el `<img>` por un `<picture>` se perdió la `<figure>`
+          que lo envolvía y el bloque de texto quedó FUERA del contenedor: sin
+          `.wrap` y sin celda de grilla, se estiraba de 0 a 1440 y arrancaba
+          pegado al borde izquierdo del viewport. La foto seguía en su lugar,
+          así que a simple vista parecía un problema de estética cuando era
+          una etiqueta de cierre en el lugar equivocado.
+        */
+        }
+        <figure class="sobre__foto">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/elena/retrato-400.avif 400w, /demos/elena/retrato-640.avif 640w, /demos/elena/retrato-900.avif 900w"
+              sizes="(min-width: 960px) 28vw, 90vw"
+            />
+            <img
+              src="/demos/elena/retrato-900.webp"
+              srcset="/demos/elena/retrato-400.webp 400w, /demos/elena/retrato-640.webp 640w, /demos/elena/retrato-900.webp 900w"
+              sizes="(min-width: 960px) 28vw, 90vw"
+              alt="Retrato de Elena Vidal sentada a su escritorio, entre libros y una lámpara encendida"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+
+        <div class="sobre__texto">
+          <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
+          <p>
+            Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
+            en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
+            escribir de noche.
+          </p>
+          <p>
+            No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
+            mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
+          </p>
+          <dl class="sobre__datos">
+            <div><dt>Publicados</dt><dd>Tres novelas, un libro de cuentos</dd></div>
+            <div><dt>Taller</dt><dd>Desde 2019</dd></div>
+            <div><dt>Columna</dt><dd>Mensual, sobre lecturas</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
   </div>
