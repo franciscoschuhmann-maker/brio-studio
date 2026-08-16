@@ -24,7 +24,22 @@ import { processSteps } from '@/data/content';
 ---
 
 <Section id="proceso" tone="sunken" space="band" aria-labelledby="proceso-titulo">
-  <IndiceSeccion numero="01" label="Cómo trabajamos" titleId="proceso-titulo">
+  {
+    /*
+    Sin `numero`. Era el único de todo el sitio, y encima acá.
+
+    Ninguna otra sección lleva número en su etiqueta —Soluciones, Casos de
+    estudio, Preguntas y Empecemos no lo llevan—, así que este "01" no numeraba
+    ninguna serie: no había un "02 Preguntas" en ningún lado. Y estaba puesto
+    justo en la sección cuyo contenido SÍ se numera: quedaban dos "01" a 320px
+    de distancia, en dos familias y dos colores distintos, queriendo decir cosas
+    distintas. Un lector que baja ve "01" arriba, "01" abajo y no sabe si son lo
+    mismo.
+
+    El número que importa acá es el del paso. Ahora es el único.
+  */
+  }
+  <IndiceSeccion label="Cómo trabajamos" titleId="proceso-titulo">
     Tres pasos, y el precio cerrado antes de empezar.
   </IndiceSeccion>
 

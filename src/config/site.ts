@@ -57,7 +57,10 @@ export const contact = {
   instagram: null as string | null,
   instagramUrl: null as string | null,
   /** Horario declarado de respuesta, no una promesa de SLA. */
-  responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
+  /* El espacio entre "19" y "h" es duro (U+00A0). Es una unidad de medida y no
+     se separa del número; sin él, en celular la línea cortaba dejando "h."
+     huérfana en un renglón propio. */
+  responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
 } as const;
 
 /**

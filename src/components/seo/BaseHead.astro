@@ -64,8 +64,18 @@ const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} 
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+<!--
+  Los dos valores son los de la paleta vigente y no pueden salir de un token:
+  `<meta>` no lee variables CSS. `#faf7f1` es `--color-marfil-50`, el papel de
+  la página; `#14100e` es `--color-carbon-950`, la tinta más honda.
+
+  Venían del sistema anterior: `#fbfaf7` era un papel más frío y `#0d0f12` un
+  negro AZULADO. Sobre Android, que pinta la barra del navegador con esto, un
+  negro azul pegado a un carbón cálido se nota apenas se abre el sitio. Si
+  cambian los tokens, hay que cambiar acá también.
+-->
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14100e" media="(prefers-color-scheme: dark)" />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

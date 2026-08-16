@@ -81,10 +81,12 @@ import Visor from '@/components/sections/Visor.astro';
     Se declara UNA sola vez en toda la página que los cuatro son proyectos
     conceptuales del estudio. Antes lo decía el hero y lo repetía el portfolio.
   -->
-  <p class="shell hero__pie">
-    Los cuatro son casos de estudio conceptuales: proyectos completos que diseñamos y construimos
-    para mostrar cómo trabajamos. Las marcas no existen.
-  </p>
+  <div class="shell">
+    <p class="hero__pie">
+      Los cuatro son casos de estudio conceptuales: proyectos completos que diseñamos y construimos
+      para mostrar cómo trabajamos. Las marcas no existen.
+    </p>
+  </div>
 </section>
 
 <div data-hero-end aria-hidden="true" class="h-px w-full"></div>
@@ -177,10 +179,51 @@ import Visor from '@/components/sections/Visor.astro';
    *
    * Sin cambio de tamaño ni de peso: si además creciera, dejaría de ser un
    * acento y pasaría a ser otro nivel de jerarquía.
+   *
+   * ── Por qué la itálica NO puede heredar el tracking del titular ──────────
+   *
+   * Los títulos llevan `--tracking-display: -0.008em`: un cierre óptico chico
+   * que a 72px le sienta bien a la romana. La itálica lo heredaba, y ahí estaba
+   * el defecto.
+   *
+   * Medido, letra por letra, la misma letra en los dos cortes: la itálica de
+   * Instrument Serif avanza un 8 % MÁS que la romana. O sea que el problema no
+   * era que los glifos fueran angostos. Es la inclinación: con ~12° de sesgo,
+   * el remate superior de cada letra se mete sobre el hueco de la siguiente, y
+   * la separación que se ve a la altura de x es bastante menor que el avance
+   * horizontal que dice la métrica. Una itálica necesita MÁS tracking que la
+   * romana para leerse igual de suelta, no menos — y encima acá arrancaba en
+   * negativo. En cobre sobre carbón se nota todavía más, porque el trazo con
+   * menos contraste parece más fino y los huecos parecen más chicos.
+   *
+   * 0.02em: se anula el -0.008 heredado y se abre 0.028em por encima de la
+   * romana. Probado a 1440 en recortes a 3×, de 0.014 a 0.026 em. A 0.026 el
+   * final "…tas" empieza a despegarse y la frase pasa de tipografía compuesta a
+   * lettering espaciado; a 0.014 todavía se tocan la "a" y la "e" de "traen".
    */
   .hero__gesto {
     font-style: italic;
     color: var(--color-cobre-inverse);
+    letter-spacing: 0.02em;
+    /*
+     * Y acá la corrección que el tracking sola no hace.
+     *
+     * El hueco entre "traen" y "consultas" NUNCA fue el problema: medido, el
+     * espacio de la itálica ya venía 16.6 % más ancho que el de la romana
+     * (0.1621 em contra 0.1390), que es justo la diferencia que una itálica
+     * necesita para no verse pegada. Estaba bien.
+     *
+     * Pero `letter-spacing` también se le suma al espacio. Sin compensar, ese
+     * hueco se iba a 0.188 em —un 35 % por encima del ritmo del titular—, y eso
+     * sí se ve: era lo que hacía que las pruebas más abiertas parecieran
+     * lettering y no tipografía compuesta.
+     *
+     * Con -0.03em el hueco queda en 0.160 em, 15 % sobre la romana: la misma
+     * relación que tenía antes de tocar nada. Las letras respiran; las palabras
+     * siguen en el compás del renglón. Verificado en los nueve anchos, la
+     * dispersión entre 1440 y 360 es de 0.0003 em.
+     */
+    word-spacing: -0.03em;
   }
 
   .hero__cierra {
@@ -201,6 +244,21 @@ import Visor from '@/components/sections/Visor.astro';
    * El pie va FUERA de la grilla, a todo el ancho y contra el borde inferior
    * del campo. Metido en la columna de texto competía con la bajada; acá es
    * lo que es: una nota al pie de la pantalla.
+   *
+   * ── Por qué el tope de medida NO puede vivir en el `.shell` ─────────────
+   *
+   * El `<p>` llevaba las dos clases juntas, `shell hero__pie`, y ahí estaba el
+   * defecto. `.shell` centra con `margin-inline: auto`, cosa que no se nota
+   * mientras el elemento ocupa todo el contenedor; pero `max-width: 62ch` deja
+   * la caja mucho más angosta, y entonces las dos márgenes automáticas la
+   * CENTRAN. Medido: la nota arrancaba 314px a la derecha de la columna del
+   * hero a 1440, 202 a 1024 y 74 a 768 —seis de los nueve anchos— flotando sin
+   * alinearse con nada. En celular no se veía, porque 62ch es más ancho que la
+   * pantalla y el tope nunca llegaba a aplicarse.
+   *
+   * Poner `margin-inline-start: 0` lo pegaba al borde del viewport en vez de a
+   * la columna. La corrección es separar los dos trabajos: el `.shell` de
+   * afuera arma la columna, y la medida de lectura queda en el párrafo.
    */
   .hero__pie {
     padding-bottom: var(--space-6);

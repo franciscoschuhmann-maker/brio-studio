@@ -242,7 +242,24 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    */
   .caso__filas {
     display: grid;
-    gap: var(--space-5);
+    /*
+     * El hueco entre filas estaba en `--space-5` y era muy poco.
+     *
+     * Medido a 1440: 105px entre el caso destacado y la serie, y 32px entre una
+     * fila y la siguiente. Con 32px la ficha de un caso —el número, el rubro y
+     * su filete— quedaba MÁS CERCA de la captura del caso anterior que de su
+     * propio nombre. Se ve clarísimo en la juntura 02→03, donde la captura de
+     * Filo termina a la izquierda y "03 CAFETERÍA DE ESPECIALIDAD" arranca 32px
+     * más abajo, en la misma columna: leído en scroll parece el epígrafe de la
+     * foto de arriba, no el encabezado del caso de abajo.
+     *
+     * La proximidad es lo que agrupa. Con `--space-6` el hueco pasa a 52px,
+     * más del cuádruple de los 12px que separan la ficha de su propio nombre, y
+     * cada caso vuelve a leerse como una unidad. El destacado conserva sus
+     * 104px y su filete, así que la serie sigue estando un escalón por debajo y
+     * la jerarquía no se aplana.
+     */
+    gap: var(--space-6);
     border-top: 1px solid var(--color-border-strong);
     margin-top: var(--space-6);
     padding-top: var(--space-6);

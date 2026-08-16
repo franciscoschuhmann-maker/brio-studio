@@ -93,6 +93,18 @@
   --color-border-inverse: rgb(250 247 241 / 0.14);
   --color-border-inverse-strong: rgb(250 247 241 / 0.26);
 
+  /*
+   * Error de validación sobre carbón. Vivía escrito a mano en Contact.astro,
+   * que es justo lo que la regla del proyecto prohíbe.
+   *
+   * Es el único color del estudio que NO sale de la tríada carbón / marfil /
+   * cobre, y tiene que ser así: un error se avisa con un color que no se usa en
+   * ningún otro lado. Un cobre de aviso se confundiría con el cobre de acento y
+   * el mensaje dejaría de leerse como una alarma. Es rosado y no rojo pleno
+   * porque el rojo saturado sobre carbón vibra. Mide 9.86 sobre carbon-950.
+   */
+  --color-error-inverse: #f9a68f;
+
   /* --- Tipografía ---
      Las cuatro primeras son de las DEMOS y no se tocan: cada mundo tiene su
      familia y ahí está medio argumento del portfolio.
@@ -285,26 +297,19 @@
   }
 
   /*
-   * La display es una grotesca de ancho variable y acá se usa EXPANDIDA.
+   * Los títulos, en la serif editorial.
    *
-   * `font-stretch: 125%` es el tope del eje `wdth` de Archivo. Es la decisión
-   * tipográfica central: una ancha pesada lee como cartel de la vía pública,
-   * no como estudio boutique, y en celular llena la medida corta mucho mejor
-   * que una serif fina, que se adelgaza justo cuando más chica se ve.
-   *
-   * El peso baja de 560 a 620 porque una expandida necesita más cuerpo para no
-   * verse hueca, y el tracking se cierra a -0.022em porque al ensanchar las
-   * letras el espacio entre ellas crece solo.
+   * Instrument Serif tiene UN SOLO peso y ningún eje de ancho. Por eso acá no
+   * hay `font-stretch` ni `font-weight` alto: pedirle 620 al navegador no
+   * elige otro corte, lo obliga a fabricar una negrita sintética engordando el
+   * trazo, y en una serif de alto contraste eso arruina justo los finos. El
+   * peso visual lo da el tamaño y el contraste de la propia letra.
    */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-studio-display);
-    /* Instrument Serif tiene UN solo peso. Se sacaron `font-stretch` y
-       `font-weight: 620`, que eran de la grotesca variable anterior: acá no
-       hacían nada o forzaban una síntesis fea del navegador. El peso visual
-       lo da el tamaño y el alto contraste de la propia letra. */
     font-weight: 400;
     letter-spacing: var(--tracking-display);
     line-height: 1.08;
