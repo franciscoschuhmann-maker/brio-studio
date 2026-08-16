@@ -2,65 +2,120 @@
  * Configuración comercial centralizada.
  *
  * REGLA: ningún componente debe hardcodear precios, teléfonos, mails, URLs ni
- * IDs de medición. Todo sale de acá. Si un dato todavía no está definido, se
- * marca en `PENDIENTES` y se usa un placeholder evidente.
+ * IDs de medición. Todo sale de acá. Si algún día vuelve a faltar un dato, se
+ * agrega `PENDIENTES` de nuevo con un placeholder evidente y se lo lista en
+ * `docs/PROJECT_STATE.md`.
  *
- * Los pendientes también están listados en `docs/PROJECT_STATE.md`.
+ * Al 2026-08-15 no queda ninguno: todos los datos son reales. La constante
+ * `PENDIENTES` se borró en vez de dejarla vacía, porque una lista vacía se
+ * revisa y no dice nada, mientras que su ausencia es una afirmación.
  */
 
-/** Datos que el cliente todavía no definió. Revisar antes de publicar. */
-export const PENDIENTES = [
-  'site.name — nombre comercial definitivo del estudio',
-  'site.url — dominio real (hoy: placeholder)',
-  'contact.whatsapp — número real de WhatsApp',
-  'contact.email — casilla real',
-  'contact.instagram — usuario real',
-  'legal.razonSocial / legal.cuit — datos fiscales',
-  'analytics.gtmId — contenedor de Google Tag Manager',
-  'forms.endpoint — endpoint del formulario (si se decide backend)',
+/**
+ * Cosas que NO están pendientes: se decidieron así.
+ *
+ * Van escritas porque un `null` sin explicación se lee como un olvido, y la
+ * próxima sesión lo "arregla". Estas dos ausencias son deliberadas.
+ *
+ * - Instagram: el estudio no abre cuenta en esta etapa. El enlace del pie y el
+ *   `sameAs` del JSON-LD no se renderizan.
+ * - Google Tag Manager: no se activa medición al lanzar. Sin ID no se inyecta
+ *   ningún script y la política de privacidad declara que no hay cookies de
+ *   análisis. Las dos cosas están atadas al mismo dato.
+ */
+export const DECIDIDO_SIN_USAR = [
+  'contact.instagram — sin cuenta por ahora, por decisión',
+  'analytics.gtmId — sin medición al lanzar, por decisión',
 ] as const;
 
 export const site = {
-  /** PENDIENTE: nombre comercial definitivo. */
-  name: 'Estudio Web',
-  shortName: 'Estudio Web',
-  /** PENDIENTE: dominio real. Se usa para canonical, OG y sitemap. */
-  url: 'https://estudioweb.example',
+  name: 'Brio Studio',
+  /** Para la marca en la navegación: "BRIO" solo, sin "STUDIO". */
+  shortName: 'Brio',
+  /** Dominio real. Se usa para canonical, OG y sitemap. */
+  url: 'https://briostudio.com.ar',
   locale: 'es-AR',
   lang: 'es',
   country: 'AR',
   timezone: 'America/Argentina/Buenos_Aires',
   description:
     'Diseñamos sitios web para empresas, negocios, profesionales y marcas personales que necesitan ser encontrados, entendidos y elegidos.',
-  tagline: 'Que te encuentren. Que te entiendan. Que te elijan.',
+  tagline: 'Sitios web que muestran tu trabajo y traen consultas.',
 } as const;
 
 export const contact = {
-  /** PENDIENTE: número real, formato internacional sin signos. */
-  whatsapp: '5490000000000',
-  /** PENDIENTE: casilla real. */
-  email: 'hola@estudioweb.example',
-  /** PENDIENTE: usuario real. */
-  instagram: 'estudioweb',
-  instagramUrl: 'https://instagram.com/estudioweb',
+  /** Formato internacional sin signos ni espacios: lo exige `wa.me`. */
+  whatsapp: '5491158707302',
+  /** Casilla que recibe las consultas del formulario y las respuestas. */
+  email: 'briostudiocontacto@gmail.com',
+  /**
+   * `null` a propósito: el estudio no abre Instagram en esta etapa. Ver
+   * `DECIDIDO_SIN_USAR`. Mientras sea `null`, el pie no muestra el enlace y el
+   * JSON-LD no declara `sameAs`. Un placeholder acá publicaba un enlace a una
+   * cuenta que no es nuestra, que es peor que no tener enlace.
+   */
+  instagram: null as string | null,
+  instagramUrl: null as string | null,
   /** Horario declarado de respuesta, no una promesa de SLA. */
-  responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
+  /* El espacio entre "19" y "h" es duro (U+00A0). Es una unidad de medida y no
+     se separa del número; sin él, en celular la línea cortaba dejando "h."
+     huérfana en un renglón propio. */
+  responseWindow: 'Respondemos de lunes a viernes, de 9 a 19 h.',
+} as const;
+
+/**
+ * Quién está detrás del estudio.
+ *
+ * Era la señal de confianza que faltaba: para un servicio de este precio, no
+ * saber quién va a leer tu consulta pesa.
+ *
+ * `nombre` en `null` significa "todavía no hay dato real", y entonces el bloque
+ * **no se renderiza**. No hay placeholder que se pueda escapar a producción, y
+ * tampoco hay que inventar una biografía para que el sitio se vea completo.
+ * Cuando el dato exista, se completa acá y aparece solo.
+ */
+export const persona = {
+  nombre: 'Francisco Schuhmann' as string | null,
+  /** Dos o tres palabras. No es un cargo ni un título: es qué hace. */
+  rol: 'diseño y desarrollo' as string | null,
 } as const;
 
 export const legal = {
-  /** PENDIENTE: razón social. */
-  razonSocial: 'Estudio Web',
-  /** PENDIENTE: CUIT. */
-  cuit: '00-00000000-0',
+  /**
+   * Quién responde legalmente. Es una **persona humana**, no una sociedad.
+   *
+   * Antes este campo se llamaba `razonSocial`, que es el nombre registrado de
+   * una sociedad comercial. Acá no hay sociedad: Brio Studio es un nombre de
+   * fantasía y el responsable es una persona física. Usar el término jurídico
+   * equivocado en una política de privacidad sugiere una figura legal que no
+   * existe, y eso es exactamente el tipo de afirmación que este proyecto evita.
+   *
+   * `site.name` sigue siendo la marca comercial y no cambia.
+   */
+  responsableLegal: 'Francisco Ismael Schuhmann',
+  cuit: '20-43083645-6',
   jurisdiccion: 'Ciudad Autónoma de Buenos Aires, Argentina',
-  vigenciaDesde: '2026-08-13',
+  /**
+   * Fecha de la última versión de la política y los términos. La muestran las
+   * dos páginas legales.
+   *
+   * Se mueve CADA VEZ que cambia lo que esos textos dicen. El 15/08 se sumó la
+   * declaración de Resend y la transferencia internacional: dejar la fecha
+   * anterior habría mostrado condiciones nuevas con sello de viejas, y lo que
+   * se está pidiendo ahí es un consentimiento.
+   */
+  vigenciaDesde: '2026-08-15',
 } as const;
 
 export const analytics = {
   /**
-   * PENDIENTE: contenedor real (formato GTM-XXXXXXX).
-   * Mientras sea `null`, NO se inyecta ningún script de tracking. Esto es
-   * deliberado: sin ID real, cargar GTM sólo agrega peso y riesgo legal.
+   * `null` por decisión: no se activa medición al lanzar. Ver
+   * `DECIDIDO_SIN_USAR`.
+   *
+   * Mientras sea `null`, NO se inyecta ningún script de tracking, y la política
+   * de privacidad declara que el sitio no instala cookies de análisis. Las dos
+   * cosas leen este mismo dato, así que el día que se cargue un contenedor real
+   * (formato GTM-XXXXXXX) la política se actualiza sola.
    */
   gtmId: null as string | null,
   /** Nombres de eventos que el dataLayer va a emitir cuando GTM esté activo. */
@@ -76,11 +131,15 @@ export const analytics = {
 
 export const forms = {
   /**
-   * PENDIENTE: endpoint HTTPS que reciba el POST del formulario.
-   * Mientras sea `null`, el formulario valida y deriva a WhatsApp con el
-   * mensaje ya armado. No se guarda nada del lado del cliente.
+   * Función de Cloudflare Pages incluida en este mismo proyecto
+   * (`functions/api/consulta.ts`). No es configurable ni opcional: el
+   * formulario tiene que tener a dónde postear siempre.
+   *
+   * A DÓNDE reenvía la consulta sí se configura, pero por variables de entorno
+   * del proyecto de Pages, no acá: un secreto nunca va en el repositorio.
+   * Están documentadas en `docs/DEPLOY.md`.
    */
-  endpoint: null as string | null,
+  endpoint: '/api/consulta',
   thanksPath: '/gracias',
 } as const;
 
@@ -102,13 +161,29 @@ export type ServiceId = 'empresa' | 'personal';
 export interface Service {
   id: ServiceId;
   name: string;
-  /** Para qué sirve, en una línea. */
+  /** El resultado que obtiene, en una línea. Es el titular de la propuesta. */
   purpose: string;
-  /** Descripción larga, orientada al objetivo y no al rubro. */
+  /** Para quién es, en una sola línea corta. */
+  audience: string;
+  /**
+   * TRES beneficios como máximo. La versión anterior listaba cinco o seis
+   * componentes técnicos ("estructura preparada para campañas") y eso no es
+   * lo que se compra.
+   */
+  benefits: readonly string[];
+  /** Descripción larga. Uso interno y schema; no se muestra en la home. */
   description: string;
   priceFrom: number;
   priceNote: string;
-  /** A quién le sirve. Deliberadamente transversal. */
+  /**
+   * Lo que entra en el precio, en cuatro entradas cortas.
+   *
+   * Se muestra como una línea corrida, no como una lista con tildes: la idea
+   * es que se perciba simple y completo, no que parezca una tabla de
+   * comparación de planes.
+   */
+  incluye: readonly string[];
+  /** A quién le sirve, desglosado. Uso interno y schema. */
   para: string[];
   includes: string[];
   cta: string;
@@ -119,12 +194,23 @@ export const services: readonly Service[] = [
   {
     id: 'empresa',
     name: 'Web para empresas y negocios',
-    purpose: 'Una web clara para explicar qué hacés y convertir visitas en consultas.',
+    purpose: 'Que quien te compara entienda tu propuesta y te deje una consulta.',
+    audience: 'Empresas, pymes, comercios, estudios y servicios profesionales.',
+    benefits: [
+      'Tu propuesta explicada en una sola pantalla, sin jerga',
+      'Un camino claro desde la visita hasta la consulta',
+      'Lista para recibir tráfico de campañas',
+    ],
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
-    priceFrom: 350000,
-    priceNote:
-      'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
+    priceFrom: 100000,
+    priceNote: 'El número final depende del alcance y la cantidad de secciones.',
+    incluye: [
+      'Diseño y desarrollo',
+      'Adaptada a celular',
+      'Publicada y con hosting',
+      'Dominio conectado',
+    ],
     para: ['Empresas y pymes', 'Comercios y negocios', 'Estudios profesionales'],
     includes: [
       'Presentación y diferenciales',
@@ -133,18 +219,29 @@ export const services: readonly Service[] = [
       'Formulario y vías de contacto',
       'Estructura preparada para campañas',
     ],
-    cta: 'Quiero una web para mi empresa',
+    cta: 'Cotizar una web para mi empresa',
     formChoice: 'Web para mi empresa o negocio',
   },
   {
     id: 'personal',
     name: 'Web para personas y marcas personales',
-    purpose: 'Un lugar propio para ordenar tu trabajo, tu trayectoria y tus proyectos.',
+    purpose: 'Un lugar propio donde tu obra y tu trayectoria se entiendan de una.',
+    audience: 'Profesionales, autores, artistas, creadores, docentes y conferencistas.',
+    benefits: [
+      'Tu trabajo ordenado en un lugar que controlás vos',
+      'Trayectoria y novedades listas para prensa y eventos',
+      'Contacto directo, sin depender de una red social',
+    ],
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
-    priceFrom: 250000,
-    priceNote:
-      'Precio orientativo. El número final depende del alcance y la cantidad de secciones.',
+    priceFrom: 90000,
+    priceNote: 'El número final depende del alcance y la cantidad de secciones.',
+    incluye: [
+      'Diseño y desarrollo',
+      'Adaptada a celular',
+      'Publicada y con hosting',
+      'Dominio conectado',
+    ],
     para: ['Profesionales independientes', 'Autores y artistas', 'Creadores y marcas personales'],
     includes: [
       'Biografía y propuesta profesional',
@@ -153,7 +250,7 @@ export const services: readonly Service[] = [
       'Enlaces y redes relevantes',
       'Formulario y vías de contacto',
     ],
-    cta: 'Quiero mi web personal',
+    cta: 'Cotizar mi web personal',
     formChoice: 'Web personal o marca personal',
   },
 ] as const;
@@ -165,7 +262,7 @@ export const nav = {
     { label: 'Precios', href: '/#precios' },
     { label: 'Preguntas', href: '/#faq' },
   ],
-  cta: { label: 'Quiero mi propuesta', href: '/#contacto' },
+  cta: { label: 'Solicitar cotización', href: '/#contacto' },
   footer: [
     { label: 'Privacidad', href: '/privacidad' },
     { label: 'Términos y condiciones', href: '/terminos' },

@@ -2,13 +2,17 @@
 /**
  * Botón/enlace único del sistema.
  *
- * Contraste medido: el relleno usa vermilion-600 (5.67:1 contra bone-50), no el
- * 500 (4.08:1, insuficiente para texto normal). Ver docs/DESIGN_SYSTEM.md.
+ * Contraste medido: el relleno usa el verde del campo (4.92:1 con papel encima), no el
+ * 500 (4.14:1, insuficiente). Ver docs/DESIGN_SYSTEM.md.
  * Altura mínima 48px y cuerpo de 16px en todas las variantes.
+ *
+ * `quiet` es la secundaria sobre fondo oscuro: borde tenue que se enciende al
+ * pasar por encima. Sobre noche, un botón con borde fuerte compite con el
+ * primario y ninguno de los dos gana.
  */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'quiet';
   size?: 'sm' | 'md' | 'lg';
   type?: 'button' | 'submit';
   class?: string;
@@ -27,31 +31,72 @@ const {
   ...rest
 } = Astro.props;
 
+/*
+ * `btn-brio` aporta el relleno que avanza desde la izquierda, definido una
+ * sola vez en global.css. Cada variante sólo declara CON QUÉ se rellena
+ * (`--btn-relleno`) y qué pasa con su borde.
+ *
+ * Antes todas las variantes cambiaban de color de golpe con `hover:bg-*`: un
+ * botón que salta de un color a otro se siente estático justamente porque no
+ * hay gesto, sólo un estado nuevo.
+ */
+/*
+ * Plano en reposo.
+ *
+ * El primario llevaba `shadow-sm` en normal y `shadow-md` en hover, y eso lo
+ * dejaba flotando sobre el papel: un botón con relieve pertenece a un lenguaje
+ * de superficies elevadas, y acá todo lo demás —las láminas del portfolio, el
+ * visor, el formulario— está apoyado en la página, sin sombra.
+ *
+ * La definición no la necesita: es un bloque verde macizo sobre papel claro,
+ * con borde propio. La sombra no estaba separándolo de nada.
+ *
+ * El movimiento queda en un solo píxel: sube uno al pasar por encima, baja uno
+ * al apretar. Alcanza para que se sienta un objeto y no alcanza para que
+ * parezca que levita.
+ */
 const base =
-  'studio-sans group relative inline-flex items-center justify-center gap-2 rounded-sm font-semibold ' +
-  'transition-[background-color,color,border-color,transform] duration-[160ms] ' +
-  'ease-[cubic-bezier(0.25,1,0.5,1)] active:translate-y-px ' +
+  'btn-brio studio-sans group inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
+  'transition-[color,border-color,box-shadow,transform] duration-[180ms] ' +
+  'ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-px active:translate-y-px ' +
   'disabled:pointer-events-none disabled:opacity-55';
 
+/*
+ * OJO con esto, que ya rompió una vez.
+ *
+ * Acá conviven variables CSS (`var(--color-…)`) y clases de Tailwind
+ * (`bg-…`). Al renombrar los tokens de color, un reemplazo sobre las
+ * variables deja las CLASES apuntando a un token que ya no existe, y Tailwind
+ * simplemente no genera la regla: el botón primario se quedó SIN relleno y
+ * quedó invisible sobre papel. No hay error de compilación que avise.
+ *
+ * Regla: si cambia un nombre de color, hay que buscar las dos formas.
+ */
 const variants: Record<string, string> = {
+  // Sobre papel, lo tocable es verde. Es la inversión que reemplaza al acento.
   primary:
-    'bg-vermilion-600 text-bone-50 hover:bg-vermilion-700 border border-vermilion-600 hover:border-vermilion-700',
+    'bg-accent text-marfil-50 border border-accent hover:border-accent-strong [--btn-relleno:var(--color-accent-strong)]',
+  // Secundario: se invierte. El relleno verde entra y el texto pasa a papel.
   secondary:
-    'bg-transparent text-ink-900 border border-ink-900/35 hover:border-ink-900 hover:bg-ink-900/4',
-  ghost: 'bg-transparent text-ink-700 hover:text-ink-950 hover:bg-ink-900/5',
-  inverse: 'bg-bone-50 text-ink-950 hover:bg-white border border-bone-50',
+    'bg-transparent text-text border border-border-strong hover:border-accent hover:text-marfil-50 [--btn-relleno:var(--color-accent)]',
+  ghost: 'bg-transparent text-text-muted hover:text-text [--btn-relleno:rgb(23_26_22/0.06)]',
+  // Sobre el campo verde, lo tocable es papel: la misma inversión al revés.
+  inverse:
+    'bg-marfil-50 text-carbon-900 border border-marfil-50 hover:border-white [--btn-relleno:#ffffff]',
+  quiet:
+    'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse [--btn-relleno:rgb(242_241_234/0.12)]',
 };
 
 const sizes: Record<string, string> = {
   sm: 'min-h-12 px-4 text-base',
   md: 'min-h-12 px-5 text-base',
-  lg: 'min-h-13 px-7 text-lg',
+  lg: 'min-h-14 px-8 text-lg',
 };
 
 const cls = [base, variants[variant], sizes[size], className].filter(Boolean).join(' ');
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag class={cls} {...href ? { href } : { type }} {...rest}>
+<Tag class={cls} data-variant={variant} {...href ? { href } : { type }} {...rest}>
   <slot />
 </Tag>

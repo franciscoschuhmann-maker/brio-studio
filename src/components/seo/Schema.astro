@@ -23,7 +23,10 @@ const organization = {
   inLanguage: site.locale,
   areaServed: { '@type': 'Country', name: 'Argentina' },
   knowsLanguage: ['es-AR'],
-  sameAs: [contact.instagramUrl],
+  // `sameAs` sólo si hay un perfil real al que apuntar. Con el placeholder
+  // anterior el JSON-LD declaraba como nuestra una cuenta de Instagram ajena,
+  // que es exactamente el tipo de afirmación falsa que este archivo evita.
+  ...(contact.instagramUrl ? { sameAs: [contact.instagramUrl] } : {}),
 };
 
 const website = {

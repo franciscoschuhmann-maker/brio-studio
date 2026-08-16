@@ -1,25 +1,110 @@
 ---
 /**
- * Marca tipográfica. El símbolo es un "corchete de composición": dos ángulos
- * que encuadran, que es literalmente lo que hace el estudio con el contenido
- * de un cliente. Es SVG inline: cero pedidos de red, escala sin perder nitidez
- * y hereda `currentColor` para funcionar sobre papel y sobre tinta.
+ * Marca tipográfica de Brio Studio.
+ *
+ * No hay logotipo dibujado y no hace falta: la marca es la palabra.
+ *
+ * Tres decisiones:
+ *
+ * 1. **BRIO y STUDIO no pesan igual.** "Brío" es energía, carácter, impulso.
+ *    Esa carga está en la primera palabra; la segunda sólo dice qué somos. Van
+ *    en la misma línea pero en jerarquías distintas: BRIO en la display serif,
+ *    STUDIO chiquito, en versales y con tracking abierto, apoyado en la línea
+ *    de base. Leído rápido dice "BRIO"; leído despacio, "Brio Studio".
+ *
+ * 2. **El brío se muestra con ritmo, no con un ícono.** Nada de rayos ni
+ *    flechas. La energía está en el salto de escala entre las dos palabras y
+ *    en el tracking negativo de BRIO, que la comprime y la empuja hacia
+ *    adelante.
+ *
+ * 3. **Sin color y sin cuadrito.** Antes había un cuadrado bermellón antes del
+ *    nombre —el recurso de marca más repetido que existe—, y después el acento
+ *    vivía en la "o" final. Las dos cosas se fueron: en este sistema el estudio
+ *    NO tiene color propio, así que una letra pintada de marca contradice la
+ *    regla que ordena toda la página. Sobre el campo verde, además, esa "o"
+ *    quedaba del color exacto del fondo y la marca se leía "Bri".
+ *
+ *    El gesto queda entero igual, porque nunca dependió del color: es el salto
+ *    de escala y el contraste entre una palabra comprimida y otra expandida.
  */
-import { site } from '@/config/site';
-
 interface Props {
   class?: string;
+  /** En el pie la marca puede ir más grande. */
+  size?: 'nav' | 'grande';
 }
-const { class: className = '' } = Astro.props;
+const { class: className = '', size = 'nav' } = Astro.props;
 ---
 
-<span class={`inline-flex items-center gap-3 ${className}`}>
-  <span
-    class="bg-vermilion-600 [.surface-inverse_&]:bg-vermilion-400 block size-2.5 shrink-0"
-    aria-hidden="true"></span>
-  <span
-    class="studio-sans text-ink-950 [.surface-inverse_&]:text-bone-50 text-xl leading-none font-semibold tracking-[-0.01em]"
-  >
-    {site.name}
-  </span>
+<span class:list={['wordmark', `wordmark--${size}`, className]}>
+  <span class="wordmark__brio">Brio</span>
+  <span class="wordmark__studio">Studio</span>
 </span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    /* La marca nunca parte en dos renglones. */
+    white-space: nowrap;
+  }
+
+  .wordmark__brio {
+    font-family: var(--font-studio-display);
+    /*
+     * Iguala la altura de x de la fuente de respaldo con la de la display.
+     *
+     * Hasta que la display carga, el navegador dibuja la marca con la de
+     * respaldo. Si ocupan distinto, al terminar la carga la marca cambia de
+     * tamaño y arrastra toda la navegación: eso era el 100 % del CLS de la
+     * home.
+     */
+    font-size-adjust: 0.52;
+    letter-spacing: -0.035em;
+    /*
+     * 400 y no 700, y sin `font-stretch`.
+     *
+     * Instrument Serif carga un solo corte —`normal 400`— y no tiene eje de
+     * ancho. El 700 no elegía una negrita: obligaba al navegador a fabricarla
+     * engordando el contorno, y cada motor la fabrica distinto (Safari mucho
+     * más que Chromium), así que la marca no pesaba lo mismo en dos
+     * navegadores. `font-stretch: 100%` era directamente el valor por defecto.
+     *
+     * Los dos venían de la grotesca variable anterior, que sí tenía esos ejes.
+     * Es la misma limpieza que ya se le había hecho a los títulos en
+     * global.css; acá había quedado sin hacer.
+     *
+     * El gesto de la marca no dependía de esto: es el salto de escala entre
+     * BRIO y STUDIO y el contraste entre un tracking cerrado y uno abierto.
+     */
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .wordmark__studio {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    /* Tracking abierto contra el tracking cerrado de BRIO: ese contraste es
+       todo el gesto de la marca. */
+    letter-spacing: 0.22em;
+    line-height: 1;
+    opacity: 0.75;
+  }
+
+  .wordmark--nav .wordmark__brio {
+    font-size: 1.5rem;
+  }
+
+  .wordmark--nav .wordmark__studio {
+    font-size: 0.625rem;
+  }
+
+  .wordmark--grande .wordmark__brio {
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  }
+
+  .wordmark--grande .wordmark__studio {
+    font-size: 0.75rem;
+  }
+</style>

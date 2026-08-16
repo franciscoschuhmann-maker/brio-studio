@@ -10,11 +10,16 @@ import { site, contact, legal, services, currency } from '@/config/site';
   updated={legal.vigenciaDesde}
 >
   <h2>Alcance</h2>
+  <!--
+    "que presta X bajo el nombre comercial Y": el contrato lo tiene una persona
+    humana, y la marca es el nombre con el que trabaja. Decir sólo "Brio
+    Studio" dejaba sin identificar a quién se le reclama.
+  -->
   <p>
     Estas condiciones regulan la contratación de los servicios de diseño y desarrollo web que presta <strong
-      >{legal.razonSocial}</strong
-    > (CUIT
-    {legal.cuit}), en adelante «el estudio», a través de este sitio.
+      >{legal.responsableLegal}</strong
+    > (CUIT {legal.cuit}), bajo el nombre comercial <strong>{site.name}</strong>, en adelante «el
+    estudio», a través de este sitio.
   </p>
 
   <h2>Los servicios</h2>

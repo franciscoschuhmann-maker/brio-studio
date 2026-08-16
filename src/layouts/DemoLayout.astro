@@ -24,21 +24,27 @@ const world = getWorld(worldId);
 ---
 
 <BaseLayout title={title} description={description} path={world.demoPath} noindex bare>
-  <div class="bg-ink-950 text-bone-50 sticky top-0 z-50 border-b border-white/12" data-demo-bar>
+  <div
+    class="bg-carbon-950 text-marfil-50 sticky top-0 z-50 border-b border-white/12"
+    data-demo-bar
+  >
     <div class="shell flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span
-          class="bg-vermilion-600 text-bone-50 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
+          class="bg-marfil-50 text-carbon-900 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide uppercase"
         >
           Proyecto conceptual
         </span>
-        <span class="text-ink-300">
+        <span class="text-text-inverse-muted">
           {world.brand} — {world.kind}. Marca ficticia creada por el estudio.
         </span>
       </p>
+      <!-- 44px de alto: es un enlace de navegación, no una palabra dentro de una
+           oración, así que no lo alcanza la excepción de WCAG 2.5.8 para
+           objetivos en línea. Estaba en 36. -->
       <a
         href="/#portfolio"
-        class="text-bone-50 inline-flex min-h-9 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
+        class="text-marfil-50 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium underline decoration-white/30 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
       >
         <span aria-hidden="true">←</span>
         Volver al estudio
@@ -48,15 +54,25 @@ const world = getWorld(worldId);
 
   <slot />
 
-  <footer class="bg-ink-950 border-t border-black/10 py-10 text-center">
+  <footer class="bg-carbon-950 border-t border-black/10 py-10 text-center">
     <div class="shell">
-      <p class="text-ink-300 text-sm">
+      <!-- `max-w-prose` + centrado: sin tope llegaba a 110ch a 1440, que es el
+           doble de una medida cómoda. La aclaración conceptual es lo único que
+           alguien tiene que leer entero de este pie. -->
+      <p class="text-text-inverse-muted mx-auto max-w-prose text-sm">
         {world.brand} es un proyecto conceptual. No es un negocio real: los nombres, textos, precios y
         datos de contacto son inventados para mostrar cómo trabajamos.
       </p>
+      <!--
+        A `/#contacto`, no a `/`. Este es el CTA de mayor intención de compra
+        del sitio: aparece justo después de que alguien recorrió una demo
+        entera y le gustó. Llevaba al principio de la home, así que había que
+        volver a bajar toda la página para encontrar el formulario. Fuga en el
+        momento exacto en que la persona quiere escribirnos.
+      -->
       <a
-        href="/"
-        class="text-bone-50 mt-4 inline-flex min-h-11 items-center rounded-md border border-white/20 px-5 text-sm transition-colors duration-[160ms] hover:border-white/45"
+        href="/#contacto"
+        class="bg-marfil-50 text-carbon-900 mt-4 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold transition-colors duration-[160ms] hover:bg-white"
       >
         Quiero una página así
       </a>

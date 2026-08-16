@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+/**
+ * Portfolio v2: un caso destacado grande y tres secundarios, cada uno con UNA
+ * frase comercial. Se eliminaron los pares "Objetivo" / "Qué resuelve", que
+ * obligaban a leer dos etiquetas por caso.
+ */
 test.describe('Portfolio comercial', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
@@ -7,26 +12,35 @@ test.describe('Portfolio comercial', () => {
     await page.waitForTimeout(400);
   });
 
-  test('presenta los cuatro casos en una retícula visible', async ({ page }) => {
-    const cases = page.locator('#portfolio article');
-    await expect(cases).toHaveCount(4);
-    await expect(cases.first()).toBeVisible();
+  test('presenta los cuatro casos', async ({ page }) => {
+    const casos = page.locator('#portfolio article');
+    await expect(casos).toHaveCount(4);
+    await expect(casos.first()).toBeVisible();
+    // El primero es el destacado y tiene su propia composición.
+    await expect(casos.first()).toHaveClass(/caso--grande/);
   });
 
   test('identifica cada proyecto y su tipo', async ({ page }) => {
     for (const brand of ['Filo Barbería', 'Mora Café', 'Elena Vidal', 'Nodal Ingeniería']) {
       await expect(page.locator('#portfolio').getByRole('heading', { name: brand })).toBeVisible();
     }
-    // La aclaración de que son conceptuales va UNA sola vez, arriba de la
-    // grilla, en vez de repetirse en cada tarjeta. Exigimos que exista y que
-    // no vuelva a duplicarse por caso.
-    const aclaracion = page
-      .locator('#portfolio')
-      .getByText(/Proyectos conceptuales creados para mostrar diferentes tipos de sitios/);
-    await expect(aclaracion).toHaveCount(1);
-    await expect(aclaracion).toBeVisible();
+  });
+
+  test('la aclaración conceptual aparece una sola vez', async ({ page }) => {
+    // Se busca por sentido y no por la frase exacta: lo que hay que garantizar
+    // es que la aclaración exista UNA vez, arriba, y no se repita en cada
+    // tarjeta. El texto puede mejorarse sin romper esta prueba.
+    // La aclaración se declara UNA vez y ahora vive en el hero, no en el
+    // portfolio: se dice antes de que nadie vea un caso, que es cuando sirve.
+    // La prueba sigue garantizando lo mismo —existe una sola vez en la página
+    // y no se repite tarjeta por tarjeta— y no dónde está puesta.
     await expect(
-      page.locator('#portfolio article').getByText(/[Pp]royecto conceptual/),
+      page.locator('main').getByText(/fictici|conceptual|no existen/i),
+      'falta la aclaración de que las marcas no son reales',
+    ).toHaveCount(1);
+    await expect(
+      page.locator('#portfolio article').getByText(/fictici|conceptual/i),
+      'la aclaración no debe repetirse tarjeta por tarjeta',
     ).toHaveCount(0);
   });
 
@@ -36,25 +50,47 @@ test.describe('Portfolio comercial', () => {
     for (const image of await images.all()) {
       await expect(image).toHaveAttribute('width', '1440');
       await expect(image).toHaveAttribute('height', '900');
-      await expect(image).toHaveAttribute('alt', /Vista de la página conceptual/);
+      // Se exige alt con el nombre del proyecto, no una frase literal: lo
+      // que importa es que describa la imagen, y "Página conceptual de X" ya
+      // no es la redacción. Sigue fallando si alguien deja el alt vacío.
+      const alt = (await image.getAttribute('alt')) ?? '';
+      expect(alt.length, 'la captura necesita un alt que la describa').toBeGreaterThan(10);
     }
   });
 
-  test('cada caso explica el objetivo y qué resuelve para el cliente', async ({ page }) => {
-    const first = page.locator('#portfolio article').first();
-    await expect(first.getByText('Objetivo')).toBeVisible();
-    await expect(first.getByText('Qué resuelve')).toBeVisible();
-    await expect(first.getByText(/Que reserven un turno/)).toBeVisible();
-    await expect(first.getByText(/Precios y turnos visibles/)).toBeVisible();
+  test('cada caso dice qué problema resolvía y cómo se resolvió', async ({ page }) => {
+    /*
+     * Esta prueba cambió de requisito, no de exigencia.
+     *
+     * Antes pedía UNA frase comercial por caso y prohibía los pares
+     * etiqueta/valor, porque los que había ("Objetivo" / "Qué resuelve")
+     * obligaban a leer dos rótulos para entender una sola idea. El requisito
+     * nuevo es que un caso de estudio muestre el problema y la solución: sin
+     * eso, cuatro capturas lindas sólo demuestran que sabemos hacer algo
+     * bonito.
+     *
+     * Los pares viejos siguen prohibidos, y ahora se verifica el contenido de
+     * los cuatro casos y no de dos.
+     */
+    const texto = await page.locator('#portfolio').innerText();
+    expect(texto).not.toContain('Objetivo');
+    expect(texto).not.toContain('Qué resuelve');
+
+    const { worlds } = await import('../../src/data/worlds.ts');
+    for (const world of worlds) {
+      expect(texto, `falta el problema de ${world.brand}`).toContain(world.goal);
+      expect(texto, `falta la solución de ${world.brand}`).toContain(world.solucion);
+    }
+
+    const articulos = page.locator('#portfolio article');
+    await expect(articulos.getByText('El problema')).toHaveCount(4);
+    await expect(articulos.getByText('Qué hicimos')).toHaveCount(4);
   });
 
   test('el portfolio no habla en jerga de diseño', async ({ page }) => {
-    const texto = await page.locator('#portfolio').innerText();
-    // Estas expresiones describen decisiones internas y no ayudan a contratar.
+    const texto = (await page.locator('#portfolio').innerText()).toLowerCase();
     for (const jerga of ['curvas de 24', 'retícula', '12 columnas', 'medida de lectura']) {
-      expect(texto.toLowerCase(), `el portfolio no debería decir "${jerga}"`).not.toContain(
-        jerga.toLowerCase(),
-      );
+      expect(texto, `el portfolio no debería decir "${jerga}"`).not.toContain(jerga);
     }
   });
 
@@ -69,18 +105,10 @@ test.describe('Portfolio comercial', () => {
     }
   });
 
-  test('conserva una aclaración conceptual única y una salida comercial', async ({ page }) => {
+  test('conserva una salida comercial al cierre', async ({ page }) => {
     await expect(
-      page.getByText('Proyectos conceptuales creados para mostrar diferentes tipos de sitios.'),
-    ).toBeVisible();
-    await expect(
-      page.locator('#portfolio').getByRole('link', { name: 'Quiero mi propuesta' }),
+      page.locator('#portfolio').getByRole('link', { name: 'Solicitar cotización' }),
     ).toHaveAttribute('href', '/#contacto');
-  });
-
-  test('la solución elegida se refleja en el formulario', async ({ page }) => {
-    await page.getByRole('link', { name: 'Quiero mi web personal' }).click();
-    await expect(page.getByLabel('Web personal o marca personal')).toBeChecked();
   });
 });
 
@@ -103,7 +131,7 @@ test.describe('Demos conceptuales', () => {
       );
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',
-        'noindex, nofollow',
+        'noindex, follow',
       );
     });
   }

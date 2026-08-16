@@ -5,103 +5,236 @@
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource-variable/source-serif-4/wght.css';
-@import '@fontsource-variable/ibm-plex-sans/wght.css';
+/* Del estudio: la pareja de la superfamilia Instrument. */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
 
 /* ==========================================================================
-   TOKENS — dirección artística "Tinta y Bermellón sobre Hueso".
+   TOKENS — dirección artística "Charcoal, marfil y cobre".
    La fuente de verdad conceptual es docs/DESIGN_SYSTEM.md.
    Nada de esto se redefine dentro de componentes.
    ========================================================================== */
 @theme {
-  /* --- Superficies claras: papel cálido, no blanco puro --- */
-  --color-bone-50: #fbfaf7;
-  --color-bone-100: #f3f0e9;
-  --color-bone-200: #e7e2d6;
-  --color-bone-300: #d4ccbb;
-  --color-bone-400: #b3a892;
+  /*
+   * Las paletas `bone`, `ink` y `vermilion` se BORRARON, no se dejaron por las
+   * dudas. Eran de la dirección anterior y ninguna demo las usa: cada mundo
+   * tiene su CSS propio con sus hex. Dejarlas definidas era dejar un bermellón
+   * a mano en un sistema que decidió no tener acento, y tarde o temprano
+   * alguien lo usa "porque estaba".
+   *
+   * --- Semánticos: se usan estos, no los crudos de arriba ---
+   */
+  /* ══ v4 · "Charcoal, marfil y cobre" ═══════════════════════════════════
+     Reemplaza a "El marco" (verde + papel) como identidad de Brio Studio.
 
-  /* --- Tinta: negros fríos con un toque azulado, nunca #000 --- */
-  --color-ink-950: #0d0f12;
-  --color-ink-900: #14171c;
-  --color-ink-800: #1f242c;
-  --color-ink-700: #2e3540;
-  --color-ink-600: #414a58;
-  --color-ink-500: #5d6773;
-  --color-ink-400: #7c8695;
-  --color-ink-300: #a9b1bd;
-  --color-ink-200: #ccd2da;
+     La regla anterior era que el estudio no tuviera color propio para no
+     competir con las cuatro demos. La regla nueva es distinta y también
+     resuelve ese problema: el estudio no tiene un HUE, tiene una TEMPERATURA.
+     Charcoal y marfil son casi acromáticos, así que las obras siguen siendo
+     lo único saturado de la página. El cobre aparece en dosis chicas —filetes,
+     versalitas, bordes de botón, un término destacado— y nunca como campo.
 
-  /* --- Acento único: bermellón. Un solo acento es la decisión, no una carencia.
-     CONTRASTE MEDIDO sobre bone-50: 500 = 4.08 (sólo texto grande),
-     600 = 5.67 (AA normal), 700 = 7.86. Por eso el semántico `accent` es el 600
-     y el 500 queda reservado para superficies grandes y elementos gráficos. --- */
-  --color-vermilion-300: #f79c86;
-  --color-vermilion-400: #f0654a;
-  --color-vermilion-500: #de4326;
-  --color-vermilion-600: #b9331a;
-  --color-vermilion-700: #942713;
+     Las cuatro demos conservan sus paletas: Filo con su latón, Mora con su
+     terracota, Elena con su borgoña y Nodal con su cobalto. Esto es el marco.
 
-  /* --- Semánticos: se usan estos, no los crudos de arriba --- */
-  --color-surface: var(--color-bone-50);
-  --color-surface-raised: #ffffff;
-  --color-surface-sunken: var(--color-bone-100);
-  --color-surface-inverse: var(--color-ink-950);
-  --color-text: var(--color-ink-900);
-  --color-text-muted: var(--color-ink-600);
-  --color-text-subtle: var(--color-ink-500);
-  --color-text-inverse: var(--color-bone-50);
-  --color-text-inverse-muted: var(--color-ink-300);
-  --color-accent: var(--color-vermilion-600);
-  --color-accent-strong: var(--color-vermilion-500);
-  --color-border: var(--color-bone-200);
-  --color-border-strong: var(--color-bone-300);
-  --color-border-inverse: rgb(255 255 255 / 0.14);
+     Contrastes MEDIDOS con WCAG 2.1 sobre los hex reales.
+     ══════════════════════════════════════════════════════════════════════ */
 
-  /* --- Tipografía --- */
+  /* Carbón: negro CÁLIDO, no neutro. La calidez es lo que separa un estudio
+     boutique de un dashboard. */
+  --color-carbon-950: #14100e;
+  --color-carbon-900: #1c1714;
+  --color-carbon-800: #272019;
+  --color-carbon-700: #362d25;
+
+  /* Marfil: papel cálido. */
+  --color-marfil-50: #faf7f1;
+  --color-marfil-100: #f2ece1;
+  --color-marfil-200: #e6dfd2;
+  --color-marfil-300: #d5cbba;
+
+  /*
+   * Cobre en DOS pesos, y no es un capricho.
+   *
+   * El mismo cobre no puede vivir sobre charcoal y sobre marfil: el que se lee
+   * bien sobre negro queda en 3.9 sobre papel, por debajo del mínimo. El 400
+   * es para fondo oscuro (6.67) y el 600 para fondo claro (4.99).
+   */
+  --color-cobre-400: #c9945f; /* 6.67 sobre carbón */
+  /* 5.47 sobre marfil-100 y 4.86 sobre marfil-200, que es la superficie clara
+     MÁS oscura del sistema. El primer valor (#8a5a2b) daba 4.99 sobre el papel
+     normal y 4.43 sobre el entintado del capítulo de proceso: pasaba la
+     medición fácil y fallaba la difícil. */
+  --color-cobre-600: #835428;
+
+  /* Semánticos sobre marfil */
+  --color-surface: var(--color-marfil-100);
+  --color-surface-raised: var(--color-marfil-50);
+  --color-surface-sunken: var(--color-marfil-200);
+  --color-surface-inverse: var(--color-carbon-900);
+  --color-text: #1c1714; /* 15.11 */
+  --color-text-muted: #4a423b; /* 8.37 */
+  --color-text-subtle: #5e554c; /* 6.20 — el piso, nunca más claro */
+
+  /* `accent` sigue llamándose así porque medio sitio lo consume. Sobre papel
+     lo tocable es carbón; el cobre acompaña, no manda. */
+  --color-accent: var(--color-carbon-900);
+  --color-accent-strong: var(--color-carbon-950);
+  --color-cobre: var(--color-cobre-600);
+  --color-border: var(--color-marfil-200);
+  --color-border-strong: var(--color-marfil-300);
+
+  /* Semánticos sobre carbón */
+  --color-text-inverse: #faf7f1; /* 16.61 */
+  --color-text-inverse-muted: #cfc6b8; /* 10.51 */
+  --color-text-inverse-subtle: #a0968a; /* 6.11 */
+  --color-cobre-inverse: var(--color-cobre-400);
+  --color-border-inverse: rgb(250 247 241 / 0.14);
+  --color-border-inverse-strong: rgb(250 247 241 / 0.26);
+
+  /*
+   * Error de validación sobre carbón. Vivía escrito a mano en Contact.astro,
+   * que es justo lo que la regla del proyecto prohíbe.
+   *
+   * Es el único color del estudio que NO sale de la tríada carbón / marfil /
+   * cobre, y tiene que ser así: un error se avisa con un color que no se usa en
+   * ningún otro lado. Un cobre de aviso se confundiría con el cobre de acento y
+   * el mensaje dejaría de leerse como una alarma. Es rosado y no rojo pleno
+   * porque el rojo saturado sobre carbón vibra. Mide 9.86 sobre carbon-950.
+   */
+  --color-error-inverse: #f9a68f;
+
+  /* --- Tipografía ---
+     Las cuatro primeras son de las DEMOS y no se tocan: cada mundo tiene su
+     familia y ahí está medio argumento del portfolio.
+
+     Las dos del estudio son la superfamilia Instrument, diseñada como pareja:
+     la serif y la sans comparten proporciones y altura de x, así que un
+     titular y su bajada se sienten del mismo sistema sin tener que forzar
+     tamaños.
+
+     studio-display — Instrument Serif. Editorial, de alto contraste y
+     CONTEMPORÁNEA: no tiene el aire de revista antigua de una Playfair ni la
+     fragilidad de una Cormorant a cuerpos chicos. Trae itálica, que es lo que
+     permite el gesto del referente —una palabra del titular en cursiva y en
+     cobre— sin sintetizar la inclinación.
+
+     studio-sans — Instrument Sans. Queda igual: ya era la compañera.
+
+     Se fue la grotesca expandida: era la firma de la dirección anterior y en
+     este lenguaje leería como cartel, no como estudio boutique. */
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-studio-display: 'Source Serif 4 Variable', Iowan Old Style, Baskerville, Georgia, serif;
-  --font-studio-sans: 'IBM Plex Sans Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-studio-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-studio-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Una serif de alto contraste NO quiere tracking negativo: al cerrarla se
+     empastan los remates. Queda casi en cero y la elegancia la da la propia
+     letra. */
+  --tracking-display: -0.008em;
+
+  /*
+   * Versalitas de etiqueta: cobre, chicas y con tracking abierto.
+   *
+   * Acá el tracking SÍ sube —a 0.14em— porque cambió el registro: en el
+   * referente las etiquetas son señales diminutas que ordenan la página, no
+   * subtítulos. Abiertas y en cobre se leen como marcas de sección de un
+   * impreso; cerradas competirían con el cuerpo.
+   */
+  --tracking-etiqueta: 0.14em;
+  --peso-etiqueta: 500;
+
+  /* Escala de espaciado cerrada: Fibonacci redondeado, siete valores, sin
+     excepciones. Con dos colores y dos fuentes el espaciado ES el diseño, y
+     un padding improvisado se ve enseguida. */
+  --space-1: 0.25rem; /* 4  */
+  --space-2: 0.5rem; /* 8  */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1.25rem; /* 20 */
+  --space-5: 2rem; /* 32 */
+  --space-6: 3.25rem; /* 52 */
+  --space-7: 5.25rem; /* 84 */
 
   /* Escala fluida: cada paso ya trae su rango mobile→desktop. */
-  --text-eyebrow: 0.875rem;
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.14em;
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9063rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.65;
-  --text-lg: clamp(1.0625rem, 0.99rem + 0.36vw, 1.1875rem);
-  --text-lg--line-height: 1.6;
-  --text-xl: clamp(1.1875rem, 1.06rem + 0.63vw, 1.4375rem);
-  --text-xl--line-height: 1.5;
-  --text-2xl: clamp(1.4375rem, 1.24rem + 0.98vw, 1.875rem);
-  --text-2xl--line-height: 1.3;
-  --text-3xl: clamp(1.75rem, 1.42rem + 1.63vw, 2.5rem);
-  --text-3xl--line-height: 1.2;
-  --text-4xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.375rem);
-  --text-4xl--line-height: 1.1;
-  --text-5xl: clamp(2.625rem, 1.82rem + 4vw, 4.5rem);
-  --text-5xl--line-height: 1.04;
-  --text-6xl: clamp(3rem, 1.7rem + 6.5vw, 6rem);
+  /* ══ Escala tipográfica v2 ═════════════════════════════════════════════
+     El problema anterior no era la tipografía: era la escala. Los títulos de
+     sección llegaban a 46px en columnas angostas y ocupaban tres líneas,
+     mientras la información útil quedaba en 13px. Acá el rango se comprime:
+     los títulos bajan, el cuerpo sube y hay un PISO de 15px.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* Piso absoluto: ninguna aclaración baja de acá. */
+  --text-xs: 0.9375rem; /* 15px */
+  --text-sm: 1rem; /* 16px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-base--line-height: 1.62;
+
+  /* Bajada de sección: 18 → 20px */
+  --text-lg: clamp(1.125rem, 1.05rem + 0.28vw, 1.25rem);
+  --text-lg--line-height: 1.55;
+
+  /* Destacado dentro de bloque: 20 → 24px */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+  --text-xl--line-height: 1.45;
+
+  /* H3: 24 → 34px */
+  --text-2xl: clamp(1.5rem, 1.25rem + 0.95vw, 2.125rem);
+  --text-2xl--line-height: 1.22;
+
+  /* H2: 30 → 40px. Antes llegaba a 46 y dominaba. */
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-3xl--line-height: 1.14;
+
+  /*
+   * Títulos de sección: 34 → 56px, continuo.
+   *
+   * El rango arrancaba en 36px y una media query lo bajaba a 34 de golpe abajo
+   * de 640. Medido: a 767px el título daba 47px y a 600px daba 34. Trece
+   * píxeles de salto al cruzar un solo breakpoint, que es exactamente el
+   * cambio brusco que se nota al girar el teléfono o al probar en una tablet.
+   *
+   * Con la pendiente más empinada y el piso en 34, la escala llega sola al
+   * mismo tamaño en celular sin ningún escalón: 34px a 360, 44 a 640, 49 a
+   * 768 y 56 de 1024 para arriba.
+   */
+  --text-4xl: clamp(2.125rem, 1.05rem + 4.2vw, 3.5rem);
+  --text-4xl--line-height: 1.06;
+
+  /* Reservado para un único número o dato grande. */
+  --text-5xl: clamp(3rem, 2rem + 4.2vw, 4.75rem);
+  --text-5xl--line-height: 1;
+  --text-6xl: clamp(3.5rem, 2.2rem + 5.6vw, 5.75rem);
   --text-6xl--line-height: 0.98;
 
-  /* --- Radios: escalonados a propósito, no todos iguales --- */
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.375rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.375rem;
-  --radius-xl: 0.375rem;
+  /* Etiqueta. Menos espaciado que antes: las mayúsculas separadas cansan. */
+  --text-eyebrow: 0.9375rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.02em;
 
-  /* --- Sombras: cálidas, tomadas del color tinta, no grises neutros --- */
-  --shadow-xs: 0 1px 2px rgb(13 15 18 / 0.05);
-  --shadow-sm: 0 1px 3px rgb(13 15 18 / 0.07), 0 1px 2px rgb(13 15 18 / 0.04);
-  --shadow-md: 0 4px 12px rgb(13 15 18 / 0.07), 0 2px 4px rgb(13 15 18 / 0.04);
-  --shadow-lg: 0 12px 32px rgb(13 15 18 / 0.1), 0 4px 8px rgb(13 15 18 / 0.04);
-  --shadow-xl: 0 24px 64px rgb(13 15 18 / 0.14), 0 8px 16px rgb(13 15 18 / 0.05);
+  /* Marca de sección: número y descriptor comparten este tamaño y forman una
+     sola línea. Contenido a propósito: organiza el ritmo, no compite. */
+  --text-marca: 1.0625rem;
+
+  /* --- Radios: vuelven a escalonarse. Todos a 6px era parte de la rigidez. --- */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+
+  /* --- Sombras: cálidas y en dos capas, para que las maquetas floten de
+     verdad en vez de estar apoyadas con un borde. --- */
+  --shadow-xs: 0 1px 2px rgb(20 22 26 / 0.06);
+  --shadow-sm: 0 2px 4px rgb(20 22 26 / 0.06), 0 1px 2px rgb(20 22 26 / 0.04);
+  --shadow-md: 0 8px 20px rgb(20 22 26 / 0.09), 0 2px 6px rgb(20 22 26 / 0.05);
+  --shadow-lg: 0 22px 48px rgb(20 22 26 / 0.13), 0 6px 14px rgb(20 22 26 / 0.06);
+  --shadow-xl: 0 40px 90px rgb(20 22 26 / 0.2), 0 12px 28px rgb(20 22 26 / 0.09);
+  /* Sobre noche la sombra no se ve: la profundidad la da un borde luminoso. */
+  --shadow-night: 0 40px 90px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(246 243 238 / 0.09);
+  --shadow-night-sm: 0 16px 36px rgb(0 0 0 / 0.42), 0 0 0 1px rgb(246 243 238 / 0.08);
 
   /* --- Motion: presupuesto acotado y explícito --- */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -125,9 +258,22 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    /* Compensa la nav fija cuando se salta a un ancla. */
-    scroll-padding-top: 5.5rem;
+    /* SIN scroll-behavior: smooth. No permite fijar duración y en una página
+       larga el salto a un ancla tardaba ~1,5 s. Lo maneja src/scripts/anclas.ts
+       con una duración acotada. Si vuelve, pelea con ese scroll. */
+    /*
+     * Compensa la nav fija cuando el navegador salta a un ancla por su cuenta
+     * (sin JavaScript, o al abrir una URL con hash).
+     *
+     * 4.5625rem = 73px = el alto EXACTO de la barra, medido a 1440, 768, 412,
+     * 390 y 360, donde da 73 en los cinco.
+     *
+     * Antes eran 5.5rem (88px), y esos 15px de más eran justamente el defecto
+     * que se veía: el mismo enlace encuadraba distinto con y sin JavaScript,
+     * porque el script sí usa el alto real de la barra. Un enlace no puede
+     * aterrizar en dos lugares distintos según si cargó un script.
+     */
+    scroll-padding-top: 4.5625rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -150,13 +296,23 @@
     }
   }
 
+  /*
+   * Los títulos, en la serif editorial.
+   *
+   * Instrument Serif tiene UN SOLO peso y ningún eje de ancho. Por eso acá no
+   * hay `font-stretch` ni `font-weight` alto: pedirle 620 al navegador no
+   * elige otro corte, lo obliga a fabricar una negrita sintética engordando el
+   * trazo, y en una serif de alto contraste eso arruina justo los finos. El
+   * peso visual lo da el tamaño y el contraste de la propia letra.
+   */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-studio-display);
-    font-weight: 560;
-    letter-spacing: -0.028em;
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.08;
     text-wrap: balance;
     color: var(--color-text);
   }
@@ -174,12 +330,12 @@
 
   /* En superficies oscuras el foco necesita otro color para verse. */
   .surface-inverse :focus-visible {
-    outline-color: var(--color-vermilion-400);
+    outline-color: var(--color-text-inverse);
   }
 
   ::selection {
-    background-color: var(--color-vermilion-500);
-    color: var(--color-bone-50);
+    background-color: var(--color-accent);
+    color: var(--color-marfil-50);
   }
 
   img,
@@ -214,6 +370,48 @@
     color: var(--color-text-inverse);
   }
 
+  /* ── Grano ────────────────────────────────────────────────────────────
+     Una capa de ruido muy tenue. Es el detalle que separa una superficie
+     plana de una que se siente material. Va como pseudo-elemento para no
+     ensuciar el markup, y no intercepta el puntero.
+     El SVG está inline como data URI: cero pedidos de red. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    content: '';
+    opacity: 0.035;
+    pointer-events: none;
+  }
+
+  .surface-inverse.grain::after {
+    opacity: 0.055;
+  }
+
+  /* ── Halo ─────────────────────────────────────────────────────────────
+     Una sola fuente de luz detrás de la pieza principal de cada superficie
+     oscura. No es un gradiente decorativo: marca dónde tiene que mirar el
+     ojo. Se usa como mucho una vez por sección. */
+  .halo {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--color-accent) 70%, transparent),
+      transparent 68%
+    );
+    filter: blur(90px);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
   /* Ancho de lectura: el contenedor estándar de todas las secciones. */
   .shell {
     width: 100%;
@@ -234,13 +432,179 @@
     }
   }
 
+  /* Etiqueta de sección. Ya NO es mayúsculas espaciadas: era el recurso que
+     más hacía ver la página como una plantilla. Ahora es una línea corta con
+     un guion, en caja normal. */
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: var(--font-studio-sans);
     font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--color-accent);
+  }
+
+  .eyebrow::before {
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+    content: '';
+    opacity: 0.8;
+  }
+
+  /* ── Índice de secciones ──────────────────────────────────────────────
+     Reemplaza al eyebrow, que aparecía SEIS VECES idéntico en la home
+     —guioncito rojo, versales, mismo tamaño— y hacía que cada sección
+     arrancara igual que la anterior. Una plantilla aplicada seis veces no es
+     un sistema.
+
+     Acá cada sección es una entrada de índice: un número tratado como pieza
+     gráfica, una regla que corre hasta el borde y la etiqueta. El número da
+     progresión —la página avanza— y la regla ancla la sección a la grilla en
+     vez de dejarla flotando dentro de una caja centrada.
+
+     El brío está en ese avance, no en un ícono. */
+  /*
+   * El número deja de ser protagonista.
+   *
+   * Estaba en 56px al lado de un título de 76: dos piezas peleando, y encima
+   * el "01" del hero medía 15px, así que no parecían del mismo sistema. La
+   * numeración organiza el ritmo de lectura; no tiene que dominar nada.
+   *
+   * Ahora el número y la etiqueta comparten tamaño y línea de base: se leen
+   * como UNA marca de sección, discreta, con el número en acento y la etiqueta
+   * en gris de texto. El mismo tratamiento exacto en el hero y en las seis
+   * secciones.
+   */
+  .indice {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 2.25rem;
+  }
+
+  /*
+   * El número SÓLO donde el orden es información.
+   *
+   * Antes las seis secciones abrían con 01…06. Pero elegir entre dos paquetes
+   * no es un paso, mirar trabajos no es un paso y leer preguntas tampoco: el
+   * número decoraba en cuatro de seis. Ahora lo lleva únicamente "Cómo
+   * trabajamos", donde la secuencia SÍ es el contenido. En el resto la sección
+   * abre con la etiqueta sola.
+   *
+   * Se fue la mono: número y etiqueta usan la display en versalita, que es el
+   * tamaño chico de los dos únicos que tiene la familia.
+   */
+  .indice__num {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-marca);
+    font-weight: var(--peso-etiqueta);
+    letter-spacing: var(--tracking-etiqueta);
+    color: var(--color-cobre);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface-inverse .indice__num {
+    color: var(--color-cobre-inverse);
+  }
+
+  .indice__label {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-marca);
+    font-weight: var(--peso-etiqueta);
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-cobre);
+  }
+
+  .surface-inverse .indice__label {
+    color: var(--color-cobre-inverse);
+  }
+
+  /* Número y etiqueta en una sola línea: son una marca, no dos elementos. */
+  .indice__marca {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  /* La regla corre hasta donde la deje el contenedor: es lo que hace que la
+     sección se apoye en la página en lugar de flotar.
+
+     Ya NO se traza al entrar. Era lindo y no codificaba nada: el movimiento de
+     esta versión vive en un solo lugar, el cambio de mundo del visor. */
+  .indice__regla {
+    height: 1px;
+    margin-top: 1.1rem;
+    background: var(--color-border-strong);
+  }
+
+  .surface-inverse .indice__regla {
+    background: var(--color-border-inverse-strong);
+  }
+
+  /* ── Maqueta de navegador ─────────────────────────────────────────────
+     Antes las capturas eran rectángulos planos con borde. Un marco con
+     barra de navegador las lee como "un sitio", no como "una imagen". */
+  .browser {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-carbon-800);
+    box-shadow: var(--shadow-night);
+  }
+
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid rgb(246 243 238 / 0.08);
+  }
+
+  .browser__dots {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.32rem;
+  }
+
+  .browser__dots span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(246 243 238 / 0.22);
+  }
+
+  .browser__url {
+    overflow: hidden;
+    max-width: 100%;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(246 243 238 / 0.07);
+    color: rgb(246 243 238 / 0.5);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .browser--light {
+    background: #fff;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .browser--light .browser__bar {
+    border-bottom-color: var(--color-marfil-200);
+    background: var(--color-marfil-100);
+  }
+
+  .browser--light .browser__dots span {
+    background: var(--color-marfil-300);
+  }
+
+  .browser--light .browser__url {
+    background: #fff;
+    color: var(--color-text-subtle);
   }
 
   .studio-display {
@@ -252,7 +616,44 @@
   }
 
   .surface-inverse .eyebrow {
-    color: var(--color-vermilion-400);
+    color: var(--color-text-inverse);
+  }
+
+  /* ── Navegación superpuesta ───────────────────────────────────────────
+     La nav se apoya sobre el hero, que es oscuro. Mientras está arriba usa
+     tono claro; al scrollear toma fondo de papel y vuelve al tono oscuro.
+     Antes reservaba su alto con un div y eso dejaba una franja de papel
+     encima del hero. */
+  [data-nav-tone='sobre-oscuro'] .nav__link,
+  [data-nav-tone='sobre-oscuro'] .wordmark {
+    color: var(--color-text-inverse);
+  }
+
+  [data-nav-tone='sobre-oscuro'] .nav__link:hover {
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  [data-nav-tone='sobre-oscuro'] [data-menu-toggle] {
+    color: var(--color-text-inverse);
+  }
+
+  [data-nav-tone='sobre-claro'] .nav__link,
+  [data-nav-tone='sobre-claro'] .wordmark {
+    color: var(--color-text-muted);
+  }
+
+  [data-nav-tone='sobre-claro'] .nav__link:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  [data-nav-tone='sobre-claro'] .wordmark {
+    color: var(--color-text);
+  }
+
+  [data-nav-tone='sobre-claro'] [data-menu-toggle] {
+    color: var(--color-text);
   }
 
   /* Regla fina que separa secciones sin gritar. */
@@ -288,6 +689,154 @@
 }
 
 /*
+ * La regla del índice ya NO se traza.
+ *
+ * Era el movimiento con más firma de la versión anterior y por eso costaba
+ * sacarlo. Pero no codificaba nada: una regla que se dibuja no dice nada que
+ * la regla quieta no diga. En esta versión el movimiento vive en UN solo
+ * lugar —el cambio de mundo del visor— porque efectos repartidos por toda la
+ * página son la señal más clara de diseño automático.
+ */
+
+/*
+ * Subrayado que se traza en hover.
+ *
+ * Un `text-decoration` que aparece de golpe se siente barato. Este se dibuja
+ * desde la izquierda con la misma curva que la regla del índice, así el
+ * vocabulario de movimiento del sitio es uno solo.
+ */
+/*
+ * ── Lenguaje de interacción de Brio ───────────────────────────────────────
+ *
+ * Una sola idea, repetida en todo lo que se puede tocar: **el relleno y el
+ * trazo avanzan desde la izquierda**, con la misma curva que la regla del
+ * índice. No hay tres efectos distintos según el componente; hay uno, y por
+ * eso se percibe como sistema y no como una colección de trucos.
+ *
+ * Los botones no cambian de color de golpe: se rellenan. La capa que entra va
+ * DETRÁS del texto, así que la etiqueta no parpadea ni se mueve.
+ */
+/*
+ * El botón primario se INVIERTE solo sobre el campo verde.
+ *
+ * Sin esto el primario se pinta de `--color-accent`, que en este sistema ES
+ * el verde del campo: sobre el hero quedaba verde sobre verde y sólo se veía
+ * el borde. Es el mismo error que apareció tres veces más en esta pasada
+ * —papel sobre papel en dos badges y en el botón de la barra—, y pasa porque
+ * acá el color de marca y el fondo son el mismo.
+ *
+ * La regla es del SISTEMA y no del componente: "lo tocable se marca por
+ * inversión". Puesta acá, nadie tiene que acordarse de elegir la variante
+ * correcta según el fondo; el fondo decide. Un `variant` distinto por sección
+ * es justo la clase de decisión que se olvida.
+ *
+ * ── Por qué va SIN capa ──────────────────────────────────────────────────
+ *
+ * El primer intento la puso en `@layer components` con dos clases de
+ * especificidad, y no pasó nada: `bg-accent` vive en `@layer utilities`, y
+ * entre capas de cascada gana la última declarada sin importar la
+ * especificidad. Es la trampa que este proyecto ya tiene registrada.
+ *
+ * El CSS sin capa le gana a TODAS las capas, así que la regla vive afuera.
+ */
+.surface-inverse .btn-brio[data-variant='primary'] {
+  border-color: var(--color-marfil-50);
+  background: var(--color-marfil-50);
+  color: var(--color-carbon-900);
+  --btn-relleno: #ffffff;
+}
+
+.surface-inverse .btn-brio[data-variant='primary']:hover {
+  border-color: #ffffff;
+}
+
+.btn-brio {
+  position: relative;
+  overflow: hidden;
+  /* Contexto de apilado propio: el relleno queda detrás del texto del botón,
+     no detrás del fondo de la sección. */
+  isolation: isolate;
+}
+
+/*
+ * ── Solidez sin relieve ──────────────────────────────────────────────────
+ *
+ * El primario tenía `shadow-sm`: una sombra difusa que lo dejaba flotando
+ * sobre el papel, en un sitio donde nada más flota. Se sacó, y quedó plano de
+ * más: correcto pero sin peso, más una superficie pintada que un objeto.
+ *
+ * El punto medio es un filete interno de 1px en el borde inferior. NO es una
+ * sombra: no tiene desenfoque, no se proyecta hacia afuera y no simula una
+ * fuente de luz. Es el canto oscuro de un bloque macizo, como la tinta que se
+ * acumula en el borde de un impreso.
+ *
+ * Va `inset` a propósito: hacia afuera —aunque fueran 1px sin desenfoque—
+ * volvería a leerse como elevación.
+ */
+.btn-brio[data-variant='primary'],
+.btn-brio[data-variant='inverse'] {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.24);
+}
+
+/* Al entrar el relleno, el filete se apoya en el tono nuevo y no en el viejo. */
+.btn-brio[data-variant='primary']:hover,
+.btn-brio[data-variant='primary']:focus-visible {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.32);
+}
+
+/* Hundido: el canto desaparece porque el bloque está contra la página. */
+.btn-brio[data-variant='primary']:active,
+.btn-brio[data-variant='inverse']:active {
+  box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.2);
+}
+
+.btn-brio::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--btn-relleno, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+  content: '';
+}
+
+.btn-brio:hover::before,
+.btn-brio:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Al soltar se retira hacia la derecha: el gesto tiene ida y vuelta, no un
+   corte seco. */
+.btn-brio:not(:hover):not(:focus-visible)::before {
+  transform-origin: right center;
+}
+
+.enlace-trazo {
+  position: relative;
+  text-decoration: none;
+}
+
+.enlace-trazo::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.15em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+  content: '';
+}
+
+.enlace-trazo:hover::after,
+.enlace-trazo:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/*
  * Movimiento reducido: se desactiva TODO el movimiento y los reveals quedan en
  * su estado final. El contenido nunca depende de una animación para existir.
  */
@@ -309,5 +858,33 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .enlace-trazo::after {
+    transition: none;
+  }
+
+  /* El relleno de los botones queda puesto sin animarse: el estado hover
+     sigue existiendo, sólo que sin recorrido. */
+  .btn-brio::before {
+    transition: none;
+  }
+
+  /*
+   * El píxel de subida al pasar por encima no se aplica.
+   *
+   * Es movimiento puro: no comunica nada que el cambio de relleno no comunique
+   * ya. Quien pidió menos movimiento no gana nada con un salto de 1px, así que
+   * el botón se queda quieto y el estado se sigue viendo por el color.
+   *
+   * `active` sí se conserva: el hundido al apretar es respuesta táctil, no
+   * decoración, y sin él el botón deja de sentirse un objeto.
+   *
+   * OJO con la propiedad: Tailwind v4 compila `-translate-y-px` a la propiedad
+   * `translate`, no a `transform`. Un `transform: none` acá no cancelaba nada
+   * —y la sonda que leía `transform` tampoco veía el movimiento—.
+   */
+  .btn-brio:hover {
+    translate: none;
   }
 }

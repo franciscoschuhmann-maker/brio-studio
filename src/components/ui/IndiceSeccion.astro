@@ -1,0 +1,99 @@
+---
+/**
+ * Encabezado de sección.
+ *
+ * Reemplaza al par eyebrow + H2 que abría CINCO secciones de la home con
+ * exactamente la misma figura.
+ *
+ * v3: `numero` pasó a ser OPCIONAL, y ése es el cambio importante. Antes las
+ * seis secciones se numeraban 01…06 para "dar progresión", pero un número
+ * ordinal afirma que hay una secuencia. Elegir entre dos paquetes no es un
+ * paso, mirar trabajos no es un paso, leer preguntas no es un paso. En cuatro
+ * de las seis el número decoraba, y un recurso estructural que decora es
+ * exactamente lo que hace que una página se lea como plantilla.
+ *
+ * Queda sólo en "Cómo trabajamos", donde el orden ES el contenido.
+ *
+ * El título va en `slot` y no como prop de texto para poder componerlo: casi
+ * siempre hay una palabra que carga el sentido y merece otro tratamiento.
+ */
+interface Props {
+  /** Con cero adelante: "01". Sólo donde el orden es información. */
+  numero?: string;
+  label: string;
+  titleId?: string;
+  /**
+   * `compacto` para cuando el encabezado vive en una columna angosta.
+   *
+   * Es una variante del componente y no un override desde afuera a propósito:
+   * los estilos con alcance de Astro le ganan por orden a cualquier regla que
+   * intente pisarlos desde el componente padre, y pelear esa especificidad
+   * termina en `!important`. El componente conoce sus tamaños; el que lo usa
+   * elige cuál.
+   */
+  tamano?: 'normal' | 'compacto';
+  class?: string;
+}
+
+const { numero, label, titleId, tamano = 'normal', class: className = '' } = Astro.props;
+---
+
+<header class:list={['indice reveal', `indice--${tamano}`, className]}>
+  <p class="indice__marca">
+    {numero && <span class="indice__num">{numero}</span>}
+    <span class="indice__label">{label}</span>
+  </p>
+  <span class="indice__regla" aria-hidden="true"></span>
+
+  <h2 {...titleId ? { id: titleId } : {}} class="indice__titulo">
+    <slot />
+  </h2>
+</header>
+
+<style>
+  /* El título arranca alineado con la marca de sección, que ahora es una sola
+     línea discreta arriba de la regla. */
+  .indice__titulo {
+    margin-top: 1.5rem;
+    max-width: 22ch;
+    font-size: var(--text-4xl);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  /*
+   * Variante compacta: el título baja a escala de H2 y acorta la medida.
+   *
+   * A 76px una palabra como "escribirnos." mide más que la columna angosta del
+   * FAQ y se desbordaba encima de las preguntas de al lado. Un título en una
+   * columna angosta se compone más chico: forzar el tamaño de una sección a
+   * página completa sería aplicar la regla sin mirar el ancho.
+   */
+  .indice--compacto .indice__titulo {
+    font-size: var(--text-3xl);
+    max-width: 13ch;
+  }
+
+  @media (max-width: 640px) {
+    .indice__titulo {
+      max-width: none;
+      /*
+       * Ya NO se fuerza el tamaño acá.
+       *
+       * Había un `font-size: 2.125rem` fijo, y como la escala fluida llegaba a
+       * 47px justo por encima del breakpoint, cruzar 640 producía un salto de
+       * 13px. Ahora el piso de `--text-4xl` es ese mismo 34px y la escala baja
+       * sola: mismo tamaño en celular, sin escalón.
+       *
+       * Lo que sí se conserva es soltar la medida: en una columna angosta el
+       * límite de 22ch parte el título antes de tiempo.
+       */
+      line-height: 1.06;
+    }
+
+    .indice {
+      margin-bottom: 1.75rem;
+    }
+  }
+</style>

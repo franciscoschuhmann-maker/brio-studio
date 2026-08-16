@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-13**
+> Actualizado: **2026-08-16**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -42,8 +42,199 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 10 — Integrado en `main`.** La versión final es la de Claude: el rediseño
-editorial de Codex más la compactación comercial. Integrado con merge trazable.
+**Fase 19 — Pulido del rediseño. En preview, sin integrar.**
+
+> **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
+> `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
+> porque el commit que lo escribe ya mueve el tip).
+> **`main` sigue en `a9223e3` y no se tocó.**
+> **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
+> Inmutable: https://fabccc8b.landing-proyecto-preview.pages.dev
+> Los deployments anteriores se conservan accesibles.
+>
+> **`npm run listo-produccion` pasa en verde.** No queda ningún placeholder en
+> el sitio construido.
+>
+> **El formulario entrega de verdad, confirmado de punta a punta.** El
+> 2026-08-15 se verificó la cadena completa
+> `formulario → Pages Function → Resend → Gmail`: llegaron a
+> `briostudiocontacto@gmail.com` tanto el POST automático de verificación como
+> una consulta enviada a mano desde el formulario publicado. Antes esto
+> devolvía `503 sin-destino`.
+
+### Próxima acción exacta
+
+Abrir la preview y decidir **una** de estas dos:
+
+1. **Aprobar** → Claude integra `claude/redisenio-conversion-v2` en `main` con
+   merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
+2. **Pedir cambios** → se sigue trabajando en la misma rama.
+
+**Ya no hay ningún bloqueante de datos.** Después de la aprobación, la secuencia
+es exactamente ésta y nada más:
+
+1. Merge `--no-ff` de `claude/redisenio-conversion-v2` a `main`.
+2. Deployment de producción desde `main`.
+3. Conectar y verificar `briostudio.com.ar` (ya registrado en NIC, delegado a
+   Cloudflare y con la zona activa).
+
+El dominio **no** se conecta antes del paso 2: apuntarlo a un deployment de
+producción anterior publicaría una versión vieja bajo el dominio definitivo.
+
+### Fase 19 · Pulido de anclas, espaciado, casos y formulario (2026-08-16)
+
+- **Anclas.** El scroll ya caía en Δ 0 con JavaScript en 1440, 768, 412 y 360:
+  el defecto nunca fue la matemática del salto. Era que la sección abría con
+  96px de papel vacío y, siendo papel a los dos lados de la barra, esa franja
+  se leía igual que el resto de la sección anterior colgando bajo el header.
+  El relleno de sección pasó a ser **asimétrico** (menos arriba, más abajo) y
+  `scroll-padding-top` bajó de 88 a 73px, que es el alto real de la barra
+  medido en los cinco anchos. Ahora el mismo enlace encuadra igual con y sin
+  JavaScript.
+- **Huecos.** El vacío entre Soluciones y Casos de estudio bajó de ~230 a
+  100px. Alto total de la home a 1440: **8327 → 7913px**.
+- **Jerarquía en el portfolio.** Nodal queda como el caso desarrollado. Los
+  otros tres se compactan por tres vías —recorte 16/10 en la captura, columna
+  de imagen más angosta y texto condensado— y **se alternan de lado**, que es
+  lo que rompe la sensación de un componente repetido cuatro veces. La sección
+  bajó de 2420 a 2187px sin perder problema, solución ni enlace.
+- **Formulario con profundidad.** Antes era verde sobre verde sobre verde: los
+  campos usaban exactamente el mismo color que el fondo de la sección. Ahora
+  hay una escalera con sentido: sección `pino-900`, superficie del formulario
+  `pino-950` (se hunde), campos `pino-800` (suben, porque son lo que se
+  rellena). Se fue la sombra. Foco con halo de papel, autofill cubierto y
+  `accent-color` en papel, que antes era verde sobre verde y dejaba el punto
+  del radio invisible.
+- **Microtipografía.** Tracking de etiqueta 0.09 → 0.045em y peso 700 → 640.
+  Las versales muy abiertas son la firma de la ficha técnica, y este público
+  no es de diseño.
+- **Dos choques de especificidad corregidos.** `label.opcion` no alcanzaba
+  contra `.formulario label`: el scoping de Astro agrega un atributo a cada
+  compuesto, así que la regla del contenedor quedaba en (0,3,1) y la del
+  componente en (0,2,1). El radio no era `flex` y el punto quedaba pegado al
+  texto. Y el relleno de sección vive sólo en `Section.astro`.
+
+**Pendiente conocido, no abierto en esta fase:** sin JavaScript, en 3 de 25
+combinaciones de ancho y ancla el destino queda 58–87px más abajo. La causa
+está medida: el respaldo del titular es **31% más angosto** que la display
+expandida, así que al cargar la fuente cada sección crece entre 37 y 116px y
+empuja el ancla. Se arregla con un `@font-face` de respaldo con `size-adjust`,
+que es la misma corrección que cerraría el CLS. Con JavaScript —el camino real
+de casi todas las visitas— todas las anclas caen en Δ 0.
+
+### Fase 17 · Datos reales y responsable legal (2026-08-15)
+
+- Todos los datos comerciales y legales cargados en `src/config/site.ts`. No
+  queda ningún placeholder: `PENDIENTES` se borró.
+- `legal.razonSocial` → **`legal.responsableLegal`**, con sus dos consumidores
+  y sus pruebas actualizados. El responsable es una persona humana; la marca
+  sigue siendo Brio Studio.
+- Bloque de presencia humana activo con Francisco Schuhmann · diseño y
+  desarrollo. Sin biografía ni cargo inflado: dos datos y una frase.
+- **En celular el formulario ahora va primero.** Medido a 360, 390 y 412px: la
+  columna de apoyo dejaba el primer campo entre 130 y 318px bajo el fold.
+  Alguien que tocaba "Solicitar cotización" no veía el formulario que pidió. A
+  360px ya pasaba antes de esta fase; la prueba de anclas sólo cubría 412px, y
+  activar la presencia humana lo empujó también ahí. En escritorio no cambia.
+
+### Fase 16 · Proveedor del formulario declarado (2026-08-15)
+
+- Dominio, nombre comercial y casilla cargados en `src/config/site.ts`:
+  `briostudio.com.ar`, Brio Studio, `briostudiocontacto@gmail.com`.
+- La política de privacidad **nombra a Resend** como proveedor técnico de correo
+  transaccional, declara que el tratamiento ocurre fuera del país y remite al
+  artículo 12 de la Ley 25.326. Antes decía "el canal donde el estudio recibe
+  las consultas", que era honesto mientras el destino no estaba decidido y pasó
+  a ser insuficiente cuando se decidió.
+- **Instagram y GTM salieron de la lista de pendientes**: no se usan al lanzar,
+  y eso es una decisión, no un dato que falta. Están en la constante
+  `DECIDIDO_SIN_USAR`, separada de `PENDIENTES` a propósito, porque un `null`
+  sin explicar se lee como olvido y la próxima sesión lo "arregla" inventando
+  algo. Con Instagram en `null`, el pie no muestra el enlace y el JSON-LD no
+  declara `sameAs`: el placeholder anterior apuntaba a una cuenta ajena.
+- Ninguna credencial vive en el repositorio. `RESEND_API_KEY`, `LEAD_TO_EMAIL` y
+  `LEAD_FROM_EMAIL` se leen sólo de `context.env` dentro de
+  `functions/api/consulta.ts`.
+
+### Fase 15 · Pulido visual y precios de lanzamiento (2026-08-14)
+
+Refinamiento sobre la dirección aprobada, sin rediseñar y sin tocar las demos.
+El detalle de cada decisión está en `docs/coordination/CLAUDE_STATUS.md`.
+
+- El fundido de la pieza del hero pasó a ser asimétrico: 10 % a la izquierda,
+  5 % arriba y 18 % abajo. Antes difuminaba los cuatro lados y la imagen parecía
+  cortada y a medio esconder.
+- La microtipografía dejó las versales con tracking: ahora es caja normal, peso
+  medio y gris de texto. Se lee como descriptor editorial, no como anotación.
+- Número y descriptor de sección comparten tamaño y línea de base: una sola
+  marca discreta, idéntica en el hero y en las seis secciones.
+- Escala general un paso abajo: H1 84 → 72px, título de sección 76 → 56px, H2
+  46 → 40px, precio 64 → 40px. La home bajó de 7132 a 6789px **agregando**
+  contenido.
+- Las anclas encuadran exacto: el script ya no suma 12px de aire (ese aire cae
+  antes del borde y mostraba el fondo de la sección anterior) y respeta
+  `scroll-margin-top`, que estaba ignorando.
+- Un solo lenguaje de interacción: el relleno y el trazo avanzan desde la
+  izquierda con la curva de la regla del índice. Todo en CSS.
+- Precios: $350.000 / $250.000 → **$100.000 / $80.000**, con "Desde" y la nota
+  _Precio de lanzamiento_. Sin tachados ni porcentajes: no hay precio anterior
+  que tachar. Se agregó qué incluye en una línea y la frase que resuelve la
+  objeción del dominio.
+
+### Fase 14 · Dirección de arte de Brio Studio (2026-08-14)
+
+Rediseño visual de la home; las cuatro demos no se tocaron. El nombre comercial
+es **Brio Studio**. La home se compone como un impreso técnico: cada sección es
+una entrada numerada de un índice, con regla que corre hasta el borde. Menos
+cajas, tipografía como imagen en el hero y una sola pieza de obra que sangra
+por el borde derecho.
+
+### Fase 13 · Auditoría de lanzamiento y cierre de pendientes (2026-08-14)
+
+- El formulario **transmite de verdad**: `functions/api/consulta.ts` es una
+  Pages Function que intenta webhook y Resend con `Promise.allSettled`. Sin
+  destino configurado responde 503 y nunca finge éxito. Antes redirigía a
+  `/gracias` pasara lo que pasara.
+- Antispam sin servicio pago: honeypot más duración de llenado medida con
+  `performance.now()` en el cliente. Comparar contra el reloj del servidor
+  rechazaba envíos legítimos por desfasaje horario.
+- Auditoría de contraste sobre **píxeles renderizados**, no sobre el DOM: 1190
+  elementos, incluidos los controles de sólo ícono (WCAG 1.4.11).
+- `npm run listo-produccion` es la puerta que revisa `dist/` antes de publicar.
+
+### Fase 12 · Rediseño de las cuatro demos (2026-08-14)
+
+La V2 quedó aprobada como base con una deuda declarada: las cuatro demos
+seguían siendo las anteriores. Ahora tienen fotografía real, alojada localmente
+y documentada en `docs/ASSETS.md`.
+
+La prueba de que no son una plantilla recoloreada está en que lo que cambia no
+es el color: Filo usa mono en versales y radio 0; Mora, serif con itálicas y
+píldoras; Elena, serif en todo el cuerpo con una tapa construida en CSS; Nodal,
+sans neutra con un eje de cotas. Comparten sólo el marco del estudio.
+
+Herramienta nueva: **`scripts/audit-contraste.mjs`**. Mide los píxeles realmente
+pintados en vez de deducir el fondo subiendo por los ancestros, porque eso
+miente cuando el texto va sobre una foto o sobre una capa con `z-index`
+negativo. La versión que deducía daba 13 falsos positivos sobre 45. Hoy: 1150
+nodos de texto en 8 páginas y 2 anchos, ninguno por debajo del mínimo AA.
+
+Tres bugs que sólo aparecieron mirando:
+
+1. El contenido quedaba **detrás del encabezado fijo** (barra de 73 px, eyebrow
+   en y=54). Invisible al cargar porque la barra es transparente arriba de todo.
+2. El encabezado **se pisaba a 360 px**.
+3. Cloudflare respondía **`308` de `/demos/barberia` a `/demos/barberia/`**,
+   contra un `trailingSlash: 'never'` y un canonical sin barra. Se corrigió con
+   `build.format: 'file'`. Verificado con `curl -I` sobre el deployment, no
+   supuesto.
+
+Cobertura: 115 → 145 → **209 E2E**. Ninguna prueba se borró ni se debilitó.
+
+### Fase 11 · Rediseño visual y comercial V2 (2026-08-14)
+
+Dirección _Taller nocturno_: planos alternados noche/papel, escala tipográfica
+recomprimida con piso de 15 px y radios escalonados. Aprobada como base.
 
 > **`main` = `2deda91`** (merge, padres `ab8cf01` + `afb692d`).
 > Antes estaba en `ab8cf01`. El historial completo de Codex y de Claude quedó
@@ -71,6 +262,8 @@ sesión, reemplazando el pendiente anterior que la dejaba en manos de Codex.
 | 8 · Rediseño de identidad humana             | ✅ listo para revisión           |
 | 9 · Compactación comercial                   | ✅ integrada                     |
 | 10 · Integración en `main`                   | ✅ `2deda91`                     |
+| 11 · Rediseño visual y comercial V2          | ✅ aprobado como base            |
+| 12 · Rediseño de las cuatro demos            | ✅ en preview, sin integrar      |
 
 ### Integración 2026-08-13 (Claude, integrador designado)
 
@@ -348,16 +541,41 @@ La auditoría pública del rediseño con `scripts/verify-preview.mjs` confirmó:
 
 ### Bloqueante para publicar
 
-Todo esto está en `PENDIENTES` de `src/config/site.ts`:
+**Ninguno.** `npm run listo-produccion` pasa en verde: no queda un solo dato de
+mentira en `dist/`. La constante `PENDIENTES` de `src/config/site.ts` se borró,
+porque una lista vacía se revisa y no dice nada, mientras que su ausencia es una
+afirmación. Si algún día vuelve a faltar un dato, se agrega de nuevo.
 
-- [ ] `site.name` — nombre comercial definitivo (hoy: `Estudio Web`)
-- [ ] `site.url` — dominio real (hoy: `https://estudioweb.example`)
-- [ ] `contact.whatsapp` — número real (hoy: `5490000000000`)
-- [ ] `contact.email` — casilla real
-- [ ] `contact.instagram` — usuario real
-- [ ] `legal.razonSocial` y `legal.cuit`
-- [ ] `analytics.gtmId` — contenedor de GTM, si se quiere medir
-- [ ] `forms.endpoint` — sólo si se decide sumar backend de formularios
+Todo lo que estaba pendiente quedó cargado con valores reales:
+
+| Dato                     | Valor                                     |
+| ------------------------ | ----------------------------------------- |
+| `site.name`              | Brio Studio                               |
+| `site.url`               | `https://briostudio.com.ar`               |
+| `contact.email`          | `briostudiocontacto@gmail.com`            |
+| `contact.whatsapp`       | `5491158707302`                           |
+| `legal.responsableLegal` | Francisco Ismael Schuhmann                |
+| `legal.cuit`             | `20-43083645-6`                           |
+| `persona.nombre` / `rol` | Francisco Schuhmann · diseño y desarrollo |
+| `forms.endpoint`         | `/api/consulta`                           |
+
+`legal.razonSocial` se renombró a **`legal.responsableLegal`**. Brio Studio es
+un nombre de fantasía y detrás no hay sociedad inscripta: llamar "razón social"
+a una persona humana sugiere una figura jurídica que no existe, y las dos
+páginas legales leen ese campo. Las dos ahora dicen quién responde y aclaran que
+Brio Studio es el nombre comercial. No se declara domicilio comercial porque no
+hay uno que declarar.
+
+El destino del formulario (`RESEND_API_KEY`, `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`)
+está cargado en Preview y Production, con `send.briostudio.com.ar` verificado en
+Resend, y la entrega real a Gmail está confirmada.
+
+**Fuera de la lista por decisión, no por olvido** — en `DECIDIDO_SIN_USAR`:
+
+- `contact.instagram` — el estudio no abre cuenta al lanzar. En `null`, el pie
+  no muestra el enlace y el JSON-LD no declara `sameAs`.
+- `analytics.gtmId` — no se activa medición al lanzar. En `null`, no se inyecta
+  ningún script y la política declara que no hay cookies de análisis.
 
 ### No bloqueante
 
@@ -406,12 +624,14 @@ presupone su estado desde Codex.
 
 ## Próxima acción exacta
 
-Revisar el hero compacto de la nueva preview desde escritorio y celular. Si la
-corrección se aprueba, integrar `codex/redisenio-identidad-humana` mediante el
-protocolo de `docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar
-directamente sobre `main`.
+Abrir https://claude-v2.landing-proyecto-preview.pages.dev desde escritorio y
+celular y aprobar o pedir cambios. Si se aprueba, integrar
+`claude/redisenio-conversion-v2` en `main` con merge `--no-ff` según
+`docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar directamente sobre
+`main`.
 
 La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
-reales de `src/config/site.ts`. Antes de producción hay que completar esos
-valores, regenerar assets, definir la CSP, ejecutar la puerta de salida y volver
-a medir contra el dominio real.
+reales listados arriba. Antes de producción hay que completar esos valores,
+cargar las variables de entorno del formulario en Cloudflare, regenerar assets,
+definir la CSP, correr `npm run verify` y `npm run listo-produccion`, y volver a
+medir contra el dominio real.

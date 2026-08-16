@@ -2,38 +2,74 @@
 /**
  * Demo: Elena Vidal (proyecto conceptual).
  *
- * Dirección de arte: EDITORIAL.
- * - Serif en TODO el cuerpo, no sólo en títulos. Es la diferencia estructural.
- * - Columna única con medida de lectura corta (62ch). Nada de tarjetas.
- * - Márgenes asimétricos, capitular, numeración de secciones al margen.
- * - Paleta papel + tinta + borgoña.
- * - El fragmento de obra va ANTES que el botón de compra. La voz primero.
+ * Capacidad que demuestra: DISEÑO EDITORIAL, OBRA Y MARCA PERSONAL.
+ *
+ * Antes era una página de texto con mucho vacío. Ahora hay imagen, una tapa de
+ * libro construida en CSS, y la obra tiene peso visual. El blanco se usa como
+ * decisión, no como falta de contenido.
+ *
+ * Diferencia estructural con las otras tres: columna editorial angosta, serif
+ * en TODO el cuerpo, numeración de secciones al margen y una tapa como pieza
+ * gráfica propia. Ni Filo ni Mora ni Nodal tienen nada de eso.
  *
  * Elena Vidal es un personaje ficticio. El fragmento, los títulos y la
- * biografía son originales, escritos para esta demo. No se citan medios,
- * premios ni reseñas reales.
+ * trayectoria son originales. No se citan medios, premios ni reseñas reales.
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
+/**
+ * La obra, con tapa propia.
+ *
+ * El boceto aprobado muestra los libros como TAPAS, no como una lista de
+ * títulos: en la página de una autora, la obra es el objeto, y verla es lo que
+ * separa "una web de escritora" de "un currículum con años".
+ *
+ * Cada tapa se dibuja en CSS —el mismo recurso que ya existía para el libro
+ * del hero— así que no hace falta ni una imagen nueva. `tinta` y `papel` son
+ * los dos colores de cada tapa, derivados de la paleta de la demo: vino,
+ * tierra, noche y humo.
+ *
+ * Se conservan los resúmenes, que son el contenido más específico que tiene
+ * esta demo. El boceto los dejaba afuera; el criterio del proyecto es que si
+ * el contenido bueno choca con la maqueta, se adapta la maqueta.
+ */
 const obra = [
   {
     anio: '2026',
     titulo: 'El invierno de los relojes',
     tipo: 'Novela',
     resumen:
-      'Una mujer vuelve a la casa de su abuela para vaciarla y encuentra, en una lata de galletas, treinta relojes detenidos a distintas horas.',
+      'Una mujer vuelve a vaciar la casa de su abuela y encuentra treinta relojes detenidos.',
+    papel: 'linear-gradient(150deg, #24202c 0%, #171420 60%, #211d2a 100%)',
+    tinta: '#f0ece3',
+    sello: '#c98b96',
   },
   {
     anio: '2023',
     titulo: 'Nadie cierra las puertas',
     tipo: 'Novela',
-    resumen: 'Tres generaciones de una familia que nunca aprendió a irse del todo de ningún lado.',
+    resumen: 'Tres generaciones que nunca aprendieron a irse del todo de ningún lado.',
+    papel: 'linear-gradient(150deg, #7d2233 0%, #611b28 60%, #74202f 100%)',
+    tinta: '#f7ece9',
+    sello: '#f0cbc5',
   },
   {
     anio: '2020',
     titulo: 'Trabajos de invierno',
     tipo: 'Cuentos',
-    resumen: 'Once relatos sobre oficios que están desapareciendo y la gente que los sostiene.',
+    resumen: 'Once relatos sobre oficios que desaparecen y la gente que los sostiene.',
+    papel: 'linear-gradient(150deg, #6b543a 0%, #55432d 60%, #634e36 100%)',
+    tinta: '#fbf5ea',
+    sello: '#e9d5b4',
+  },
+  {
+    anio: '2018',
+    titulo: 'La distancia que nos queda',
+    tipo: 'Novela',
+    resumen: 'Dos hermanos reparten una herencia que no es más que una casa y un rencor.',
+    papel: 'linear-gradient(150deg, #4a5560 0%, #38414b 60%, #454f59 100%)',
+    tinta: '#eef0f2',
+    sello: '#ccd4da',
   },
 ];
 
@@ -50,7 +86,7 @@ const agenda = [
   },
   {
     fecha: '11 de octubre',
-    evento: 'Taller de escritura: el detalle concreto',
+    evento: 'Taller: el detalle concreto',
     lugar: 'Online, cupos limitados',
   },
 ];
@@ -59,69 +95,104 @@ const agenda = [
 <DemoLayout
   world="escritor"
   title="Elena Vidal — proyecto conceptual"
-  description="Ejemplo conceptual de Web Presencia para una autora: obra, fragmento, agenda y contacto de prensa."
+  description="Ejemplo conceptual de web para una autora: obra, fragmento, agenda y newsletter."
 >
   <div class="vidal">
-    <header class="topbar">
-      <div class="wrap topbar-in">
-        <span class="brand">Elena Vidal</span>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <span class="marca">Elena Vidal</span>
         <nav aria-label="Principal">
           <a href="#obra">Obra</a>
           <a href="#sobre">Sobre mí</a>
           <a href="#agenda">Agenda</a>
-          <a href="#contacto">Contacto</a>
+          <a href="#newsletter">Newsletter</a>
         </nav>
       </div>
     </header>
 
     <section class="hero">
-      <div class="wrap">
-        <p class="marca-seccion">Novela · 2026</p>
-        <h1>El invierno<br />de los relojes</h1>
-        <p class="pie-hero">Tercera novela. Disponible en librerías desde septiembre.</p>
+      <div class="wrap hero__in">
+        <div class="hero__texto">
+          <p class="kicker">Novela · 2026</p>
+          <h1>El invierno<br />de los relojes</h1>
+          <p class="hero__bajada">Tercera novela. Disponible en librerías desde septiembre.</p>
+          <div class="acciones">
+            <a href="#fragmento" class="btn btn--tinta">Leer un fragmento</a>
+            <a href="#newsletter" class="btn btn--linea">Recibir novedades</a>
+          </div>
+        </div>
+
+        <!-- Tapa construida en CSS: es la pieza gráfica propia de esta demo.
+             Ninguna de las otras tres tiene un objeto así. -->
+        <div class="tapa-escena">
+          <article class="tapa" aria-label="Tapa conceptual de El invierno de los relojes">
+            <span class="tapa__sello">Novela</span>
+            <h2 class="tapa__titulo">El invierno de los relojes</h2>
+            <span class="tapa__linea" aria-hidden="true"></span>
+            <p class="tapa__autora">Elena Vidal</p>
+          </article>
+          <figure class="tapa__foto">
+            <img
+              src="/demos/elena/hero-1200.webp"
+              srcset="/demos/elena/hero-400.webp 400w, /demos/elena/hero-720.webp 720w, /demos/elena/hero-1200.webp 1200w"
+              sizes="(min-width: 960px) 16vw, (min-width: 768px) 48vw, 90vw"
+              alt="Libro abierto iluminado sostenido entre las manos"
+              width="1200"
+              height="800"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="fragmento" aria-labelledby="t-fragmento">
-      <div class="wrap">
+    <section id="fragmento" class="fragmento" aria-labelledby="t-fragmento">
+      <div class="wrap fragmento__in">
         <h2 id="t-fragmento" class="al-margen"><span>01</span> Un fragmento</h2>
-        <div class="texto">
+        <div class="columna">
           <p>
             <span class="capitular">M</span>i abuela guardaba los relojes rotos en una lata de
             galletas escocesas, de esas azules que nadie tira nunca. Decía que un reloj detenido no
             está muerto: está esperando que alguien vuelva a tener tiempo.
           </p>
           <p>
-            Cuando murió conté treinta y uno. Ninguno marcaba la misma hora, y sin embargo, puestos
+            Cuando murió conté treinta y uno. Ninguno marcaba la misma hora y, sin embargo, puestos
             todos juntos sobre la mesa de la cocina, parecían ponerse de acuerdo en algo que yo no
             alcanzaba a escuchar.
           </p>
-          <p>
-            Mi madre quería tirarlos. Dijo que eran fierros viejos, que la casa ya tenía bastante
-            con lo que había adentro. Yo los metí en una bolsa de tela y me los llevé sin discutir,
-            porque en esta familia las discusiones se pierden antes de empezar.
-          </p>
         </div>
-        <p class="atribucion">— De <cite>El invierno de los relojes</cite>, capítulo primero.</p>
+        <p class="atribucion">— Capítulo primero</p>
       </div>
     </section>
 
     <section id="obra" class="obra" aria-labelledby="t-obra">
       <div class="wrap">
         <h2 id="t-obra" class="al-margen"><span>02</span> La obra</h2>
-        <ol class="lista-obra">
+
+        <ol class="obra__lista">
           {
             obra.map((libro) => (
-              <li>
-                <p class="anio">{libro.anio}</p>
-                <div>
-                  <h3>{libro.titulo}</h3>
-                  <p class="tipo">{libro.tipo}</p>
-                  <p class="resumen">{libro.resumen}</p>
-                  <a href="#contacto" class="enlace">
-                    Dónde conseguirlo →
-                  </a>
+              <li class="libro">
+                <div
+                  class="libro__tapa"
+                  style={`--papel: ${libro.papel}; --tinta: ${libro.tinta}; --sello: ${libro.sello}`}
+                  aria-hidden="true"
+                >
+                  <span class="libro__sello">{libro.tipo}</span>
+                  <span class="libro__nombre">{libro.titulo}</span>
+                  <span class="libro__filete" />
+                  <span class="libro__autora">Elena Vidal</span>
                 </div>
+
+                <p class="libro__anio">{libro.anio}</p>
+                <h3>{libro.titulo}</h3>
+                <p class="tipo">{libro.tipo}</p>
+                <p class="resumen">{libro.resumen}</p>
+                <a href="#newsletter" class="enlace">
+                  Dónde conseguirlo →
+                </a>
               </li>
             ))
           }
@@ -130,414 +201,806 @@ const agenda = [
     </section>
 
     <section id="sobre" class="sobre" aria-labelledby="t-sobre">
-      <div class="wrap">
-        <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
-        <div class="texto">
+      <div class="wrap sobre__in">
+        {
+          /*
+          El retrato reemplaza a la foto de biblioteca.
+
+          Una estantería genérica no humaniza a nadie, y esta sección se llama
+          "Sobre mí". El retrato entra acá y no en el hero a propósito: la
+          jerarquía de esta demo es obra → libro → escritura → autora, y si la
+          cara sube al hero la página deja de ser el sitio de una escritora y
+          pasa a ser una landing de marca personal.
+        */
+        }
+        {
+          /*
+          El `<picture>` va DENTRO de `figure.sobre__foto`, y el texto dentro
+          del mismo `.sobre__in`.
+
+          Al reemplazar el `<img>` por un `<picture>` se perdió la `<figure>`
+          que lo envolvía y el bloque de texto quedó FUERA del contenedor: sin
+          `.wrap` y sin celda de grilla, se estiraba de 0 a 1440 y arrancaba
+          pegado al borde izquierdo del viewport. La foto seguía en su lugar,
+          así que a simple vista parecía un problema de estética cuando era
+          una etiqueta de cierre en el lugar equivocado.
+        */
+        }
+        <figure class="sobre__foto">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/elena/retrato-400.avif 400w, /demos/elena/retrato-640.avif 640w, /demos/elena/retrato-900.avif 900w"
+              sizes="(min-width: 960px) 28vw, 90vw"
+            />
+            <img
+              src="/demos/elena/retrato-900.webp"
+              srcset="/demos/elena/retrato-400.webp 400w, /demos/elena/retrato-640.webp 640w, /demos/elena/retrato-900.webp 900w"
+              sizes="(min-width: 960px) 28vw, 90vw"
+              alt="Retrato de Elena Vidal sentada a su escritorio, entre libros y una lámpara encendida"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+
+        <div class="sobre__texto">
+          <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
           <p>
             Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
             en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
             escribir de noche.
           </p>
           <p>
-            Publiqué tres novelas y un libro de cuentos. Doy un taller de escritura desde 2019 y una
-            vez por mes escribo una columna sobre lecturas que no terminé.
-          </p>
-          <p>
             No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
             mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="agenda" class="agenda" aria-labelledby="t-agenda">
-      <div class="wrap">
-        <h2 id="t-agenda" class="al-margen"><span>04</span> Agenda</h2>
-        <ul class="lista-agenda">
-          {
-            agenda.map((item) => (
-              <li>
-                <p class="fecha">{item.fecha}</p>
-                <div>
-                  <p class="evento">{item.evento}</p>
-                  <p class="lugar">{item.lugar}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="contacto" class="contacto" aria-labelledby="t-contacto">
-      <div class="wrap">
-        <h2 id="t-contacto" class="al-margen"><span>05</span> Contacto</h2>
-        <div class="texto">
-          <p>
-            Para consultas de prensa, invitaciones a festivales o pedidos de entrevista, escribí a <span
-              class="mail">prensa@elenavidal.example</span
-            >.
-          </p>
-          <p>
-            Para todo lo demás —incluidas las cartas de lectores, que contesto todas aunque tarde— <span
-              class="mail">hola@elenavidal.example</span
-            >.
-          </p>
-        </div>
-
-        <div class="newsletter">
-          <p class="nl-titulo">Una carta por mes</p>
-          <p class="nl-sub">
-            Escribo sobre lo que estoy leyendo y sobre cómo va la novela nueva. Sin promociones.
-          </p>
-          <form class="nl-form" aria-label="Suscripción al boletín">
-            <label for="nl-mail" class="sr-only">Tu correo electrónico</label>
-            <input id="nl-mail" type="email" placeholder="tu@correo.com" autocomplete="email" />
-            <button type="button">Anotarme</button>
-          </form>
-          <p class="nl-nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
+          <dl class="sobre__datos">
+            <div><dt>Publicados</dt><dd>Tres novelas, un libro de cuentos</dd></div>
+            <div><dt>Taller</dt><dd>Desde 2019</dd></div>
+            <div><dt>Columna</dt><dd>Mensual, sobre lecturas</dd></div>
+          </dl>
         </div>
       </div>
     </section>
   </div>
+
+  <section id="agenda" class="agenda" aria-labelledby="t-agenda">
+    <div class="wrap">
+      <h2 id="t-agenda" class="al-margen"><span>04</span> Agenda</h2>
+      <ul class="lista-agenda">
+        {
+          agenda.map((item) => (
+            <li>
+              <p class="fecha">{item.fecha}</p>
+              <div>
+                <p class="evento">{item.evento}</p>
+                <p class="lugar">{item.lugar}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="newsletter" class="newsletter" aria-labelledby="t-newsletter">
+    <div class="wrap newsletter__in">
+      <figure class="newsletter__foto">
+        <img
+          src="/demos/elena/lectura-900.webp"
+          srcset="/demos/elena/lectura-400.webp 400w, /demos/elena/lectura-560.webp 560w, /demos/elena/lectura-900.webp 900w"
+          sizes="(min-width: 900px) 25vw, 90vw"
+          alt="Libro abierto sobre una manta, junto a una taza de café y unos anteojos"
+          width="900"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div>
+        <h2 id="t-newsletter">Una carta por mes</h2>
+        <p>Escribo sobre lo que estoy leyendo y sobre cómo va la novela nueva. Sin promociones.</p>
+        <form class="nl" aria-label="Suscripción al boletín">
+          <label for="nl-mail" class="sr-only">Tu correo electrónico</label>
+          <input id="nl-mail" type="email" placeholder="tu@correo.com" autocomplete="email" />
+          <button type="button">Anotarme</button>
+        </form>
+        <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
+      </div>
+    </div>
+  </section>
 </DemoLayout>
 
 <style>
   .vidal {
-    --paper: #fcfaf6;
-    --paper-2: #f5f1e9;
-    --ink: #1b1917;
-    --burgundy: #7a2233;
-    background: var(--paper);
-    color: var(--ink);
-    /* Serif en TODO el cuerpo: la decisión estructural del mundo. */
+    --papel: #fdfbf7;
+    --papel-2: #f4efe6;
+    --tinta: #1a1815;
+    --borgona: #7a2233;
+    --linea: rgb(26 24 21 / 0.14);
+    background: var(--papel);
+    color: var(--tinta);
+    /* Serif en TODO el cuerpo: la diferencia estructural de esta demo. */
     font-family: var(--font-editorial);
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: 1.125rem;
+    line-height: 1.72;
   }
 
-  /* Márgenes asimétricos: más aire a la izquierda, como un libro abierto. */
+  .vidal :where(.btn, input, button) {
+    border-radius: 2px;
+  }
+
   .wrap {
     width: 100%;
-    max-width: 46rem;
+    max-width: 68rem;
     margin-inline: auto;
     padding-inline: 1.5rem;
   }
 
-  .topbar {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 30;
-    background: rgb(252 250 246 / 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgb(27 25 23 / 0.1);
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
   }
 
-  .topbar-in {
+  .nav {
+    position: sticky;
+    z-index: 30;
+    top: 3.5rem;
+    border-bottom: 1px solid var(--linea);
+    background: rgb(253 251 247 / 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav__in {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    min-height: 4.25rem;
+    padding-block: 0.9rem;
     gap: 2rem;
-    min-height: 4rem;
-    padding-block: 0.75rem;
   }
 
-  .brand {
-    font-size: 1.1875rem;
+  .marca {
+    font-size: 1.375rem;
     font-weight: 500;
     letter-spacing: 0.01em;
   }
 
-  .topbar nav {
+  .nav nav {
     display: none;
-    gap: 1.75rem;
+    gap: 1.85rem;
   }
 
-  .topbar nav a {
-    font-size: 0.9375rem;
+  .nav nav a {
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1.0625rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
-    transition: color 160ms;
+    transition: color 180ms ease;
   }
 
-  .topbar nav a:hover {
-    color: var(--burgundy);
+  .nav nav a:hover {
+    color: var(--borgona);
   }
 
-  .hero {
-    padding-block: 4rem 3rem;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    padding-inline: 1.6rem;
+    font-family: var(--font-editorial);
+    font-size: 1.0625rem;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
   }
 
-  .marca-seccion {
-    font-size: 0.875rem;
+  .btn--tinta {
+    background: var(--borgona);
+    color: var(--papel);
+  }
+
+  .btn--tinta:hover {
+    background: #92293d;
+  }
+
+  .btn--linea {
+    border: 1px solid rgb(26 24 21 / 0.28);
+    color: var(--tinta);
+  }
+
+  .btn--linea:hover {
+    border-color: var(--borgona);
+    color: var(--borgona);
+  }
+
+  .kicker {
+    margin-bottom: 0.85rem;
+    color: var(--borgona);
+    font-size: 1rem;
     font-style: italic;
-    letter-spacing: 0.06em;
-    color: var(--burgundy);
-    margin: 0 0 1rem;
+    letter-spacing: 0.04em;
   }
 
   .vidal h1 {
     font-family: var(--font-editorial);
+    font-size: clamp(2.75rem, 1.7rem + 3.6vw, 4.5rem);
     font-weight: 400;
-    font-size: clamp(2.5rem, 8vw, 4.75rem);
-    line-height: 1.04;
     letter-spacing: -0.028em;
-    margin: 0;
+    line-height: 1.02;
   }
 
-  .pie-hero {
-    margin: 1.5rem 0 0;
-    font-style: italic;
-    color: rgb(27 25 23 / 0.62);
-  }
-
-  section {
-    padding-block: 3rem;
-  }
-
-  .fragmento,
-  .sobre {
-    background: var(--paper-2);
-  }
-
-  /* Numeración al margen: recurso de índice de libro. */
-  .al-margen {
+  .vidal h2 {
     font-family: var(--font-editorial);
     font-weight: 400;
+  }
+
+  /* ── Hero con tapa ─────────────────────────────────────────────── */
+  .hero__in {
+    display: grid;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 3rem 4rem;
+  }
+
+  @media (min-width: 960px) {
+    .hero__in {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4.5rem;
+      padding-block: 4.5rem 5.5rem;
+    }
+  }
+
+  .hero__bajada {
+    margin-top: 1.5rem;
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1.125rem;
+    font-style: italic;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    gap: 0.75rem;
+  }
+
+  .tapa-escena {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 22rem;
+  }
+
+  /* La tapa: objeto gráfico propio, con lomo y sombra de libro apoyado. */
+  .tapa {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(16rem, 54%);
+    flex-direction: column;
+    padding: 2.25rem 1.75rem;
+    border-radius: 2px 6px 6px 2px;
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(150deg, #24202c 0%, #171420 60%, #211d2a 100%);
+    box-shadow:
+      0 30px 60px rgb(26 24 21 / 0.32),
+      0 6px 14px rgb(26 24 21 / 0.18);
+    color: #f0ece3;
+    margin-right: 18%;
+    transform: rotate(-2.5deg);
+  }
+
+  /* Lomo */
+  .tapa::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.75rem;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.4), transparent);
+    content: '';
+  }
+
+  .tapa__sello {
+    color: #c98b96;
+    font-size: 0.9375rem;
+    font-style: italic;
+    letter-spacing: 0.08em;
+  }
+
+  .tapa__titulo {
+    color: #f6f2ea;
+    margin-top: auto;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  .tapa__linea {
+    width: 2.5rem;
+    height: 2px;
+    margin-block: 1rem;
+    background: #c98b96;
+  }
+
+  .tapa__autora {
+    font-size: 1.0625rem;
+    letter-spacing: 0.02em;
+  }
+
+  .tapa__foto {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 1.5rem;
+    overflow: hidden;
+    width: 52%;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgb(26 24 21 / 0.22);
+  }
+
+  .tapa__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* ── Numeración al margen: recurso de índice de libro ──────────── */
+  .al-margen {
+    margin-bottom: 2rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--linea);
+    color: rgb(26 24 21 / 0.64);
     font-size: 1.0625rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
-    margin: 0 0 1.75rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgb(27 25 23 / 0.14);
   }
 
   .al-margen span {
-    font-style: normal;
+    margin-right: 0.9rem;
+    color: var(--borgona);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
+    font-style: normal;
     letter-spacing: 0.1em;
-    color: var(--burgundy);
-    margin-right: 0.85rem;
+  }
+
+  /* ── Fragmento ─────────────────────────────────────────────────── */
+  .fragmento {
+    padding-block: 4rem;
+    background: var(--papel-2);
+  }
+
+  @media (min-width: 768px) {
+    .fragmento {
+      padding-block: 5rem;
+    }
+  }
+
+  .fragmento__in {
+    max-width: 44rem;
   }
 
   /* Medida de lectura corta: nunca más de 62 caracteres. */
-  .texto {
+  .columna {
     max-width: 62ch;
   }
 
-  .texto p {
-    margin: 0 0 1.35rem;
-    color: rgb(27 25 23 / 0.86);
+  .columna p {
+    margin-bottom: 1.35rem;
+    color: rgb(26 24 21 / 0.86);
+    font-size: 1.25rem;
+    line-height: 1.75;
   }
 
-  .texto p:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Capitular. Ningún otro mundo la usa. */
   .capitular {
     float: left;
-    font-size: 3.4em;
-    line-height: 0.76;
-    padding-right: 0.06em;
     padding-top: 0.06em;
-    color: var(--burgundy);
+    padding-right: 0.06em;
+    color: var(--borgona);
+    font-size: 3.6em;
+    line-height: 0.76;
   }
 
   .atribucion {
-    margin: 1.75rem 0 0;
-    font-size: 0.9375rem;
+    margin-top: 1.5rem;
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
   }
 
-  .lista-obra {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* ── Obra ──────────────────────────────────────────────────────── */
+  .obra,
+  .agenda {
+    padding-block: 4rem;
   }
 
-  .lista-obra li {
+  @media (min-width: 768px) {
+    .obra,
+    .agenda {
+      padding-block: 5rem;
+    }
+  }
+
+  /* ── La obra, en tapas ─────────────────────────────────────────────────
+     Cuatro columnas en escritorio, dos en tablet y una en celular. La tapa
+     manda el ritmo; el texto va debajo, con la medida corta que ya usa toda
+     la demo. */
+  .obra__lista {
     display: grid;
-    gap: 0.35rem;
-    padding-block: 1.75rem;
-    border-bottom: 1px solid rgb(27 25 23 / 0.12);
+    gap: 2.75rem 1.75rem;
+    margin-top: 2.5rem;
   }
 
-  .lista-obra li:first-child {
-    padding-top: 0;
+  @media (min-width: 560px) {
+    .obra__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .obra__lista {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.25rem 2rem;
+    }
+  }
+
+  /*
+   * La tapa: el mismo objeto del hero, en chico y sin rotar.
+   *
+   * En el hero está inclinada porque es una pieza suelta apoyada sobre la
+   * página. Acá son cuatro en fila: si cada una girara, la fila se leería
+   * desordenada en vez de como un estante.
+   */
+  .libro__tapa {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 0.95rem;
+    border-radius: 2px 4px 4px 2px;
+    aspect-ratio: 2 / 3;
+    background: var(--papel);
+    box-shadow:
+      0 14px 26px rgb(26 24 21 / 0.22),
+      0 3px 7px rgb(26 24 21 / 0.14);
+    color: var(--tinta);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Lomo, igual que la tapa grande. */
+  .libro__tapa::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.4rem;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.38), transparent);
+    content: '';
+  }
+
+  .libro__sello {
+    font-size: 0.75rem;
+    font-style: italic;
+    letter-spacing: 0.07em;
+    color: var(--sello);
+  }
+
+  .libro__nombre {
+    margin-top: auto;
+    font-size: 1.0625rem;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .libro__filete {
+    width: 1.6rem;
+    height: 1px;
+    margin-block: 0.7rem 0.5rem;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .libro__autora {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  .libro__anio {
+    margin-top: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--borgona);
+  }
+
+  .libro h3 {
+    margin-top: 0.3rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .lista-obra,
+  .lista-agenda {
+    display: grid;
+  }
+
+  .lista-obra li,
+  .lista-agenda li {
+    display: grid;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--linea);
+    gap: 0.35rem;
+  }
+
+  @media (min-width: 768px) {
+    .lista-obra li {
+      grid-template-columns: 6rem 1fr auto;
+      align-items: baseline;
+      gap: 2rem;
+    }
+
+    .lista-agenda li {
+      grid-template-columns: 12rem 1fr;
+      gap: 2rem;
+    }
   }
 
   .anio,
   .fecha {
+    color: var(--borgona);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--burgundy);
-    margin: 0;
+    font-size: 0.9375rem;
+    letter-spacing: 0.06em;
   }
 
   .lista-obra h3 {
     font-family: var(--font-editorial);
+    font-size: 1.625rem;
     font-weight: 400;
-    font-size: 1.5rem;
-    line-height: 1.2;
     letter-spacing: -0.015em;
-    margin: 0;
+    line-height: 1.15;
   }
 
   .tipo {
-    margin: 0.2rem 0 0;
-    font-size: 0.875rem;
+    margin-top: 0.15rem;
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
   }
 
   .resumen {
-    margin: 0.75rem 0 0;
-    max-width: 58ch;
-    color: rgb(27 25 23 / 0.78);
+    max-width: 54ch;
+    margin-top: 0.6rem;
+    color: rgb(26 24 21 / 0.78);
+    font-size: 1.0625rem;
   }
 
   .enlace {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
+    min-height: 2.9rem;
+    color: var(--borgona);
+    font-size: 1.0625rem;
     font-style: italic;
-    color: var(--burgundy);
-    border-bottom: 1px solid rgb(122 34 51 / 0.32);
-    transition: border-color 160ms;
+    white-space: nowrap;
+    border-bottom: 1px solid rgb(122 34 51 / 0.3);
+    transition: border-color 180ms ease;
   }
 
   .enlace:hover {
-    border-bottom-color: var(--burgundy);
-  }
-
-  .lista-agenda {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .lista-agenda li {
-    display: grid;
-    gap: 0.35rem;
-    padding-block: 1.35rem;
-    border-bottom: 1px solid rgb(27 25 23 / 0.12);
-  }
-
-  .lista-agenda li:first-child {
-    padding-top: 0;
+    border-bottom-color: var(--borgona);
   }
 
   .evento {
-    margin: 0;
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
   }
 
   .lugar {
-    margin: 0.15rem 0 0;
-    font-size: 0.9375rem;
+    margin-top: 0.15rem;
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
   }
 
-  .mail {
-    color: var(--burgundy);
-    border-bottom: 1px solid rgb(122 34 51 / 0.32);
+  /* ── Sobre mí ──────────────────────────────────────────────────── */
+  .sobre {
+    padding-block: 4rem;
+    background: var(--papel-2);
   }
 
-  .newsletter {
-    margin-top: 3rem;
-    padding: 2rem 1.75rem;
-    background: var(--paper-2);
-    border-left: 2px solid var(--burgundy);
+  .sobre__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
   }
 
-  .nl-titulo {
+  @media (min-width: 960px) {
+    .sobre {
+      padding-block: 5rem;
+    }
+
+    .sobre__in {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+    }
+  }
+
+  .sobre__foto {
+    overflow: hidden;
     margin: 0;
-    font-size: 1.375rem;
+    border-radius: 3px;
   }
 
-  .nl-sub {
-    margin: 0.5rem 0 1.5rem;
-    font-size: 0.9375rem;
-    font-style: italic;
-    color: rgb(27 25 23 / 0.62);
-    max-width: 46ch;
+  .sobre__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
   }
 
-  .nl-form {
+  .sobre__texto p {
+    max-width: 58ch;
+    margin-bottom: 1.15rem;
+    color: rgb(26 24 21 / 0.84);
+  }
+
+  .sobre__datos {
+    display: grid;
+    margin-top: 1.75rem;
+    gap: 0;
+  }
+
+  .sobre__datos > div {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    justify-content: space-between;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--linea);
+    gap: 1.5rem;
   }
 
-  .nl-form input {
-    flex: 1;
-    min-width: 12rem;
-    min-height: 2.9rem;
-    padding-inline: 0.9rem;
-    border: 1px solid rgb(27 25 23 / 0.22);
-    background: var(--paper);
-    font-family: var(--font-editorial);
+  .sobre__datos dt {
+    color: rgb(26 24 21 / 0.64);
     font-size: 1rem;
-    color: var(--ink);
-    border-radius: 2px;
-  }
-
-  .nl-form input:focus-visible {
-    outline: 2px solid var(--burgundy);
-    outline-offset: 2px;
-  }
-
-  .nl-form button {
-    min-height: 2.9rem;
-    padding-inline: 1.5rem;
-    background: var(--burgundy);
-    color: var(--paper);
-    font-family: var(--font-editorial);
-    font-size: 1rem;
-    border: 0;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: background-color 160ms;
-  }
-
-  .nl-form button:hover {
-    background: #92293d;
-  }
-
-  .nl-nota {
-    margin: 1.25rem 0 0;
-    font-size: 0.875rem;
     font-style: italic;
-    color: rgb(27 25 23 / 0.62);
+  }
+
+  .sobre__datos dd {
+    margin: 0;
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  /* ── Newsletter ────────────────────────────────────────────────── */
+  .newsletter {
+    padding-block: 4rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .newsletter__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
   }
 
   @media (min-width: 900px) {
-    .topbar nav {
+    .newsletter {
+      padding-block: 5rem;
+    }
+
+    .newsletter__in {
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .newsletter__foto {
+    overflow: hidden;
+    margin: 0;
+    border-radius: 3px;
+  }
+
+  .newsletter__foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .newsletter h2 {
+    font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.375rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .newsletter p:not(.nota) {
+    max-width: 46ch;
+    margin-top: 0.85rem;
+    color: rgb(26 24 21 / 0.7);
+  }
+
+  .nl {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    gap: 0.6rem;
+  }
+
+  .nl input {
+    min-width: 13rem;
+    min-height: 3.1rem;
+    flex: 1;
+    padding-inline: 1rem;
+    border: 1px solid rgb(26 24 21 / 0.24);
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--font-editorial);
+    font-size: 1.0625rem;
+  }
+
+  .nl input:focus-visible {
+    border-color: var(--borgona);
+    outline: 2px solid var(--borgona);
+    outline-offset: 2px;
+  }
+
+  .nl button {
+    min-height: 3.1rem;
+    padding-inline: 1.7rem;
+    border: 0;
+    background: var(--borgona);
+    color: var(--papel);
+    cursor: pointer;
+    font-family: var(--font-editorial);
+    font-size: 1.0625rem;
+    transition: background-color 180ms ease;
+  }
+
+  .nl button:hover {
+    background: #92293d;
+  }
+
+  .nota {
+    margin-top: 1.15rem;
+    color: rgb(26 24 21 / 0.64);
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  @media (min-width: 900px) {
+    .nav nav {
       display: flex;
     }
-    /* Asimetría real: el bloque se corre a la derecha del centro óptico. */
-    .wrap {
-      max-width: 52rem;
-      padding-left: 5rem;
-      padding-right: 2rem;
+  }
+
+  /* En pantallas chicas la tapa y la foto se apilan: superpuestas a 300px
+     ninguna de las dos se lee. */
+  @media (max-width: 639px) {
+    .tapa-escena {
+      min-height: 0;
+      flex-direction: column;
+      gap: 1.25rem;
     }
-    .hero {
-      padding-block: 6rem 4rem;
+
+    .tapa {
+      width: min(14rem, 70%);
+      transform: none;
     }
-    section {
-      padding-block: 4.5rem;
-    }
-    .lista-obra li,
-    .lista-agenda li {
-      grid-template-columns: 7rem 1fr;
-      gap: 1.5rem;
+
+    .tapa__foto {
+      position: static;
+      width: 100%;
     }
   }
 </style>

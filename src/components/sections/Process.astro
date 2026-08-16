@@ -1,42 +1,167 @@
 ---
 /**
- * Proceso, como franja compacta.
+ * Proceso v3 — recorrido.
  *
- * Antes ocupaba una sección de pantalla completa con tarjetas de `min-h-72`
- * para decir tres cosas breves. Acá el título va a la izquierda y los tres
- * pasos ocupan la misma franja, en horizontal.
+ * Antes: tres columnas de texto chico con un número arriba y un borde
+ * superior. Era el bloque más flojo de la home; leído rápido no decía nada y
+ * dejaba medio ancho vacío a la derecha.
+ *
+ * Ahora es un **recorrido con una línea continua y marcas**, como una regla
+ * graduada. Tres motivos:
+ *
+ * 1. Comunica lo que la sección dice: que hay una secuencia, no tres cosas
+ *    sueltas.
+ * 2. Es el lenguaje gráfico de la marca —técnico, medido— en vez de un
+ *    adorno traído de otro lado.
+ * 3. No necesita ninguna caja. La línea sostiene la composición sola.
+ *
+ * En celular la línea se pone vertical: sigue siendo un recorrido, no tres
+ * bloques apilados.
  */
 import Section from '@/components/ui/Section.astro';
-import Button from '@/components/ui/Button.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import { processSteps } from '@/data/content';
 ---
 
 <Section id="proceso" tone="sunken" space="band" aria-labelledby="proceso-titulo">
-  <div class="reveal grid gap-8 lg:grid-cols-[0.62fr_1.38fr] lg:items-start lg:gap-14">
-    <div>
-      <p class="eyebrow mb-3">Cómo trabajamos</p>
-      <h2 id="proceso-titulo" class="text-3xl md:text-4xl">Tres pasos, sin vueltas.</h2>
-      <Button href="/#contacto" size="lg" class="mt-6">Quiero mi propuesta</Button>
-    </div>
+  {
+    /*
+    Sin `numero`. Era el único de todo el sitio, y encima acá.
 
-    <ol class="border-ink-950 grid border-t-2 sm:grid-cols-3">
-      {
-        processSteps.map((step, index) => (
-          <li
-            class:list={[
-              'border-border border-b py-6 sm:py-7',
-              index === 0 && 'sm:border-b-0 sm:pr-6',
-              index === 1 && 'sm:border-b-0 sm:px-6',
-              index === 2 && 'sm:border-b-0 sm:pl-6',
-              index < processSteps.length - 1 && 'sm:border-r',
-            ]}
-          >
-            <span class="text-accent studio-sans text-sm font-semibold">{step.step}</span>
-            <h3 class="mt-3 text-xl md:text-2xl">{step.title}</h3>
-            <p class="text-text-muted mt-2.5 text-base leading-relaxed">{step.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
+    Ninguna otra sección lleva número en su etiqueta —Soluciones, Casos de
+    estudio, Preguntas y Empecemos no lo llevan—, así que este "01" no numeraba
+    ninguna serie: no había un "02 Preguntas" en ningún lado. Y estaba puesto
+    justo en la sección cuyo contenido SÍ se numera: quedaban dos "01" a 320px
+    de distancia, en dos familias y dos colores distintos, queriendo decir cosas
+    distintas. Un lector que baja ve "01" arriba, "01" abajo y no sabe si son lo
+    mismo.
+
+    El número que importa acá es el del paso. Ahora es el único.
+  */
+  }
+  <IndiceSeccion label="Cómo trabajamos" titleId="proceso-titulo">
+    Tres pasos, y el precio cerrado antes de empezar.
+  </IndiceSeccion>
+
+  <ol class="recorrido reveal">
+    {
+      processSteps.map((step) => (
+        <li class="paso">
+          <span class="paso__marca" aria-hidden="true" />
+          <span class="paso__n">{step.step}</span>
+          <h3 class="paso__titulo">{step.title}</h3>
+          <p class="paso__cuerpo">{step.body}</p>
+        </li>
+      ))
+    }
+  </ol>
 </Section>
+
+<style>
+  /*
+   * Filete de apertura del recorrido.
+   *
+   * En el referente cada capítulo abre con una línea que corre de borde a
+   * borde del contenedor: es lo que da la precisión de impreso. Acá separa el
+   * encabezado de los pasos sin agregar una caja.
+   */
+  .recorrido {
+    display: grid;
+    gap: 2.5rem;
+    border-top: 1px solid var(--color-border-strong);
+    margin-top: 2rem;
+    padding-top: 2.5rem;
+  }
+
+  .paso {
+    position: relative;
+    /* Espacio para la línea y la marca, que viven a la izquierda. */
+    padding-left: 2.25rem;
+  }
+
+  /* La línea del recorrido: continua entre pasos, cortada en el último. */
+  .paso::before {
+    position: absolute;
+    top: 0.6rem;
+    bottom: -2.5rem;
+    left: 0.3rem;
+    width: 1px;
+    background: var(--color-border-strong);
+    content: '';
+  }
+
+  .paso:last-child::before {
+    display: none;
+  }
+
+  .paso__marca {
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .paso__n {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paso__titulo {
+    margin-top: 0.35rem;
+    font-size: var(--text-2xl);
+    /* Ajustada: con la interlínea del token los títulos de dos palabras se
+       abrían demasiado y el paso perdía cohesión. */
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .paso__cuerpo {
+    max-width: 34ch;
+    margin-top: 0.6rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  /* ── Desktop: el recorrido se acuesta ──────────────────────────────── */
+  @media (min-width: 900px) {
+    .recorrido {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 3.5rem;
+    }
+
+    .paso {
+      padding-top: 2.25rem;
+      padding-right: 2.5rem;
+      padding-left: 0;
+    }
+
+    /* Horizontal, y el último tramo se corta: la línea no sobra al final. */
+    .paso::before {
+      top: 0.3rem;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 1px;
+    }
+
+    .paso:last-child::before {
+      display: block;
+      /* El último tramo se desvanece: el recorrido termina, no se corta seco. */
+      background: linear-gradient(to right, var(--color-border-strong), transparent);
+    }
+
+    .paso__marca {
+      top: 0;
+      left: 0;
+    }
+  }
+</style>

@@ -47,7 +47,7 @@ test.describe('Navegación y teclado', () => {
   test('el foco es visible en los controles principales', async ({ page }) => {
     await page.goto('/');
 
-    const cta = page.getByRole('link', { name: 'Quiero mi propuesta' }).first();
+    const cta = page.getByRole('link', { name: 'Solicitar cotización' }).first();
     await cta.focus();
 
     const outline = await cta.evaluate((el) => {
@@ -63,11 +63,27 @@ test.describe('Navegación y teclado', () => {
     for (const [ruta, encabezado] of [
       ['/privacidad', 'Política de privacidad'],
       ['/terminos', 'Términos y condiciones'],
-      ['/gracias', 'Listo, recibimos tu consulta.'],
     ] as const) {
       await page.goto(ruta);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(encabezado);
     }
+  });
+
+  test('/gracias confirma sólo si de verdad se envió algo', async ({ page }) => {
+    // Entrar por la URL directa —un marcador, el botón de atrás, un enlace
+    // compartido— no puede afirmar "recibimos tu consulta". La marca `?ok=1`
+    // la ponen los dos caminos de envío: el `fetch` y la redirección 303 de
+    // la función para navegadores sin JavaScript.
+    await page.goto('/gracias?ok=1');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Listo, recibimos tu consulta.',
+    );
+
+    await page.goto('/gracias');
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText(
+      'Listo, recibimos tu consulta.',
+    );
+    await expect(page.locator('[data-detalle]')).toContainText('sin pasar por el formulario');
   });
 
   test('la 404 responde 404 y ofrece salida', async ({ page }) => {
@@ -83,7 +99,7 @@ test.describe('Navegación y teclado', () => {
       await page.goto(ruta);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',
-        'noindex, nofollow',
+        'noindex, follow',
       );
     }
   });
@@ -100,4 +116,43 @@ test.describe('Navegación y teclado', () => {
     await expect(fab).toHaveAttribute('data-visible', '');
     await expect(fab).toHaveAttribute('rel', /noopener/);
   });
+});
+
+/**
+ * El encabezado es `fixed` y mide 4.5rem. Como es transparente arriba de todo,
+ * un primer contenido mal espaciado SE VE igual y el problema pasa
+ * desapercibido: aparece recién al scrollear un pixel, cuando la barra se
+ * vuelve opaca y lo tapa.
+ *
+ * Pasó de verdad: el eyebrow del hero arrancaba en y=54 contra una barra de 73,
+ * y el título de las páginas legales en y=64.
+ */
+test.describe('Despeje del encabezado fijo', () => {
+  // Sólo las páginas del estudio. Las demos no llevan este encabezado: usan su
+  // propia barra `sticky`, que empuja el contenido en vez de taparlo.
+  const rutas = ['/', '/privacidad', '/terminos', '/gracias', '/404'];
+
+  for (const ruta of rutas) {
+    test(`el primer contenido de ${ruta} no queda detrás de la barra`, async ({ page }) => {
+      await page.goto(ruta);
+
+      const medidas = await page.evaluate(() => {
+        const nav = document.querySelector('#site-nav');
+        if (!nav) return null;
+        const raiz = document.querySelector('main') ?? document.body;
+        const primero = raiz.querySelector('h1, h2, p, .eyebrow');
+        if (!primero) return null;
+        return {
+          barra: nav.getBoundingClientRect().bottom,
+          contenido: primero.getBoundingClientRect().top,
+        };
+      });
+
+      expect(medidas, `no encontré barra ni contenido en ${ruta}`).not.toBeNull();
+      expect(
+        medidas!.contenido,
+        `el contenido arranca en ${medidas!.contenido} y la barra termina en ${medidas!.barra}`,
+      ).toBeGreaterThanOrEqual(medidas!.barra);
+    });
+  }
 });

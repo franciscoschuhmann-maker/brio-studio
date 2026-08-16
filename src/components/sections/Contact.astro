@@ -1,229 +1,522 @@
 ---
 /**
- * Cierre + formulario.
+ * Cierre + formulario v2.
  *
- * Decisiones:
- * - Se piden 6 datos y ninguno más. Cada campo extra cuesta consultas.
- * - Sin backend en el MVP: el formulario valida y arma un mensaje ordenado de
- *   WhatsApp. Si algún día `forms.endpoint` deja de ser null, el mismo
- *   formulario hace POST sin tocar el markup.
- * - Nada se guarda en el navegador salvo las UTMs de campaña.
- * - Los labels son reales y visibles; no hay placeholders haciendo de label.
+ * El formulario pasó de seis campos a cuatro, y sólo dos son obligatorios.
+ * Se sacaron "nombre del negocio", "¿a qué te dedicás?" y "¿ya tenés página?":
+ * eso es un relevamiento, y en un primer contacto sólo agrega fricción. Se
+ * resuelve en la conversación.
+ *
+ * Se conservan: validación propia, honeypot, UTMs y preselección desde los
+ * paquetes.
+ *
+ * Lo que cambió: el formulario POSTEA a `/api/consulta`, una función de Pages
+ * de este mismo proyecto. Antes abría WhatsApp con `window.open` y redirigía a
+ * /gracias SIEMPRE, así que si el navegador bloqueaba el popup —cosa habitual,
+ * porque el `open` ocurre después de un `await`— la persona leía "recibimos tu
+ * consulta" sin que se hubiera enviado nada. Ahora, si falla, se queda acá y lo
+ * dice.
  */
-import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
-import { contact, forms } from '@/config/site';
+import { contact, forms, persona, services } from '@/config/site';
 
-const necesidades = [
-  'Web para mi empresa o negocio',
-  'Web personal o marca personal',
-  'Todavía no sé cuál necesito',
-];
+const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál necesito'];
 ---
 
-<Section id="contacto" tone="inverse" space="tight" aria-labelledby="contacto-titulo">
-  <div class="grid gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-    <div class="reveal">
-      <p class="eyebrow">Hablemos</p>
-      <h2 id="contacto-titulo" class="mt-4 text-3xl md:text-4xl">
-        Contanos tu idea. Te devolvemos una propuesta clara.
-      </h2>
-      <p class="text-ink-300 mt-4 max-w-lg text-lg">
-        Compartinos lo esencial del proyecto. Lo revisamos y te respondemos con el próximo paso.
-      </p>
-
-      <dl class="mt-8 space-y-5 border-t border-white/12 pt-6">
-        <div>
-          <dt class="text-ink-400 text-sm">Escribinos directo</dt>
-          <dd class="mt-1.5">
-            <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              data-whatsapp
-              data-wa-base={`https://wa.me/${contact.whatsapp}`}
-              data-wa-text="Hola. Quiero consultar por una página."
-              data-source="contacto"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-bone-50 inline-flex min-h-11 items-center rounded-sm text-lg underline decoration-white/25 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
-            >
-              WhatsApp
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt class="text-ink-400 text-sm">O por mail</dt>
-          <dd class="mt-1.5">
-            <a
-              href={`mailto:${contact.email}`}
-              class="text-bone-50 inline-flex min-h-11 items-center rounded-sm text-lg break-all underline decoration-white/25 underline-offset-4 transition-colors duration-[160ms] hover:decoration-white"
-            >
-              {contact.email}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt class="text-ink-400 text-sm">Horario</dt>
-          <dd class="text-ink-300 mt-1.5 text-lg">{contact.responseWindow}</dd>
-        </div>
-      </dl>
-    </div>
-
-    <form
-      data-lead-form
-      novalidate
-      action={forms.endpoint ?? undefined}
-      method="post"
-      class="reveal border-t-vermilion-400 rounded-none border border-t-2 border-white/16 bg-transparent p-6 md:p-8"
-      style="--reveal-delay: 100ms"
-    >
-      <h3 class="text-bone-50 mb-7 text-3xl">Quiero mi propuesta</h3>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div class="sm:col-span-2">
-          <label for="f-nombre" class="text-bone-50 block text-base font-medium"> Tu nombre </label>
-          <input
-            id="f-nombre"
-            name="nombre"
-            type="text"
-            required
-            autocomplete="name"
-            aria-describedby="e-nombre"
-            class="bg-ink-900 text-bone-50 placeholder:text-ink-500 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
-          />
-          <p id="e-nombre" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
-        </div>
-
-        <div class="sm:col-span-2">
-          <label for="f-proyecto" class="text-bone-50 block text-base font-medium">
-            Nombre del negocio, proyecto o tu nombre profesional
-          </label>
-          <input
-            id="f-proyecto"
-            name="proyecto"
-            type="text"
-            required
-            autocomplete="organization"
-            aria-describedby="e-proyecto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
-          />
-          <p id="e-proyecto" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
-        </div>
-
-        <div class="sm:col-span-2">
-          <label for="f-rubro" class="text-bone-50 block text-base font-medium">
-            ¿A qué te dedicás?
-          </label>
-          <input
-            id="f-rubro"
-            name="rubro"
-            type="text"
-            required
-            aria-describedby="e-rubro ayuda-rubro"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
-          />
-          <p id="ayuda-rubro" class="text-ink-400 mt-1.5 text-sm">
-            Por ejemplo: barbería, estudio contable, escritora, curso online.
-          </p>
-          <p id="e-rubro" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
-        </div>
-
-        <fieldset class="sm:col-span-2">
-          <legend class="text-bone-50 text-base font-medium">¿Qué necesitás?</legend>
-          <div class="mt-3 grid gap-2.5 sm:grid-cols-3">
-            {
-              necesidades.map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-base transition-colors duration-[160ms] hover:border-white/40">
-                  <input
-                    type="radio"
-                    name="necesidad"
-                    value={opcion}
-                    checked={index === 0}
-                    class="accent-vermilion-500 size-4 shrink-0"
-                  />
-                  <span>{opcion}</span>
-                </label>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset class="sm:col-span-2">
-          <legend class="text-bone-50 text-base font-medium">¿Ya tenés página?</legend>
-          <div class="mt-3 flex gap-2.5">
-            {
-              ['Sí', 'No'].map((opcion, index) => (
-                <label class="text-ink-300 has-checked:border-vermilion-400 has-checked:bg-vermilion-600/12 has-checked:text-bone-50 flex min-h-12 flex-1 cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 px-3.5 py-2.5 text-base transition-colors duration-[160ms] hover:border-white/40">
-                  <input
-                    type="radio"
-                    name="tieneWeb"
-                    value={opcion}
-                    checked={index === 1}
-                    class="accent-vermilion-500 size-4 shrink-0"
-                  />
-                  <span>{opcion}</span>
-                </label>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <div class="sm:col-span-2">
-          <label for="f-contacto" class="text-bone-50 block text-base font-medium">
-            ¿Cómo te contactamos?
-          </label>
-          <input
-            id="f-contacto"
-            name="contacto"
-            type="text"
-            required
-            autocomplete="email"
-            aria-describedby="e-contacto ayuda-contacto"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 aria-[invalid=true]:border-vermilion-400 mt-2 min-h-12 w-full rounded-sm border border-white/20 px-3.5 transition-colors duration-[160ms]"
-          />
-          <p id="ayuda-contacto" class="text-ink-400 mt-1.5 text-sm">
-            Un mail o un teléfono. El que prefieras.
-          </p>
-          <p id="e-contacto" data-error class="text-vermilion-300 mt-1.5 hidden text-sm"></p>
-        </div>
-
-        <div class="sm:col-span-2">
-          <label for="f-mensaje" class="text-bone-50 block text-base font-medium">
-            Contanos un poco más <span class="text-ink-400 font-normal">(opcional)</span>
-          </label>
-          <textarea
-            id="f-mensaje"
-            name="mensaje"
-            rows="3"
-            class="bg-ink-900 text-bone-50 focus:border-vermilion-400 mt-2 w-full resize-y rounded-sm border border-white/20 px-3.5 py-3 transition-colors duration-[160ms]"
-          ></textarea>
-        </div>
-      </div>
-
-      <!-- Trampa para bots. Oculta visualmente y para lectores de pantalla. -->
-      <div class="hidden" aria-hidden="true">
-        <label for="f-website">No completar</label>
-        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <!-- Rellenado por JS con las UTMs de la sesión. -->
-      <input type="hidden" name="origen" data-utm-field />
-
-      <div class="mt-7">
-        <Button type="submit" size="lg" class="w-full">Quiero mi propuesta</Button>
-      </div>
-
-      <p data-form-status role="status" aria-live="polite" class="text-ink-300 mt-4 text-sm"></p>
-
-      <p class="text-ink-400 mt-4 text-sm leading-relaxed">
-        Al enviar aceptás que usemos tus datos únicamente para responderte esta consulta. No los
-        compartimos con terceros. Podés leer más en la{' '}
-        <a href="/privacidad" class="hover:text-bone-50 rounded-sm underline underline-offset-2"
-          >política de privacidad</a
-        >.
-      </p>
-    </form>
+<!-- Mismo relleno asimétrico que `Section`: menos arriba que abajo, para que
+     al aterrizar en #contacto el título quede cerca de la barra. No usa
+     `Section` porque necesita el halo y su propio `overflow-hidden`. -->
+<section
+  id="contacto"
+  class="surface-inverse grain bg-carbon-900 relative overflow-hidden pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24"
+  aria-labelledby="contacto-titulo"
+>
+  <div class="halo top-[-16rem] left-1/2 h-[38rem] w-[38rem] -translate-x-1/2" aria-hidden="true">
   </div>
-</Section>
+
+  <div class="shell relative z-10">
+    <!--
+      El encabezado abre la sección a todo el ancho, fuera de la grilla.
+
+      Metido en la columna de 0.85fr, el título quedaba en SEIS renglones de
+      tipografía enorme dentro de una columna angosta: se leía roto, no
+      compuesto. Además, este es el cierre comercial: merece abrir a página
+      completa.
+    -->
+    <IndiceSeccion label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
+      Contanos tu proyecto y te pasamos una cotización.
+    </IndiceSeccion>
+
+    <!--
+      En celular el formulario va PRIMERO. En escritorio, no.
+
+      Medido a 360, 390 y 412px: la columna de apoyo mide entre 325 y 405px, y
+      sumada al título dejaba el primer campo entre 130 y 318px por debajo del
+      fold. Alguien que toca "Solicitar cotización" y aterriza acá veía un
+      párrafo, dos enlaces y un horario, pero no el formulario que pidió.
+
+      No es sólo por el bloque de "quién responde": a 360px la sección ya se
+      pasaba 201px sin él. La prueba de anclas sólo cubría 412px, así que el
+      problema existía y no se veía. Activar la presencia humana lo empujó
+      también a 412 y ahí saltó.
+
+      En escritorio las dos columnas conviven y no hay nada que reordenar, así
+      que el cambio vive sólo abajo de `lg`.
+    -->
+    <div class="mt-8 flex flex-col gap-10 lg:mt-12 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div class="reveal order-2 lg:order-none">
+        {
+          /*
+           * La presencia humana ARRIBA y con cuerpo propio.
+           *
+           * Estaba al final de la lista, en el mismo tamaño que el horario de
+           * atención: la señal de confianza más fuerte que tiene el sitio,
+           * tratada como un dato de pie de página. Para un servicio de este
+           * precio, saber que del otro lado hay una persona con nombre —y no
+           * un formulario que cae en un buzón— pesa más que cualquier
+           * argumento del copy.
+           *
+           * Sin foto, sin biografía y sin cargo: el nombre, qué hace y una
+           * frase. Inventarle una trayectoria sería exactamente lo que este
+           * proyecto no hace.
+           */
+        }
+        {
+          persona.nombre && (
+            <div class="quien">
+              <p class="quien__label">Quién te responde</p>
+              <p class="quien__nombre">{persona.nombre}</p>
+              {persona.rol && <p class="quien__rol">{persona.rol}</p>}
+              <p class="quien__frase">
+                Te contesta la misma persona que va a diseñar tu sitio. No hay equipo comercial en
+                el medio.
+              </p>
+            </div>
+          )
+        }
+
+        <p class="text-text-inverse-muted mt-8 max-w-md text-lg">
+          Cuatro campos, dos obligatorios. Con eso alcanza para entender qué necesitás y responderte
+          con el próximo paso.
+        </p>
+
+        <dl class="border-border-inverse mt-8 grid gap-5 border-t pt-7">
+          <div>
+            <dt class="text-text-inverse-subtle text-base">Si preferís, escribinos directo</dt>
+            <dd class="mt-1.5 flex flex-wrap gap-x-5 gap-y-2">
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                data-whatsapp
+                data-wa-base={`https://wa.me/${contact.whatsapp}`}
+                data-wa-text="Hola. Quiero cotizar un sitio web."
+                data-source="contacto"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contacto__link enlace-trazo">WhatsApp</a
+              >
+              <a href={`mailto:${contact.email}`} class="contacto__link enlace-trazo"
+                >{contact.email}</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt class="text-text-inverse-subtle text-base">Horario</dt>
+            <dd class="mt-1.5 text-lg">{contact.responseWindow}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!--
+        `action` apunta a la función de Pages, no a un endpoint configurable.
+        Vive en el mismo proyecto (functions/api/consulta.ts), así que sin JS
+        el navegador igual hace el POST y la función responde.
+      -->
+      <!--
+        Sin `novalidate` en el markup: lo pone el script.
+
+        `novalidate` existe para que nuestros mensajes en castellano reemplacen
+        los globos del navegador. Pero si está en el HTML, un visitante SIN
+        JavaScript pierde las dos validaciones: la nuestra no corre y la nativa
+        está desactivada. Podía enviar el formulario vacío y volver rebotado sin
+        explicación. Poniéndolo desde JS, sin JavaScript valida el navegador.
+      -->
+      <form
+        data-lead-form
+        action={forms.endpoint}
+        method="post"
+        class="reveal formulario order-1 lg:order-none"
+        style="--reveal-delay: 90ms"
+      >
+        <div class="grid gap-5">
+          <div>
+            <label for="f-nombre">Tu nombre</label>
+            <input
+              id="f-nombre"
+              name="nombre"
+              type="text"
+              required
+              autocomplete="name"
+              aria-describedby="e-nombre"
+            />
+            <p id="e-nombre" data-error class="campo__error"></p>
+          </div>
+
+          <div>
+            <label for="f-contacto">Mail o teléfono</label>
+            <input
+              id="f-contacto"
+              name="contacto"
+              type="text"
+              required
+              autocomplete="email"
+              aria-describedby="e-contacto ayuda-contacto"
+            />
+            <p id="ayuda-contacto" class="campo__ayuda">Por donde prefieras que te escribamos.</p>
+            <p id="e-contacto" data-error class="campo__error"></p>
+          </div>
+
+          <fieldset>
+            <legend>¿Qué tipo de proyecto es?</legend>
+            <div class="opciones">
+              {
+                opciones.map((opcion, index) => (
+                  <label class="opcion">
+                    <input type="radio" name="necesidad" value={opcion} checked={index === 0} />
+                    <span>{opcion}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="f-mensaje">
+              Contanos brevemente <span class="campo__opcional">(opcional)</span>
+            </label>
+            <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="hidden" aria-hidden="true">
+          <label for="f-website">No completar</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <input type="hidden" name="origen" data-utm-field />
+        <!-- Momento en que el formulario quedó listo. El servidor descarta los
+             envíos instantáneos, que son de bots. Lo completa el script. -->
+        <input type="hidden" name="duracion" data-duracion-field />
+
+        <div class="mt-7">
+          <Button type="submit" size="lg" class="w-full">Solicitar cotización</Button>
+        </div>
+
+        <p
+          data-form-status
+          role="status"
+          aria-live="polite"
+          class="text-text-inverse-muted mt-4 text-base"
+        >
+        </p>
+
+        <!--
+          Aparece sólo si el envío falla. Son enlaces que la persona toca: un
+          click real nunca lo bloquea el navegador, a diferencia del
+          `window.open` automático que había antes.
+        -->
+        <p data-form-fallback hidden class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-base">
+          <a
+            href={`https://wa.me/${contact.whatsapp}`}
+            data-whatsapp
+            data-wa-base={`https://wa.me/${contact.whatsapp}`}
+            data-source="fallback"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contacto__link enlace-trazo">Escribinos por WhatsApp</a
+          >
+          <a href={`mailto:${contact.email}`} class="contacto__link enlace-trazo">{contact.email}</a
+          >
+        </p>
+
+        <p class="text-text-inverse-subtle mt-4 text-base">
+          Usamos tus datos sólo para responderte. Podés leer la{' '}
+          <a href="/privacidad" class="contacto__link enlace-trazo">política de privacidad</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <script>
+  // Sin esto el formulario no valida, no arma el mensaje de WhatsApp y no
+  // preselecciona la opción elegida en los paquetes. Se perdió al reescribir
+  // la sección y los tests lo detectaron.
   import '@/scripts/form';
 </script>
+
+<style>
+  /*
+   * El bloque de quién responde.
+   *
+   * El nombre va en la display, al tamaño de un H3: es lo único de la columna
+   * que compite en peso con el formulario de al lado, y tiene que competir.
+   * La regla vertical de la izquierda lo separa sin meterlo en una tarjeta.
+   */
+  /* La regla de "quién responde" pasa a cobre y a 1px: a 2px en papel era una
+     barra, y el sistema nuevo trabaja con filetes finos. */
+  .quien {
+    border-left: 1px solid var(--color-cobre-inverse);
+    padding-left: var(--space-4);
+  }
+
+  .quien__label {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-weight: var(--peso-etiqueta);
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+  }
+
+  .quien__nombre {
+    margin-top: var(--space-2);
+    font-family: var(--font-studio-display);
+    font-size: var(--text-2xl);
+    font-weight: 620;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.05;
+    color: var(--color-text-inverse);
+  }
+
+  .quien__rol {
+    margin-top: var(--space-1);
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-base);
+  }
+
+  .quien__frase {
+    margin-top: var(--space-3);
+    max-width: 38ch;
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-base);
+  }
+
+  .contacto__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-text-inverse);
+    font-size: var(--text-lg);
+    transition: text-decoration-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  /*
+   * ── Tres tonos de carbón, no uno ────────────────────────────────────────
+   *
+   * La escalera se conserva del sistema anterior porque el defecto que
+   * corregía es el mismo en cualquier paleta oscura: sección, superficie y
+   * campos con el mismo tono no dejan nada que leer.
+   *
+   *   sección    carbon-900  #1c1714   el campo
+   *   formulario carbon-950  #14100e   se HUNDE: es un hueco en el campo
+   *   campos     carbon-800  #272019   SUBEN: es donde se escribe
+   *
+   * La dirección importa. Bajar la superficie y subir los campos hace que lo
+   * rellenable sea lo más claro de los tres, que es lo que el ojo busca. Y la
+   * sombra se fue: si el tono separa, la sombra sobra — y una sombra grande es
+   * lo que convierte un formulario en una tarjeta flotante de SaaS.
+   */
+  .formulario {
+    padding: 1.75rem 1.5rem;
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-lg);
+    background: var(--color-carbon-950);
+  }
+
+  @media (min-width: 768px) {
+    .formulario {
+      padding: 2.25rem 2rem;
+    }
+  }
+
+  .formulario label,
+  .formulario legend {
+    display: block;
+    color: var(--color-text-inverse);
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .formulario input[type='text'],
+  .formulario textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    margin-top: 0.55rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border-inverse-strong);
+    border-radius: var(--radius-sm);
+    /* Un paso MÁS CLARO que la superficie que lo contiene: el campo es lo que
+       se rellena y tiene que ser lo que más se ve de los tres tonos. */
+    background: var(--color-carbon-800);
+    color: var(--color-text-inverse);
+    font-family: inherit;
+    font-size: var(--text-base);
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quart),
+      box-shadow var(--duration-fast) var(--ease-out-quart);
+  }
+
+  /*
+   * Autofill.
+   *
+   * Chrome pisa el fondo del campo con su amarillo y deja texto oscuro sobre
+   * un verde que ya no controlamos: ilegible. No se puede cambiar con
+   * `background`, sólo con una sombra interior que lo cubra por completo.
+   */
+  .formulario input:-webkit-autofill,
+  .formulario input:-webkit-autofill:hover,
+  .formulario input:-webkit-autofill:focus {
+    box-shadow: inset 0 0 0 100px var(--color-carbon-800);
+    -webkit-text-fill-color: var(--color-text-inverse);
+    caret-color: var(--color-text-inverse);
+  }
+
+  .formulario textarea {
+    resize: vertical;
+  }
+
+  /* El foco no cambia sólo el borde: suma un halo de papel. Sobre tres verdes
+     un borde de 1px se pierde, y el foco visible no se negocia. */
+  .formulario input[type='text']:focus,
+  .formulario textarea:focus {
+    border-color: var(--color-text-inverse);
+    box-shadow: 0 0 0 3px rgb(242 241 234 / 0.22);
+    outline: none;
+  }
+
+  .formulario input[aria-invalid='true'] {
+    border-color: var(--color-text-inverse);
+  }
+
+  .campo__ayuda,
+  .campo__error {
+    margin-top: 0.45rem;
+    font-size: var(--text-xs);
+  }
+
+  .campo__ayuda {
+    color: var(--color-text-inverse-subtle);
+  }
+
+  .campo__error {
+    display: none;
+    color: var(--color-error-inverse);
+  }
+
+  .campo__error:not(:empty) {
+    display: block;
+  }
+
+  .campo__opcional {
+    color: var(--color-text-inverse-subtle);
+    font-weight: 400;
+  }
+
+  .opciones {
+    display: grid;
+    margin-top: 0.7rem;
+    gap: 0.6rem;
+  }
+
+  /*
+   * `.formulario label.opcion` y no `.opcion` a secas.
+   *
+   * La regla de arriba (`.formulario label`) le imponía `display: block`, así
+   * que el `gap` y el `align-items` no hacían NADA y el punto del radio quedaba
+   * pegado al texto, sin un píxel de separación.
+   *
+   * Calificar con `label.opcion` no alcanzó, y el motivo es específico de
+   * Astro: el scoping agrega un atributo a cada compuesto del selector, así que
+   * `.formulario label` termina en (0,3,1) y `label.opcion` en (0,2,1). Hay que
+   * subir con el contenedor.
+   */
+  .formulario label.opcion {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.6rem 1rem;
+    /* Misma escalera que los campos: la opción también se toca. */
+    background: var(--color-carbon-800);
+    border: 1px solid var(--color-border-inverse-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    gap: 0.7rem;
+    color: var(--color-text-inverse-muted);
+    font-weight: 400;
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quart),
+      background-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .opcion:hover {
+    border-color: var(--color-border-inverse-strong);
+    background: var(--color-carbon-700);
+  }
+
+  /* Seleccionada: una veladura de PAPEL, no una mezcla de verde. El
+     `color-mix` anterior mezclaba `--color-accent` —que en este sistema ES el
+     verde del campo— contra el verde: no se veía ninguna diferencia. */
+  .opcion:has(input:checked) {
+    border-color: var(--color-text-inverse);
+    background: color-mix(in oklab, var(--color-text-inverse) 12%, var(--color-carbon-800));
+    color: var(--color-text-inverse);
+  }
+
+  /*
+   * El radio se dibuja acá. `accent-color` sobre el radio nativo estaba
+   * MOSTRANDO LO CONTRARIO de lo que pasaba.
+   *
+   * El control nativo sin apariencia propia se pinta con relleno claro cuando
+   * está SIN marcar, y con un anillo y un punto cuando está marcado. Sobre
+   * carbón eso se da vuelta: las dos opciones no elegidas quedaban como dos
+   * discos de marfil macizo —lo más brillante del bloque— y la elegida, que
+   * tiene el centro hundido, como la más apagada de las tres. Mirando la
+   * captura, la primera opción parecía la única SIN elegir.
+   *
+   * Con `appearance: none` el estado lo dice el relleno y nada más: vacío es
+   * vacío, lleno es elegido. El anillo de 1px sigue marcando el objetivo, y el
+   * borde y el fondo de la fila, que ya cambiaban, ahora acompañan en vez de
+   * contradecir.
+   */
+  .opcion input {
+    appearance: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border-inverse-strong);
+    border-radius: 50%;
+    background: transparent;
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .opcion:hover input {
+    border-color: var(--color-text-inverse-muted);
+  }
+
+  .opcion input:checked {
+    border-color: var(--color-text-inverse);
+    /* El punto se dibuja con un degradado radial y no con un pseudo-elemento:
+       un `input` es un elemento reemplazado y no admite `::before`. */
+    background: radial-gradient(circle, var(--color-text-inverse) 0 45%, transparent 47%);
+  }
+
+  .opcion input:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 2px;
+  }
+
+  .opcion span {
+    font-size: var(--text-base);
+  }
+</style>

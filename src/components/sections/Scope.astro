@@ -1,88 +1,340 @@
 ---
 /**
- * Las dos soluciones comerciales, separadas por tipo de cliente.
+ * Soluciones v2.
  *
- * Acá vive el ancla `#precios`: la sección independiente de precios se eliminó
- * porque repetía los mismos importes. El enlace "Precios" de la navegación
- * apunta al bloque de paquetes, que es donde el precio aparece una sola vez.
+ * Antes eran dos columnas de bullets separadas por una línea: una hoja de
+ * especificaciones, no una propuesta. Cambios:
+ * - Cada solución es una tarjeta con su propio plano, su acento y una captura
+ *   real de un proyecto de ese tipo de cliente.
+ * - Tres beneficios como máximo. Nadie compra "estructura preparada para
+ *   campañas": compra entender qué gana.
+ * - CTA que dice qué va a pasar: "Cotizar una web para mi empresa".
+ * - El ancla #precios sigue viviendo acá.
  */
 import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Button from '@/components/ui/Button.astro';
 import { services, currency } from '@/config/site';
+
+/**
+ * Imagen y acento por solución. La captura muestra un caso de ese perfil.
+ *
+ * Son las mismas capturas que el portfolio, pero acá se ven en una franja
+ * 16/7 anclada arriba: el mismo archivo, otro recorte. Por eso no hacen falta
+ * cuatro juegos de imágenes distintos.
+ */
+const arte = {
+  empresa: { id: 'empresa', caso: 'Nodal Ingeniería', tono: 'empresa' },
+  personal: { id: 'escritor', caso: 'Elena Vidal', tono: 'personal' },
+} as const;
 ---
 
-<Section id="soluciones" tone="sunken" space="tight" aria-labelledby="soluciones-titulo">
-  <header class="reveal max-w-3xl">
-    <p class="eyebrow mb-3">Soluciones</p>
-    <h2 id="soluciones-titulo" class="text-3xl md:text-4xl">Dos caminos. El mismo cuidado.</h2>
-    <p class="text-text-muted mt-4 text-lg">
-      Elegí el punto de partida que más se parece a tu caso.
-    </p>
-  </header>
+<Section id="soluciones" space="tight" aria-labelledby="soluciones-titulo">
+  <IndiceSeccion label="Dos maneras de trabajar" titleId="soluciones-titulo">
+    Elegí por dónde empezás.
+  </IndiceSeccion>
 
-  <div id="precios" class="border-ink-950 mt-9 grid scroll-mt-28 border-t-2 lg:grid-cols-2">
+  <p class="reveal text-text-muted -mt-6 mb-2 max-w-xl text-lg">
+    El método es el mismo. Lo que cambia es qué tiene que lograr tu sitio.
+  </p>
+
+  <div id="precios" class="mt-10 grid scroll-mt-8 gap-6 lg:grid-cols-2 lg:gap-7">
     {
-      services.map((service, index) => (
-        <article
-          class:list={[
-            'reveal border-border flex flex-col border-b py-8 lg:py-9',
-            index === 0 ? 'lg:border-r lg:pr-10' : 'lg:pl-10',
-          ]}
-          style={`--reveal-delay: ${index * 70}ms`}
-        >
-          <p class="text-accent studio-sans text-sm font-semibold">0{index + 1}</p>
-          <h3 class="mt-3 text-2xl md:text-3xl">{service.name}</h3>
-          <p class="mt-4 max-w-xl text-lg font-semibold">{service.purpose}</p>
-          <p class="text-text-muted mt-3 max-w-xl text-base">{service.description}</p>
+      services.map((service, index) => {
+        const a = arte[service.id as keyof typeof arte];
+        return (
+          <article
+            class:list={['reveal solucion', `solucion--${a.tono}`]}
+            style={`--reveal-delay: ${index * 80}ms`}
+          >
+            <div class="solucion__art" aria-hidden="true">
+              <img
+                src={`/portfolio/${a.id}-720.webp`}
+                srcset={`/portfolio/${a.id}-400.webp 400w, /portfolio/${a.id}-720.webp 720w, /portfolio/${a.id}-1440.webp 1440w`}
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                alt=""
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="solucion__caso">{a.caso}</span>
+            </div>
 
-          <ul class="border-border mt-6 grid gap-2.5 border-t pt-5 sm:grid-cols-2">
-            {service.includes.map((item) => (
-              <li class="text-text-muted flex gap-3 text-base">
-                <span class="text-accent" aria-hidden="true">
-                  /
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+            <div class="solucion__cuerpo">
+              <h3 class="text-2xl">{service.name}</h3>
+              <p class="solucion__para">{service.audience}</p>
+              <p class="solucion__resultado">{service.purpose}</p>
 
-          {/* Precio y CTA siempre apilados. Con `justify-between` los dos
-              paquetes se alineaban distinto porque un CTA es más largo que el
-              otro y sólo uno hacía wrap. */}
-          <div class="mt-auto pt-7">
-            <p class="text-text-subtle text-sm">Desde</p>
-            <p class="studio-display mt-1 text-4xl font-semibold">
-              {currency.format(service.priceFrom)}
-            </p>
-            <Button
-              href="/#contacto"
-              size="lg"
-              class="mt-5 w-full sm:w-auto"
-              data-project-choice={service.formChoice}
-            >
-              {service.cta}
-            </Button>
-            <p class="text-text-subtle mt-3 text-sm">{service.priceNote}</p>
-          </div>
-        </article>
-      ))
+              <ul class="solucion__beneficios">
+                {service.benefits.map((b) => (
+                  <li>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M4 10.5l4 4 8-9"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Qué entra en el precio, en una línea corrida y no en otra
+                  lista con tildes: arriba ya hay tres beneficios con check y
+                  repetir la figura haría del bloque una tabla de planes. */}
+              <p class="solucion__incluye">{service.incluye.join(' · ')}</p>
+
+              <div class="solucion__pie">
+                <p class="solucion__precio">
+                  <span>Desde</span>
+                  <b class="studio-display">{currency.format(service.priceFrom)}</b>
+                </p>
+                <Button href="/#contacto" size="lg" data-project-choice={service.formChoice}>
+                  {service.cta}
+                </Button>
+              </div>
+            </div>
+          </article>
+        );
+      })
     }
   </div>
 
+  <p class="reveal text-text-muted mt-7 max-w-2xl text-base">
+    Los valores son en pesos y salen de la propuesta según el alcance. La página se entrega
+    publicada, funcionando y con el hosting incluido. <strong
+      >Si todavía no tenés dominio, también nos encargamos de dejarlo resuelto.</strong
+    >
+  </p>
+
+  <!-- Una regla y aire, no otra caja gris con radio. -->
   <div
-    class="reveal border-vermilion-600 mt-8 flex flex-col items-start justify-between gap-4 border-l-2 pl-6 md:flex-row md:items-center"
+    class="reveal border-border-strong mt-8 flex flex-col items-start justify-between gap-5 border-t pt-6 md:flex-row md:items-center"
   >
     <div>
-      <h3 class="text-xl md:text-2xl">¿No sabés cuál necesitás?</h3>
+      <h3 class="text-xl">¿Todavía no sabés cuál te conviene?</h3>
       <p class="text-text-muted mt-1.5">Contanos qué querés lograr y te orientamos.</p>
     </div>
     <Button
       href="/#contacto"
       variant="secondary"
       size="lg"
+      class="shrink-0"
       data-project-choice="Todavía no sé cuál necesito"
     >
-      Contanos tu idea y te orientamos
+      Consultar sin compromiso
     </Button>
   </div>
 </Section>
+
+<style>
+  /*
+   * Sin caja.
+   *
+   * Antes cada solución era una tarjeta con borde, radio de 24px, fondo blanco
+   * y sombra, que además levitaba al pasar el mouse. Sumadas a las del
+   * portfolio, las del FAQ y el formulario, la home entera estaba construida
+   * con rectángulos flotantes.
+   *
+   * Acá lo único que separa una solución de la otra es una **regla superior**
+   * y el aire. La captura sangra al ancho completo de la columna. Es más
+   * difícil de componer y se lee mucho mejor: el contenido queda apoyado en la
+   * página en vez de metido en un recipiente.
+   */
+  .solucion {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--color-text);
+  }
+
+  /* La franja superior es la que diferencia visualmente las dos propuestas:
+     cada perfil tiene su propio fondo y su propia captura. */
+  .solucion__art {
+    position: relative;
+    overflow: hidden;
+    /* Radio chico, no de tarjeta: la imagen es una lámina, no un recipiente. */
+    border-radius: var(--radius-sm);
+    aspect-ratio: 16 / 7;
+  }
+
+  .solucion__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* No arranca en el borde superior: ahí está la nav de la propia demo, y el
+       rótulo del caso le caía justo encima de la marca. La franja muestra 70 %
+       del alto de la captura, así que 24 % la baja lo justo para saltear la
+       nav y quedarse en el hero. */
+    object-position: center 24%;
+    transition: transform var(--duration-slow) var(--ease-out-quart);
+  }
+
+  .solucion:hover .solucion__art img {
+    transform: scale(1.03);
+  }
+
+  .solucion--empresa .solucion__art {
+    background: #eef1f6;
+  }
+
+  .solucion--personal .solucion__art {
+    background: #f3ece2;
+  }
+
+  /* Arriba: abajo tapaba un botón de la propia captura. Opaco y con filete,
+     porque translúcido se confundía con el hero oscuro de Nodal. */
+  .solucion__caso {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--color-border-inverse);
+    border-radius: 999px;
+    background: var(--color-carbon-900);
+    color: var(--color-text-inverse);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .solucion__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    /* Sin padding de tarjeta: el contenido se alinea con la regla de arriba. */
+    padding: 1.5rem 0 0;
+  }
+
+  /*
+   * Medida de lectura acotada.
+   *
+   * Las dos columnas de paquetes recién aparecen en 1024. Entre ~980 y 1023 la
+   * sección va a una sola columna a todo el ancho del contenedor, y estas dos
+   * líneas llegaban a 90 caracteres: demasiado para leer de un tirón, y
+   * justamente en la franja de tablet apaisada.
+   *
+   * Se acota la medida en vez de bajar el breakpoint: a 768 dos paquetes con
+   * imagen, lista, precio y botón entran en 350px cada uno y quedarían
+   * apretados. El problema era la medida, no la cantidad de columnas.
+   */
+  .solucion__para {
+    margin-top: 0.5rem;
+    max-width: 60ch;
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .solucion__resultado {
+    margin-top: 1.1rem;
+    color: var(--color-text);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .solucion__beneficios {
+    display: grid;
+    margin-top: 1.5rem;
+    gap: 0.7rem;
+  }
+
+  .solucion__beneficios li {
+    display: flex;
+    gap: 0.7rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+    line-height: 1.45;
+  }
+
+  .solucion__beneficios svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--color-accent);
+  }
+
+  /* Precio arriba, CTA abajo, SIEMPRE. Con `justify-between` + wrap las dos
+     tarjetas se acomodaban distinto porque un CTA es más largo que el otro y
+     sólo uno hacía salto de línea. Es la segunda vez que pasa: queda apilado. */
+  /*
+   * "Precio de lanzamiento" al pie de la cifra, en chico y sin adornos.
+   *
+   * Nada de tachados, porcentajes ni contadores: no hay un precio anterior que
+   * tachar y fabricarlo sería mentir. La frase sola alcanza para situar el
+   * valor como el de esta etapa del estudio.
+   */
+  .solucion__precio em {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* Lo que incluye: una línea corrida apoyada en una regla, no otra lista con
+     tildes. Arriba ya hay tres beneficios con check y repetir la figura
+     convertiría el bloque en una tabla de planes. */
+  .solucion__incluye {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Filete sobre el precio: separa la propuesta del número sin encajonarlo.
+     Es el mismo peso de línea que usa el resto del capítulo. */
+  .solucion__pie {
+    display: grid;
+    justify-items: start;
+    margin-top: auto;
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.75rem;
+    gap: 1.1rem;
+  }
+
+  .solucion__precio span {
+    display: block;
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  /*
+   * El precio con jerarquía de precio.
+   *
+   * Antes salía al mismo tamaño que un beneficio: es el dato que más se busca
+   * en toda la página y estaba tratado como una línea más. Ahora va en la
+   * serif de display, grande y con cifras tabulares. Sigue estando dentro del
+   * bloque, no en una tarjeta de pricing de SaaS.
+   */
+  .solucion__precio b {
+    display: block;
+    margin-top: 0.1rem;
+    /* Un paso menos que antes. Tiene que encontrarse rápido, no dominar la
+       sección: con los precios de lanzamiento la cifra es más corta y a la
+       escala anterior quedaba desproporcionada. */
+    font-size: var(--text-3xl);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .solucion__precio b {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 2.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+</style>

@@ -12,20 +12,35 @@ const trackingActivo = analytics.gtmId !== null;
   updated={legal.vigenciaDesde}
 >
   <h2>Quién trata tus datos</h2>
+  <!--
+    El responsable es una persona humana que trabaja bajo un nombre de
+    fantasía, no una sociedad. La Ley 25.326 pide identificar al responsable
+    del tratamiento, y "Brio Studio" solo no identifica a nadie: no hay
+    sociedad inscripta detrás de ese nombre.
+
+    `jurisdiccion` es la jurisdicción aplicable, NO un domicilio comercial. No
+    se declara domicilio porque no hay uno que declarar y no se inventa.
+  -->
   <p>
-    El responsable del tratamiento es <strong>{legal.razonSocial}</strong> (CUIT
-    {legal.cuit}), con domicilio en {legal.jurisdiccion}. Podés contactarnos en{' '}
+    El responsable del tratamiento es <strong>{legal.responsableLegal}</strong> (CUIT {legal.cuit}),
+    que presta servicios bajo el nombre comercial <strong>{site.name}</strong>. Podés contactarnos
+    en
+    {' '}
     <a href={`mailto:${contact.email}`}>{contact.email}</a>.
   </p>
 
   <h2>Qué datos recogemos</h2>
   <p>Sólo los que nos das voluntariamente al completar el formulario de consulta:</p>
+  <!--
+    Esta lista tiene que coincidir con los campos que el formulario pide de
+    verdad. Enumeraba tres que la versión anterior tenía y la actual ya no
+    ("nombre del negocio", "rubro", "¿ya tenés página?"): una política que
+    declara de más también es una política que miente.
+  -->
   <ul>
     <li>Tu nombre.</li>
-    <li>El nombre de tu negocio, proyecto o actividad profesional.</li>
-    <li>Tu rubro o actividad.</li>
-    <li>Qué tipo de página necesitás y si ya tenés una.</li>
     <li>Un dato de contacto: un correo electrónico o un teléfono.</li>
+    <li>Qué tipo de proyecto es, entre las tres opciones del formulario.</li>
     <li>El comentario que quieras agregar, si completás ese campo.</li>
   </ul>
   <p>
@@ -40,22 +55,58 @@ const trackingActivo = analytics.gtmId !== null;
   <h2>Para qué los usamos</h2>
   <p>
     Únicamente para responder tu consulta y, si avanzamos, para gestionar el proyecto. No los usamos
-    para enviarte publicidad, no armamos perfiles y no los cedemos ni vendemos a terceros.
+    para enviarte publicidad, no armamos perfiles y no los vendemos ni los cedemos a nadie para que
+    los use por su cuenta. Los únicos terceros que intervienen son los proveedores técnicos que
+    hacen falta para que el mensaje nos llegue, y están nombrados más abajo.
   </p>
 
   <h2>Cómo llegan hasta nosotros</h2>
   <p>
-    Este sitio no tiene base de datos propia. Cuando enviás el formulario, los datos viajan {
-      trackingActivo ? 'a nuestro sistema de gestión de consultas y' : ''
-    }
-    a WhatsApp, en un mensaje que se abre en tu dispositivo y que enviás vos. Eso significa que el envío
-    también queda sujeto a las condiciones de WhatsApp (<a
+    Este sitio no tiene base de datos: no guardamos nada acá. Cuando enviás el formulario, los datos
+    viajan cifrados a una función que corre en la infraestructura de{' '}
+    <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">
+      Cloudflare</a
+    >, donde está alojado el sitio. Esa función no los almacena: los convierte en un correo y lo
+    envía en el momento, sin guardar ninguna copia.
+  </p>
+  <!--
+    El destino ya está decidido y verificado de punta a punta, así que la
+    política lo nombra. La Ley 25.326 exige declarar a qué terceros se les
+    ceden los datos, y "un proveedor de correo" no es declarar a nadie.
+
+    Los tres párrafos siguientes dicen QUIÉN es, DÓNDE está y QUÉ tratamiento
+    hace. Que el servidor esté fuera del país es un dato que corresponde
+    informar, no una letra chica.
+  -->
+  <p>
+    Ese envío lo hace <strong>Resend</strong>, un proveedor técnico de correo transaccional (Resend
+    Labs, Inc., Estados Unidos). Actúa por cuenta y orden del estudio: recibe tu nombre, tu dato de
+    contacto y tu comentario únicamente para entregarnos ese correo, y no los usa para fines
+    propios. Podés leer su{' '}
+    <a href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">
+      política de privacidad</a
+    >.
+  </p>
+  <p>
+    Como Resend y Cloudflare procesan los datos en servidores fuera de la Argentina, al enviar el
+    formulario estás prestando tu consentimiento para esa transferencia internacional, en los
+    términos del artículo 12 de la Ley N.º 25.326. Si preferís no hacerla, escribinos directamente
+    por WhatsApp o a{' '}
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>: el formulario nunca es la única vía.
+  </p>
+  <p>
+    Una vez entregado, el correo con tu consulta queda en la casilla del estudio, alojada en Gmail
+    (Google LLC), y se conserva por el plazo indicado más abajo.
+  </p>
+  <p>
+    Si en lugar del formulario elegís escribirnos por WhatsApp o por correo, la conversación queda
+    en ese servicio y sujeta a sus propias condiciones (<a
       href="https://www.whatsapp.com/legal/privacy-policy"
       rel="noopener noreferrer"
       target="_blank"
     >
       política de privacidad de WhatsApp</a
-    >).
+    >). Es tu elección: el formulario no abre WhatsApp por su cuenta.
   </p>
 
   <h2>Cookies y medición</h2>
@@ -74,6 +125,13 @@ const trackingActivo = analytics.gtmId !== null;
       </p>
     )
   }
+
+  <h2>Cómo evitamos el spam</h2>
+  <p>
+    El formulario tiene un campo oculto que sólo completan los programas automáticos, y mide cuánto
+    tardaste en enviarlo: un envío instantáneo no es de una persona. No usamos CAPTCHA, no te
+    seguimos entre sitios y no analizamos tu comportamiento para decidir si sos humano.
+  </p>
 
   <h2>Cuánto tiempo los conservamos</h2>
   <p>

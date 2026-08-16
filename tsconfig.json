@@ -9,6 +9,7 @@
     "noUnusedParameters": true,
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "baseUrl": ".",
     "paths": {

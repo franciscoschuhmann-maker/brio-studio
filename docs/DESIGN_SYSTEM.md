@@ -6,6 +6,121 @@ documento y se corrige el código. Los tokens viven en
 
 ---
 
+---
+
+## v3 · "El marco" (2026-08-15)
+
+Esta sección reemplaza en la práctica a las anteriores: la dirección cambió
+entera. Lo de abajo se conserva como historial de por qué se llegó acá.
+
+**La regla que ordena todo el sistema: el estudio NO tiene color propio. El
+color es del cliente.**
+
+No es una idea poética, es una restricción medida. Las cuatro demos ya se
+quedaron con el mostaza (`#ddb63c`), el vino (`#92293d`), el cobalto (`#1740b0`)
+y el hueso. Si Brio se pinta de terracota o de azul deja de ser el marco y pasa
+a ser un quinto mundo compitiendo con los otros cuatro.
+
+### Color — dos, sin acento
+
+| Hex       | Nombre        | Rol                                                   |
+| --------- | ------------- | ----------------------------------------------------- |
+| `#143e2f` | `pino-900`    | Campo del estudio. Verde con croma, no un casi-negro. |
+| `#0c231c` | `pino-950`    | Sombra del campo: pie, bordes, estado presionado.     |
+| `#efede6` | `cal-100`     | Papel. Gris con caída verde, **no crema**.            |
+| `#fbfaf7` | `cal-50`      | Papel elevado: donde vive el trabajo del cliente.     |
+| `#171a16` | `text`        | Tinta sobre papel. 14.99:1.                           |
+| `#474d45` | `text-muted`  | 7.42:1.                                               |
+| `#5a6157` | `text-subtle` | 5.46:1. Es el piso: nunca más claro.                  |
+
+Sobre el campo verde: `#f2f1ea` (11.11), `#bcc4b9` (7.03) y `#b8c0b5` (6.39
+sobre el verde plano, **5.00 sobre el verde aclarado por el halo del cierre**,
+que es el número que manda).
+
+**No hay color de acento.** Lo tocable se marca por INVERSIÓN: sobre papel es
+verde, sobre verde es papel. Esa regla vive en `global.css` **fuera de toda capa
+de cascada**, porque `@layer utilities` le gana a `@layer components` sin
+importar la especificidad y el primer intento no aplicó.
+
+El verde ocupa **dos bandas**: el hero y el cierre. Nada más. En el medio hay
+papel, aire y reglas.
+
+### Tipografía — dos familias, dos tamaños
+
+- **Display:** `Archivo Variable` con el eje `wdth` al **125 %**. Una grotesca
+  ancha lee cívica y de cartel; la serif de alto contraste es el ingrediente
+  número uno del cliché crema-y-terracota, y en celular se adelgaza justo
+  cuando más chica se ve.
+- **Texto:** `Instrument Sans`. Humanista, sin el default de dashboard que
+  tienen Inter o Plex.
+- **Se fueron** la serif del estudio y la monoespaciada. Etiquetas y datos en
+  mono son el cliché del "diario técnico".
+
+**La display existe en DOS tamaños y nada en el medio**: enorme para titulares,
+versalita de 15px con `0.09em` de tracking para etiquetas. Ese salto es la firma
+tipográfica y es lo que hace difícil de imitar un sistema que, de otro modo,
+sería "grotesca ancha + sans humanista" como cualquier otro.
+
+### Espaciado
+
+Escala cerrada de siete valores, Fibonacci redondeado: 4 · 8 · 12 · 20 · 32 ·
+52 · 84. Sin excepciones. Con dos colores y dos fuentes el espaciado **es** el
+diseño, y un padding improvisado se ve enseguida.
+
+El ritmo vertical entre secciones vive **sólo** en `Section.astro`. Declarar
+paddings a la vez en una clase de sección y en overrides por elemento es cómo se
+terminan pisando los selectores.
+
+### Firma — el visor
+
+Un rectángulo de papel recortado en el campo verde con **markup real** de una
+demo adentro, conmutable entre los cuatro mundos. Sin cromo de navegador, sin
+perspectiva y sin sombra: no es la maqueta de una página, es la página.
+
+La misma forma se repite tres veces y no más: el hero, las láminas de los casos
+y el formulario.
+
+- **Sin `iframe`**: cargaría un documento entero —HTML, CSS y fuentes propias—
+  antes de terminar el LCP, y acá el rendimiento es argumento comercial.
+- **Lienzo fijo**: 390px en celular y 1280px en escritorio, porque las demos
+  deciden su composición con `@container (min-width: 30rem)`. Si el lienzo fuera
+  fluido, la demo cambiaría de layout y dejaría de ser la demo. Se achica con
+  `transform: scale()`, que calcula `src/scripts/visor.ts`.
+- **`aria-hidden` en el lienzo**: a esa escala el texto se pinta en 7px, así que
+  funciona como la ilustración de una página, no como contenido legible. El
+  enlace al sitio real está al lado. Sin JS, el fallback es la captura estática
+  dentro de `<noscript>`.
+- **El marco reinicia el color** (`color: var(--color-text)`): vive dentro del
+  hero, que es `.surface-inverse`, y sin eso las demos heredaban texto claro y
+  pintaban blanco sobre blanco.
+
+### Movimiento — uno solo
+
+El cambio de mundo del visor: corte cruzado de 220ms en `opacity` y `transform`.
+Se eliminaron la regla del índice que se trazaba y el resto de los efectos:
+repartirlos por toda la página es la señal más clara de diseño automático.
+
+### Numeración
+
+**Sólo donde el orden es información.** Antes las seis secciones abrían con
+01…06 "para dar progresión", pero un número ordinal afirma que hay una
+secuencia: elegir entre dos paquetes no es un paso, mirar trabajos no es un paso
+y leer preguntas tampoco. Decoraba en cuatro de seis.
+
+Queda únicamente en "Cómo trabajamos".
+
+### Qué se evitó, a propósito
+
+Los tres clichés del diseño generado con IA:
+
+1. **Crema + serif de alto contraste + terracota** — el papel es gris verdoso,
+   no hay serif y no hay terracota.
+2. **Casi negro con un acento** — era donde estaba la v2. El campo es verde con
+   hue real, no `#101116`; no existe color de acento; y el campo oscuro ocupa
+   dos bandas, no el sitio.
+3. **Diario gris con filetes y cero radio** — hay dos colores con croma, saltos
+   tipográficos extremos y los radios siguen escalonados.
+
 ## 1. Dirección artística
 
 **Nombre:** _Tinta y ladrillo sobre papel._

@@ -24,18 +24,56 @@ const {
   ...rest
 } = Astro.props;
 
+/*
+ * El ritmo vertical vive ACÁ y en ningún otro lado.
+ *
+ * Es la regla que evita el problema clásico de este tipo de sistema: paddings
+ * declarados a la vez en una clase de sección y en un override por elemento,
+ * que se pisan entre sí y terminan en `!important`. Si una sección necesita
+ * otro espaciado, se agrega un valor a `spaces`, no una excepción al componente.
+ */
 const tones: Record<string, string> = {
   default: 'bg-surface',
-  sunken: 'bg-bone-100',
-  inverse: 'surface-inverse bg-ink-950',
+  /* Papel entintado, no papel apagado: ver el token en global.css. */
+  sunken: 'bg-marfil-200',
+  inverse: 'surface-inverse bg-carbon-900',
 };
 
+/*
+ * El relleno vertical es ASIMÉTRICO: menos arriba que abajo.
+ *
+ * ── El defecto que corrige ───────────────────────────────────────────────
+ *
+ * Al tocar "Ejemplos", el scroll caía EXACTO —medido, Δ 0px en 1440, 768, 412
+ * y 360—, y aun así se veía mal: la sección abría con 96px de papel vacío, y
+ * como el papel es el mismo a los dos lados de la barra, esa franja se lee
+ * igual que el resto de la sección anterior colgando bajo el header. El
+ * problema nunca fue la matemática del salto; era la cantidad de nada que
+ * había en el destino.
+ *
+ * `scroll-margin-top` no sirve para esto: sólo agrega espacio arriba, y acá
+ * hace falta lo contrario. Bajar el relleno superior sí, y compensar abajo
+ * mantiene la separación entre secciones al scrollear normalmente.
+ *
+ * Con esto el separador entre dos secciones pasa de 192 a 148px en escritorio
+ * —sigue habiendo aire— pero al aterrizar en un ancla el título aparece a 52px
+ * de la barra en vez de a 96.
+ */
 const spaces: Record<string, string> = {
   /** Franja: para secciones de apoyo que no deben ocupar una pantalla. */
-  band: 'py-10 md:py-14',
-  tight: 'py-12 md:py-16',
-  default: 'py-16 md:py-20 lg:py-24',
-  loose: 'py-18 md:py-24 lg:py-28',
+  band: 'pt-6 pb-10 md:pt-8 md:pb-12',
+  /*
+   * `tight` cierra más corto que `default` a propósito.
+   *
+   * Soluciones termina en `tight` y Portfolio abre en `default`, y las dos son
+   * papel: entre el "Consultar sin compromiso" y "CASOS DE ESTUDIO" había 230px
+   * de nada sin siquiera un cambio de fondo que justificara el corte. Con esto
+   * el separador queda en ~100px: sigue habiendo aire, pero ya se lee como
+   * separación y no como que la página se quedó colgada.
+   */
+  tight: 'pt-7 pb-10 md:pt-9 md:pb-12',
+  default: 'pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24',
+  loose: 'pt-10 pb-18 md:pt-12 md:pb-24 lg:pt-14 lg:pb-28',
 };
 
 const cls = [tones[tone], spaces[space], hairline ? 'hairline' : '', className]

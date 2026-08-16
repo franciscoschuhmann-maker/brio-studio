@@ -1,94 +1,553 @@
 ---
 /**
- * Portfolio conceptual, compacto.
+ * Casos de estudio.
  *
- * Decisiones de esta pasada:
- * - La introducción entra en una franja de dos columnas, así la primera fila de
- *   proyectos ya se ve en la misma pantalla que el título.
- * - Se muestra `solves` (qué resuelve para el cliente) en lugar de `contrasts`
- *   (decisiones de diseño). "Curvas de 24px" no ayuda a decidir una contratación.
- * - La aclaración de que son proyectos conceptuales va UNA vez, arriba, en vez
- *   de repetirse en las cuatro tarjetas.
+ * ── Qué cambió y por qué ─────────────────────────────────────────────────
+ *
+ * 1. **Se llaman casos de estudio, no "marcas ficticias".** Decir "marcas
+ *    ficticias" pone el foco en lo que NO son. Lo que son es trabajo completo:
+ *    cuatro sitios diseñados y construidos enteros. El rótulo de conceptual se
+ *    declara UNA vez, en el hero, y acá no se repite.
+ *
+ * 2. **Cada caso dice qué problema resolvía y cómo se resolvió.** Antes eran
+ *    cuatro capturas lindas con una frase comercial. Una captura demuestra que
+ *    sabemos hacer algo bonito; el par problema/decisión demuestra que sabemos
+ *    para qué sirve. Eso es lo que se está evaluando cuando alguien mira esta
+ *    página para decidir si nos contrata.
+ *
+ * 3. **Va sobre papel, no sobre el campo verde.** El verde ocupa dos bandas en
+ *    todo el sitio —el hero y el cierre— y nada más. Acá manda el color del
+ *    cliente: cuatro capturas con mostaza, vino, cobalto y hueso sobre papel
+ *    neutro. Es literalmente la regla del sistema, aplicada.
+ *
+ * 4. **Se fue el cromo de navegador.** Los tres puntitos estilo macOS son la
+ *    maqueta de agencia de siempre. El dominio queda, pero como pie de foto:
+ *    es un dato, no una decoración.
+ *
+ * 5. **Los tres secundarios dejaron de ser tres columnas angostas.** Eran la
+ *    parte más floja de la página: en 219px de ancho no entra un caso, entra
+ *    una miniatura. Ahora son tres filas y cada una tiene lugar para decir algo.
  */
-import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import { worlds } from '@/data/worlds';
+
+const destacado = worlds.find((w) => w.id === 'empresa')!;
+const resto = worlds.filter((w) => w.id !== 'empresa');
+
+/**
+ * El orden de lectura del capítulo, numerado.
+ *
+ * El referente numera los proyectos 01…04 y esa numeración hace un trabajo
+ * real: convierte cuatro piezas sueltas en una serie, y le dice a quien mira
+ * que hay un recorrido con principio y final. Es la misma lógica por la que
+ * "Cómo trabajamos" conserva su número y las demás secciones no.
+ */
+const ordenados = [destacado, ...resto];
+const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 1).padStart(2, '0');
 ---
 
-<Section id="portfolio" space="tight" aria-labelledby="portfolio-titulo">
-  <div class="reveal grid gap-6 lg:grid-cols-[1.45fr_0.85fr] lg:items-end lg:gap-14">
-    <div>
-      <p class="eyebrow mb-3">Ejemplos</p>
+<!--
+  ── La entrada de capítulo va en VERDE ───────────────────────────────────
+
+  Mirando la home entera, entre el hero y el contacto había un 54 % de página
+  sobre exactamente el mismo papel, y el tramo más largo era Soluciones →
+  Casos: las dos secciones más grandes, una detrás de la otra, sin ningún
+  corte de superficie.
+
+  La banda parte ese tramo justo por el medio. Y no es un recurso decorativo:
+  usa la misma regla que ordena todo el sistema —verde para el estudio, papel
+  para el trabajo—, así que el estudio ANUNCIA el capítulo y después se corre
+  para que entren las obras.
+
+  Altura proporcionada, no un segundo hero: sólo la marca de sección, el
+  título y la bajada. Sin botón, sin imagen, sin altura mínima.
+
+  El id vive acá y no en el cuerpo: al tocar "Ejemplos" se aterriza en el
+  cambio de color, que es lo que hace sentir que empieza otro capítulo.
+-->
+<section id="portfolio" aria-labelledby="portfolio-titulo">
+  <div class="casos__banda surface-inverse bg-carbon-900">
+    <div class="shell casos__entrada">
+      <IndiceSeccion label="Casos de estudio" titleId="portfolio-titulo" class="max-w-2xl">
+        Cuatro proyectos, cuatro mundos.
+      </IndiceSeccion>
+
+      <p class="caso__intro">
+        El mismo estudio resolviendo cuatro problemas distintos. No es un tema de color: cambian la
+        estructura, la tipografía y el ritmo, porque cambia lo que la página tiene que lograr.
+      </p>
+    </div>
+  </div>
+
+  <!--
+    El cuerpo vuelve al papel: acá manda el color de cada obra.
+
+    Va DENTRO de `#portfolio` y no como sección hermana. El primer intento los
+    separó y las pruebas lo cazaron enseguida: cuatro casos que ya no estaban
+    dentro de `#portfolio`. Y tenían razón, no era un detalle de selector: el
+    ancla de "Ejemplos" tiene que abarcar el capítulo entero, no sólo su cartel
+    de entrada.
+  -->
+  <Section class="casos__cuerpo">
+    <!-- El destacado: imagen grande arriba, el caso desarrollado abajo. -->
+    <article class="caso caso--grande">
+      <a href={destacado.demoPath} class="caso__marco" aria-label={`Ver ${destacado.brand}`}>
+        <img
+          src={`/portfolio/${destacado.id}-1440.webp`}
+          srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
+          sizes="(min-width: 1024px) 62vw, 92vw"
+          alt={`Sitio de ${destacado.brand}, ${destacado.kind.toLowerCase()}`}
+          width="1440"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+
+      <div class="caso__texto">
+        {
+          /*
+          Primera lectura VISUAL, profundidad debajo.
+
+          El referente resuelve cada proyecto con número, nombre, rubro y un
+          enlace: cuatro datos y nada más. Nuestra versión tiene además el par
+          problema/solución, que es lo que la vuelve un caso de estudio y no
+          una galería.
+
+          La solución no es elegir: es ordenar. Arriba va la ficha editorial
+          —número, nombre, rubro— separada por un filete; el desarrollo entra
+          justo debajo, en cuerpo menor. Se puede recorrer el capítulo leyendo
+          sólo los nombres, o detenerse en el que interesa.
+        */
+        }
+        <p class="caso__ficha">
+          <span class="caso__num">{numero(destacado.id)}</span>
+          <span class="caso__tipo">{destacado.kind}</span>
+        </p>
+        <h3 class="caso__marca">{destacado.brand}</h3>
+
+        <dl class="caso__par">
+          <dt>El problema</dt>
+          <dd>{destacado.goal}</dd>
+          <dt>Qué hicimos</dt>
+          <dd>{destacado.solucion}</dd>
+        </dl>
+
+        <p class="caso__dominio">{destacado.demoDomain}</p>
+        <a href={destacado.demoPath} class="caso__link">
+          Ver el proyecto <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Los otros tres, en filas. -->
+    <div class="caso__filas">
       {
-        /* La columna es ancha a propósito: con menos espacio el título se
-          partía en cuatro líneas y perdía fuerza. */
+        resto.map((world) => (
+          <article class="caso caso--fila">
+            <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
+              <img
+                src={`/portfolio/${world.id}-720.webp`}
+                srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
+                sizes="(min-width: 768px) 38vw, 92vw"
+                alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+
+            <div class="caso__texto">
+              <p class="caso__ficha">
+                <span class="caso__num">{numero(world.id)}</span>
+                <span class="caso__tipo">{world.kind}</span>
+              </p>
+              <h3 class="caso__marca">{world.brand}</h3>
+
+              <dl class="caso__par">
+                <dt>El problema</dt>
+                <dd>{world.goal}</dd>
+                <dt>Qué hicimos</dt>
+                <dd>{world.solucion}</dd>
+              </dl>
+
+              <p class="caso__dominio">{world.demoDomain}</p>
+              <a href={world.demoPath} class="caso__link">
+                Ver el proyecto <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
       }
-      <h2 id="portfolio-titulo" class="text-3xl md:text-4xl">
-        Ejemplos de lo que podemos hacer por tu proyecto.
-      </h2>
     </div>
-    <div class="lg:pb-1">
-      <p class="text-text-muted text-lg">
-        Cada sitio cambia según la persona, el negocio y la acción que necesita generar.
-      </p>
-      <p class="text-text-subtle mt-3 text-sm">
-        Proyectos conceptuales creados para mostrar diferentes tipos de sitios.
-      </p>
+
+    <div class="caso__cierre">
+      <p>¿Cuál se parece más a lo que necesitás?</p>
+      <Button href="/#contacto" size="lg">Solicitar cotización</Button>
     </div>
-  </div>
+  </Section>
+</section>
 
-  <div class="mt-9 grid gap-x-8 gap-y-10 lg:grid-cols-2">
-    {
-      worlds.map((world, index) => (
-        <article
-          class="reveal border-ink-950 border-t-2 pt-4"
-          style={`--reveal-delay: ${(index % 2) * 70}ms`}
-        >
-          <a
-            href={world.demoPath}
-            class="group border-ink-900/20 block overflow-hidden border bg-white"
-          >
-            <img
-              src={`/portfolio/${world.id}.png`}
-              alt={`Vista de la página conceptual ${world.brand}`}
-              width="1440"
-              height="900"
-              loading={index < 2 ? 'eager' : 'lazy'}
-              class="aspect-[16/10] w-full object-cover object-top transition-transform duration-[420ms] group-hover:scale-[1.015] motion-reduce:transition-none"
-            />
-          </a>
+<style>
+  /* Altura de la banda: la mínima que deja respirar al título y la bajada.
+     Con el relleno de `Section` habría quedado un bloque de más de 400px, que
+     ya es un hero secundario y no una entrada de capítulo. */
+  .casos__entrada {
+    padding-block: var(--space-5) var(--space-6);
+  }
 
-          <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
-            <h3 class="text-2xl md:text-3xl">{world.brand}</h3>
-            <p class="text-accent studio-sans text-sm font-semibold">{world.kind}</p>
-          </div>
-
-          <dl class="mt-3 space-y-3">
-            <div>
-              <dt class="text-text-subtle text-sm font-semibold">Objetivo</dt>
-              <dd class="text-text-muted mt-1 text-base">{world.goal}</dd>
-            </div>
-            <div>
-              <dt class="text-text-subtle text-sm font-semibold">Qué resuelve</dt>
-              <dd class="text-text-muted mt-1 text-base">{world.solves}</dd>
-            </div>
-          </dl>
-
-          <a
-            href={world.demoPath}
-            class="text-accent decoration-vermilion-600/30 hover:decoration-vermilion-600 mt-4 inline-flex min-h-12 items-center rounded-sm text-base font-semibold underline underline-offset-4"
-          >
-            Ver ejemplo completo{' '}
-            <span class="ml-2" aria-hidden="true">
-              →
-            </span>
-          </a>
-        </article>
-      ))
+  @media (min-width: 1024px) {
+    .casos__entrada {
+      padding-block: var(--space-7) var(--space-6);
     }
-  </div>
+  }
 
-  <div class="reveal mt-8">
-    <Button href="/#contacto" size="lg">Quiero mi propuesta</Button>
-  </div>
-</Section>
+  /*
+   * El aire bajo el título se declara acá, no se resta de otro lado.
+   *
+   * Antes esto era `margin-top: calc(var(--space-5) * -1)`: un tirón de -32px
+   * para compensar el margen inferior del encabezado. En escritorio funcionaba
+   * de casualidad, pero en celular ese margen baja a 28px y el tirón se lo
+   * comía entero: el párrafo quedaba PEGADO al título, sin separación.
+   *
+   * Restarle margen a otro componente siempre es frágil, porque depende de un
+   * valor que ese componente puede cambiar. Se anula el margen del encabezado
+   * y el espacio se declara una sola vez, acá.
+   */
+  .casos__entrada :global(.indice) {
+    margin-bottom: 0;
+  }
+
+  .caso__intro {
+    margin-top: var(--space-4);
+    max-width: 52ch;
+    /* Sobre el campo verde, no sobre papel. */
+    color: var(--color-text-inverse-muted);
+    font-size: var(--text-lg);
+  }
+
+  .caso--grande {
+    margin-top: 0;
+  }
+
+  /*
+   * Filete entre el caso destacado y las tres filas.
+   *
+   * Marca que termina la pieza desarrollada y empieza la serie. Sin él, los
+   * cuatro casos se leen como una lista de cuatro iguales y se pierde la
+   * jerarquía que construimos.
+   */
+  .caso__filas {
+    display: grid;
+    /*
+     * El hueco entre filas estaba en `--space-5` y era muy poco.
+     *
+     * Medido a 1440: 105px entre el caso destacado y la serie, y 32px entre una
+     * fila y la siguiente. Con 32px la ficha de un caso —el número, el rubro y
+     * su filete— quedaba MÁS CERCA de la captura del caso anterior que de su
+     * propio nombre. Se ve clarísimo en la juntura 02→03, donde la captura de
+     * Filo termina a la izquierda y "03 CAFETERÍA DE ESPECIALIDAD" arranca 32px
+     * más abajo, en la misma columna: leído en scroll parece el epígrafe de la
+     * foto de arriba, no el encabezado del caso de abajo.
+     *
+     * La proximidad es lo que agrupa. Con `--space-6` el hueco pasa a 52px,
+     * más del cuádruple de los 12px que separan la ficha de su propio nombre, y
+     * cada caso vuelve a leerse como una unidad. El destacado conserva sus
+     * 104px y su filete, así que la serie sigue estando un escalón por debajo y
+     * la jerarquía no se aplana.
+     */
+    gap: var(--space-6);
+    border-top: 1px solid var(--color-border-strong);
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+  }
+
+  /*
+   * El capítulo de las obras se compone más ancho que el resto de la página.
+   *
+   * El contenedor general mide 78rem; acá pasa a 88rem. No es un capricho de
+   * layout: el sistema dice que el color pertenece al trabajo, y las capturas
+   * estaban centradas con papel a los dos lados, así que el marco se quedaba
+   * con más superficie que el cuadro. Diez rem más de contenedor son ~140px
+   * más de obra en pantalla.
+   *
+   * Sólo por encima de 1280: abajo de eso el contenedor ya no llega a 78rem y
+   * ensancharlo no cambia nada.
+   */
+  /*
+   * El override va sobre el CONTENEDOR, no sobre los hijos.
+   *
+   * Primer intento: `max-width: 88rem` en las tarjetas. No hizo nada, porque
+   * el `.shell` que las envuelve mide 78rem y un bloque no puede ser más ancho
+   * que su contenedor. Había que ensanchar el contenedor.
+   *
+   * `:global` porque `.shell` es una clase del sistema y vive en global.css.
+   * El scoping de Astro le agrega el atributo a `.casos__cuerpo`, así que la
+   * regla queda en (0,3,0) contra el (0,1,0) de `.shell` y gana sin
+   * `!important`.
+   */
+  @media (min-width: 1280px) {
+    .casos__cuerpo :global(.shell) {
+      max-width: 88rem;
+    }
+  }
+
+  /*
+   * Radio chico y sin sombra: la captura es una lámina apoyada en la página,
+   * no una tarjeta flotando. Es la misma forma del visor del hero, que es lo
+   * que hace que la firma se repita en lugar de aparecer una sola vez.
+   */
+  .caso__marco {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--color-marfil-200);
+  }
+
+  .caso__marco img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--duration-slow) var(--ease-out-quart);
+  }
+
+  .caso__marco:hover img {
+    transform: scale(1.015);
+  }
+
+  .caso__texto {
+    margin-top: var(--space-4);
+  }
+
+  /*
+   * La ficha: número y rubro en una línea, con filete abajo.
+   *
+   * El filete es lo que separa la identificación del desarrollo. Sin él los
+   * seis datos del caso se leen como un bloque continuo; con él hay una
+   * cabecera y un cuerpo, que es como se compone una ficha de catálogo.
+   */
+  .caso__ficha {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-border-strong);
+    padding-bottom: var(--space-3);
+  }
+
+  .caso__num {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-cobre);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caso__tipo {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-weight: var(--peso-etiqueta);
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .caso__marca {
+    margin-top: var(--space-2);
+    font-size: var(--text-2xl);
+  }
+
+  /*
+   * El par problema/decisión.
+   *
+   * En `dl` y no en párrafos sueltos porque es exactamente eso: un término y
+   * su desarrollo. La etiqueta va en versalita chiquita para que el ojo salte
+   * directo al contenido y pueda comparar los cuatro casos leyendo en diagonal.
+   */
+  .caso__par {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .caso__par dt {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-xs);
+    font-weight: var(--peso-etiqueta);
+    letter-spacing: var(--tracking-etiqueta);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .caso__par dd {
+    margin-bottom: var(--space-3);
+    max-width: 58ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  .caso__par dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .caso__dominio {
+    margin-top: var(--space-4);
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  /* 44px de alto: es un enlace de navegación en una lista, no un enlace
+     dentro de una oración, así que no le aplica la excepción de WCAG 2.5.8. */
+  /*
+   * El enlace en cobre, con la flecha del referente.
+   *
+   * Es el otro punto donde el acento se gana su lugar: aparece cuatro veces en
+   * todo el capítulo y siempre significa lo mismo —acá se sale del sitio hacia
+   * la obra—. La flecha se corre al pasar por encima; el subrayado lo da un
+   * filete propio y no `text-decoration`, que en una serif corta los trazos
+   * descendentes.
+   */
+  .caso__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--color-cobre);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .caso__link span {
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+
+  .caso__link:hover span {
+    transform: translateX(0.25rem);
+  }
+
+  .caso__cierre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: var(--space-5);
+  }
+
+  .caso__cierre p {
+    font-size: var(--text-xl);
+    font-weight: 500;
+  }
+
+  /*
+   * ── Jerarquía entre el caso principal y los tres secundarios ────────────
+   *
+   * Con los cuatro al mismo peso la sección medía 2420px y se leía como el
+   * mismo componente repetido cuatro veces: cuatro capturas del mismo alto,
+   * cuatro bloques de texto idénticos, cuatro veces la misma figura.
+   *
+   * Nodal queda como el caso desarrollado: captura grande a altura natural y
+   * el texto completo al lado. Los otros tres se comprimen por TRES vías, no
+   * por una:
+   *
+   * 1. La captura pasa a un recorte 16/10 anclado arriba, en vez de la imagen
+   *    entera. Muestra el hero de la demo, que es lo que importa, y ahorra
+   *    entre 90 y 140px por fila.
+   * 2. La columna de imagen se angosta (0.62fr contra 0.85fr).
+   * 3. El par problema/decisión se compacta: la etiqueta y su texto pegados,
+   *    y el nombre un paso más chico que el del destacado.
+   *
+   * Y se ALTERNAN de lado. Es lo que rompe la sensación de plantilla: leídos
+   * en scroll, tres filas iguales son una lista; tres filas que cambian de
+   * lado son tres casos.
+   */
+  .caso--fila .caso__marca {
+    font-size: var(--text-xl);
+  }
+
+  .caso--fila .caso__par {
+    margin-top: var(--space-3);
+    gap: var(--space-1);
+  }
+
+  .caso--fila .caso__par dd {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .caso--fila .caso__dominio {
+    margin-top: var(--space-3);
+  }
+
+  .caso--fila .caso__marco img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    /* Anclado arriba: ahí está el hero de la demo. Centrado cortaba justo por
+       la mitad del contenido y no se entendía qué se estaba mirando. */
+    object-position: top center;
+  }
+
+  /*
+   * ── Las obras sangran hacia el borde ────────────────────────────────────
+   *
+   * El sistema dice que el estudio es el marco y el color es del cliente, pero
+   * las capturas estaban centradas dentro del contenedor con papel a los dos
+   * lados: el marco se quedaba con más superficie que el cuadro.
+   *
+   * El primer intento fue sangrar cada captura hasta el borde del viewport con
+   * `margin-left: calc(50% - 50vw)`. **No funciona sobre un hijo de grid**: ese
+   * `50%` resuelve contra la celda y no contra el contenedor, así que el
+   * elemento termina más ancho que su columna y empuja la página. Medido:
+   * scrollWidth 1786 sobre un viewport de 1440.
+   *
+   * La vía que sí sirve es componer el capítulo entero MÁS ANCHO. Las obras
+   * ganan ~13 % de ancho, el texto conserva su medida de lectura, y no hay
+   * ninguna cuenta que se rompa al cambiar de ancho.
+   */
+  @media (min-width: 768px) {
+    .caso--grande {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-6);
+    }
+
+    .caso--fila {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    /* Alternancia: la segunda fila invierte las columnas. */
+    .caso--fila:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    }
+
+    .caso--fila:nth-child(even) .caso__marco {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .caso--fila:nth-child(even) .caso__texto {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .caso__texto {
+      margin-top: 0;
+    }
+
+    .caso__cierre {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

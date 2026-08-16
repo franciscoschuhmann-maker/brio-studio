@@ -44,7 +44,7 @@ test('las transiciones quedan en cero', async ({ page }) => {
   await page.goto('/');
 
   const duracion = await page
-    .getByRole('link', { name: 'Quiero mi propuesta' })
+    .getByRole('link', { name: 'Solicitar cotización' })
     .first()
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 

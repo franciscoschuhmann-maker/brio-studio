@@ -1,13 +1,19 @@
 ---
 /**
- * FAQ con <details>. Sin JavaScript: el navegador ya resuelve abrir/cerrar,
- * el foco y el anuncio del estado. Agregarle JS sería trabajo de más y una
- * accesibilidad peor.
+ * FAQ v2.
+ *
+ * Antes el título ocupaba media pantalla ("Lo que nos preguntan antes de
+ * decidir." en cuatro líneas gigantes) y las respuestas quedaban de secundarias.
+ * Ahora el título es corto, la lista pesa más que el encabezado y hay una
+ * salida al final.
+ *
+ * Sigue usando <details>: el navegador ya resuelve foco, teclado y anuncio.
  */
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import Section from '@/components/ui/Section.astro';
 import { faqs } from '@/data/content';
+import { contact } from '@/config/site';
 
-// El schema de FAQ se arma del mismo array: no puede desincronizarse del texto.
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -20,39 +26,166 @@ const faqSchema = {
 ---
 
 <Section id="faq" space="tight" aria-labelledby="faq-titulo">
-  <div class="grid gap-7 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
-    <header class="reveal lg:self-start">
-      <p class="eyebrow mb-3">Preguntas frecuentes</p>
-      <h2 id="faq-titulo" class="text-3xl md:text-4xl">Lo que nos preguntan antes de decidir.</h2>
-      <p class="text-text-muted mt-4">
-        Si te queda una duda que no está acá, escribinos y te la contestamos.
-      </p>
-    </header>
+  <!--
+    Dos columnas: el encabezado sostiene la izquierda, las preguntas ocupan la
+    derecha.
 
-    <div class="reveal divide-border border-border divide-y border-y">
+    En una sola columna, el título quedaba partido en dos renglones y medio
+    ancho de la sección se iba en blanco. No era espacio: era vacío. Con el
+    encabezado al costado, la sección se compone y las preguntas quedan en una
+    medida de lectura cómoda.
+  -->
+  <div class="faq-bloque">
+    <IndiceSeccion label="Preguntas" titleId="faq-titulo" tamano="compacto" class="faq-cabeza">
+      Antes de escribirnos.
+    </IndiceSeccion>
+
+    <div class="reveal faq-lista">
       {
         faqs.map((faq) => (
-          <details class="group">
-            <summary class="hover:text-accent flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors duration-[160ms] [&::-webkit-details-marker]:hidden">
+          <details class="faq">
+            <summary>
               <span>{faq.q}</span>
-              <svg
-                viewBox="0 0 16 16"
-                class="text-ink-400 size-4 shrink-0 transition-transform duration-[260ms] group-open:rotate-45 motion-reduce:transition-none"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M8 2.5v11M2.5 8h11" />
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M10 4v12M4 10h12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                />
               </svg>
             </summary>
-            <p class="text-text-muted pr-10 pb-6">{faq.a}</p>
+            <p>{faq.a}</p>
           </details>
         ))
       }
     </div>
+
+    <!-- Cae bajo la columna de preguntas, no centrada: es la salida de la
+         lista, no un pie de sección. -->
+    <p class="reveal text-text-muted faq-cierre text-base">
+      ¿Te queda otra duda? <a href="/#contacto" class="faq__link">Escribinos</a>. {
+        contact.responseWindow
+      }
+    </p>
   </div>
 </Section>
 
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
+
+<style>
+  /*
+   * El bloque va desplazado a la derecha, no centrado.
+   *
+   * Antes el FAQ era la única sección centrada de toda la home. Alinearlo a la
+   * izquierda, como todas las demás, lo integra al ritmo editorial.
+   *
+   * Se probó desplazarlo a la derecha para romper la simetría y se leía como
+   * un error de maquetado, no como una decisión. Se descartó.
+   */
+  .faq-bloque {
+    max-width: 46rem;
+  }
+
+  .faq-lista {
+    display: grid;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .faq-bloque {
+      display: grid;
+      /* La columna del encabezado es angosta: el título respira en tres o
+         cuatro renglones cortos, que es como se compone un título al margen. */
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      max-width: none;
+      gap: 0 4rem;
+      align-items: start;
+    }
+
+    .faq-cabeza {
+      /* Acompaña el scroll mientras se recorren las preguntas. */
+      position: sticky;
+      top: 7rem;
+      margin-bottom: 0;
+    }
+
+    .faq-lista {
+      margin-top: 0;
+    }
+
+    .faq-cierre {
+      /* Debajo de las preguntas, alineada con ellas. */
+      grid-column: 2;
+    }
+  }
+
+  .faq-cierre {
+    margin-top: 1.75rem;
+  }
+
+  /*
+   * Cuatro cajas con borde y radio apiladas eran una pared de acordeones.
+   * Ahora es una lista con reglas: la separación la da la línea y el aire, que
+   * es como se resuelve en un impreso.
+   */
+  .faq {
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    padding: 1.15rem 0;
+    gap: 1.5rem;
+    cursor: pointer;
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    list-style: none;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .faq summary:hover {
+    color: var(--color-accent);
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    color: var(--color-accent);
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+
+  .faq[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  .faq p {
+    max-width: 60ch;
+    padding: 0 3.5rem 1.5rem 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  .faq__link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq summary svg {
+      transition: none;
+    }
+  }
+</style>

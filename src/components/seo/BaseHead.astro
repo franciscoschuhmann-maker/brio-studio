@@ -30,7 +30,22 @@ const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} 
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{
+  /*
+  `noindex, follow` y no `noindex, nofollow`.
+
+  Las demos NO se indexan, y esa decisión no cambia: son negocios ficticios con
+  precios y direcciones inventadas, y que "Filo Barbería" aparezca en una
+  búsqueda confunde a cualquiera. Pero `nofollow` además le dice a Google que
+  no siga los enlaces que SALEN de la página, incluido el "Quiero una página
+  así" que vuelve a la home. Si alguien comparte una demo, ese enlace no suma
+  nada.
+
+  `noindex, follow` es la directiva exacta para "no la muestres, pero seguí
+  circulando". Vale igual para /gracias y /404.
+*/
+}
+{noindex && <meta name="robots" content="noindex, follow" />}
 {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
 <meta property="og:type" content={ogType} />
@@ -49,8 +64,18 @@ const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} 
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
 
-<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)" />
+<!--
+  Los dos valores son los de la paleta vigente y no pueden salir de un token:
+  `<meta>` no lee variables CSS. `#faf7f1` es `--color-marfil-50`, el papel de
+  la página; `#14100e` es `--color-carbon-950`, la tinta más honda.
+
+  Venían del sistema anterior: `#fbfaf7` era un papel más frío y `#0d0f12` un
+  negro AZULADO. Sobre Android, que pinta la barra del navegador con esto, un
+  negro azul pegado a un carbón cálido se nota apenas se abre el sitio. Si
+  cambian los tokens, hay que cambiar acá también.
+-->
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14100e" media="(prefers-color-scheme: dark)" />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

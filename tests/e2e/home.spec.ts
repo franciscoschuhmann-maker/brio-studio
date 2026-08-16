@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Una web profesional para presentar lo que hacés y generar oportunidades.',
+      'Sitios web que muestran tu trabajo y traen consultas.',
     );
     expect(errors).toEqual([]);
   });
@@ -56,8 +56,8 @@ test.describe('Home', () => {
 
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
-    await expect(page.getByRole('heading', { name: /Contanos tu idea/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Tres pasos, sin vueltas/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Contanos tu proyecto/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Elegí por dónde empezás/ })).toBeVisible();
 
     await context.close();
   });
@@ -73,7 +73,7 @@ test.describe('Home', () => {
     // Y su opacidad real es 1 apenas se puede consultar el DOM.
     for (const locator of [
       page.getByRole('heading', { level: 1 }),
-      hero.getByRole('link', { name: 'Quiero mi propuesta' }),
+      hero.getByRole('link', { name: 'Solicitar cotización' }),
     ]) {
       const opacidad = await locator.evaluate((el) => getComputedStyle(el).opacity);
       expect(Number.parseFloat(opacidad)).toBe(1);
@@ -111,24 +111,52 @@ test.describe('Home', () => {
   test('los CTAs principales apuntan a las secciones correctas', async ({ page }) => {
     await page.goto('/');
 
-    const hero = page.locator('section').first();
-    await expect(hero.getByRole('link', { name: 'Quiero mi propuesta' })).toHaveAttribute(
+    const hero = page.locator('main section').first();
+    await expect(hero.getByRole('link', { name: 'Solicitar cotización' })).toHaveAttribute(
       'href',
       '/#contacto',
     );
-    await expect(hero.getByRole('link', { name: 'Ver ejemplos' })).toHaveAttribute(
-      'href',
-      '/#portfolio',
-    );
+    // "Ver trabajos" se eliminó a propósito: mandaba a mirar los trabajos
+    // cuando hay uno funcionando 40px más abajo, dentro del propio hero. Lo
+    // que hay que garantizar es que el hero tenga UNA sola acción.
+    await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveCount(0);
+    await expect(hero.locator('.hero__acciones a')).toHaveCount(1);
+  });
+
+  test('hay una única acción principal en toda la página', async ({ page }) => {
+    await page.goto('/');
+    // El CTA se repite a propósito en nav, hero, soluciones, portfolio y
+    // cierre, pero siempre con el MISMO nombre. Antes convivían "Quiero mi
+    // propuesta", "Quiero una web para mi negocio" y otras variantes sueltas.
+    await expect(page.getByRole('link', { name: 'Solicitar cotización' })).not.toHaveCount(0);
+    for (const viejo of ['Quiero mi propuesta', 'Quiero mi página', 'Quiero empezar']) {
+      await expect(page.getByRole('link', { name: viejo })).toHaveCount(0);
+    }
   });
 
   test('los precios salen de la config centralizada', async ({ page }) => {
     await page.goto('/');
     await revealAll(page);
 
-    // Los dos precios viven sólo dentro de los paquetes de Soluciones.
-    await expect(page.locator('#precios').getByText('$ 250.000')).toBeVisible();
-    await expect(page.locator('#precios').getByText('$ 350.000')).toBeVisible();
+    /*
+     * Los importes se leen de `site.ts`, no se escriben acá.
+     *
+     * Antes estaban fijos en '$ 250.000' y '$ 350.000', así que al cambiar la
+     * estrategia de precios la prueba fallaba por desactualizada y no por un
+     * defecto. Lo que hay que garantizar es que los dos precios de la config
+     * aparezcan dentro de Soluciones, sea cual sea su valor: eso sigue
+     * atrapando el error real, que es escribir un precio a mano en un
+     * componente.
+     */
+    const { services, currency } = await import('../../src/config/site.ts');
+
+    for (const service of services) {
+      const importe = currency.format(service.priceFrom);
+      await expect(
+        page.locator('#precios').getByText(importe),
+        `falta el precio de ${service.id}`,
+      ).toBeVisible();
+    }
   });
 
   test('no se declaran clientes, testimonios ni métricas inventadas', async ({ page }) => {
@@ -159,8 +187,12 @@ test.describe('Home', () => {
   test('los ejemplos se declaran conceptuales en la propia home', async ({ page }) => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
-    expect(texto).toContain(
-      'Proyectos conceptuales creados para mostrar diferentes tipos de sitios.',
+
+    // Lo que hay que garantizar es que la home declare que las marcas son
+    // inventadas ANTES de que alguien abra una demo, no una frase literal:
+    // esa frase se puede mejorar y el requisito de honestidad no cambia.
+    expect(texto, 'la home tiene que aclarar que las marcas son ficticias').toMatch(
+      /fictici|conceptual/i,
     );
   });
 
@@ -171,12 +203,17 @@ test.describe('Home', () => {
     // Estas dos secciones se eliminaron por repetir lo que ya estaba dicho.
     expect(texto).not.toContain('Una web tiene que hacer tres trabajos');
     expect(texto).not.toContain('Una referencia clara para empezar');
+    // v2: tampoco vuelven los pares etiqueta/valor del portfolio.
+    expect(texto).not.toContain('Decisión de diseño');
 
     // Cada importe aparece una sola vez, dentro de su paquete.
     // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que
     // hay que normalizar antes de comparar o la búsqueda nunca encuentra nada.
     const plano = texto.replace(/ /g, ' ');
-    for (const precio of ['$ 350.000', '$ 250.000']) {
+    const { services, currency } = await import('../../src/config/site.ts');
+
+    for (const service of services) {
+      const precio = currency.format(service.priceFrom).replace(/\u00a0/g, ' ');
       const ocurrencias = plano.split(precio).length - 1;
       expect(ocurrencias, `"${precio}" debería aparecer una sola vez`).toBe(1);
     }

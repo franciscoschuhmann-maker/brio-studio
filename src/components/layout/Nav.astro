@@ -7,9 +7,23 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 <header
   id="site-nav"
   data-nav
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-[260ms]"
+  data-nav-tone="sobre-oscuro"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter,color] duration-[260ms]"
 >
-  <div class="shell flex h-18 items-center justify-between gap-4">
+  <!--
+    Grilla de tres columnas, no `flex justify-between`.
+
+    Con flex, el ancho de la marca definía dónde arrancaba todo lo demás. La
+    marca combina dos familias tipográficas, y hasta que cargan las fuentes el
+    navegador usa las de respaldo, que son MÁS ANCHAS: al terminar la carga la
+    marca se encogía y arrastraba la navegación y el botón. Era el 100 % del
+    CLS de la home (0.0404).
+
+    Con `1fr auto 1fr` las columnas no dependen del contenido de la marca: el
+    centro lo fija la navegación y los costados se reparten lo que sobra. El
+    cambio de fuente ya no mueve nada.
+  -->
+  <div class="shell grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
     <a
       href="/"
       class="-mx-2 inline-flex min-h-12 items-center rounded-sm px-2 py-1.5"
@@ -18,12 +32,12 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       <Wordmark />
     </a>
 
-    <nav aria-label="Principal" class="hidden items-center gap-5 lg:flex">
+    <nav aria-label="Principal" class="col-start-2 hidden items-center gap-5 lg:flex">
       {
         nav.primary.map((item) => (
           <a
             href={item.href}
-            class="text-ink-600 hover:text-ink-950 hover:border-ink-900 rounded-sm border-b border-transparent px-1 py-2 text-base transition-[color,border-color] duration-[160ms]"
+            class="nav__link enlace-trazo rounded-sm px-1 py-2 text-base transition-colors duration-[160ms]"
           >
             {item.label}
           </a>
@@ -31,23 +45,45 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       }
     </nav>
 
-    <div class="hidden lg:block">
+    <div class="hidden justify-self-end lg:block">
       <Button href={nav.cta.href} size="sm">{nav.cta.label}</Button>
     </div>
 
-    <div class="ml-auto flex items-center gap-1 lg:hidden">
-      <a
-        href="/#contacto"
-        class="bg-vermilion-600 text-bone-50 inline-flex min-h-12 items-center rounded-sm px-3 text-base font-semibold sm:px-4"
-      >
-        Pedir propuesta
-      </a>
+    <div class="col-start-3 flex shrink-0 items-center gap-1 justify-self-end lg:hidden">
+      <!--
+        En celular la barra NO lleva botón.
+
+        Mirando el fold por primera vez desde un teléfono había tres maneras de
+        contactarnos antes de terminar de leer el titular: el botón de la
+        barra, el del hero tres centímetros más abajo y el globo de WhatsApp al
+        scrollear. Tres accesos al mismo lugar no son tres oportunidades: son
+        ruido que le come el ancho a la marca.
+
+        Encima el de la barra decía "Pedir propuesta" y el del hero "Solicitar
+        cotización": dos nombres para la misma acción, que es lo que este
+        proyecto persigue con una prueba desde hace tres fases.
+
+        Se queda el del hero, que es el que está donde se toma la decisión, y
+        el globo de WhatsApp, que aparece recién cuando el hero ya no se ve. En
+        escritorio sobra lugar y el botón de la barra sigue.
+      -->
+      <!--
+        Sin utilidad de color a propósito: el color lo decide `[data-nav-tone]`
+        en global.css, que se invierte según la nav esté sobre el hero oscuro o
+        sobre papel.
+
+        Acá había un `text-ink-900`. Como las utilidades de Tailwind viven en
+        `@layer utilities` y la regla de tono en `@layer components`, la
+        utilidad ganaba SIEMPRE por capa, sin importar la especificidad. El
+        botón quedaba casi negro sobre el hero casi negro: **1.03 de
+        contraste**, o sea invisible. Y en móvil es la única puerta al menú.
+      -->
       <button
         type="button"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="menu-movil"
-        class="text-ink-900 -mr-2 inline-flex size-11 items-center justify-center rounded-sm lg:hidden"
+        class="-mr-2 inline-flex size-11 items-center justify-center rounded-sm lg:hidden"
       >
         <span class="sr-only">Abrir menú</span>
         <svg
@@ -83,21 +119,31 @@ import Wordmark from '@/components/ui/Wordmark.astro';
           <a
             href={item.href}
             data-menu-link
-            class="text-ink-800 hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
+            class="text-text hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
           >
             {item.label}
           </a>
         ))
       }
+      <!--
+        La etiqueta sale de la config, igual que el CTA de escritorio. Estaba
+        escrita a mano como "Pedir propuesta" y con el menú abierto quedaban
+        DOS textos distintos para la misma acción a diez píxeles de distancia:
+        "Cotizar" en la barra y "Pedir propuesta" en el panel. Acá hay ancho de
+        sobra para la etiqueta completa.
+      -->
       <Button href={nav.cta.href} size="lg" class="mt-3 w-full" data-menu-link>
-        Pedir propuesta
+        {nav.cta.label}
       </Button>
     </nav>
   </div>
 </header>
 
-<!-- Reserva el alto de la nav fija para que el hero no quede tapado. -->
-<div class="h-18" aria-hidden="true"></div>
+<!--
+  Sin spacer: la nav se superpone al hero, que es oscuro y arranca en el borde
+  superior. El spacer dejaba una franja de papel arriba del hero.
+  Las paginas que no empiezan en oscuro compensan con padding propio.
+-->
 
 <script>
   import '@/scripts/nav';

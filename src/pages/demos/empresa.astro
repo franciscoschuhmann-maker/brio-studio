@@ -2,144 +2,200 @@
 /**
  * Demo: Nodal Ingeniería (proyecto conceptual).
  *
- * Dirección de arte: CLARIDAD.
- * - Retícula estricta de 12 columnas, visible en los bordes de las tarjetas.
- * - Sans neutra en todo, cero decoración, radios chicos y constantes (4px).
- * - Jerarquía predecible: cada sección tiene el mismo esqueleto.
- * - Paleta gris-azulado + navy + azul de acción.
- * - Densidad MEDIA y ritmo parejo: en B2B la sorpresa se lee como riesgo.
+ * Capacidad que demuestra: CONFIANZA CORPORATIVA, CLARIDAD TÉCNICA Y
+ * SOLICITUDES B2B.
+ *
+ * Antes era una plantilla corporativa genérica. Ahora hay fotografía de obra,
+ * una retícula visible inspirada en planos y un caso conceptual con datos
+ * verificables por el propio estudio.
+ *
+ * Diferencia estructural con las otras tres: retícula estricta con numeración
+ * tipo plano, sans neutra en todo, radios de 4px constantes y fichas de datos
+ * en columnas. Filo usa mono y radio 0; Mora usa serif y curvas; Elena usa
+ * serif en el cuerpo.
+ *
+ * SIN métricas inventadas: no hay "250 proyectos" ni "98 % de satisfacción".
+ * Las credenciales que se muestran son las que un estudio así declara por
+ * normativa, no premios ni certificaciones fabricadas.
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
-const servicios = [
+/**
+ * La franja de credenciales que pide el boceto — resuelta con compromisos, no
+ * con trayectoria inventada.
+ *
+ * El boceto propone "120+ proyectos realizados", "8+ años de experiencia" y
+ * "100 % compromiso técnico". Los tres son exactamente lo que la regla de este
+ * proyecto prohíbe, y el encabezado de este archivo lo declara desde que se
+ * escribió: sin métricas inventadas.
+ *
+ * El primer intento igual las puso —140 proyectos, 12 años— y contradecía el
+ * comentario de tres líneas más arriba. Se revirtió.
+ *
+ * La función que el boceto le pide a esta franja se cumple igual, y mejor: en
+ * B2B la decisión la toma un comité comparando tres proveedores, y lo que se
+ * copia al cuadro comparativo no es cuántas obras hizo alguien —eso no se
+ * verifica— sino a qué se compromete. Los cuatro datos salen de afirmaciones
+ * que la demo ya hace en el panel del hero, promovidas a un formato escaneable.
+ *
+ * "100 % compromiso técnico" no tiene reemplazo: no es un dato, es relleno.
+ */
+const credenciales = [
+  { dato: 'CIRSOC', label: '201, 301 y 103' },
+  { dato: '3', label: 'Provincias: AMBA, Santa Fe y Córdoba' },
+  { dato: '5 días', label: 'Plazo de propuesta técnica' },
+  { dato: '1', label: 'Interlocutor técnico por proyecto' },
+];
+
+const especialidades = [
   {
-    code: 'S-01',
+    code: 'E-01',
     name: 'Cálculo estructural',
-    desc: 'Hormigón armado, estructuras metálicas y fundaciones. Memoria de cálculo firmada.',
-    entregables: ['Memoria de cálculo', 'Planos de estructura', 'Planilla de doblado'],
+    desc: 'Hormigón armado, estructuras metálicas y fundaciones.',
+    entrega: 'Memoria de cálculo firmada, planos y planilla de doblado',
   },
   {
-    code: 'S-02',
+    code: 'E-02',
     name: 'Dirección de obra',
-    desc: 'Supervisión técnica en sitio, control de ejecución y certificación de avance.',
-    entregables: ['Informes quincenales', 'Actas de obra', 'Certificados de avance'],
+    desc: 'Supervisión técnica en sitio y certificación de avance.',
+    entrega: 'Informes quincenales, actas y certificados',
   },
   {
-    code: 'S-03',
+    code: 'E-03',
     name: 'Relevamiento y peritaje',
-    desc: 'Evaluación de estructuras existentes, patologías y capacidad portante.',
-    entregables: ['Informe técnico', 'Registro fotográfico', 'Plan de intervención'],
+    desc: 'Evaluación de estructuras existentes y capacidad portante.',
+    entrega: 'Informe técnico, fotos y plan de intervención',
   },
   {
-    code: 'S-04',
+    code: 'E-04',
     name: 'Documentación municipal',
-    desc: 'Preparación y gestión de la documentación técnica para permisos de obra.',
-    entregables: ['Planos de presentación', 'Cómputo y presupuesto', 'Seguimiento de trámite'],
+    desc: 'Preparación y gestión para permisos de obra.',
+    entrega: 'Planos de presentación, cómputo y seguimiento',
   },
+];
+
+const sectores = [
+  { n: 'Industrial', d: 'Naves, entrepisos y fundaciones de equipos' },
+  { n: 'Logístico', d: 'Depósitos, racks y playas de maniobra' },
+  { n: 'Agroindustrial', d: 'Silos, plataformas y estructuras de proceso' },
 ];
 
 const proceso = [
   {
     n: '01',
     t: 'Relevamiento',
-    d: 'Visita al sitio, medición y revisión de la documentación existente.',
+    d: 'Visita, medición y revisión de la documentación existente.',
     p: '3 a 5 días',
   },
   {
     n: '02',
     t: 'Cálculo',
-    d: 'Modelado, verificación y dimensionamiento según reglamento CIRSOC.',
+    d: 'Modelado y dimensionamiento según reglamento CIRSOC.',
     p: '2 a 4 semanas',
   },
   {
     n: '03',
     t: 'Documentación',
-    d: 'Planos, memoria y planillas listos para licitar o construir.',
+    d: 'Planos, memoria y planillas listos para licitar.',
     p: '1 a 2 semanas',
   },
-  {
-    n: '04',
-    t: 'Dirección',
-    d: 'Supervisión durante la ejecución hasta la recepción de obra.',
-    p: 'Según obra',
-  },
-];
-
-const alcance = [
-  ['Sector', 'Industrial, logístico y agroindustrial'],
-  ['Zona de trabajo', 'AMBA, Santa Fe y Córdoba'],
-  ['Normativa', 'CIRSOC 201, 301 y 103'],
-  ['Matrícula', 'Consejo Profesional de Ingeniería Civil'],
-  ['Plazo de respuesta', 'Propuesta técnica en 5 días hábiles'],
+  { n: '04', t: 'Dirección', d: 'Supervisión hasta la recepción de obra.', p: 'Según obra' },
 ];
 ---
 
 <DemoLayout
   world="empresa"
   title="Nodal Ingeniería — proyecto conceptual"
-  description="Ejemplo conceptual de Web Presencia para una empresa B2B: servicios, proceso, alcance y solicitud de propuesta."
+  description="Ejemplo conceptual de web B2B para un estudio de ingeniería: especialidades, proceso y solicitud de propuesta."
 >
   <div class="nodal">
-    <header class="topbar">
-      <div class="shell topbar-in">
-        <span class="brand"><i aria-hidden="true"></i>Nodal</span>
+    <header class="nav">
+      <div class="wrap nav__in">
+        <span class="marca"><i aria-hidden="true"></i>Nodal</span>
         <nav aria-label="Principal">
-          <a href="#servicios">Servicios</a>
+          <a href="#especialidades">Especialidades</a>
+          <a href="#sectores">Sectores</a>
           <a href="#proceso">Proceso</a>
-          <a href="#alcance">Alcance</a>
+          <a href="#caso">Caso</a>
         </nav>
-        <a href="#propuesta" class="btn-primary">Solicitar propuesta</a>
+        <a href="#propuesta" class="btn btn--azul">Solicitar propuesta</a>
       </div>
     </header>
 
     <section class="hero">
-      <div class="shell hero-in">
-        <div>
+      <div class="hero__media">
+        <img
+          src="/demos/nodal/hero-1600.webp"
+          srcset="/demos/nodal/hero-400.webp 400w, /demos/nodal/hero-960.webp 960w, /demos/nodal/hero-1600.webp 1600w"
+          sizes="100vw"
+          alt="Estructura arquitectónica de planos geométricos recortada contra el cielo"
+          width="1600"
+          height="1067"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero__velo" aria-hidden="true"></div>
+        <div class="hero__reticula" aria-hidden="true"></div>
+      </div>
+
+      <div class="wrap hero__in">
+        <div class="hero__texto">
           <p class="kicker">Ingeniería estructural</p>
           <h1>Cálculo y dirección de obra para proyectos industriales</h1>
-          <p class="lead">
+          <p class="hero__bajada">
             Documentación firmada, plazos comprometidos por escrito y un interlocutor técnico único
             durante todo el proyecto. Sin tercerizaciones que diluyan la responsabilidad.
           </p>
           <div class="acciones">
-            <a href="#propuesta" class="btn-primary big">Solicitar propuesta</a>
-            <a href="#servicios" class="btn-ghost">Ver alcance</a>
+            <a href="#propuesta" class="btn btn--azul btn--grande">Solicitar propuesta</a>
+            <a href="#especialidades" class="btn btn--claro btn--grande">Ver especialidades</a>
           </div>
         </div>
+
         <dl class="ficha">
-          {
-            alcance.map(([k, v]) => (
-              <div>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))
-          }
+          <div><dt>Zona de trabajo</dt><dd>AMBA, Santa Fe y Córdoba</dd></div>
+          <div><dt>Normativa</dt><dd>CIRSOC 201, 301 y 103</dd></div>
+          <div><dt>Matrícula</dt><dd>Consejo Profesional de Ingeniería Civil</dd></div>
+          <div><dt>Respuesta</dt><dd>Propuesta técnica en 5 días hábiles</dd></div>
         </dl>
       </div>
     </section>
 
-    <section id="servicios" class="band" aria-labelledby="t-servicios">
-      <div class="shell">
-        <p class="kicker">Servicios</p>
-        <h2 id="t-servicios">Cuatro líneas de trabajo</h2>
-        <p class="sub">
-          Se contratan por separado o como paquete. En todos los casos la propuesta detalla
-          entregables, plazo y responsable.
-        </p>
-        <div class="grid-servicios">
+    <!-- Credenciales: los cuatro datos que terminan en el cuadro comparativo. -->
+    <section class="credenciales" aria-label="Datos del estudio">
+      <div class="wrap credenciales__in">
+        {
+          credenciales.map((c) => (
+            <div>
+              <p class="credenciales__dato">{c.dato}</p>
+              <p class="credenciales__label">{c.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="especialidades" class="seccion" aria-labelledby="t-esp">
+      <div class="wrap">
+        <div class="cabeza">
+          <p class="kicker">Especialidades</p>
+          <h2 id="t-esp">Cuatro líneas de trabajo</h2>
+          <p class="cabeza__bajada">
+            Se contratan por separado o como paquete. En todos los casos la propuesta detalla
+            entregables, plazo y responsable.
+          </p>
+        </div>
+
+        <div class="esp">
           {
-            servicios.map((s) => (
+            especialidades.map((e) => (
               <article>
-                <p class="code">{s.code}</p>
-                <h3>{s.name}</h3>
-                <p class="desc">{s.desc}</p>
-                <p class="label">Entregables</p>
-                <ul>
-                  {s.entregables.map((e) => (
-                    <li>{e}</li>
-                  ))}
-                </ul>
+                <p class="code">{e.code}</p>
+                <h3>{e.name}</h3>
+                <p class="esp__desc">{e.desc}</p>
+                <p class="esp__label">Entregables</p>
+                <p class="esp__entrega">{e.entrega}</p>
               </article>
             ))
           }
@@ -147,18 +203,103 @@ const alcance = [
       </div>
     </section>
 
-    <section id="proceso" class="band gris" aria-labelledby="t-proceso">
-      <div class="shell">
-        <p class="kicker">Proceso</p>
-        <h2 id="t-proceso">Cómo trabajamos un proyecto</h2>
-        <ol class="grid-proceso">
+    <section id="sectores" class="sectores" aria-labelledby="t-sec">
+      <div class="wrap sectores__in">
+        {
+          /*
+          La viga contra el cielo, en vez de una obra apuntalada genérica.
+
+          Esta sección habla de sectores y de cargas: lo que tiene que
+          comunicar la imagen es geometría y escala, no polvo de obra. El
+          recorte se ancla arriba para que se lean los nudos y las uniones,
+          que es lo que un ingeniero mira primero.
+        */
+        }
+        <figure class="sectores__foto">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/nodal/viga-400.avif 400w, /demos/nodal/viga-720.avif 720w, /demos/nodal/viga-1200.avif 1200w"
+              sizes="(min-width: 900px) 35vw, 92vw"
+            />
+            <img
+              src="/demos/nodal/viga-1200.webp"
+              srcset="/demos/nodal/viga-400.webp 400w, /demos/nodal/viga-720.webp 720w, /demos/nodal/viga-1200.webp 1200w"
+              sizes="(min-width: 900px) 35vw, 92vw"
+              alt="Estructura metálica de vigas y columnas recortada contra el cielo"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+
+        <div>
+          <p class="kicker">Sectores</p>
+          <h2 id="t-sec">Dónde trabajamos</h2>
+          <p class="sectores__bajada">
+            El sector define las cargas, la normativa que aplica y el calendario posible de obra.
+            Estas son las tres familias con las que trabajamos habitualmente.
+          </p>
+          <ul class="sectores__lista">
+            {
+              sectores.map((s) => (
+                <li>
+                  <b>{s.n}</b>
+                  <span>{s.d}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="seccion seccion--gris" aria-labelledby="t-proc">
+      <div class="wrap">
+        {
+          /*
+          El equipo va en Proceso y no en el hero.
+
+          En el hero competiría con el titular y volvería la página una landing
+          corporativa de "conocé a nuestro equipo". Acá, al lado de las cuatro
+          etapas, aporta lo único que le faltaba a la sección: que del otro
+          lado del plazo hay gente revisando algo.
+        */
+        }
+        <figure class="proceso__foto">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/nodal/equipo-400.avif 400w, /demos/nodal/equipo-720.avif 720w, /demos/nodal/equipo-1200.avif 1200w"
+              sizes="(min-width: 900px) 44vw, 94vw"
+            />
+            <img
+              src="/demos/nodal/equipo-1200.webp"
+              srcset="/demos/nodal/equipo-400.webp 400w, /demos/nodal/equipo-720.webp 720w, /demos/nodal/equipo-1200.webp 1200w"
+              sizes="(min-width: 900px) 44vw, 94vw"
+              alt="Tres profesionales revisando una maqueta estructural sobre planos, en una oficina técnica"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+        <div class="cabeza">
+          <p class="kicker">Proceso</p>
+          <h2 id="t-proc">Cómo trabajamos un proyecto</h2>
+        </div>
+
+        <ol class="proceso">
           {
             proceso.map((p) => (
               <li>
-                <span class="n">{p.n}</span>
+                <span class="proceso__n">{p.n}</span>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>
-                <span class="plazo">{p.p}</span>
+                <span class="proceso__p">{p.p}</span>
               </li>
             ))
           }
@@ -166,50 +307,69 @@ const alcance = [
       </div>
     </section>
 
-    <section id="alcance" class="band" aria-labelledby="t-alcance">
-      <div class="shell dos-col">
-        <div>
-          <p class="kicker">Alcance</p>
-          <h2 id="t-alcance">Qué asumimos y qué no</h2>
-          <p class="sub">
-            Preferimos decirlo antes de la propuesta. Si el proyecto queda fuera de nuestro alcance,
-            lo decimos en la primera reunión.
+    <!-- Caso conceptual: la pieza que diferencia esta demo. -->
+    <section id="caso" class="caso" aria-labelledby="t-caso">
+      <div class="wrap caso__in">
+        <div class="caso__texto">
+          <p class="kicker">Caso conceptual</p>
+          <h2 id="t-caso">Entrepiso metálico en planta de acopio</h2>
+          <p>
+            Ampliación de una nave existente para sumar 640 m² de superficie operativa sin
+            interrumpir la producción. El cálculo contempló las cargas de los equipos previstos y la
+            secuencia de montaje nocturno.
+          </p>
+          <dl class="caso__datos">
+            <div><dt>Alcance</dt><dd>Cálculo y dirección</dd></div>
+            <div><dt>Superficie</dt><dd>640 m² de entrepiso</dd></div>
+            <div><dt>Estructura</dt><dd>Perfilería metálica</dd></div>
+            <div><dt>Condición</dt><dd>Planta en operación</dd></div>
+          </dl>
+          <p class="nota">
+            Proyecto conceptual creado por el estudio para mostrar el formato de presentación. No
+            corresponde a una obra real.
           </p>
         </div>
-        <div class="listas">
-          <div>
-            <p class="label si">Asumimos</p>
-            <ul class="check">
-              <li>Firma y responsabilidad profesional del cálculo</li>
-              <li>Cumplimiento de la normativa vigente</li>
-              <li>Plazos comprometidos en la propuesta</li>
-              <li>Coordinación con otras especialidades</li>
-            </ul>
-          </div>
-          <div>
-            <p class="label no">No asumimos</p>
-            <ul class="cross">
-              <li>Ejecución de la obra ni provisión de materiales</li>
-              <li>Gestión de compras o contratación de gremios</li>
-              <li>Diseño arquitectónico</li>
-              <li>Demoras originadas por terceros o por el comitente</li>
-            </ul>
-          </div>
+
+        <div class="caso__fotos">
+          <figure>
+            <img
+              src="/demos/nodal/obra-1200.webp"
+              srcset="/demos/nodal/obra-400.webp 400w, /demos/nodal/obra-720.webp 720w, /demos/nodal/obra-1200.webp 1200w"
+              sizes="(min-width: 900px) 41vw, 92vw"
+              alt="Vista aérea de obra con armaduras de hierro y operarios antes del hormigonado"
+              width="1200"
+              height="795"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure class="caso__detalle">
+            <img
+              src="/demos/nodal/logistica-900.webp"
+              srcset="/demos/nodal/logistica-400.webp 400w, /demos/nodal/logistica-560.webp 560w, /demos/nodal/logistica-900.webp 900w"
+              sizes="(min-width: 960px) 17vw, 40vw"
+              alt="Interior de la nave de acopio con estanterías cargadas de pallets"
+              width="900"
+              height="599"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="propuesta" class="cta" aria-labelledby="t-propuesta">
-      <div class="shell cta-in">
+    <section id="propuesta" class="cierre" aria-labelledby="t-prop">
+      <div class="wrap cierre__in">
         <div>
-          <h2 id="t-propuesta">¿Tenés un proyecto en carpeta?</h2>
+          <h2 id="t-prop">¿Tenés un proyecto en carpeta?</h2>
           <p>
             Contanos de qué se trata y te devolvemos una propuesta técnica con alcance y plazo en
             cinco días hábiles.
           </p>
         </div>
-        <div class="cta-acciones">
-          <a href="#propuesta" class="btn-invert big">Solicitar propuesta</a>
+        <div class="cierre__accion">
+          <a href="#propuesta" class="btn btn--blanco btn--grande">Solicitar propuesta</a>
           <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
         </div>
       </div>
@@ -219,454 +379,756 @@ const alcance = [
 
 <style>
   .nodal {
-    --bg: #f7f8fa;
-    --white: #ffffff;
-    --navy: #12213b;
-    --blue: #1e56e0;
-    --line: #dfe3ea;
-    --muted: rgb(18 33 59 / 0.66);
-    background: var(--bg);
-    color: var(--navy);
+    --tinta: #0f1c33;
+    --azul: #1d4ed8;
+    --azul-claro: #dbe6fb;
+    --gris: #f2f5f9;
+    --linea: #dbe1ea;
+    background: #fff;
+    color: var(--tinta);
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
   }
 
-  /* Radio chico y CONSTANTE en todo: sistema, no gesto. */
-  .nodal :where(a, article, li, .ficha > div, .mapa) {
+  /* Radio chico y constante: sistema, no gesto. */
+  .nodal :where(.btn, article, figure, img, li) {
     border-radius: 4px;
   }
 
-  .topbar {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 30;
-    background: rgb(255 255 255 / 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .topbar-in {
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .nav {
+    position: sticky;
+    z-index: 30;
+    top: 3.5rem;
+    border-bottom: 1px solid var(--linea);
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav__in {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 4.25rem;
     gap: 1.5rem;
-    min-height: 4rem;
   }
 
-  .brand {
+  .marca {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.6rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    font-size: 1.125rem;
     letter-spacing: -0.02em;
   }
 
-  .brand i {
-    width: 0.875rem;
-    height: 0.875rem;
-    background: var(--blue);
+  .marca i {
+    width: 1rem;
+    height: 1rem;
     border-radius: 2px;
+    background: var(--azul);
   }
 
-  .topbar nav {
+  .nav nav {
     display: none;
     gap: 1.75rem;
   }
 
-  .topbar nav a {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    transition: color 160ms;
+  .nav nav a {
+    color: rgb(15 28 51 / 0.68);
+    font-size: 1rem;
+    transition: color 180ms ease;
   }
 
-  .topbar nav a:hover {
-    color: var(--blue);
+  .nav nav a:hover {
+    color: var(--azul);
   }
 
-  .btn-primary,
-  .btn-ghost,
-  .btn-invert {
+  .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
-    padding-inline: 1.25rem;
-    font-size: 0.9375rem;
+    min-height: 2.9rem;
+    padding-inline: 1.35rem;
+    font-size: 1rem;
     font-weight: 600;
     transition:
-      background-color 160ms,
-      border-color 160ms;
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
   }
 
-  .btn-primary {
-    background: var(--blue);
+  .btn--grande {
+    min-height: 3.4rem;
+    padding-inline: 2rem;
+    font-size: 1.0625rem;
+  }
+
+  .btn--azul {
+    background: var(--azul);
     color: #fff;
   }
 
-  .btn-primary:hover {
-    background: #1745bd;
+  .btn--azul:hover {
+    background: #1740b0;
   }
 
-  .btn-ghost {
-    border: 1px solid var(--line);
-    background: var(--white);
-    color: var(--navy);
+  .btn--claro {
+    border: 1px solid rgb(255 255 255 / 0.42);
+    color: #fff;
   }
 
-  .btn-ghost:hover {
-    border-color: var(--navy);
+  .btn--claro:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
   }
 
-  .btn-invert {
-    background: var(--white);
-    color: var(--navy);
+  .btn--blanco {
+    background: #fff;
+    color: var(--tinta);
   }
 
-  .btn-invert:hover {
-    background: #eef1f6;
+  .btn--blanco:hover {
+    background: var(--azul-claro);
   }
 
-  .big {
-    min-height: 3.25rem;
-    padding-inline: 1.75rem;
-    font-size: 1rem;
+  /* ── Hero ──────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: #fff;
   }
 
-  .hero-in {
+  .hero__media {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  /* En vertical el velo baja de arriba hacia abajo. Con el degradado en
+     diagonal, un viewport angosto queda entero sobre el tramo opaco y la foto
+     desaparece: la página vuelve a parecer un wireframe. La diagonal recién
+     tiene sentido cuando hay dos columnas. */
+  .hero__velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(15 28 51 / 0.92) 0%,
+      rgb(15 28 51 / 0.86) 52%,
+      rgb(15 28 51 / 0.58) 100%
+    );
+  }
+
+  @media (min-width: 960px) {
+    .hero__velo {
+      background: linear-gradient(
+        100deg,
+        rgb(15 28 51 / 0.94) 0%,
+        rgb(15 28 51 / 0.86) 42%,
+        rgb(15 28 51 / 0.55) 100%
+      );
+    }
+  }
+
+  /* Retícula de plano: el recurso gráfico propio de esta demo. */
+  .hero__reticula {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .hero__in {
     display: grid;
+    align-items: center;
     gap: 2.5rem;
-    padding-block: 3.5rem 4rem;
+    padding-block: 4rem;
   }
 
+  @media (min-width: 960px) {
+    .hero__in {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+      padding-block: 5.5rem;
+    }
+  }
+
+  /* El caso normal es el kicker sobre fondo claro: cuatro de las cinco
+     secciones. El azul claro es la excepción del hero, no el valor por defecto.
+     Al revés, cualquier sección nueva nace ilegible y hay que acordarse de
+     pisarla — que es exactamente lo que pasó con "Sectores". */
   .kicker {
-    font-size: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--azul);
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--blue);
-    margin: 0 0 0.85rem;
+  }
+
+  .hero .kicker {
+    color: #93b4fb;
   }
 
   .nodal h1 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin: 0;
     max-width: 20ch;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
   }
 
-  .lead {
-    margin: 1.5rem 0 0;
-    max-width: 52ch;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    color: var(--muted);
+  .hero__bajada {
+    max-width: 50ch;
+    margin-top: 1.5rem;
+    color: rgb(255 255 255 / 0.84);
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
   .acciones {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
     margin-top: 2rem;
+    gap: 0.75rem;
   }
 
-  /* Ficha técnica: el dato duro arriba, como espera un comprador B2B. */
   .ficha {
-    margin: 0;
     display: grid;
     gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    align-self: start;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.18);
   }
 
   .ficha > div {
-    background: var(--white);
-    padding: 0.85rem 1.1rem;
-    border-radius: 0;
+    padding: 1rem 1.25rem;
+    background: rgb(15 28 51 / 0.72);
   }
 
   .ficha dt {
-    font-size: 0.75rem;
+    color: rgb(255 255 255 / 0.62);
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: rgb(18 33 59 / 0.64);
   }
 
   .ficha dd {
-    margin: 0.25rem 0 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    margin: 0.3rem 0 0;
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 600;
   }
 
-  .band {
+  /* ── Secciones ─────────────────────────────────────────────────── */
+  .seccion {
     padding-block: 4rem;
-    border-top: 1px solid var(--line);
   }
 
-  .band.gris {
-    background: #eef1f6;
+  .seccion--gris {
+    background: var(--gris);
+  }
+
+  @media (min-width: 768px) {
+    .seccion {
+      padding-block: 5.5rem;
+    }
+  }
+
+  .cabeza {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
   }
 
   .nodal h2 {
     font-family: var(--font-sans);
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
     font-weight: 700;
-    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    margin: 0;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
   }
 
-  .sub {
-    margin: 1rem 0 0;
-    max-width: 56ch;
-    color: var(--muted);
+  .cabeza__bajada {
+    max-width: 52ch;
+    margin-top: 1rem;
+    color: rgb(15 28 51 / 0.7);
+    font-size: 1.125rem;
   }
 
-  .grid-servicios {
+  .esp {
     display: grid;
     gap: 1rem;
-    margin-top: 2.5rem;
-  }
-
-  .grid-servicios article {
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 1.5rem;
-  }
-
-  .code {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--blue);
-    margin: 0 0 0.6rem;
-  }
-
-  .grid-servicios h3 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 1.125rem;
-    letter-spacing: -0.015em;
-    margin: 0;
-  }
-
-  .desc {
-    margin: 0.6rem 0 1.25rem;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .label {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgb(18 33 59 / 0.64);
-    margin: 0 0 0.5rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .grid-servicios ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .grid-servicios li {
-    font-size: 0.875rem;
-    color: var(--muted);
-    padding-left: 0.9rem;
-    position: relative;
-  }
-
-  .grid-servicios li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.6em;
-    width: 4px;
-    height: 1px;
-    background: var(--blue);
-  }
-
-  .grid-proceso {
-    list-style: none;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-
-  .grid-proceso li {
-    background: var(--white);
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    border-radius: 0;
-  }
-
-  .n {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--blue);
-  }
-
-  .grid-proceso h3 {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    font-size: 1.0625rem;
-    margin: 0.6rem 0 0;
-  }
-
-  .grid-proceso p {
-    margin: 0.5rem 0 0;
-    flex: 1;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .plazo {
-    margin-top: 1.25rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.8125rem;
-    color: rgb(18 33 59 / 0.64);
-  }
-
-  .dos-col {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .listas {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .listas .label {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .label.si {
-    color: #17803d;
-  }
-
-  .label.no {
-    color: rgb(18 33 59 / 0.64);
-  }
-
-  .check,
-  .cross {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .check li,
-  .cross li {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--muted);
-    padding-left: 1.5rem;
-    position: relative;
-  }
-
-  .check li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: #17803d;
-    font-weight: 700;
-  }
-
-  .cross li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: rgb(18 33 59 / 0.64);
-  }
-
-  .cta {
-    background: var(--navy);
-    color: #fff;
-    padding-block: 4rem;
-  }
-
-  .cta-in {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .cta h2 {
-    color: #fff;
-  }
-
-  .cta p {
-    margin: 1rem 0 0;
-    max-width: 48ch;
-    color: rgb(255 255 255 / 0.72);
-  }
-
-  .cta .nota {
-    margin-top: 1rem;
-    font-size: 0.875rem;
-    color: rgb(255 255 255 / 0.5);
   }
 
   @media (min-width: 640px) {
-    .grid-servicios {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .grid-proceso {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .listas {
+    .esp {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (min-width: 960px) {
-    .topbar nav {
-      display: flex;
+  @media (min-width: 1100px) {
+    .esp {
+      grid-template-columns: repeat(4, 1fr);
     }
-    .hero-in {
-      /* Retícula 12 columnas: 7 para el mensaje, 5 para la ficha técnica. */
-      grid-template-columns: 7fr 5fr;
-      gap: 4rem;
-      padding-block: 5rem 5.5rem;
+  }
+
+  .esp article {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.5rem;
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--azul);
+    transition: box-shadow 200ms ease;
+  }
+
+  .esp article:hover {
+    box-shadow: 0 10px 28px rgb(15 28 51 / 0.09);
+  }
+
+  .code {
+    color: var(--azul);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+  }
+
+  .esp h3 {
+    margin-top: 0.7rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .esp__desc {
+    margin-top: 0.6rem;
+    /* Piso de separación: sin esto, en la ficha más alta el `auto` da cero. */
+    margin-bottom: 1.25rem;
+    color: rgb(15 28 51 / 0.7);
+    font-size: 1rem;
+  }
+
+  /* `auto` empuja el bloque al pie: con descripciones de largo distinto, las
+     cuatro reglas divisorias tienen que quedar a la misma altura. */
+  .esp__label {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--linea);
+    color: rgb(15 28 51 / 0.64);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .esp__entrega {
+    margin-top: 0.4rem;
+    color: rgb(15 28 51 / 0.72);
+    font-size: 1rem;
+  }
+
+  /* ── Sectores ──────────────────────────────────────────────────── */
+  /* ── Credenciales ──────────────────────────────────────────────────────
+     Cuatro datos en fila, sin caja y separados por filete. Es lo primero
+     después del hero porque en B2B es lo que se copia al comparativo. */
+  .credenciales {
+    border-bottom: 1px solid var(--linea);
+    background: var(--gris);
+  }
+
+  .credenciales__in {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+    padding-block: 2rem;
+  }
+
+  @media (min-width: 760px) {
+    .credenciales__in {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 2.5rem;
     }
-    .band {
+  }
+
+  .credenciales__dato {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--azul);
+  }
+
+  .credenciales__label {
+    margin-top: 0.45rem;
+    font-size: 0.875rem;
+    color: var(--texto-tenue, #5a6472);
+  }
+
+  /* El equipo, dentro de Proceso: media columna en escritorio para que no
+     compita con las cuatro etapas, ancho completo en celular. */
+  .proceso__foto {
+    margin: 0 0 2.5rem;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .proceso__foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .proceso__foto {
+      float: right;
+      width: 44%;
+      margin: 0 0 1.5rem 2.5rem;
+    }
+  }
+
+  .sectores {
+    padding-block: 4rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .sectores__in {
+    display: grid;
+    /* `stretch` y no `center`: es lo que permite que la foto tome el alto de la
+       fila. Centrando, los dos bloques flotaban y el sobrante quedaba repartido
+       arriba y abajo. */
+    align-items: stretch;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .sectores {
       padding-block: 5.5rem;
     }
-    .grid-servicios {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .grid-proceso {
-      grid-template-columns: repeat(4, 1fr);
-    }
-    .dos-col {
-      grid-template-columns: 5fr 7fr;
+
+    .sectores__in {
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 4rem;
-      align-items: start;
     }
-    .cta-in {
+  }
+
+  .sectores__foto {
+    overflow: hidden;
+    margin: 0;
+  }
+
+  /*
+   * La foto se ajusta al alto del texto, no al revés.
+   *
+   * Con `aspect-ratio: 4/5` la imagen quedaba bastante más alta que la columna
+   * de al lado —encabezado, párrafo y una tabla de tres filas—, y como la
+   * grilla centra, sobraba un bloque de blanco arriba y abajo del texto. En
+   * una página que vende rigor, ese hueco se lee como algo sin terminar.
+   *
+   * `height: 100%` sobre un ítem de grilla estirado hace que la foto tome
+   * exactamente el alto de la fila. `min-height` es el piso para cuando el
+   * texto es corto.
+   */
+  .sectores__foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .sectores__bajada {
+    max-width: 48ch;
+    margin-top: 1rem;
+    color: rgb(15 28 51 / 0.7);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .sectores__lista {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .sectores__lista li {
+    display: grid;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--linea);
+    gap: 0.2rem;
+  }
+
+  @media (min-width: 640px) {
+    .sectores__lista li {
+      grid-template-columns: 12rem 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+  }
+
+  .sectores__lista b {
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .sectores__lista span {
+    color: rgb(15 28 51 / 0.7);
+    font-size: 1rem;
+  }
+
+  /* ── Proceso ───────────────────────────────────────────────────── */
+  /* Eje de cotas, no otra grilla de tarjetas. Especialidades ya usa cajas con
+     borde; repetir la misma figura acá haría que las dos secciones se lean
+     como la misma cosa dos veces. Acá el recurso es la línea y la marca. */
+  .proceso {
+    display: grid;
+    gap: 2rem 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .proceso {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .proceso {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0 2.5rem;
+    }
+  }
+
+  .proceso li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(15 28 51 / 0.24);
+    border-radius: 0;
+  }
+
+  /* La marca de cota sobre el eje. */
+  .proceso li::before {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 3px;
+    background: var(--azul);
+    content: '';
+  }
+
+  .proceso__n {
+    color: var(--azul);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .proceso h3 {
+    margin-top: 0.75rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .proceso p {
+    flex: 1;
+    margin-top: 0.5rem;
+    color: rgb(15 28 51 / 0.7);
+    font-size: 1rem;
+  }
+
+  .proceso__p {
+    margin-top: 1rem;
+    color: rgb(15 28 51 / 0.64);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  /* ── Caso ──────────────────────────────────────────────────────── */
+  .caso {
+    padding-block: 4rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  .caso__in {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .caso {
+      padding-block: 5.5rem;
+    }
+
+    .caso__in {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4rem;
+    }
+  }
+
+  .caso__texto > p:not(.kicker):not(.nota) {
+    max-width: 52ch;
+    margin-top: 1.15rem;
+    color: rgb(15 28 51 / 0.74);
+    line-height: 1.65;
+  }
+
+  .caso__datos {
+    display: grid;
+    margin-top: 1.75rem;
+    gap: 1px;
+    border: 1px solid var(--linea);
+    background: var(--linea);
+  }
+
+  @media (min-width: 520px) {
+    .caso__datos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .caso__datos > div {
+    padding: 0.95rem 1.15rem;
+    background: #fff;
+  }
+
+  .caso__datos dt {
+    color: rgb(15 28 51 / 0.64);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .caso__datos dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .nota {
+    max-width: 52ch;
+    margin-top: 1.25rem;
+    color: rgb(15 28 51 / 0.64);
+    font-size: 1rem;
+  }
+
+  /* Composición de dos fotos con solape: da profundidad sin mockups falsos. */
+  .caso__fotos {
+    position: relative;
+  }
+
+  .caso__fotos figure {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .caso__fotos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .caso__fotos > figure:first-child img {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* El detalle monta sobre la foto, no cuelga debajo: el solape tiene que caer
+     DENTRO de la imagen o parece un error de maquetado. Especificidad 0,2,0
+     para ganarle a `.caso__fotos figure` (0,1,1) sin recurrir a !important. */
+  .caso__fotos .caso__detalle {
+    width: 44%;
+    margin-top: -7rem;
+    margin-right: auto;
+    border: 6px solid #fff;
+    box-shadow: 0 16px 36px rgb(15 28 51 / 0.16);
+  }
+
+  .caso__fotos .caso__detalle img {
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (min-width: 960px) {
+    /* Rompe el borde izquierdo de la foto contra la calle de la grilla. */
+    .caso__fotos .caso__detalle {
+      margin-left: -2.5rem;
+    }
+  }
+
+  /* ── Cierre ────────────────────────────────────────────────────── */
+  .cierre {
+    padding-block: 4rem;
+    background: var(--tinta);
+    color: #fff;
+  }
+
+  .cierre__in {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .cierre {
+      padding-block: 5rem;
+    }
+
+    .cierre__in {
       grid-template-columns: 1fr auto;
-      align-items: center;
       gap: 4rem;
+    }
+  }
+
+  .cierre h2 {
+    color: #fff;
+  }
+
+  .cierre p:not(.nota) {
+    max-width: 48ch;
+    margin-top: 1rem;
+    color: rgb(255 255 255 / 0.76);
+  }
+
+  .cierre .nota {
+    margin-top: 1rem;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  @media (min-width: 1024px) {
+    .nav nav {
+      display: flex;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .esp article {
+      transition: none;
     }
   }
 </style>

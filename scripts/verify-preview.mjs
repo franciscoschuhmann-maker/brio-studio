@@ -123,7 +123,7 @@ formPage.on('request', (request) => {
 
 await formPage.goto(`${baseURL}/#contacto`, { waitUntil: 'networkidle', timeout: 30_000 });
 await formPage.locator('[data-lead-form]').scrollIntoViewIfNeeded();
-await formPage.getByRole('button', { name: 'Quiero mi propuesta' }).click();
+await formPage.getByRole('button', { name: 'Solicitar cotización' }).click();
 const emptyValidation = {
   firstFieldInvalid: (await formPage.locator('#f-nombre').getAttribute('aria-invalid')) === 'true',
   firstFieldFocused: await formPage
@@ -133,10 +133,10 @@ const emptyValidation = {
 };
 
 await formPage.locator('#f-nombre').fill('Prueba automatizada');
-await formPage.locator('#f-proyecto').fill('Preview conceptual');
-await formPage.locator('#f-rubro').fill('Verificación web');
+await formPage.locator('#f-contacto').fill('Preview conceptual');
+await formPage.locator('#f-mensaje').fill('Verificación web');
 await formPage.locator('#f-contacto').fill('prueba@example.com');
-await formPage.getByRole('button', { name: 'Quiero mi propuesta' }).click();
+await formPage.getByRole('button', { name: 'Solicitar cotización' }).click();
 await formPage.waitForURL(/\/gracias\/?$/, { timeout: 10_000 });
 const capturedOpen = await formPage.evaluate(() => {
   const value = sessionStorage.getItem('__previewCapturedOpen');
@@ -146,9 +146,11 @@ const capturedOpen = await formPage.evaluate(() => {
 const validSubmission = {
   redirectedToThanks: /^\/gracias\/?$/.test(new URL(formPage.url()).pathname),
   whatsappPrepared: /wa\.me\/5490000000000/.test(capturedOpen ?? ''),
+  // v2: el formulario tiene cuatro campos. "Preview conceptual" iba en
+  // #f-rubro, que ya no existe; ahora se comprueba el mensaje opcional.
   dummyDataIncluded:
     /Prueba%20automatizada/.test(capturedOpen ?? '') &&
-    /Preview%20conceptual/.test(capturedOpen ?? ''),
+    /Verificaci%C3%B3n%20web/.test(capturedOpen ?? ''),
   noWhatsappRequestSent: whatsappRequests.length === 0,
 };
 const formChecks = { ...emptyValidation, ...validSubmission };

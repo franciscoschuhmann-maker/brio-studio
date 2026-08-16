@@ -65,20 +65,89 @@ test('el dominio no está escrito a mano en ningún componente', () => {
 });
 
 test('el tracking está apagado mientras no haya un ID real', () => {
+  // Sigue en null, ahora por decisión: no se activa medición al lanzar. La
+  // política de privacidad lee este mismo dato para declarar que no hay
+  // cookies de análisis, así que activarlo sin actualizarla sería mentir.
   assert.match(
     CONFIG,
     /gtmId:\s*null as string \| null/,
-    'analytics.gtmId debe seguir en null hasta tener un contenedor real.',
+    'analytics.gtmId debe seguir en null: la política de privacidad depende de él.',
   );
 });
 
-test('la lista de pendientes sigue declarada', () => {
-  assert.match(CONFIG, /export const PENDIENTES/);
-  const pendientes = CONFIG.match(/PENDIENTES = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+/*
+ * Ya no quedan pendientes, así que `PENDIENTES` se borró.
+ *
+ * La prueba que contaba sus entradas se reemplaza por la que de verdad importa
+ * y que aquélla sólo aproximaba: que en la config no haya ningún valor de
+ * relleno. Contar pendientes medía la lista; esto mide los datos.
+ *
+ * Es la misma comprobación que hace `npm run listo-produccion`, pero sobre la
+ * fuente en vez de sobre `dist/`, así falla en `npm run verify` y no recién al
+ * momento de publicar. Los patrones son valores rotos, no plausibles: un
+ * teléfono de ceros no es un teléfono.
+ */
+test('no queda ningún valor de relleno en la config', () => {
+  const placeholders = [
+    [/estudioweb\.example/, 'el dominio o el mail de ejemplo'],
+    [/\b5490000000000\b/, 'el WhatsApp de ceros'],
+    [/00-00000000-0/, 'el CUIT de ceros'],
+    [/\bTODO\b|\bFIXME\b|\bPLACEHOLDER\b/, 'un marcador olvidado'],
+    [/PENDIENTE:/, 'un comentario PENDIENTE sin resolver'],
+  ];
+
+  const encontrados = placeholders
+    .filter(([patron]) => patron.test(CONFIG))
+    .map(([, que]) => `src/config/site.ts todavía tiene ${que}`);
+
+  assert.deepEqual(encontrados, [], encontrados.join('\n'));
+});
+
+test('los datos comerciales que se publican son reales', () => {
+  // Cada uno se verificó a mano contra su fuente: el dominio en Cloudflare, el
+  // WhatsApp y el mail en uso, el CUIT del responsable. Si alguno vuelve a
+  // moverse a un valor de fantasía, esto lo frena antes del build.
+  const obligatorios = [
+    [/url: 'https:\/\/briostudio\.com\.ar'/, 'site.url'],
+    [/whatsapp: '54\d{10,13}'/, 'contact.whatsapp'],
+    [/email: '[^']+@[^']+\.[a-z]{2,}'/, 'contact.email'],
+    [/responsableLegal: '\S+ \S+/, 'legal.responsableLegal'],
+    [/cuit: '\d{2}-\d{8}-\d'/, 'legal.cuit'],
+  ];
+
+  for (const [patron, campo] of obligatorios) {
+    assert.match(CONFIG, patron, `${campo} no tiene un valor real.`);
+  }
+});
+
+test('el responsable legal no se declara como sociedad', () => {
+  // Brio Studio es un nombre de fantasía: no hay sociedad inscripta. Llamar
+  // "razón social" a lo que es una persona humana sugiere una figura jurídica
+  // que no existe, y las dos páginas legales leen este campo.
+  // El patrón mira la DECLARACIÓN del campo (`razonSocial:`), no la palabra
+  // suelta: el comentario que explica por qué se renombró la menciona, y ese
+  // comentario es justamente lo que evita que alguien lo revierta sin contexto.
   assert.ok(
-    pendientes.split('\n').filter((l) => l.trim().startsWith("'")).length >= 5,
-    'PENDIENTES quedó vacío: si ya no hay pendientes, borralo también de docs/PROJECT_STATE.md.',
+    !/razonSocial\s*:/.test(CONFIG),
+    'legal.razonSocial volvió: el responsable es una persona humana, usá responsableLegal.',
   );
+  assert.match(CONFIG, /responsableLegal:/);
+});
+
+test('lo que se decidió no usar está declarado y separado de los pendientes', () => {
+  // Un `null` sin explicación se lee como olvido y la próxima sesión lo
+  // "arregla" inventando un dato. Instagram y GTM están en null a propósito.
+  assert.match(CONFIG, /export const DECIDIDO_SIN_USAR/);
+  const decidido = CONFIG.match(/DECIDIDO_SIN_USAR = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+  const pendientes = CONFIG.match(/PENDIENTES = \[([\s\S]*?)\] as const/)?.[1] ?? '';
+
+  for (const clave of ['contact.instagram', 'analytics.gtmId']) {
+    assert.ok(decidido.includes(clave), `${clave} tiene que estar en DECIDIDO_SIN_USAR.`);
+    assert.ok(
+      !pendientes.includes(clave),
+      `${clave} no puede figurar como pendiente: se decidió no usarlo.`,
+    );
+  }
 });
 
 test('las dos soluciones comerciales están definidas por tipo de cliente', () => {
