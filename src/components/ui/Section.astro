@@ -6,7 +6,7 @@
 interface Props {
   id?: string;
   /** `inverse` = superficie tinta. `sunken` = papel apagado para alternar. */
-  tone?: 'default' | 'sunken' | 'inverse';
+  tone?: 'default' | 'sunken' | 'deep' | 'inverse';
   /** Espaciado vertical. `tight` para secciones de apoyo. */
   space?: 'band' | 'tight' | 'default' | 'loose';
   /** Línea fina superior para separar sin cambiar de color. */
@@ -34,8 +34,19 @@ const {
  */
 const tones: Record<string, string> = {
   default: 'bg-surface',
-  /* Papel entintado, no papel apagado: ver el token en global.css. */
+  /*
+   * Dos papeles hundidos, no uno. La escala de superficies es lo que separa un
+   * capítulo del siguiente sin cambiar de color, y lo que le da a una ficha de
+   * dónde despegarse:
+   *
+   *   marfil-50   fichas y recuadros que se LEVANTAN del papel
+   *   marfil-100  papel normal de sección (`default`)
+   *   marfil-200  `sunken` — el fondo del portfolio: existe para que las
+   *               cuatro fichas se lean como piezas apoyadas encima
+   *   marfil-250  `deep`   — el más hondo, sólo para el capítulo de proceso
+   */
   sunken: 'bg-marfil-200',
+  deep: 'bg-marfil-250',
   inverse: 'surface-inverse bg-carbon-900',
 };
 
