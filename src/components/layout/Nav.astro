@@ -101,43 +101,62 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       </button>
     </div>
   </div>
+</header>
 
-  <!--
-    El panel móvil vive en el DOM siempre (no se monta con JS) para que sea
-    inspeccionable y para que el foco pueda entrar sin esperar hidratación.
-    Cuando está cerrado usa `hidden`, así queda fuera del orden de tabulación.
-  -->
-  <div
-    id="menu-movil"
-    data-menu-panel
-    hidden
-    class="border-border bg-surface fixed inset-x-0 top-18 bottom-0 overflow-y-auto overscroll-contain border-t lg:hidden"
-  >
-    <nav aria-label="Principal móvil" class="shell flex flex-col gap-1 py-5">
-      {
-        nav.primary.map((item) => (
-          <a
-            href={item.href}
-            data-menu-link
-            class="text-text hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-      <!--
+<!--
+  ── El panel va FUERA del <header>, y ésa es la corrección del bug ────────
+
+  Estaba adentro. Al scrollear más de 24px, `nav.ts` le agrega al header la
+  clase `backdrop-blur-md`, y **`backdrop-filter` crea un bloque contenedor
+  para los descendientes `position: fixed`**. O sea: el panel dejaba de
+  posicionarse contra el viewport y pasaba a posicionarse contra el header.
+
+  Como el header mide 4.5rem y el panel declara `top: 4.5rem; bottom: 0`, la
+  altura resultante era 4.5 − 4.5 − 0 = **cero**. Medido: 772px arriba de todo,
+  1px apenas se scrolleaba. El menú se abría de verdad —el icono cambiaba a X,
+  `aria-expanded` pasaba a true— y no se veía nada.
+
+  Por eso fallaba sólo después de hacer scroll, y por eso se veía peor en
+  Safari: WebKit aplica esa regla desde hace más tiempo que Chromium.
+
+  Sacándolo del header ningún ancestro puede volver a crear un bloque
+  contenedor. No depende de `scrollY`, ni de un ancho, ni de un navegador.
+
+  Vive siempre en el DOM (no se monta con JS) para que sea inspeccionable y
+  para que el foco pueda entrar sin esperar hidratación. Cerrado usa `hidden`,
+  así queda fuera del orden de tabulación.
+-->
+<div
+  id="menu-movil"
+  data-menu-panel
+  hidden
+  class="border-border bg-surface fixed inset-x-0 top-18 z-40 overflow-y-auto overscroll-contain border-t lg:hidden"
+  style="height: calc(100dvh - var(--altura-nav, 4.5rem))"
+>
+  <nav aria-label="Principal móvil" class="shell flex flex-col gap-1 py-5">
+    {
+      nav.primary.map((item) => (
+        <a
+          href={item.href}
+          data-menu-link
+          class="text-text hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <!--
         La etiqueta sale de la config, igual que el CTA de escritorio. Estaba
         escrita a mano como "Pedir propuesta" y con el menú abierto quedaban
         DOS textos distintos para la misma acción a diez píxeles de distancia:
         "Cotizar" en la barra y "Pedir propuesta" en el panel. Acá hay ancho de
         sobra para la etiqueta completa.
       -->
-      <Button href={nav.cta.href} size="lg" class="mt-3 w-full" data-menu-link>
-        {nav.cta.label}
-      </Button>
-    </nav>
-  </div>
-</header>
+    <Button href={nav.cta.href} size="lg" class="mt-3 w-full" data-menu-link>
+      {nav.cta.label}
+    </Button>
+  </nav>
+</div>
 
 <!--
   Sin spacer: la nav se superpone al hero, que es oscuro y arranca en el borde
