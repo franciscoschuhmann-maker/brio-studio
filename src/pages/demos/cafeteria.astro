@@ -35,6 +35,7 @@ const carta = [
     items: [
       { n: 'Tostado de campo', d: 'Jamón natural, queso y tomate', p: '$7.400' },
       { n: 'Avocado toast', d: 'Masa madre y huevo pochado', p: '$8.900' },
+      { n: 'Bowl de estación', d: 'Lo que haya en la verdulería esa semana', p: '$9.600' },
       { n: 'Ensalada del día', d: 'Preguntá en barra', p: '$7.900' },
     ],
   },
@@ -98,6 +99,13 @@ const horarios = [
     <!-- Producto destacado: la pieza que Filo no tiene. -->
     <section class="destacado" aria-labelledby="t-destacado">
       <div class="wrap destacado__in">
+        {
+          /*
+          `eager` y no `lazy`: medido a 1440, esta foto entra ARRIBA del fold. Una
+          imagen diferida sobre el fold es lo peor de los dos mundos — el
+          navegador la descubre tarde y el LCP la espera igual.
+        */
+        }
         <figure class="destacado__foto">
           <img
             src="/demos/mora/grano-900.webp"
@@ -106,7 +114,7 @@ const horarios = [
             alt="Granos de café recién tostados en primer plano"
             width="900"
             height="600"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </figure>
@@ -136,27 +144,61 @@ const horarios = [
           <h2 id="t-carta">Cambia poco, y cuando cambia es porque encontramos algo mejor.</h2>
         </div>
 
-        <div class="carta__grupos">
+        <!--
+          ── La carta por categorías, SIN JavaScript ──────────────────────
+
+          El boceto pide pestañas. Están hechas con radios ocultos y etiquetas:
+          el navegador ya sabe que un grupo de radios es "elegí uno de estos",
+          así que se navega con flechas, se anuncia solo en un lector de
+          pantalla y —lo que más importa acá— **funciona sin JavaScript**. Un
+          `tablist` a mano habría necesitado un script para hacer lo mismo peor.
+
+          Las tres categorías son las que ya tenía la demo: Café, Panadería y
+          Para almorzar. El boceto proponía Desayunos/Almuerzos/Dulces/Bebidas,
+          pero las de acá son más propias de una cafetería de especialidad que
+          de un bar genérico, y la regla es conservar el contenido bueno.
+        -->
+        <fieldset class="carta__tabs">
+          <legend class="sr-only">Elegí una parte de la carta</legend>
           {
-            carta.map((g) => (
-              <div class="grupo">
-                <h3>{g.grupo}</h3>
-                <ul>
-                  {g.items.map((i) => (
-                    <li>
-                      <div class="grupo__fila">
-                        <span class="grupo__n">{i.n}</span>
-                        <span class="grupo__puntos" aria-hidden="true" />
-                        <b>{i.p}</b>
-                      </div>
-                      <p>{i.d}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            carta.map((g, i) => (
+              <>
+                <input
+                  type="radio"
+                  name="carta"
+                  id={`carta-${i}`}
+                  class="carta__radio"
+                  checked={i === 0}
+                />
+                <label for={`carta-${i}`} class="carta__tab">
+                  {g.grupo}
+                </label>
+              </>
             ))
           }
-        </div>
+
+          <div class="carta__paneles">
+            {
+              carta.map((g) => (
+                <div class="grupo">
+                  <h3 class="sr-only">{g.grupo}</h3>
+                  <ul>
+                    {g.items.map((i) => (
+                      <li>
+                        <div class="grupo__fila">
+                          <span class="grupo__n">{i.n}</span>
+                          <span class="grupo__puntos" aria-hidden="true" />
+                          <b>{i.p}</b>
+                        </div>
+                        <p>{i.d}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </fieldset>
 
         <p class="nota">Los precios incluyen todo. Aceptamos efectivo, débito y transferencia.</p>
       </div>
@@ -525,6 +567,83 @@ const horarios = [
   .carta__cabeza {
     max-width: 42rem;
     margin-bottom: 2.5rem;
+  }
+
+  /* ── Pestañas de la carta ──────────────────────────────────────────────
+     Radios ocultos + etiquetas. El panel visible se elige con el selector de
+     hermano general: el radio N marcado enciende el panel N. Cero JavaScript
+     y cero dependencia de que cargue nada. */
+  .carta__tabs {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .carta__radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .carta__tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-right: 0.5rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: #fffdf9;
+    color: var(--cacao);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .carta__tab:hover {
+    border-color: var(--cacao);
+  }
+
+  /* El foco del teclado tiene que verse: el radio real está oculto. */
+  .carta__radio:focus-visible + .carta__tab {
+    outline: 2px solid var(--cacao);
+    outline-offset: 2px;
+  }
+
+  .carta__radio:checked + .carta__tab {
+    border-color: var(--cacao);
+    background: var(--cacao);
+    color: #fffdf9;
+  }
+
+  .carta__paneles {
+    margin-top: 1.75rem;
+  }
+
+  .carta__paneles > .grupo {
+    display: none;
+  }
+
+  /* Radio 1 → panel 1, radio 2 → panel 2, radio 3 → panel 3. */
+  .carta__radio:nth-of-type(1):checked ~ .carta__paneles > .grupo:nth-child(1),
+  .carta__radio:nth-of-type(2):checked ~ .carta__paneles > .grupo:nth-child(2),
+  .carta__radio:nth-of-type(3):checked ~ .carta__paneles > .grupo:nth-child(3) {
+    display: block;
+  }
+
+  /* Dos columnas de platos: la carta se lee de un vistazo, no en scroll. */
+  @media (min-width: 700px) {
+    .carta__paneles > .grupo > ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 2.5rem;
+    }
   }
 
   .carta__grupos {

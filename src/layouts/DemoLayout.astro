@@ -53,7 +53,10 @@ const world = getWorld(worldId);
 
   <footer class="bg-pino-950 border-t border-black/10 py-10 text-center">
     <div class="shell">
-      <p class="text-text-inverse-muted text-sm">
+      <!-- `max-w-prose` + centrado: sin tope llegaba a 110ch a 1440, que es el
+           doble de una medida cómoda. La aclaración conceptual es lo único que
+           alguien tiene que leer entero de este pie. -->
+      <p class="text-text-inverse-muted mx-auto max-w-prose text-sm">
         {world.brand} es un proyecto conceptual. No es un negocio real: los nombres, textos, precios y
         datos de contacto son inventados para mostrar cómo trabajamos.
       </p>
