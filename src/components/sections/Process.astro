@@ -43,10 +43,19 @@ import { processSteps } from '@/data/content';
 </Section>
 
 <style>
+  /*
+   * Filete de apertura del recorrido.
+   *
+   * En el referente cada capítulo abre con una línea que corre de borde a
+   * borde del contenedor: es lo que da la precisión de impreso. Acá separa el
+   * encabezado de los pasos sin agregar una caja.
+   */
   .recorrido {
     display: grid;
     gap: 2.5rem;
-    margin-top: 1rem;
+    border-top: 1px solid var(--color-border-strong);
+    margin-top: 2rem;
+    padding-top: 2.5rem;
   }
 
   .paso {

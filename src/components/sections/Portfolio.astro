@@ -35,6 +35,17 @@ import { worlds } from '@/data/worlds';
 
 const destacado = worlds.find((w) => w.id === 'empresa')!;
 const resto = worlds.filter((w) => w.id !== 'empresa');
+
+/**
+ * El orden de lectura del capítulo, numerado.
+ *
+ * El referente numera los proyectos 01…04 y esa numeración hace un trabajo
+ * real: convierte cuatro piezas sueltas en una serie, y le dice a quien mira
+ * que hay un recorrido con principio y final. Es la misma lógica por la que
+ * "Cómo trabajamos" conserva su número y las demás secciones no.
+ */
+const ordenados = [destacado, ...resto];
+const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 1).padStart(2, '0');
 ---
 
 <!--
@@ -96,7 +107,25 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
       </a>
 
       <div class="caso__texto">
-        <p class="caso__tipo">{destacado.kind}</p>
+        {
+          /*
+          Primera lectura VISUAL, profundidad debajo.
+
+          El referente resuelve cada proyecto con número, nombre, rubro y un
+          enlace: cuatro datos y nada más. Nuestra versión tiene además el par
+          problema/solución, que es lo que la vuelve un caso de estudio y no
+          una galería.
+
+          La solución no es elegir: es ordenar. Arriba va la ficha editorial
+          —número, nombre, rubro— separada por un filete; el desarrollo entra
+          justo debajo, en cuerpo menor. Se puede recorrer el capítulo leyendo
+          sólo los nombres, o detenerse en el que interesa.
+        */
+        }
+        <p class="caso__ficha">
+          <span class="caso__num">{numero(destacado.id)}</span>
+          <span class="caso__tipo">{destacado.kind}</span>
+        </p>
         <h3 class="caso__marca">{destacado.brand}</h3>
 
         <dl class="caso__par">
@@ -107,7 +136,9 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
         </dl>
 
         <p class="caso__dominio">{destacado.demoDomain}</p>
-        <a href={destacado.demoPath} class="caso__link enlace-trazo">Ver el sitio completo</a>
+        <a href={destacado.demoPath} class="caso__link">
+          Ver el proyecto <span aria-hidden="true">→</span>
+        </a>
       </div>
     </article>
 
@@ -130,7 +161,10 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
             </a>
 
             <div class="caso__texto">
-              <p class="caso__tipo">{world.kind}</p>
+              <p class="caso__ficha">
+                <span class="caso__num">{numero(world.id)}</span>
+                <span class="caso__tipo">{world.kind}</span>
+              </p>
               <h3 class="caso__marca">{world.brand}</h3>
 
               <dl class="caso__par">
@@ -141,8 +175,8 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
               </dl>
 
               <p class="caso__dominio">{world.demoDomain}</p>
-              <a href={world.demoPath} class="caso__link enlace-trazo">
-                Ver el sitio completo
+              <a href={world.demoPath} class="caso__link">
+                Ver el proyecto <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
@@ -199,10 +233,19 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     margin-top: 0;
   }
 
+  /*
+   * Filete entre el caso destacado y las tres filas.
+   *
+   * Marca que termina la pieza desarrollada y empieza la serie. Sin él, los
+   * cuatro casos se leen como una lista de cuatro iguales y se pierde la
+   * jerarquía que construimos.
+   */
   .caso__filas {
     display: grid;
     gap: var(--space-5);
+    border-top: 1px solid var(--color-border-strong);
     margin-top: var(--space-6);
+    padding-top: var(--space-6);
   }
 
   /*
@@ -262,6 +305,29 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
     margin-top: var(--space-4);
   }
 
+  /*
+   * La ficha: número y rubro en una línea, con filete abajo.
+   *
+   * El filete es lo que separa la identificación del desarrollo. Sin él los
+   * seis datos del caso se leen como un bloque continuo; con él hay una
+   * cabecera y un cuerpo, que es como se compone una ficha de catálogo.
+   */
+  .caso__ficha {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-border-strong);
+    padding-bottom: var(--space-3);
+  }
+
+  .caso__num {
+    font-family: var(--font-studio-display);
+    font-size: var(--text-lg);
+    line-height: 1;
+    color: var(--color-cobre);
+    font-variant-numeric: tabular-nums;
+  }
+
   .caso__tipo {
     font-family: var(--font-studio-display);
     font-size: var(--text-xs);
@@ -317,12 +383,32 @@ const resto = worlds.filter((w) => w.id !== 'empresa');
 
   /* 44px de alto: es un enlace de navegación en una lista, no un enlace
      dentro de una oración, así que no le aplica la excepción de WCAG 2.5.8. */
+  /*
+   * El enlace en cobre, con la flecha del referente.
+   *
+   * Es el otro punto donde el acento se gana su lugar: aparece cuatro veces en
+   * todo el capítulo y siempre significa lo mismo —acá se sale del sitio hacia
+   * la obra—. La flecha se corre al pasar por encima; el subrayado lo da un
+   * filete propio y no `text-decoration`, que en una serif corta los trazos
+   * descendentes.
+   */
   .caso__link {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: 2.75rem;
-    color: var(--color-accent);
-    font-weight: 600;
+    color: var(--color-cobre);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .caso__link span {
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+
+  .caso__link:hover span {
+    transform: translateX(0.25rem);
   }
 
   .caso__cierre {

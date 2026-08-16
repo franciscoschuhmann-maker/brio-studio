@@ -38,8 +38,24 @@ import Visor from '@/components/sections/Visor.astro';
     <div class="hero__dice">
       <p class="hero__label">Estudio de diseño y desarrollo web</p>
 
+      {
+        /*
+        El único gesto en cobre de toda la página.
+
+        Va sobre "traen consultas" y no sobre "consultas" sola: el verbo es la
+        promesa completa —que la página TRAIGA algo— y cortar en el sustantivo
+        dejaba la itálica arrancando a mitad de idea.
+
+        El punto final queda FUERA de la itálica: inclinado se separa de la
+        letra anterior y parece una coma sucia.
+
+        Es itálica real de Instrument Serif, no una inclinación sintetizada por
+        el navegador. Y es el único lugar del sitio donde el cobre toca un
+        titular: si apareciera dos veces dejaría de ser un gesto.
+      */
+      }
       <h1 id="hero-titulo" class="hero__titulo">
-        Sitios web que muestran tu trabajo y traen consultas.
+        Sitios web que muestran tu trabajo y <em class="hero__gesto">traen consultas</em>.
       </h1>
 
       <div class="hero__cierra">
@@ -150,6 +166,21 @@ import Visor from '@/components/sections/Visor.astro';
     font-size: clamp(2.125rem, 1.1rem + 4.4vw, 4.5rem);
     line-height: 1.02;
     max-width: 26ch;
+  }
+
+  /*
+   * El gesto: itálica real y cobre.
+   *
+   * `font-style: italic` sin más, porque Instrument Serif trae el corte
+   * itálico dibujado. Si no lo trajera, el navegador inclinaría la romana y se
+   * notaría enseguida en los remates.
+   *
+   * Sin cambio de tamaño ni de peso: si además creciera, dejaría de ser un
+   * acento y pasaría a ser otro nivel de jerarquía.
+   */
+  .hero__gesto {
+    font-style: italic;
+    color: var(--color-cobre-inverse);
   }
 
   .hero__cierra {

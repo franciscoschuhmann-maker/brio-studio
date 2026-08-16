@@ -263,8 +263,10 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
    * que compite en peso con el formulario de al lado, y tiene que competir.
    * La regla vertical de la izquierda lo separa sin meterlo en una tarjeta.
    */
+  /* La regla de "quién responde" pasa a cobre y a 1px: a 2px en papel era una
+     barra, y el sistema nuevo trabaja con filetes finos. */
   .quien {
-    border-left: 2px solid var(--color-text-inverse);
+    border-left: 1px solid var(--color-cobre-inverse);
     padding-left: var(--space-4);
   }
 
