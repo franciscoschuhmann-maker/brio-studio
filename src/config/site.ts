@@ -231,7 +231,7 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
-    priceFrom: 80000,
+    priceFrom: 90000,
     priceNote: 'El número final depende del alcance y la cantidad de secciones.',
     incluye: [
       'Diseño y desarrollo',
