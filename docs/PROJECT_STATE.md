@@ -42,44 +42,55 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 19 — Pulido del rediseño. En preview, sin integrar.**
+**Fase 20 — Integrado en `main`. Falta conectar el dominio para publicar.**
 
-> **Rama:** `claude/redisenio-conversion-v2` (el tip sale de
-> `git log -1 claude/redisenio-conversion-v2`; escribirlo acá lo deja viejo,
-> porque el commit que lo escribe ya mueve el tip).
-> **`main` sigue en `a9223e3` y no se tocó.**
-> **Preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://fabccc8b.landing-proyecto-preview.pages.dev
-> Los deployments anteriores se conservan accesibles.
+> **`main` está en el merge `18d4363`**, que integra
+> `claude/redisenio-conversion-v2` con `--no-ff`. La base anterior era `a9223e3`.
+> La rama se conserva; no se borró.
 >
-> **`npm run listo-produccion` pasa en verde.** No queda ningún placeholder en
-> el sitio construido.
+> **Verificado sobre `main` después del merge:** lint · typecheck 0 errores ·
+> 28 unitarias · 255 E2E (5 skipped) · build · 1291 elementos de contraste sin
+> nada bajo AA · auditoría responsive sin saltos de escala ·
+> `npm run listo-produccion` en verde.
 >
-> **El formulario entrega de verdad, confirmado de punta a punta.** El
-> 2026-08-15 se verificó la cadena completa
-> `formulario → Pages Function → Resend → Gmail`: llegaron a
-> `briostudiocontacto@gmail.com` tanto el POST automático de verificación como
-> una consulta enviada a mano desde el formulario publicado. Antes esto
-> devolvía `503 sin-destino`.
+> **Última preview:** https://claude-v2.landing-proyecto-preview.pages.dev
+> Inmutable: https://840b4132.landing-proyecto-preview.pages.dev
+>
+> **El formulario entrega de verdad, confirmado de punta a punta** el
+> 2026-08-15: `formulario → Pages Function → Resend → Gmail`, con llegada real a
+> `briostudiocontacto@gmail.com`. Ojo: eso está verificado sobre
+> `landing-proyecto-preview`, que es donde viven las variables de entorno.
 
 ### Próxima acción exacta
 
-Abrir la preview y decidir **una** de estas dos:
+**Producción está frenada a propósito, y el bloqueante no son los datos.**
 
-1. **Aprobar** → Claude integra `claude/redisenio-conversion-v2` en `main` con
-   merge `--no-ff` (la integración ya está autorizada y asignada a Claude).
-2. **Pedir cambios** → se sigue trabajando en la misma rama.
+No existe proyecto de producción en Cloudflare —hay uno solo,
+`landing-proyecto-preview`— y `briostudio.com.ar` todavía no resuelve: la zona
+está en la cuenta, pero sin registros. Como el sitio se construye con
+`site: 'https://briostudio.com.ar'`, todos los canonical, el sitemap y las URLs
+de Open Graph ya apuntan ahí. Publicar producción antes de conectar el dominio
+deja un sitio indexable en un `.pages.dev` cuyos canonical señalan a un dominio
+muerto.
 
-**Ya no hay ningún bloqueante de datos.** Después de la aprobación, la secuencia
-es exactamente ésta y nada más:
+La secuencia completa, con quién hace cada paso, está en `docs/DEPLOY.md`
+§ "Producción: el orden importa". En resumen:
 
-1. Merge `--no-ff` de `claude/redisenio-conversion-v2` a `main`.
-2. Deployment de producción desde `main`.
-3. Conectar y verificar `briostudio.com.ar` (ya registrado en NIC, delegado a
-   Cloudflare y con la zona activa).
+1. **Claude** — crear el proyecto `landing-proyecto` publicando en una rama que
+   no sea la de producción, para que nazca `noindex`.
+2. **Francisco** — agregar `briostudio.com.ar` y `www` como Custom domains y
+   esperar el estado _Active_.
+3. **Francisco** — cargar `RESEND_API_KEY`, `LEAD_TO_EMAIL` y `LEAD_FROM_EMAIL`
+   en el proyecto nuevo, en Production y en Preview. **No se heredan** de
+   `landing-proyecto-preview`: sin ellas el formulario responde `503 sin-destino`.
+4. **Claude** — deployment de producción desde `main`.
+5. **Claude** — verificar contra el dominio real: 200 en las cuatro demos y las
+   dos legales, 404 en una ruta inventada, canonical correcto, ausencia de
+   `x-robots-tag: noindex` y entrega real del formulario.
 
-El dominio **no** se conecta antes del paso 2: apuntarlo a un deployment de
-producción anterior publicaría una versión vieja bajo el dominio definitivo.
+> Una versión anterior de este archivo indicaba el orden inverso —producción y
+> después dominio— para no apuntar el dominio a un deployment viejo. Ese riesgo
+> no existe, porque no hay ningún proyecto de producción con historial.
 
 ### Fase 19 · Pulido de anclas, espaciado, casos y formulario (2026-08-16)
 

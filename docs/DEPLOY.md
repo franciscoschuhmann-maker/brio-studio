@@ -125,10 +125,70 @@ cambia sola: ya tiene los dos textos, con medición y sin medición.
 
 ## Antes de producción
 
-Los pendientes están en `PENDIENTES`, en `src/config/site.ts`, y son datos
-comerciales reales: nombre, dominio, WhatsApp, correo, Instagram y datos
-fiscales. Hasta que estén, producción queda bloqueada.
+`PENDIENTES` ya no existe: todos los datos comerciales y legales son reales y
+`npm run listo-produccion` pasa en verde. Ese bloqueo está levantado.
 
 La preview responde `x-robots-tag: noindex, nofollow` en todo. Lo agrega
 Cloudflare, no el sitio: cualquier deployment que no sea de la rama de
 producción es no indexable, sin que haya que acordarse de nada.
+
+**Y eso es exactamente lo que hace delicado el primer deployment de
+producción**, porque es el primero que SÍ es indexable.
+
+## Producción: el orden importa
+
+Hoy no existe ningún proyecto de producción en Cloudflare. `wrangler pages
+project list` devuelve un solo proyecto del sitio, `landing-proyecto-preview`.
+Y `briostudio.com.ar` todavía no resuelve: la zona está en Cloudflare, pero sin
+registros que apunten a ningún lado.
+
+El sitio se construye con `site: 'https://briostudio.com.ar'`, así que **todos
+los canonical, el sitemap y las URLs de Open Graph apuntan a ese dominio**.
+Verificado en `dist/`:
+
+```
+rel="canonical" href="https://briostudio.com.ar/"
+<loc>https://briostudio.com.ar</loc>
+```
+
+Si se publica producción antes de conectar el dominio, queda un sitio indexable
+en un `.pages.dev` cuyos canonical señalan a un dominio que no responde. Google
+sigue el canonical, encuentra nada, y lo más probable es que no indexe nada;
+limpiar eso después lleva semanas. Por eso el dominio va primero.
+
+> Una nota anterior de este repositorio decía lo contrario —desplegar producción
+> antes de conectar el dominio— para no apuntar `briostudio.com.ar` a un
+> deployment de producción viejo. Ese riesgo no existe: no hay proyecto de
+> producción, así que el primer deployment que reciba el dominio va a ser el
+> nuestro necesariamente.
+
+La secuencia, con quién hace cada paso:
+
+1. **Claude** — crear el proyecto y publicar en una rama que NO sea la de
+   producción, para que nazca `noindex`:
+
+```bash
+npx wrangler pages deploy dist --project-name landing-proyecto --branch staging
+```
+
+2. **Francisco** — en Workers & Pages → `landing-proyecto` → **Custom domains**,
+   agregar `briostudio.com.ar` y `www.briostudio.com.ar`. Cloudflare crea el
+   registro solo, porque la zona ya está en la cuenta. Esperar a que el estado
+   pase a _Active_.
+
+3. **Francisco** — cargar en ese proyecto las tres variables de entorno del
+   formulario, en **Production** y en **Preview**: `RESEND_API_KEY`,
+   `LEAD_TO_EMAIL` y `LEAD_FROM_EMAIL`. **El proyecto nuevo nace sin ellas**, y
+   sin ellas `/api/consulta` responde `503 sin-destino`. Las que están cargadas
+   hoy viven en `landing-proyecto-preview` y no se heredan.
+
+4. **Claude** — recién ahora, el deployment de producción:
+
+```bash
+npx wrangler pages deploy dist --project-name landing-proyecto --branch main
+```
+
+5. **Claude** — verificar contra el dominio real: que las cuatro demos y las dos
+   legales respondan 200, que `/no-existe` dé 404, que el canonical de la home
+   sea `https://briostudio.com.ar/`, que **no** haya `x-robots-tag: noindex`, y
+   que el formulario entregue de punta a punta como se verificó en preview.
