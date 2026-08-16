@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
  */
 ---
 
-<footer class="surface-inverse border-cal-300 bg-pino-950 border-t-2">
+<footer class="surface-inverse border-marfil-300 bg-carbon-950 border-t-2">
   <div class="shell py-16 md:py-20">
     <div class="grid gap-12 md:grid-cols-[1.6fr_0.7fr_0.7fr] md:gap-10">
       <div>
@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
       </div>
 
       <nav aria-labelledby="footer-servicios">
-        <h2 id="footer-servicios" class="studio-sans text-cal-50 text-sm font-semibold">
+        <h2 id="footer-servicios" class="studio-sans text-marfil-50 text-sm font-semibold">
           Soluciones
         </h2>
         <ul class="mt-4 space-y-1">
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
               <li>
                 <a
                   href={`/#soluciones`}
-                  class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                  class="text-text-inverse-muted hover:text-marfil-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   {service.name}
                 </a>
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
           <li>
             <a
               href="/#portfolio"
-              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-marfil-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               Ejemplos conceptuales
             </a>
@@ -54,12 +54,14 @@ const year = new Date().getFullYear();
       </nav>
 
       <nav aria-labelledby="footer-contacto">
-        <h2 id="footer-contacto" class="studio-sans text-cal-50 text-sm font-semibold">Contacto</h2>
+        <h2 id="footer-contacto" class="studio-sans text-marfil-50 text-sm font-semibold">
+          Contacto
+        </h2>
         <ul class="mt-4 space-y-1">
           <li>
             <a
               href={`mailto:${contact.email}`}
-              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 break-all transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-marfil-50 inline-block rounded-sm py-1 break-all transition-colors duration-[160ms]"
             >
               {contact.email}
             </a>
@@ -73,7 +75,7 @@ const year = new Date().getFullYear();
               data-source="footer"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+              class="text-text-inverse-muted hover:text-marfil-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               WhatsApp
             </a>
@@ -90,7 +92,7 @@ const year = new Date().getFullYear();
                   href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-text-inverse-muted hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                  class="text-text-inverse-muted hover:text-marfil-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   Instagram
                 </a>
@@ -111,7 +113,7 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href={item.href}
-                class="hover:text-cal-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
+                class="hover:text-marfil-50 inline-block rounded-sm py-1 transition-colors duration-[160ms]"
               >
                 {item.label}
               </a>

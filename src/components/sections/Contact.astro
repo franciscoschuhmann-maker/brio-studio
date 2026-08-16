@@ -29,7 +29,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
      `Section` porque necesita el halo y su propio `overflow-hidden`. -->
 <section
   id="contacto"
-  class="surface-inverse grain bg-pino-900 relative overflow-hidden pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24"
+  class="surface-inverse grain bg-carbon-900 relative overflow-hidden pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24"
   aria-labelledby="contacto-titulo"
 >
   <div class="halo top-[-16rem] left-1/2 h-[38rem] w-[38rem] -translate-x-1/2" aria-hidden="true">
@@ -271,7 +271,6 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
   .quien__label {
     font-family: var(--font-studio-display);
     font-size: var(--text-xs);
-    font-stretch: 125%;
     font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     text-transform: uppercase;
@@ -282,7 +281,6 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     margin-top: var(--space-2);
     font-family: var(--font-studio-display);
     font-size: var(--text-2xl);
-    font-stretch: 125%;
     font-weight: 620;
     letter-spacing: var(--tracking-display);
     line-height: 1.05;
@@ -312,30 +310,26 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
   }
 
   /*
-   * ── Tres tonos de verde, no uno ─────────────────────────────────────────
+   * ── Tres tonos de carbón, no uno ────────────────────────────────────────
    *
-   * Antes era verde sobre verde sobre verde: la sección en `pino-900`, la
-   * superficie del formulario en `pino-800` al 82 % —o sea, casi `pino-900`—
-   * y los campos otra vez en `pino-900`, exactamente el mismo color que el
-   * fondo de la sección. No había ninguna diferencia real que leer, y la
-   * sombra intentaba tapar eso.
+   * La escalera se conserva del sistema anterior porque el defecto que
+   * corregía es el mismo en cualquier paleta oscura: sección, superficie y
+   * campos con el mismo tono no dejan nada que leer.
    *
-   * Ahora hay una escalera tonal con un sentido:
-   *
-   *   sección   pino-900  #143e2f   el campo
-   *   formulario pino-950 #0c231c   se HUNDE: es un hueco en el campo
-   *   campos    pino-800  #1c4f3c   SUBEN: es donde se escribe
+   *   sección    carbon-900  #1c1714   el campo
+   *   formulario carbon-950  #14100e   se HUNDE: es un hueco en el campo
+   *   campos     carbon-800  #272019   SUBEN: es donde se escribe
    *
    * La dirección importa. Bajar la superficie y subir los campos hace que lo
    * rellenable sea lo más claro de los tres, que es lo que el ojo busca. Y la
-   * sombra se fue: si el tono separa, la sombra sobra —y una sombra grande es
+   * sombra se fue: si el tono separa, la sombra sobra — y una sombra grande es
    * lo que convierte un formulario en una tarjeta flotante de SaaS.
    */
   .formulario {
     padding: 1.75rem 1.5rem;
     border: 1px solid var(--color-border-inverse);
     border-radius: var(--radius-lg);
-    background: var(--color-pino-950);
+    background: var(--color-carbon-950);
   }
 
   @media (min-width: 768px) {
@@ -362,7 +356,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     border-radius: var(--radius-sm);
     /* Un paso MÁS CLARO que la superficie que lo contiene: el campo es lo que
        se rellena y tiene que ser lo que más se ve de los tres tonos. */
-    background: var(--color-pino-800);
+    background: var(--color-carbon-800);
     color: var(--color-text-inverse);
     font-family: inherit;
     font-size: var(--text-base);
@@ -381,7 +375,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
   .formulario input:-webkit-autofill,
   .formulario input:-webkit-autofill:hover,
   .formulario input:-webkit-autofill:focus {
-    box-shadow: inset 0 0 0 100px var(--color-pino-800);
+    box-shadow: inset 0 0 0 100px var(--color-carbon-800);
     -webkit-text-fill-color: var(--color-text-inverse);
     caret-color: var(--color-text-inverse);
   }
@@ -451,7 +445,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
     min-height: 3.25rem;
     padding: 0.6rem 1rem;
     /* Misma escalera que los campos: la opción también se toca. */
-    background: var(--color-pino-800);
+    background: var(--color-carbon-800);
     border: 1px solid var(--color-border-inverse-strong);
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -465,7 +459,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 
   .opcion:hover {
     border-color: var(--color-border-inverse-strong);
-    background: var(--color-pino-700);
+    background: var(--color-carbon-700);
   }
 
   /* Seleccionada: una veladura de PAPEL, no una mezcla de verde. El
@@ -473,7 +467,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
      verde del campo— contra el verde: no se veía ninguna diferencia. */
   .opcion:has(input:checked) {
     border-color: var(--color-text-inverse);
-    background: color-mix(in oklab, var(--color-text-inverse) 12%, var(--color-pino-800));
+    background: color-mix(in oklab, var(--color-text-inverse) 12%, var(--color-carbon-800));
     color: var(--color-text-inverse);
   }
 

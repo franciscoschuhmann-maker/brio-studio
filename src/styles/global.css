@@ -5,12 +5,13 @@
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/jetbrains-mono';
-/* Del estudio. `wdth` y no `wght`: la display necesita el eje de ancho. */
-@import '@fontsource-variable/archivo/wdth.css';
+/* Del estudio: la pareja de la superfamilia Instrument. */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
 
 /* ==========================================================================
-   TOKENS — dirección artística "El marco".
+   TOKENS — dirección artística "Charcoal, marfil y cobre".
    La fuente de verdad conceptual es docs/DESIGN_SYSTEM.md.
    Nada de esto se redefine dentro de componentes.
    ========================================================================== */
@@ -24,128 +25,115 @@
    *
    * --- Semánticos: se usan estos, no los crudos de arriba ---
    */
-  /* ══ v3 · "El marco" ═══════════════════════════════════════════════════
-     El estudio NO tiene color propio. El color es del cliente.
+  /* ══ v4 · "Charcoal, marfil y cobre" ═══════════════════════════════════
+     Reemplaza a "El marco" (verde + papel) como identidad de Brio Studio.
 
-     No es una idea poética, es una restricción real: las cuatro demos ya se
-     quedaron con el mostaza (#ddb63c), el vino (#92293d), el cobalto (#1740b0)
-     y el hueso. Si Brio se pinta de terracota o de azul, deja de ser el marco
-     y pasa a ser un quinto mundo compitiendo con los otros cuatro.
+     La regla anterior era que el estudio no tuviera color propio para no
+     competir con las cuatro demos. La regla nueva es distinta y también
+     resuelve ese problema: el estudio no tiene un HUE, tiene una TEMPERATURA.
+     Charcoal y marfil son casi acromáticos, así que las obras siguen siendo
+     lo único saturado de la página. El cobre aparece en dosis chicas —filetes,
+     versalitas, bordes de botón, un término destacado— y nunca como campo.
 
-     De ahí salen las dos decisiones que ordenan todo el sistema:
+     Las cuatro demos conservan sus paletas: Filo con su latón, Mora con su
+     terracota, Elena con su borgoña y Nodal con su cobalto. Esto es el marco.
 
-     1. El campo del estudio es VERDE — el único hue que ninguna demo usa.
-        Verde con croma de verdad, no un casi-negro: el `#101116` anterior era
-        modo oscuro con un acento, que es el cliché más repetido del rubro.
-     2. NO HAY COLOR DE ACENTO. Lo tocable se marca por INVERSIÓN: sobre papel
-        es verde, sobre verde es papel. Todo color saturado que aparezca en la
-        página viene de una obra de un cliente, nunca de la marca.
-
-     El verde ocupa DOS bandas —el hero y el cierre—, nunca el sitio entero.
-     En el medio hay papel, aire y reglas.
-
-     Contrastes MEDIDOS con WCAG 2.1 sobre los hex reales, no estimados.
+     Contrastes MEDIDOS con WCAG 2.1 sobre los hex reales.
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* Pino: el campo del estudio. El marco, no el cuadro. */
-  --color-pino-950: #0c231c;
-  --color-pino-900: #143e2f;
-  --color-pino-800: #1c4f3c;
-  --color-pino-700: #26654c;
+  /* Carbón: negro CÁLIDO, no neutro. La calidez es lo que separa un estudio
+     boutique de un dashboard. */
+  --color-carbon-950: #14100e;
+  --color-carbon-900: #1c1714;
+  --color-carbon-800: #272019;
+  --color-carbon-700: #362d25;
 
-  /* Cal: el papel. Gris con caída verde — NO crema, que es el otro cliché. */
-  --color-cal-50: #fbfaf7;
-  --color-cal-100: #efede6;
-  --color-cal-200: #e2e0d6;
-  --color-cal-300: #cdcabd;
+  /* Marfil: papel cálido. */
+  --color-marfil-50: #faf7f1;
+  --color-marfil-100: #f2ece1;
+  --color-marfil-200: #e6dfd2;
+  --color-marfil-300: #d5cbba;
 
   /*
-   * Papel entintado: el mismo papel con una gota del verde del estudio.
+   * Cobre en DOS pesos, y no es un capricho.
    *
-   * NO es un tercer color: es `cal-100` desplazado hacia `pino-900`, o sea
-   * los dos colores que ya existen. Se usa en un solo capítulo, "Cómo
-   * trabajamos", para que el ojo registre un cambio de superficie al
-   * scrollear sin que la página se llene de bloques verdes.
-   *
-   * El `sunken` anterior (`cal-200`) sólo bajaba el brillo y la diferencia se
-   * perdía entre dos papeles claros: se leía como una sombra, no como otra
-   * superficie. Con la caída verde el cambio se nota de reojo y sigue siendo
-   * discreto si mirás la sección aislada.
+   * El mismo cobre no puede vivir sobre charcoal y sobre marfil: el que se lee
+   * bien sobre negro queda en 3.9 sobre papel, por debajo del mínimo. El 400
+   * es para fondo oscuro (6.67) y el 600 para fondo claro (4.99).
    */
-  --color-cal-tinta: #e6e9df;
+  --color-cobre-400: #c9945f; /* 6.67 sobre carbón */
+  /* 5.47 sobre marfil-100 y 4.86 sobre marfil-200, que es la superficie clara
+     MÁS oscura del sistema. El primer valor (#8a5a2b) daba 4.99 sobre el papel
+     normal y 4.43 sobre el entintado del capítulo de proceso: pasaba la
+     medición fácil y fallaba la difícil. */
+  --color-cobre-600: #835428;
 
-  /* Semánticos sobre papel */
-  --color-surface: var(--color-cal-100);
-  --color-surface-raised: var(--color-cal-50);
-  --color-surface-sunken: var(--color-cal-200);
-  --color-surface-inverse: var(--color-pino-900);
-  --color-text: #171a16; /* 14.99 */
-  --color-text-muted: #474d45; /* 7.42 */
-  --color-text-subtle: #5a6157; /* 5.46 — el piso, nunca más claro */
+  /* Semánticos sobre marfil */
+  --color-surface: var(--color-marfil-100);
+  --color-surface-raised: var(--color-marfil-50);
+  --color-surface-sunken: var(--color-marfil-200);
+  --color-surface-inverse: var(--color-carbon-900);
+  --color-text: #1c1714; /* 15.11 */
+  --color-text-muted: #4a423b; /* 8.37 */
+  --color-text-subtle: #5e554c; /* 6.20 — el piso, nunca más claro */
 
-  /* `accent` sigue existiendo como nombre porque medio sitio lo consume, pero
-     ya no es un color de marca: es el verde del campo usado como tinta. */
-  --color-accent: var(--color-pino-900); /* 11.30 sobre papel */
-  --color-accent-strong: var(--color-pino-950); /* 14.08 */
-  --color-border: var(--color-cal-200);
-  --color-border-strong: var(--color-cal-300);
+  /* `accent` sigue llamándose así porque medio sitio lo consume. Sobre papel
+     lo tocable es carbón; el cobre acompaña, no manda. */
+  --color-accent: var(--color-carbon-900);
+  --color-accent-strong: var(--color-carbon-950);
+  --color-cobre: var(--color-cobre-600);
+  --color-border: var(--color-marfil-200);
+  --color-border-strong: var(--color-marfil-300);
 
-  /* Semánticos sobre el campo verde */
-  --color-text-inverse: #f2f1ea; /* 11.11 */
-  --color-text-inverse-muted: #bcc4b9; /* 7.03 */
-  /*
-   * 6.39 sobre el verde plano, 5.00 sobre el verde MÁS CLARO que produce el
-   * halo del cierre. Ése es el número que manda.
-   *
-   * El valor anterior (#a3ada0) daba 5.14 calculado sobre el hex y 4.23 medido
-   * sobre los píxeles pintados: la diferencia es el halo, que aclara el fondo
-   * justo donde vive la letra chica del formulario. Es exactamente por esto
-   * que el contraste se mide sobre lo que se pinta y no sobre el token.
-   */
-  --color-text-inverse-subtle: #b8c0b5;
-  --color-border-inverse: rgb(242 241 234 / 0.16);
-  --color-border-inverse-strong: rgb(242 241 234 / 0.28);
+  /* Semánticos sobre carbón */
+  --color-text-inverse: #faf7f1; /* 16.61 */
+  --color-text-inverse-muted: #cfc6b8; /* 10.51 */
+  --color-text-inverse-subtle: #a0968a; /* 6.11 */
+  --color-cobre-inverse: var(--color-cobre-400);
+  --color-border-inverse: rgb(250 247 241 / 0.14);
+  --color-border-inverse-strong: rgb(250 247 241 / 0.26);
 
   /* --- Tipografía ---
      Las cuatro primeras son de las DEMOS y no se tocan: cada mundo tiene su
-     familia y ahí está medio argumento del portfolio. Las dos del estudio sí
-     cambiaron enteras.
+     familia y ahí está medio argumento del portfolio.
 
-     `studio-display` es una grotesca ANCHA (eje wdth al 125%), no una serif de
-     alto contraste: la serif elegante es el ingrediente número uno del cliché
-     crema-y-terracota, y la grotesca ancha lee cívica y de cartel, que es lo
-     que le sirve a una pyme.
+     Las dos del estudio son la superfamilia Instrument, diseñada como pareja:
+     la serif y la sans comparten proporciones y altura de x, así que un
+     titular y su bajada se sienten del mismo sistema sin tener que forzar
+     tamaños.
 
-     `studio-sans` es humanista y un poco irregular: no tiene el default de
-     dashboard que tienen Inter o Plex.
+     studio-display — Instrument Serif. Editorial, de alto contraste y
+     CONTEMPORÁNEA: no tiene el aire de revista antigua de una Playfair ni la
+     fragilidad de una Cormorant a cuerpos chicos. Trae itálica, que es lo que
+     permite el gesto del referente —una palabra del titular en cursiva y en
+     cobre— sin sintetizar la inclinación.
 
-     Se fue la mono: etiquetas y datos en monoespaciada son el cliché del
-     "diario técnico". Ahora las etiquetas usan la display en chico. */
+     studio-sans — Instrument Sans. Queda igual: ya era la compañera.
+
+     Se fue la grotesca expandida: era la firma de la dirección anterior y en
+     este lenguaje leería como cartel, no como estudio boutique. */
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-studio-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-studio-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
   --font-studio-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* La display vive en DOS tamaños y nada en el medio. Ese salto es la firma
-     tipográfica: enorme para los titulares, versalita para las etiquetas. */
-  --tracking-display: -0.022em;
+  /* Una serif de alto contraste NO quiere tracking negativo: al cerrarla se
+     empastan los remates. Queda casi en cero y la elegancia la da la propia
+     letra. */
+  --tracking-display: -0.008em;
 
   /*
-   * Tracking de etiqueta: 0.09em → 0.045em.
+   * Versalitas de etiqueta: cobre, chicas y con tracking abierto.
    *
-   * Versales muy abiertas son la firma de la ficha técnica: planos, etiquetas
-   * de instrumento, anotación de ingeniería. Ese registro no lo pide el
-   * público de esta página, que son dueños de pymes y profesionales.
-   *
-   * Cerrando el tracking a la mitad y bajando el peso de 700 a 640, la misma
-   * versal pasa a leerse como el rótulo de un impreso editorial: sigue siendo
-   * inconfundiblemente una etiqueta —por caja, tamaño y color— pero deja de
-   * parecer una medición. La jerarquía no cambia; el registro sí.
+   * Acá el tracking SÍ sube —a 0.14em— porque cambió el registro: en el
+   * referente las etiquetas son señales diminutas que ordenan la página, no
+   * subtítulos. Abiertas y en cobre se leen como marcas de sección de un
+   * impreso; cerradas competirían con el cuerpo.
    */
-  --tracking-etiqueta: 0.045em;
-  --peso-etiqueta: 640;
+  --tracking-etiqueta: 0.14em;
+  --peso-etiqueta: 500;
 
   /* Escala de espaciado cerrada: Fibonacci redondeado, siete valores, sin
      excepciones. Con dos colores y dos fuentes el espaciado ES el diseño, y
@@ -313,9 +301,13 @@
   h3,
   h4 {
     font-family: var(--font-studio-display);
-    font-stretch: 125%;
-    font-weight: 620;
+    /* Instrument Serif tiene UN solo peso. Se sacaron `font-stretch` y
+       `font-weight: 620`, que eran de la grotesca variable anterior: acá no
+       hacían nada o forzaban una síntesis fea del navegador. El peso visual
+       lo da el tamaño y el alto contraste de la propia letra. */
+    font-weight: 400;
     letter-spacing: var(--tracking-display);
+    line-height: 1.08;
     text-wrap: balance;
     color: var(--color-text);
   }
@@ -338,7 +330,7 @@
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-cal-50);
+    color: var(--color-marfil-50);
   }
 
   img,
@@ -502,30 +494,28 @@
    */
   .indice__num {
     font-family: var(--font-studio-display);
-    font-stretch: 125%;
     font-size: var(--text-marca);
     font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
-    color: var(--color-accent);
+    color: var(--color-cobre);
     font-variant-numeric: tabular-nums;
   }
 
   .surface-inverse .indice__num {
-    color: var(--color-text-inverse);
+    color: var(--color-cobre-inverse);
   }
 
   .indice__label {
     font-family: var(--font-studio-display);
-    font-stretch: 125%;
     font-size: var(--text-marca);
     font-weight: var(--peso-etiqueta);
     letter-spacing: var(--tracking-etiqueta);
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-cobre);
   }
 
   .surface-inverse .indice__label {
-    color: var(--color-text-inverse-muted);
+    color: var(--color-cobre-inverse);
   }
 
   /* Número y etiqueta en una sola línea: son una marca, no dos elementos. */
@@ -556,7 +546,7 @@
   .browser {
     overflow: hidden;
     border-radius: var(--radius-lg);
-    background: var(--color-pino-800);
+    background: var(--color-carbon-800);
     box-shadow: var(--shadow-night);
   }
 
@@ -599,12 +589,12 @@
   }
 
   .browser--light .browser__bar {
-    border-bottom-color: var(--color-cal-200);
-    background: var(--color-cal-100);
+    border-bottom-color: var(--color-marfil-200);
+    background: var(--color-marfil-100);
   }
 
   .browser--light .browser__dots span {
-    background: var(--color-cal-300);
+    background: var(--color-marfil-300);
   }
 
   .browser--light .browser__url {
@@ -745,9 +735,9 @@
  * El CSS sin capa le gana a TODAS las capas, así que la regla vive afuera.
  */
 .surface-inverse .btn-brio[data-variant='primary'] {
-  border-color: var(--color-cal-50);
-  background: var(--color-cal-50);
-  color: var(--color-pino-900);
+  border-color: var(--color-marfil-50);
+  background: var(--color-marfil-50);
+  color: var(--color-carbon-900);
   --btn-relleno: #ffffff;
 }
 
