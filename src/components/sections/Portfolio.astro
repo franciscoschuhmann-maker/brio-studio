@@ -90,7 +90,7 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     ancla de "Ejemplos" tiene que abarcar el capítulo entero, no sólo su cartel
     de entrada.
   -->
-  <Section class="casos__cuerpo">
+  <Section tone="sunken" class="casos__cuerpo">
     {
       /*
       ── Grilla 2×2, no cuatro franjas alternadas ─────────────────────────
@@ -225,12 +225,33 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     }
   }
 
-  /* La celda apila: captura, ficha, nombre, par y enlace. El enlace se empuja
-     al fondo para que los cuatro queden alineados aunque los textos midan
-     distinto. */
+  /*
+   * ── Cada caso es una FICHA, con superficie y marco propios ──────────────
+   *
+   * El problema no era el espaciado. Los cuatro casos estaban apoyados sobre
+   * el mismo papel que la sección, así que por más aire que se les pusiera
+   * entre medio seguían leyéndose como una sola mancha continua de contenido:
+   * nada decía dónde terminaba Nodal y empezaba Filo, y la captura de un caso
+   * no pertenecía visiblemente al texto que tenía debajo.
+   *
+   * Se resuelve con figura y fondo, que es lo único que separa de verdad:
+   * el capítulo entero baja a marfil-200 y cada ficha sube a marfil-50. Un
+   * paso de superficie hacia abajo y dos hacia arriba, más un marco de 1px:
+   * ahí ya no hay ambigüedad sobre qué pertenece a qué.
+   *
+   * No es una tarjeta de SaaS y la diferencia no es de opinión: no hay sombra,
+   * no hay degradado, no levita al pasar el mouse y el radio es el chico del
+   * sistema. Es una lámina de catálogo apoyada sobre la mesa.
+   */
   .caso {
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-marfil-500);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-raised);
+    /* Sin relleno arriba: la captura tiene que tocar el borde. */
+    padding: 0 var(--space-5) var(--space-5);
   }
 
   /*
@@ -268,10 +289,22 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    * no una tarjeta flotando. Es la misma forma del visor del hero, que es lo
    * que hace que la firma se repita en lugar de aparecer una sola vez.
    */
+  /*
+   * La captura sangra hasta el marco de la ficha.
+   *
+   * Con márgenes negativos del mismo valor que el relleno lateral, la imagen
+   * llega a los tres bordes de arriba. Es lo que hace que la obra y su texto se
+   * lean como UNA pieza: si la captura quedara flotando con papel alrededor,
+   * la ficha volvería a ser un contenedor con cosas adentro en vez de un
+   * bloque. El radio lo recorta el `overflow: hidden` de `.caso`.
+   */
   .caso__marco {
     display: block;
-    overflow: hidden;
-    border-radius: var(--radius-sm);
+    margin-inline: calc(var(--space-5) * -1);
+    /* Filete al pie de la lámina. Sin él, una captura que termina en claro
+       —Mora y Elena— se funde con el papel de la ficha y la obra deja de tener
+       borde por abajo. Con él, la captura siempre es una lámina apoyada. */
+    border-bottom: 1px solid var(--color-border-strong);
     background: var(--color-marfil-200);
   }
 
@@ -393,8 +426,10 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    */
   .caso__dominio {
     margin-top: auto;
+    /* De borde a borde de la ficha, como el filete de un pie de página. */
+    margin-inline: calc(var(--space-5) * -1);
     border-top: 1px solid var(--color-border);
-    padding-top: var(--space-4);
+    padding: var(--space-4) var(--space-5) 0;
     color: var(--color-text-subtle);
     font-size: var(--text-xs);
   }

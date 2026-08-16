@@ -199,17 +199,28 @@ const arte = {
    * el mismo del visor y de las capturas del portfolio.
    */
   .solucion {
+    --pad: 1.75rem;
+
     display: flex;
     flex-direction: column;
-    padding: 1.75rem;
-    border: 1px solid var(--color-border-strong);
+    overflow: hidden;
+    /*
+     * Marco de 1px pero en marfil-500, no en marfil-300.
+     *
+     * El borde anterior medía 1.21 contra el papel de la sección: existía en
+     * el CSS y casi no existía en pantalla, así que el recuadro dependía del
+     * relleno para leerse. Con el 500 el marco mide 2.4 y el bloque se cierra
+     * de verdad. Sigue siendo un filete, no un contorno grueso.
+     */
+    border: 1px solid var(--color-marfil-500);
     border-radius: var(--radius-sm);
     background: var(--color-surface-raised);
+    padding: var(--pad) var(--pad) 0;
   }
 
   @media (min-width: 1024px) {
     .solucion {
-      padding: 2.25rem;
+      --pad: 2.25rem;
     }
   }
 
@@ -284,6 +295,14 @@ const arte = {
    */
   .solucion__capa {
     margin-top: 2.5rem;
+  }
+
+  /* Hueco mínimo garantizado antes de la banda del pie. `margin-top: auto` en
+     el pie reparte el espacio SOBRANTE, y en el recuadro más largo no sobra
+     nada: sin esto la última línea de "Incluye" quedaba a 12px de la banda en
+     uno de los dos y a 60 en el otro. */
+  .solucion__capa:last-of-type {
+    margin-bottom: 2.25rem;
   }
 
   /* El rótulo ancla su zona: más oscuro y más pesado que antes, y un punto más
@@ -366,15 +385,28 @@ const arte = {
    * dejaban de leerse en paralelo. Con `auto` las dos cifras y los dos botones
    * quedan alineados aunque el contenido de arriba no mida lo mismo.
    */
+  /*
+   * El pie CIERRA la caja: es una banda, no una zona más de la lista.
+   *
+   * Antes era el último bloque de texto del recuadro, separado por un filete y
+   * nada más, así que el precio y el botón se leían como la continuación de
+   * "Incluye" en vez de como el desenlace de la oferta. Ahora baja a
+   * marfil-100 —el papel de la sección, un paso por debajo de la ficha— y
+   * llega a los tres bordes con márgenes negativos.
+   *
+   * El efecto es el de un pie de página impreso: el bloque termina en un
+   * cierre y no se desvanece. Y como la banda usa un tono que YA existe en la
+   * página, el recuadro sigue teniendo dos superficies y no tres.
+   */
   .solucion__pie {
     display: grid;
     justify-items: start;
     margin-top: auto;
-    border-top: 1px solid var(--color-border-strong);
-    /* El precio necesita más aire arriba que el resto: es el único dato del
-       recuadro que alguien busca salteando todo lo demás. */
-    padding-top: 2rem;
-    gap: 1.5rem;
+    margin-inline: calc(var(--pad) * -1);
+    border-top: 1px solid var(--color-marfil-500);
+    background: var(--color-surface);
+    padding: 1.75rem var(--pad);
+    gap: 1.25rem;
   }
 
   .solucion__precio span {

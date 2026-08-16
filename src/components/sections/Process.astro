@@ -23,7 +23,7 @@ import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import { processSteps } from '@/data/content';
 ---
 
-<Section id="proceso" tone="sunken" space="band" aria-labelledby="proceso-titulo">
+<Section id="proceso" tone="deep" space="band" aria-labelledby="proceso-titulo">
   {
     /*
     Sin `numero`. Era el único de todo el sitio, y encima acá.
@@ -47,7 +47,6 @@ import { processSteps } from '@/data/content';
     {
       processSteps.map((step) => (
         <li class="paso">
-          <span class="paso__marca" aria-hidden="true" />
           <span class="paso__n">{step.step}</span>
           <h3 class="paso__titulo">{step.title}</h3>
           <p class="paso__cuerpo">{step.body}</p>
@@ -59,169 +58,80 @@ import { processSteps } from '@/data/content';
 
 <style>
   /*
-   * Filete de apertura del recorrido.
+   * ── El recurso gráfico se rehízo entero ─────────────────────────────────
    *
-   * En el referente cada capítulo abre con una línea que corre de borde a
-   * borde del contenedor: es lo que da la precisión de impreso. Acá separa el
-   * encabezado de los pasos sin agregar una caja.
+   * Había una línea continua con tres puntos encima, y arriba de eso DOS
+   * filetes más a todo el ancho: el del índice de sección y el de apertura del
+   * recorrido. Tres reglas horizontales apiladas en 250px, la última con
+   * discos montados encima. Se leía como un dibujo roto, y con razón: dos de
+   * esas líneas no separaban nada que no estuviera ya separado.
+   *
+   * Lo que quedó es el recurso más viejo del oficio y el que no puede fallar:
+   * **cada paso lleva su propia regla arriba**, las tres a la misma altura y
+   * del mismo largo que su columna. Se leen como una sola línea interrumpida,
+   * y la interrupción ES la separación entre pasos. No hay nada que alinear
+   * contra nada, así que no hay superposición posible.
+   *
+   * El punto se fue. La marca ahora es el número, que ya estaba ahí y no
+   * necesitaba un disco al lado repitiendo la misma información.
    */
   .recorrido {
     display: grid;
     gap: 2.5rem;
-    border-top: 1px solid var(--color-marfil-500);
-    margin-top: 2rem;
-    padding-top: 2.5rem;
+    margin-top: 2.5rem;
   }
 
+  /*
+   * La regla de cada paso, en carbón y de 2px.
+   *
+   * Es gruesa a propósito: un filete de 1px en marfil sobre el papel más
+   * hondo del sitio es exactamente lo que venía viéndose débil. Acá la línea
+   * tiene que sostener la columna, no insinuarla.
+   */
   .paso {
-    /*
-     * La geometría de la marca vive en variables porque la línea se dibuja en
-     * un pseudo-elemento aparte, y la primera versión de esto quedó con el
-     * filete 7px por debajo de los puntos en escritorio: el punto estaba en
-     * `top: 0` y la línea en un valor escrito a mano que suponía otro origen.
-     * Con `--marca-eje` los dos leen el MISMO número y no pueden separarse.
-     */
-    --marca: 0.4375rem;
-    --marca-radio: 0.21875rem;
-    /* En vertical la marca baja para alinearse con la primera línea del texto. */
-    --marca-arriba: 0.42rem;
-    --marca-eje: calc(var(--marca-arriba) + var(--marca-radio));
-
-    position: relative;
-    /* Espacio para la línea y la marca, que viven a la izquierda. */
-    padding-left: 2.25rem;
+    border-top: 2px solid var(--color-carbon-900);
+    padding-top: 1.15rem;
   }
 
   /*
-   * La línea va de MARCA a MARCA, y nada más.
+   * El número pasa a ser la marca del paso.
    *
-   * Antes cada tramo cubría la celda entera, así que arrancaba a la izquierda
-   * del primer punto y —en escritorio— seguía 389px más allá del último,
-   * desvaneciéndose en un degradado sobre la nada. Una escala que sigue
-   * después de su última marca no es una escala: es una línea que se olvidaron
-   * de cortar. Eso era lo que se veía raro.
-   *
-   * Cada paso dibuja el tramo que lo une con el SIGUIENTE, centrado en el eje
-   * de las marcas, y el último no dibuja ninguno. El recorrido empieza en el
-   * punto 01 y termina en el 03.
-   */
-  .paso::before {
-    position: absolute;
-    top: var(--marca-eje);
-    bottom: -2.5rem;
-    left: calc(var(--marca-radio) - 0.5px);
-    width: 1px;
-    background: var(--color-marfil-500);
-    content: '';
-  }
-
-  .paso:last-child::before {
-    display: none;
-  }
-
-  /*
-   * La marca del paso.
-   *
-   * Era un disco de 10px en carbón pleno con un halo del color del papel. Tres
-   * problemas juntos: el halo abría un HUECO visible en la línea justo antes
-   * de cada punto —se leía como un corte, no como una marca—, el peso entre un
-   * disco negro macizo y un filete de 1px era desproporcionado, y el punto
-   * quedaba pegado al borde de la celda con la línea asomando a su izquierda.
-   *
-   * Ahora es un círculo de 7px en el mismo cobre que la numeración. Marca y
-   * número pasan a ser la misma señal, el filete no tiene que esquivar nada, y
-   * la diferencia de peso entre marca y línea deja de ser un salto.
-   */
-  .paso__marca {
-    position: absolute;
-    top: var(--marca-arriba);
-    left: 0;
-    width: var(--marca);
-    height: var(--marca);
-    border-radius: 50%;
-    background: var(--color-cobre-700);
-  }
-
-  /*
-   * La numeración, en cobre y con mas cuerpo.
-   *
-   * Estaba en `--color-text-subtle`: un gris que sobre el papel entintado daba
-   * 5.15 y se perdía entre el título y el filete. En cobre-700 mide 5.88 y,
-   * sobre todo, deja de ser gris: es el único color de la sección, y marca
-   * cuáles son los tres hitos sin necesidad de agrandar nada.
-   *
-   * Se usa el 700 y no el 600 porque el fondo de esta sección es el mas oscuro
-   * de los claros: el 600 daría 4.55, que pasa AA pero por muy poco para un
-   * texto de este cuerpo.
+   * Era mono a cuerpo de nota al pie. Ahora es la serif de display en cobre,
+   * grande, colgando de la regla: la misma figura con que el portfolio numera
+   * sus cuatro casos, así que el sitio numera de una sola manera.
    */
   .paso__n {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    display: block;
+    font-family: var(--font-studio-display);
+    font-size: var(--text-2xl);
+    line-height: 1;
     color: var(--color-cobre-700);
     font-variant-numeric: tabular-nums;
   }
 
   .paso__titulo {
-    margin-top: 0.35rem;
+    margin-top: 0.75rem;
     font-size: var(--text-2xl);
-    /* Ajustada: con la interlínea del token los títulos de dos palabras se
-       abrían demasiado y el paso perdía cohesión. */
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
-  /* El cuerpo sube de `text-muted` a `text`: el papel se hizo más hondo, así
-     que el gris intermedio perdía contraste justo donde queríamos ganarlo. La
-     jerarquía contra el título la siguen dando el tamaño y la familia. */
   .paso__cuerpo {
     max-width: 34ch;
-    margin-top: 0.6rem;
+    margin-top: 0.65rem;
     color: var(--color-text);
     font-size: var(--text-base);
+    line-height: 1.55;
   }
 
-  /* ── Desktop: el recorrido se acuesta ──────────────────────────────── */
+  /* ── Escritorio: las tres reglas quedan alineadas ───────────────────── */
   @media (min-width: 900px) {
     .recorrido {
       grid-template-columns: repeat(3, 1fr);
-      gap: 0;
+      /* El hueco entre columnas es lo que corta la línea. Sin él las tres
+         reglas se tocarían y volvería a haber una sola línea continua. */
+      gap: var(--space-6);
       margin-top: 3.5rem;
-    }
-
-    .paso {
-      padding-top: 2.25rem;
-      padding-right: 2.5rem;
-      padding-left: 0;
-    }
-
-    /*
-     * Horizontal, del centro de esta marca al centro de la siguiente.
-     *
-     * `right: calc(-1 * gap - radio)` no hace falta porque las celdas son
-     * contiguas: el borde derecho de una es el izquierdo de la otra. Alcanza
-     * con arrancar en el centro de la marca propia y estirarse el mismo radio
-     * hacia adentro de la celda de al lado.
-     */
-    .paso::before {
-      top: calc(var(--marca-eje) - 0.5px);
-      right: calc(var(--marca-radio) * -1);
-      bottom: auto;
-      left: var(--marca-radio);
-      width: auto;
-      height: 1px;
-    }
-
-    /* El último no dibuja tramo: el recorrido termina en su marca. */
-    .paso:last-child::before {
-      display: none;
-    }
-
-    /* Acostado, la marca se apoya en el tope de la celda. El eje se recalcula
-       solo y la línea lo sigue. */
-    .paso {
-      --marca-arriba: 0rem;
     }
   }
 </style>
