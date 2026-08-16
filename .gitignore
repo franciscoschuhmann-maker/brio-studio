@@ -30,6 +30,11 @@ blob-report/
 !.engram/config.json
 
 # Entorno
+# Estado local de wrangler: cachés y config de la máquina. No es secreto hoy
+# —el directorio está vacío— pero wrangler escribe ahí y no tiene por qué
+# terminar en el repositorio.
+.wrangler/
+
 .env
 .env.*
 !.env.example
