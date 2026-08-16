@@ -42,55 +42,61 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 20 — Integrado en `main`. Falta conectar el dominio para publicar.**
+**Fase 21 — Pulido de paquetes, portfolio y proceso, EN PRODUCCIÓN.**
 
-> **`main` está en el merge `18d4363`**, que integra
-> `claude/redisenio-conversion-v2` con `--no-ff`. La base anterior era `a9223e3`.
-> La rama se conserva; no se borró.
+> **`main` está en el merge `40bb326`**, que integra
+> `claude/pulido-portfolio-paquetes-contraste` con `--no-ff`. La base anterior
+> era `43041a7`. La rama se conserva y está en GitHub.
 >
-> **Verificado sobre `main` después del merge:** lint · typecheck 0 errores ·
-> 28 unitarias · 255 E2E (5 skipped) · build · 1291 elementos de contraste sin
-> nada bajo AA · auditoría responsive sin saltos de escala ·
-> `npm run listo-produccion` en verde.
+> **Producción:** https://briostudio.com.ar — deployment `962bfcc0` del
+> proyecto Pages `landing-proyecto`, rama `main`.
 >
-> **Última preview:** https://claude-v2.landing-proyecto-preview.pages.dev
-> Inmutable: https://840b4132.landing-proyecto-preview.pages.dev
->
-> **El formulario entrega de verdad, confirmado de punta a punta** el
-> 2026-08-15: `formulario → Pages Function → Resend → Gmail`, con llegada real a
-> `briostudiocontacto@gmail.com`. Ojo: eso está verificado sobre
-> `landing-proyecto-preview`, que es donde viven las variables de entorno.
+> **Verificado contra el dominio real después de publicar:** las cuatro demos y
+> las dos legales en 200, 404 en ruta inventada, canonical a
+> `https://briostudio.com.ar/`, sin `x-robots-tag`, `www` y
+> `landing-proyecto.pages.dev` en 301 al apex, http en 301 a https, precios
+> $100.000 y $90.000, formulario entregando (`{"ok":true}`) y antispam
+> rechazando. Sin errores de consola ni respuestas ≥400 a 1440 ni a 390.
+
+### Qué cambió en esta fase
+
+- **Paquetes.** Cada oferta es un recuadro con marco de 1px en marfil-500 y un
+  pie en marfil-100 que cierra la caja con el precio y el CTA. Las capas están
+  rotuladas ("Qué te llevás" / "Incluye") y separadas por 40px, contra los 24
+  que había: la distancia entre zonas es 2,5 veces la interna. Se quitó la
+  captura que encabezaba cada paquete, porque eran las mismas dos imágenes que
+  el portfolio muestra más abajo.
+- **Portfolio.** Grilla 2×2 en lugar de un destacado más tres filas alternadas.
+  Cada caso es una ficha con superficie propia: el capítulo baja a marfil-200 y
+  las fichas suben a marfil-50. La captura sangra a los tres bordes de arriba.
+- **Proceso.** Se eliminó la línea continua con puntos y los dos filetes
+  redundantes de arriba. Cada paso lleva su propia regla de 2px en carbón y el
+  número en cobre pasó a ser la marca.
+
+### Dos causas raíz que quedaron documentadas
+
+1. **La línea negra en hover** venía de un `overflow: hidden` perdido al
+   reescribir `.caso__marco`. Con el zoom del hover la imagen se salía 2,98px
+   por debajo del marco, fuera del desvanecido. Se quitó el zoom y se devolvió
+   el recorte.
+2. **El desvanecido al pie de las capturas** pasó de un degradado pintado
+   encima a `mask-image`. Un color pintado no es adaptativo: funcionaba sobre
+   Filo (casi negra) y no sobre Nodal, que termina en un gris frío separado del
+   papel por temperatura y no por luminosidad. La máscara borra en vez de
+   teñir, así que deja ver el papel real de la ficha sea cual sea la imagen.
 
 ### Próxima acción exacta
 
-**Producción está frenada a propósito, y el bloqueante no son los datos.**
+Ninguna pendiente. El sitio está publicado, indexable y recibiendo consultas.
 
-No existe proyecto de producción en Cloudflare —hay uno solo,
-`landing-proyecto-preview`— y `briostudio.com.ar` todavía no resuelve: la zona
-está en la cuenta, pero sin registros. Como el sitio se construye con
-`site: 'https://briostudio.com.ar'`, todos los canonical, el sitemap y las URLs
-de Open Graph ya apuntan ahí. Publicar producción antes de conectar el dominio
-deja un sitio indexable en un `.pages.dev` cuyos canonical señalan a un dominio
-muerto.
+Si se retoma:
 
-La secuencia completa, con quién hace cada paso, está en `docs/DEPLOY.md`
-§ "Producción: el orden importa". En resumen:
-
-1. **Claude** — crear el proyecto `landing-proyecto` publicando en una rama que
-   no sea la de producción, para que nazca `noindex`.
-2. **Francisco** — agregar `briostudio.com.ar` y `www` como Custom domains y
-   esperar el estado _Active_.
-3. **Francisco** — cargar `RESEND_API_KEY`, `LEAD_TO_EMAIL` y `LEAD_FROM_EMAIL`
-   en el proyecto nuevo, en Production y en Preview. **No se heredan** de
-   `landing-proyecto-preview`: sin ellas el formulario responde `503 sin-destino`.
-4. **Claude** — deployment de producción desde `main`.
-5. **Claude** — verificar contra el dominio real: 200 en las cuatro demos y las
-   dos legales, 404 en una ruta inventada, canonical correcto, ausencia de
-   `x-robots-tag: noindex` y entrega real del formulario.
-
-> Una versión anterior de este archivo indicaba el orden inverso —producción y
-> después dominio— para no apuntar el dominio a un deployment viejo. Ese riesgo
-> no existe, porque no hay ningún proyecto de producción con historial.
+- El pendiente conocido de las anclas sin JavaScript sigue abierto (ver
+  Fase 19). Se arregla con un `@font-face` de respaldo con `size-adjust`, que
+  es la misma corrección que cerraría el CLS.
+- La zona tiene activada **Email Address Obfuscation** de Cloudflare: reescribe
+  las direcciones visibles y las decodifica con JavaScript. Sin JS se lee
+  "[email protected]". Se desactiva en Scrape Shield.
 
 ### Fase 19 · Pulido de anclas, espaciado, casos y formulario (2026-08-16)
 
