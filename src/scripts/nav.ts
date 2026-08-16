@@ -24,20 +24,110 @@ function init(): void {
 
   let open = false;
 
+  /** Clases del header cuando ya no flota sobre el hero. */
+  const SCROLLED = 'bg-surface/92 backdrop-blur-md border-border';
+
   const focusables = (): HTMLElement[] =>
     Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
       (el) => el.offsetParent !== null,
     );
 
-  function setOpen(next: boolean): void {
+  /**
+   * Posición del documento en el momento de abrir, para poder devolverla exacta.
+   *
+   * `document.body.style.overflow = 'hidden'` NO alcanza. En iOS Safari el
+   * scroll lo maneja el viewport visual y el fondo se sigue moviendo detrás del
+   * panel. La técnica que sí funciona es sacar el body del flujo con
+   * `position: fixed` y compensar con un `top` negativo igual al scroll: el
+   * documento queda congelado exactamente donde estaba.
+   *
+   * El costo es que el navegador lleva el scroll a 0 mientras el body está
+   * fijo, así que al cerrar hay que devolverlo a mano. Por eso se guarda acá.
+   */
+  let scrollGuardado = 0;
+
+  /*
+   * El panel arranca donde termina el header, y el header puede cambiar de alto
+   * —al girar el teléfono, o si un proyecto le agrega una línea—. Se mide y se
+   * publica en una variable en vez de repetir `4.5rem` en el CSS del panel.
+   */
+  function medirHeader(): void {
+    const alto = Math.round(header!.getBoundingClientRect().height);
+    panel!.style.top = `${alto}px`;
+    panel!.style.height = `calc(100dvh - ${alto}px)`;
+  }
+  medirHeader();
+  window.addEventListener('resize', medirHeader, { passive: true });
+
+  function bloquearFondo(bloquear: boolean): void {
+    const body = document.body;
+
+    if (bloquear) {
+      scrollGuardado = window.scrollY;
+      body.style.position = 'fixed';
+      body.style.top = `-${scrollGuardado}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      /* Sin esto el body colapsa al ancho de su contenido al fijarse, y la
+         página entera se estrecha por un instante: eso es layout shift. */
+      body.style.width = '100%';
+      return;
+    }
+
+    body.style.position = '';
+    body.style.top = '';
+    body.style.left = '';
+    body.style.right = '';
+    body.style.width = '';
+
+    /*
+     * `instant` y no un scroll suave: acá no se está navegando a ningún lado,
+     * se está DESHACIENDO un efecto colateral del bloqueo. Cualquier animación
+     * se vería como un salto.
+     */
+    window.scrollTo({ top: scrollGuardado, behavior: 'instant' as ScrollBehavior });
+  }
+
+  /**
+   * @param devolverFoco Al cerrar, si el foco vuelve al botón.
+   *   Cerrando con el botón o con Escape, sí: es donde estaba la persona.
+   *   Cerrando porque tocó un enlace, NO: está navegando a otra sección, y
+   *   mandarla al principio de la página sería deshacer lo que pidió.
+   */
+  function setOpen(next: boolean, devolverFoco = true): void {
     open = next;
+
+    /*
+     * Al abrir, el header se fija en su estado sólido: fondo de papel, borde y
+     * tono sobre claro. Es el único estado coherente cuando hay un panel de
+     * papel debajo, sin importar desde qué altura se abrió.
+     *
+     * Al cerrar se recalcula contra la posición ya restaurada.
+     */
+    if (next) {
+      for (const cls of SCROLLED.split(' ')) header!.classList.add(cls);
+      header!.classList.remove('border-transparent');
+      header!.dataset.navTone = 'sobre-claro';
+    }
     toggle!.setAttribute('aria-expanded', String(next));
     panel!.hidden = !next;
     iconOpen?.classList.toggle('hidden', next);
     iconClose?.classList.toggle('hidden', !next);
     if (label) label.textContent = next ? 'Cerrar menú' : 'Abrir menú';
-    document.body.style.overflow = next ? 'hidden' : '';
+    bloquearFondo(next);
+
+    /*
+     * El fondo deja de ser alcanzable con el teclado mientras el panel está
+     * abierto. Sin esto, tabulando se sale del panel y se sigue recorriendo una
+     * página que no se ve.
+     */
+    document.getElementById('contenido')?.toggleAttribute('inert', next);
+
     if (next) focusables()[0]?.focus();
+    else {
+      syncScroll();
+      if (devolverFoco) toggle!.focus();
+    }
   }
 
   toggle.addEventListener('click', () => setOpen(!open));
@@ -45,7 +135,25 @@ function init(): void {
   // Cualquier enlace del panel cierra el menú: en una SPA-menos como esta el
   // salto a un ancla no recarga la página y el panel quedaría abierto encima.
   for (const link of panel.querySelectorAll<HTMLElement>('[data-menu-link]')) {
-    link.addEventListener('click', () => setOpen(false));
+    /*
+     * `capture: true` para cerrar ANTES de que el sistema de anclas actúe.
+     *
+     * `anclas.ts` escucha el clic en `document` y mide la posición del destino.
+     * Si el body todavía está fijo en ese momento, mide contra un documento
+     * congelado y el salto queda en cualquier lado. Cerrando en fase de captura
+     * el fondo ya está desbloqueado y la posición restaurada cuando le toca
+     * medir.
+     *
+     * Se cierra sin devolver el foco al botón: la persona está navegando a otra
+     * sección, no cerrando el menú.
+     */
+    link.addEventListener(
+      'click',
+      () => {
+        if (open) setOpen(false, false);
+      },
+      { capture: true },
+    );
   }
 
   document.addEventListener('keydown', (event) => {
@@ -89,12 +197,25 @@ function init(): void {
    * El tono inicial lo decide el propio hero: si la primera sección no es
    * oscura, la nav arranca directamente en 'sobre-claro'.
    */
-  const SCROLLED = 'bg-surface/92 backdrop-blur-md border-border';
   const heroOscuro =
     document.querySelector('main section')?.classList.contains('surface-inverse') ?? false;
   let ticking = false;
 
   function syncScroll(): void {
+    /*
+     * Con el panel abierto, el header NO se recalcula.
+     *
+     * El bloqueo del fondo fija el body y el navegador lleva `window.scrollY` a
+     * 0. Sin esta guarda, el handler lo lee como "estamos arriba de todo", le
+     * saca el fondo de papel al header y lo devuelve a tono claro sobre oscuro.
+     * Resultado: la barra queda transparente encima del panel, el contenido
+     * congelado se ve a través de ella y la marca blanca queda sobre papel.
+     *
+     * Es un efecto colateral del bloqueo, no una posición real: mientras el
+     * menú está abierto el visitante no se movió a ningún lado.
+     */
+    if (open) return;
+
     const scrolled = window.scrollY > 24;
     for (const cls of SCROLLED.split(' ')) header!.classList.toggle(cls, scrolled);
     header!.classList.toggle('border-transparent', !scrolled);

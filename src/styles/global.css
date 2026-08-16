@@ -773,15 +773,59 @@
  *
  * El CSS sin capa le gana a TODAS las capas, así que la regla vive afuera.
  */
-.surface-inverse .btn-brio[data-variant='primary'] {
+/*
+ * El primario se INVIERTE sobre cualquier superficie oscura.
+ *
+ * `[data-nav-tone='sobre-oscuro']` se agregó por un defecto medido: mientras la
+ * barra flota sobre el hero no tiene fondo propio, así que el CTA quedaba en
+ * carbon-900 sobre un hero que TAMBIÉN es carbon-900. Contraste botón contra
+ * fondo: **1.00**. El texto pasaba AA de sobra —16.61— y aun así no se veía un
+ * botón: se leía como una frase en negrita flotando en la mancha oscura.
+ *
+ * Ahí está la lección: medir sólo texto contra su fondo no alcanza. Un botón
+ * que no se distingue de la superficie deja de parecer tocable aunque su texto
+ * sea perfectamente legible.
+ *
+ * No es una regla nueva ni un color nuevo: es la misma inversión que el resto
+ * del sitio ya aplicaba en las secciones oscuras. El header era el único lugar
+ * que se le escapaba, porque señala su contexto con `data-nav-tone` en vez de
+ * con la clase `.surface-inverse`.
+ */
+.surface-inverse .btn-brio[data-variant='primary'],
+[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary'] {
   border-color: var(--color-marfil-50);
   background: var(--color-marfil-50);
   color: var(--color-carbon-900);
   --btn-relleno: #ffffff;
 }
 
-.surface-inverse .btn-brio[data-variant='primary']:hover {
+.surface-inverse .btn-brio[data-variant='primary']:hover,
+[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary']:hover {
   border-color: #ffffff;
+}
+
+/*
+ * Activo: se hunde un punto en vez de moverse.
+ *
+ * Nada de `translateY`: un botón que se desplaza al presionarlo empuja lo que
+ * tiene al lado, y en una fila de dos CTA hace bailar la fila entera.
+ */
+.surface-inverse .btn-brio[data-variant='primary']:active,
+[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary']:active {
+  background: var(--color-marfil-200);
+  border-color: var(--color-marfil-200);
+}
+
+/*
+ * Foco visible sobre oscuro.
+ *
+ * El anillo por defecto es carbón, y sobre el hero oscuro es invisible. Acá
+ * tiene que ser marfil, con `outline-offset` para que no se confunda con el
+ * propio borde del botón.
+ */
+[data-nav-tone='sobre-oscuro'] .btn-brio:focus-visible {
+  outline: 2px solid var(--color-marfil-50);
+  outline-offset: 3px;
 }
 
 .btn-brio {
