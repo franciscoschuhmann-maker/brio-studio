@@ -27,6 +27,21 @@ function init(): void {
   /** Clases del header cuando ya no flota sobre el hero. */
   const SCROLLED = 'bg-surface/92 backdrop-blur-md border-border';
 
+  /**
+   * Duración de la salida del panel, en sincronía con el CSS.
+   *
+   * El valor está acá y en `global.css`, y tienen que coincidir: si el JS
+   * ocultara antes, el panel desaparecería de golpe a mitad del desvanecido;
+   * si ocultara mucho después, quedaría un rato invisible pero ocupando el
+   * DOM. No hay forma de leer una duración de CSS sin acoplarse a un selector,
+   * así que se duplica el número y se avisa acá.
+   */
+  const SALIDA = 150;
+  const REDUCIDO = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Temporizador de la salida, para poder cancelarlo si se reabre a mitad. */
+  let cierre: number | undefined;
+
   const focusables = (): HTMLElement[] =>
     Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
       (el) => el.offsetParent !== null,
@@ -110,7 +125,42 @@ function init(): void {
       header!.dataset.navTone = 'sobre-claro';
     }
     toggle!.setAttribute('aria-expanded', String(next));
-    panel!.hidden = !next;
+
+    /*
+     * El atributo `hidden` y la animación se coordinan acá.
+     *
+     * Abrir: se quita `hidden`, se fuerza un reflow leyendo `offsetHeight` y
+     * recién entonces se pide el estado final. Sin esa lectura el navegador
+     * agrupa los dos cambios en el mismo frame y no hay transición: el panel
+     * aparecería de golpe igual que antes.
+     *
+     * Cerrar: se saca el estado abierto para que corra la salida y se oculta
+     * DESPUÉS. El temporizador se guarda para cancelarlo si alguien vuelve a
+     * abrir a mitad de camino; sin eso, ese cierre pendiente ocultaría un panel
+     * que ya se había vuelto a abrir.
+     *
+     * Nada de esto retrasa la navegación: el bloqueo del fondo se suelta y el
+     * scroll se restaura de forma síncrona más abajo. Lo único que espera es
+     * el momento de poner `hidden`.
+     */
+    window.clearTimeout(cierre);
+
+    if (next) {
+      panel!.hidden = false;
+      void panel!.offsetHeight;
+      panel!.dataset.abierto = '';
+    } else {
+      delete panel!.dataset.abierto;
+      if (REDUCIDO.matches) {
+        panel!.hidden = true;
+      } else {
+        cierre = window.setTimeout(() => {
+          /* Se vuelve a comprobar: entre el pedido y el disparo el panel pudo
+             haberse reabierto. */
+          if (!open) panel!.hidden = true;
+        }, SALIDA);
+      }
+    }
     iconOpen?.classList.toggle('hidden', next);
     iconClose?.classList.toggle('hidden', !next);
     if (label) label.textContent = next ? 'Cerrar menú' : 'Abrir menú';

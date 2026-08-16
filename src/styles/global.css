@@ -690,6 +690,64 @@
     color: var(--color-text);
   }
 
+  /*
+   * ── Aparición del panel móvil ─────────────────────────────────────────
+   *
+   * `opacity` y `translateY`, nada más. Sin deslizamiento lateral, sin escala
+   * y sin rebote: el panel tiene que APARECER, no entrar en escena. Las dos
+   * son propiedades que el compositor resuelve sin recalcular layout, así que
+   * la animación no puede provocar salto.
+   *
+   * ── Por qué esto necesita JavaScript ──────────────────────────────────
+   *
+   * El panel se oculta con el atributo `hidden`, que es `display: none`, y
+   * desde `display: none` no se puede animar nada. Al abrir hay que quitar el
+   * atributo, forzar un reflow y recién entonces pedir el estado final; al
+   * cerrar hay que esperar a que termine la transición antes de volver a
+   * ocultarlo. Esa coordinación vive en `nav.ts`.
+   *
+   * `pointer-events` acompaña a la opacidad y no al atributo: sin eso, durante
+   * los 150ms de salida el panel seguiría siendo clickeable estando casi
+   * invisible, que es la peor clase de defecto —el que sólo aparece si tocás
+   * justo en ese momento—.
+   *
+   * El cierre es más rápido que la apertura (150 contra 200). Abrir es una
+   * invitación a mirar; cerrar es sacarse algo de encima, y ahí la lentitud se
+   * siente como demora.
+   */
+  [data-menu-panel] {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition:
+      opacity 150ms var(--ease-out-quart),
+      transform 150ms var(--ease-out-quart);
+  }
+
+  [data-menu-panel][data-abierto] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity 200ms var(--ease-out-quart),
+      transform 200ms var(--ease-out-quart);
+  }
+
+  /*
+   * Con movimiento reducido el panel aparece y desaparece de una.
+   *
+   * No se atenúa la animación: se elimina. Y `nav.ts` además deja de esperar
+   * para ocultar el panel, así que el cierre es instantáneo de verdad y no
+   * "instantáneo pero con 150ms de espera invisible".
+   */
+  @media (prefers-reduced-motion: reduce) {
+    [data-menu-panel],
+    [data-menu-panel][data-abierto] {
+      transform: none;
+      transition: none;
+    }
+  }
+
   /* Regla fina que separa secciones sin gritar. */
   .hairline {
     border-top: 1px solid var(--color-border);
