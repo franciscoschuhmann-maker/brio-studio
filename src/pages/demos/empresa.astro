@@ -671,7 +671,10 @@ const proceso = [
 
   .sectores__in {
     display: grid;
-    align-items: center;
+    /* `stretch` y no `center`: es lo que permite que la foto tome el alto de la
+       fila. Centrando, los dos bloques flotaban y el sobrante quedaba repartido
+       arriba y abajo. */
+    align-items: stretch;
     gap: 2.5rem;
   }
 
@@ -691,12 +694,23 @@ const proceso = [
     margin: 0;
   }
 
-  /* Vertical: llena el alto de la lista de tres filas en vez de dejar aire. */
+  /*
+   * La foto se ajusta al alto del texto, no al revés.
+   *
+   * Con `aspect-ratio: 4/5` la imagen quedaba bastante más alta que la columna
+   * de al lado —encabezado, párrafo y una tabla de tres filas—, y como la
+   * grilla centra, sobraba un bloque de blanco arriba y abajo del texto. En
+   * una página que vende rigor, ese hueco se lee como algo sin terminar.
+   *
+   * `height: 100%` sobre un ítem de grilla estirado hace que la foto tome
+   * exactamente el alto de la fila. `min-height` es el piso para cuando el
+   * texto es corto.
+   */
   .sectores__foto img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+    height: 100%;
+    min-height: 20rem;
     object-fit: cover;
     object-position: center 45%;
   }

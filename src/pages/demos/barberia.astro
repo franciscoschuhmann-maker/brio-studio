@@ -31,6 +31,49 @@ const horarios = [
   { dia: 'Sábado', hora: '09:00 — 18:00' },
   { dia: 'Domingo', hora: 'Cerrado' },
 ];
+
+/**
+ * El equipo. Personajes ficticios, como toda esta demo.
+ *
+ * En una barbería no se elige el local: se elige quién te corta. Faltaba la
+ * sección que contesta eso, y era el hueco más grande de la página.
+ */
+const barberos = [
+  {
+    nombre: 'Rubén',
+    lo: 'Clásico, tijera y navaja. El que abrió el local.',
+    desde: '2019',
+    dias: 'Lunes a viernes',
+  },
+  {
+    nombre: 'Nico',
+    lo: 'Degradados y trabajo de máquina. Cortes de niños.',
+    desde: '2021',
+    dias: 'Martes a sábado',
+  },
+  {
+    nombre: 'Damián',
+    lo: 'Barba, perfilado y color. Turnos más largos.',
+    desde: '2023',
+    dias: 'Jueves a sábado',
+  },
+];
+
+/** La objeción real de quien nunca vino no es el precio: es cómo funciona. */
+const pasos = [
+  {
+    titulo: 'Escribinos por WhatsApp',
+    texto: 'Decinos qué servicio querés y dos horarios que te sirvan.',
+  },
+  {
+    titulo: 'Te confirmamos en el momento',
+    texto: 'Si estamos atendiendo, contestamos dentro de la hora. No se seña.',
+  },
+  {
+    titulo: 'Venís y listo',
+    texto: 'Diez minutos de tolerancia. Pasado eso el turno pasa al siguiente.',
+  },
+];
 ---
 
 <DemoLayout
@@ -45,6 +88,7 @@ const horarios = [
         <nav aria-label="Principal">
           <a href="#servicios">Servicios</a>
           <a href="#salon">El salón</a>
+          <a href="#equipo">Equipo</a>
           <a href="#visitanos">Visitanos</a>
         </nav>
         <a href="#reservar" class="btn btn--laton">Reservar turno</a>
@@ -145,6 +189,81 @@ const horarios = [
       </div>
     </section>
 
+    <!--
+      El equipo, que es lo que de verdad decide una reserva.
+
+      Faltaba, y era el hueco más grande de esta demo: en una barbería no se
+      elige el local, se elige quién te corta. Sin esta sección la página
+      contaba precios y horarios como una ficha de servicio, no como un lugar
+      con gente adentro.
+
+      Cada barbero trae lo que un cliente pregunta antes de reservar: en qué es
+      bueno, hace cuánto está y qué día atiende. Eso, y no una foto de stock, es
+      lo que vuelve creíble a un negocio de barrio.
+    -->
+    <section id="equipo" class="equipo" aria-labelledby="t-equipo">
+      <div class="wrap">
+        <p class="kicker">El equipo</p>
+        <h2 id="t-equipo">Tres barberos, cada uno con lo suyo.</h2>
+        <p class="equipo__bajada">
+          Podés pedir turno con quien quieras. Si no tenés preferencia, te asignamos el primero que
+          esté libre en el horario que elijas.
+        </p>
+
+        <ul class="equipo__lista">
+          {
+            barberos.map((b) => (
+              <li class="barbero">
+                <p class="barbero__nombre">{b.nombre}</p>
+                <p class="barbero__lo">{b.lo}</p>
+                <dl class="barbero__datos">
+                  <div>
+                    <dt>Desde</dt>
+                    <dd>{b.desde}</dd>
+                  </div>
+                  <div>
+                    <dt>Atiende</dt>
+                    <dd>{b.dias}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!--
+      Cómo se reserva, en tres pasos y sin vueltas.
+
+      La objeción real de un cliente nuevo no es el precio —está publicado más
+      arriba— sino no saber cómo funciona: si hay que señar, si atienden sin
+      turno, qué pasa si llega tarde. Contestarlo acá saca fricción justo antes
+      del CTA final.
+    -->
+    <section id="como" class="como" aria-labelledby="t-como">
+      <div class="wrap como__in">
+        <div>
+          <p class="kicker">Cómo se reserva</p>
+          <h2 id="t-como">Escribís, te confirmamos, venís.</h2>
+        </div>
+
+        <ol class="como__pasos">
+          {
+            pasos.map((p, i) => (
+              <li>
+                <span class="como__n">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <p class="como__titulo">{p.titulo}</p>
+                  <p class="como__texto">{p.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
     <section id="visitanos" class="seccion" aria-labelledby="t-visitanos">
       <div class="wrap visitanos">
         <div>
@@ -191,6 +310,11 @@ const horarios = [
     --humo: #1a1714;
     --laton: #c9a227;
     --crema: #efe9de;
+    /* Crema apagada para texto secundario. 7.55:1 sobre carbón y 6.99 sobre
+       humo, los dos fondos de la demo. Las reglas nuevas la usaban sin que
+       estuviera declarada, así que heredaban el crema entero y el texto
+       secundario pesaba igual que el principal. */
+    --tenue: #a9a196;
     --hair: rgb(239 233 222 / 0.14);
     background: var(--carbon);
     color: var(--crema);
@@ -496,6 +620,133 @@ const horarios = [
   }
 
   /* ── El salón ───────────────────────────────────────────────────── */
+
+  /* ── El equipo ─────────────────────────────────────────────────────────
+     Sin fotos: tres retratos de stock habrían delatado la maqueta más que
+     ayudarla. Las fichas son de texto, con la densidad y el filete de latón
+     que ya usa el resto de la página. */
+  .equipo {
+    border-top: 1px solid var(--hair);
+    padding-block: 4rem;
+  }
+
+  .equipo__bajada {
+    margin-top: 0.9rem;
+    max-width: 46ch;
+    color: var(--tenue);
+  }
+
+  .equipo__lista {
+    display: grid;
+    gap: 1px;
+    margin-top: 2.5rem;
+    background: var(--hair);
+  }
+
+  @media (min-width: 760px) {
+    .equipo__lista {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .barbero {
+    padding: 1.6rem 1.5rem;
+    background: var(--carbon);
+  }
+
+  .barbero__nombre {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--crema);
+  }
+
+  .barbero__lo {
+    margin-top: 0.55rem;
+    color: var(--tenue);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .barbero__datos {
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--hair);
+    padding-top: 0.9rem;
+  }
+
+  .barbero__datos > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.35rem;
+  }
+
+  .barbero__datos dt {
+    color: var(--tenue);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .barbero__datos dd {
+    color: var(--crema);
+    font-size: 0.9rem;
+  }
+
+  /* ── Cómo se reserva ───────────────────────────────────────────────────
+     Tres pasos numerados en latón. Es la sección que saca la fricción de
+     "no sé cómo funciona" justo antes del botón final. */
+  .como {
+    border-top: 1px solid var(--hair);
+    background: var(--humo);
+    padding-block: 3.5rem;
+  }
+
+  .como__in {
+    display: grid;
+    gap: 2.2rem;
+  }
+
+  @media (min-width: 900px) {
+    .como__in {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: start;
+      gap: 3rem;
+    }
+  }
+
+  .como__pasos {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .como__pasos li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .como__n {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--laton);
+    padding-top: 0.2rem;
+  }
+
+  .como__titulo {
+    color: var(--crema);
+    font-weight: 600;
+  }
+
+  .como__texto {
+    margin-top: 0.3rem;
+    color: var(--tenue);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
   .salon {
     padding-block: 0;
     border-top: 1px solid var(--hair);

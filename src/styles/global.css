@@ -763,6 +763,38 @@
   isolation: isolate;
 }
 
+/*
+ * ── Solidez sin relieve ──────────────────────────────────────────────────
+ *
+ * El primario tenía `shadow-sm`: una sombra difusa que lo dejaba flotando
+ * sobre el papel, en un sitio donde nada más flota. Se sacó, y quedó plano de
+ * más: correcto pero sin peso, más una superficie pintada que un objeto.
+ *
+ * El punto medio es un filete interno de 1px en el borde inferior. NO es una
+ * sombra: no tiene desenfoque, no se proyecta hacia afuera y no simula una
+ * fuente de luz. Es el canto oscuro de un bloque macizo, como la tinta que se
+ * acumula en el borde de un impreso.
+ *
+ * Va `inset` a propósito: hacia afuera —aunque fueran 1px sin desenfoque—
+ * volvería a leerse como elevación.
+ */
+.btn-brio[data-variant='primary'],
+.btn-brio[data-variant='inverse'] {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.24);
+}
+
+/* Al entrar el relleno, el filete se apoya en el tono nuevo y no en el viejo. */
+.btn-brio[data-variant='primary']:hover,
+.btn-brio[data-variant='primary']:focus-visible {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.32);
+}
+
+/* Hundido: el canto desaparece porque el bloque está contra la página. */
+.btn-brio[data-variant='primary']:active,
+.btn-brio[data-variant='inverse']:active {
+  box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.2);
+}
+
 .btn-brio::before {
   position: absolute;
   z-index: -1;
