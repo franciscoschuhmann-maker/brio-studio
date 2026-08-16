@@ -52,7 +52,24 @@
   --color-marfil-50: #faf7f1;
   --color-marfil-100: #f2ece1;
   --color-marfil-200: #e6dfd2;
+  /*
+   * El papel del capítulo hundido. Un paso más hondo que el 200.
+   *
+   * Medido: contra el marfil-100 de la sección de al lado, el 200 daba 1.13 de
+   * separación. Eso es tono sobre tono: al scrollear no se notaba dónde
+   * empezaba "Cómo trabajamos". El 250 lo lleva a 1.20 contra el 100 y a 1.32
+   * contra el 50 de los recuadros de paquetes.
+   *
+   * No se bajó más que esto por una razón medida: el cobre de la numeración
+   * tiene que seguir cumpliendo AA sobre este fondo. A #dcd3c2 el cobre-600
+   * caía a 4.33 y quedaba abajo del 4.5.
+   */
+  --color-marfil-250: #e0d8c9;
   --color-marfil-300: #d5cbba;
+  /* Filete firme para el papel hundido: sobre marfil-250 mide 2.19, contra el
+     1.13 que daba el 300. Es la línea que sostiene el recorrido del proceso y
+     antes era casi invisible. */
+  --color-marfil-500: #a09079;
 
   /*
    * Cobre en DOS pesos, y no es un capricho.
@@ -67,11 +84,15 @@
      normal y 4.43 sobre el entintado del capítulo de proceso: pasaba la
      medición fácil y fallaba la difícil. */
   --color-cobre-600: #835428;
+  /* Cobre para el papel hundido. Sobre marfil-250 el 600 da 4.55 —pasa AA por
+     poco— y el 700 da 5.88, que es el margen que corresponde para un texto
+     chico como la numeración de los pasos. */
+  --color-cobre-700: #6d451f;
 
   /* Semánticos sobre marfil */
   --color-surface: var(--color-marfil-100);
   --color-surface-raised: var(--color-marfil-50);
-  --color-surface-sunken: var(--color-marfil-200);
+  --color-surface-sunken: var(--color-marfil-250);
   --color-surface-inverse: var(--color-carbon-900);
   --color-text: #1c1714; /* 15.11 */
   --color-text-muted: #4a423b; /* 8.37 */
@@ -539,6 +560,19 @@
     height: 1px;
     margin-top: 1.1rem;
     background: var(--color-border-strong);
+  }
+
+  /*
+   * Sobre el papel hundido el filete sube de peso.
+   *
+   * `--color-border-strong` es marfil-300, que sobre marfil-250 mide 1.08: al
+   * profundizar el papel del capítulo de proceso esta regla quedó
+   * prácticamente invisible, mientras la del recorrido —que sí se reforzó—
+   * pasaba a 2.19. Dos filetes de peso muy distinto en la misma sección se
+   * leen como un error, no como jerarquía.
+   */
+  .bg-marfil-250 .indice__regla {
+    background: var(--color-marfil-500);
   }
 
   .surface-inverse .indice__regla {

@@ -91,67 +91,41 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     de entrada.
   -->
   <Section class="casos__cuerpo">
-    <!-- El destacado: imagen grande arriba, el caso desarrollado abajo. -->
-    <article class="caso caso--grande">
-      <a href={destacado.demoPath} class="caso__marco" aria-label={`Ver ${destacado.brand}`}>
-        <img
-          src={`/portfolio/${destacado.id}-1440.webp`}
-          srcset={`/portfolio/${destacado.id}-400.webp 400w, /portfolio/${destacado.id}-720.webp 720w, /portfolio/${destacado.id}-1440.webp 1440w`}
-          sizes="(min-width: 1024px) 62vw, 92vw"
-          alt={`Sitio de ${destacado.brand}, ${destacado.kind.toLowerCase()}`}
-          width="1440"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
+    {
+      /*
+      ── Grilla 2×2, no cuatro franjas alternadas ─────────────────────────
 
-      <div class="caso__texto">
-        {
-          /*
-          Primera lectura VISUAL, profundidad debajo.
+      Antes había un caso destacado a todo el ancho y tres filas
+      imagen ↔ texto que se alternaban de lado. Cada caso ocupaba una franja
+      larga, y leídos los cuatro seguidos el ojo hacía un zig-zag de más de
+      2000px: para entender que hay cuatro trabajos había que recorrer el
+      capítulo entero.
 
-          El referente resuelve cada proyecto con número, nombre, rubro y un
-          enlace: cuatro datos y nada más. Nuestra versión tiene además el par
-          problema/solución, que es lo que la vuelve un caso de estudio y no
-          una galería.
+      La alternancia estaba puesta para que tres filas iguales no se leyeran
+      como una plantilla repetida. Resolvía eso y creaba el problema de al
+      lado. Una grilla lo resuelve mejor y sin efecto colateral: cuatro celdas
+      iguales no se leen como plantilla, se leen como CATÁLOGO, que es
+      exactamente lo que este capítulo es.
 
-          La solución no es elegir: es ordenar. Arriba va la ficha editorial
-          —número, nombre, rubro— separada por un filete; el desarrollo entra
-          justo debajo, en cuerpo menor. Se puede recorrer el capítulo leyendo
-          sólo los nombres, o detenerse en el que interesa.
-        */
-        }
-        <p class="caso__ficha">
-          <span class="caso__num">{numero(destacado.id)}</span>
-          <span class="caso__tipo">{destacado.kind}</span>
-        </p>
-        <h3 class="caso__marca">{destacado.brand}</h3>
+      Con dos columnas los cuatro casos entran casi en una pantalla, la
+      captura sigue siendo lo primero de cada celda y la comparación entre
+      mundos —que es el argumento del portfolio— pasa a ser directa: se ven
+      dos obras al mismo tiempo en vez de una cada vez que se scrollea.
 
-        <dl class="caso__par">
-          <dt>El problema</dt>
-          <dd>{destacado.goal}</dd>
-          <dt>Qué hicimos</dt>
-          <dd>{destacado.solucion}</dd>
-        </dl>
-
-        <p class="caso__dominio">{destacado.demoDomain}</p>
-        <a href={destacado.demoPath} class="caso__link">
-          Ver el proyecto <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </article>
-
-    <!-- Los otros tres, en filas. -->
-    <div class="caso__filas">
+      Se cayó la distinción destacado/fila. Los cuatro pesan igual porque los
+      cuatro valen igual; la jerarquía la sigue dando el número, que dice en
+      qué orden leerlos.
+    */
+    }
+    <div class="casos__grilla">
       {
-        resto.map((world) => (
-          <article class="caso caso--fila">
+        ordenados.map((world) => (
+          <article class="caso">
             <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
               <img
                 src={`/portfolio/${world.id}-720.webp`}
                 srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
-                sizes="(min-width: 768px) 38vw, 92vw"
+                sizes="(min-width: 900px) 44vw, 92vw"
                 alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
                 width="1440"
                 height="900"
@@ -160,25 +134,23 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
               />
             </a>
 
-            <div class="caso__texto">
-              <p class="caso__ficha">
-                <span class="caso__num">{numero(world.id)}</span>
-                <span class="caso__tipo">{world.kind}</span>
-              </p>
-              <h3 class="caso__marca">{world.brand}</h3>
+            <p class="caso__ficha">
+              <span class="caso__num">{numero(world.id)}</span>
+              <span class="caso__tipo">{world.kind}</span>
+            </p>
+            <h3 class="caso__marca">{world.brand}</h3>
 
-              <dl class="caso__par">
-                <dt>El problema</dt>
-                <dd>{world.goal}</dd>
-                <dt>Qué hicimos</dt>
-                <dd>{world.solucion}</dd>
-              </dl>
+            <dl class="caso__par">
+              <dt>El problema</dt>
+              <dd>{world.goal}</dd>
+              <dt>Qué hicimos</dt>
+              <dd>{world.solucion}</dd>
+            </dl>
 
-              <p class="caso__dominio">{world.demoDomain}</p>
-              <a href={world.demoPath} class="caso__link">
-                Ver el proyecto <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            <p class="caso__dominio">{world.demoDomain}</p>
+            <a href={world.demoPath} class="caso__link">
+              Ver el proyecto <span aria-hidden="true">→</span>
+            </a>
           </article>
         ))
       }
@@ -229,40 +201,36 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     font-size: var(--text-lg);
   }
 
-  .caso--grande {
-    margin-top: 0;
+  /*
+   * La grilla del catálogo.
+   *
+   * Dos columnas desde 900px. Abajo de eso una sola: a 768 dos celdas dan
+   * ~350px cada una, y con captura, ficha, par problema/solución y enlace
+   * adentro eso deja líneas de 30 caracteres. La grilla se cae antes de que
+   * empiece a apretar, no cuando ya aprieta.
+   *
+   * El hueco entre filas es más del doble que el de columnas a propósito: son
+   * los dos ejes de lectura y no pesan igual. Dos casos lado a lado se
+   * comparan; dos casos uno debajo del otro son dos entradas distintas del
+   * catálogo y necesitan más aire para no encadenarse.
+   */
+  .casos__grilla {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
   }
 
-  /*
-   * Filete entre el caso destacado y las tres filas.
-   *
-   * Marca que termina la pieza desarrollada y empieza la serie. Sin él, los
-   * cuatro casos se leen como una lista de cuatro iguales y se pierde la
-   * jerarquía que construimos.
-   */
-  .caso__filas {
-    display: grid;
-    /*
-     * El hueco entre filas estaba en `--space-5` y era muy poco.
-     *
-     * Medido a 1440: 105px entre el caso destacado y la serie, y 32px entre una
-     * fila y la siguiente. Con 32px la ficha de un caso —el número, el rubro y
-     * su filete— quedaba MÁS CERCA de la captura del caso anterior que de su
-     * propio nombre. Se ve clarísimo en la juntura 02→03, donde la captura de
-     * Filo termina a la izquierda y "03 CAFETERÍA DE ESPECIALIDAD" arranca 32px
-     * más abajo, en la misma columna: leído en scroll parece el epígrafe de la
-     * foto de arriba, no el encabezado del caso de abajo.
-     *
-     * La proximidad es lo que agrupa. Con `--space-6` el hueco pasa a 52px,
-     * más del cuádruple de los 12px que separan la ficha de su propio nombre, y
-     * cada caso vuelve a leerse como una unidad. El destacado conserva sus
-     * 104px y su filete, así que la serie sigue estando un escalón por debajo y
-     * la jerarquía no se aplana.
-     */
-    gap: var(--space-6);
-    border-top: 1px solid var(--color-border-strong);
-    margin-top: var(--space-6);
-    padding-top: var(--space-6);
+  @media (min-width: 900px) {
+    .casos__grilla {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* La celda apila: captura, ficha, nombre, par y enlace. El enlace se empuja
+     al fondo para que los cuatro queden alineados aunque los textos midan
+     distinto. */
+  .caso {
+    display: flex;
+    flex-direction: column;
   }
 
   /*
@@ -318,10 +286,6 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     transform: scale(1.015);
   }
 
-  .caso__texto {
-    margin-top: var(--space-4);
-  }
-
   /*
    * La ficha: número y rubro en una línea, con filete abajo.
    *
@@ -331,6 +295,9 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    */
   .caso__ficha {
     display: flex;
+    /* El aire entre la captura y la ficha. Vivia en `.caso__texto`, el div que
+       envolvía el texto cuando la celda era imagen | texto en dos columnas. */
+    margin-top: var(--space-4);
     align-items: baseline;
     gap: var(--space-3);
     border-bottom: 1px solid var(--color-border-strong);
@@ -443,111 +410,49 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     font-weight: 500;
   }
 
-  /*
-   * ── Jerarquía entre el caso principal y los tres secundarios ────────────
-   *
-   * Con los cuatro al mismo peso la sección medía 2420px y se leía como el
-   * mismo componente repetido cuatro veces: cuatro capturas del mismo alto,
-   * cuatro bloques de texto idénticos, cuatro veces la misma figura.
-   *
-   * Nodal queda como el caso desarrollado: captura grande a altura natural y
-   * el texto completo al lado. Los otros tres se comprimen por TRES vías, no
-   * por una:
-   *
-   * 1. La captura pasa a un recorte 16/10 anclado arriba, en vez de la imagen
-   *    entera. Muestra el hero de la demo, que es lo que importa, y ahorra
-   *    entre 90 y 140px por fila.
-   * 2. La columna de imagen se angosta (0.62fr contra 0.85fr).
-   * 3. El par problema/decisión se compacta: la etiqueta y su texto pegados,
-   *    y el nombre un paso más chico que el del destacado.
-   *
-   * Y se ALTERNAN de lado. Es lo que rompe la sensación de plantilla: leídos
-   * en scroll, tres filas iguales son una lista; tres filas que cambian de
-   * lado son tres casos.
-   */
-  .caso--fila .caso__marca {
-    font-size: var(--text-xl);
-  }
-
-  .caso--fila .caso__par {
-    margin-top: var(--space-3);
-    gap: var(--space-1);
-  }
-
-  .caso--fila .caso__par dd {
-    margin-bottom: var(--space-2);
-    font-size: var(--text-sm);
-  }
-
-  .caso--fila .caso__dominio {
-    margin-top: var(--space-3);
-  }
-
-  .caso--fila .caso__marco img {
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    /* Anclado arriba: ahí está el hero de la demo. Centrado cortaba justo por
-       la mitad del contenido y no se entendía qué se estaba mirando. */
-    object-position: top center;
-  }
-
-  /*
-   * ── Las obras sangran hacia el borde ────────────────────────────────────
-   *
-   * El sistema dice que el estudio es el marco y el color es del cliente, pero
-   * las capturas estaban centradas dentro del contenedor con papel a los dos
-   * lados: el marco se quedaba con más superficie que el cuadro.
-   *
-   * El primer intento fue sangrar cada captura hasta el borde del viewport con
-   * `margin-left: calc(50% - 50vw)`. **No funciona sobre un hijo de grid**: ese
-   * `50%` resuelve contra la celda y no contra el contenedor, así que el
-   * elemento termina más ancho que su columna y empuja la página. Medido:
-   * scrollWidth 1786 sobre un viewport de 1440.
-   *
-   * La vía que sí sirve es componer el capítulo entero MÁS ANCHO. Las obras
-   * ganan ~13 % de ancho, el texto conserva su medida de lectura, y no hay
-   * ninguna cuenta que se rompa al cambiar de ancho.
-   */
-  @media (min-width: 768px) {
-    .caso--grande {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      align-items: start;
-      gap: var(--space-6);
-    }
-
-    .caso--fila {
-      display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
-      align-items: center;
-      gap: var(--space-5);
-    }
-
-    /* Alternancia: la segunda fila invierte las columnas. */
-    .caso--fila:nth-child(even) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
-    }
-
-    .caso--fila:nth-child(even) .caso__marco {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .caso--fila:nth-child(even) .caso__texto {
-      grid-column: 1;
-      grid-row: 1;
-    }
-  }
-
+  /* La pregunta y el botón conviven en una linea cuando hay ancho. Apilados
+     ocupaban dos renglones para dos elementos cortos. */
   @media (min-width: 1024px) {
-    .caso__texto {
-      margin-top: 0;
-    }
-
     .caso__cierre {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
     }
+  }
+
+  /*
+   * La captura, protagonista de la celda.
+   *
+   * Recorte 16/10 anclado arriba: ahí está el hero de cada demo, que es la
+   * pantalla que define el mundo. Centrado cortaba por la mitad del contenido
+   * y no se entendía qué se estaba mirando.
+   */
+  .caso__marco img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .caso__marca {
+    font-size: var(--text-xl);
+  }
+
+  .caso__par {
+    margin-top: var(--space-3);
+    gap: var(--space-1);
+  }
+
+  .caso__par dd {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .caso__dominio {
+    margin-top: var(--space-3);
+  }
+
+  /* Al fondo de la celda, siempre. */
+  .caso__link {
+    margin-top: auto;
   }
 </style>

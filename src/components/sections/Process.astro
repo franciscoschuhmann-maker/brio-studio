@@ -68,7 +68,7 @@ import { processSteps } from '@/data/content';
   .recorrido {
     display: grid;
     gap: 2.5rem;
-    border-top: 1px solid var(--color-border-strong);
+    border-top: 1px solid var(--color-marfil-500);
     margin-top: 2rem;
     padding-top: 2.5rem;
   }
@@ -86,7 +86,7 @@ import { processSteps } from '@/data/content';
     bottom: -2.5rem;
     left: 0.3rem;
     width: 1px;
-    background: var(--color-border-strong);
+    background: var(--color-marfil-500);
     content: '';
   }
 
@@ -102,14 +102,30 @@ import { processSteps } from '@/data/content';
     height: 0.6rem;
     border-radius: 50%;
     background: var(--color-accent);
+    /* Halo del color del papel: separa la marca de la línea que la cruza. Sin
+       él, el punto y el filete se leen como un engrosamiento y no como una
+       marca sobre un recorrido. */
+    box-shadow: 0 0 0 3px var(--color-surface-sunken);
   }
 
+  /*
+   * La numeración, en cobre y con mas cuerpo.
+   *
+   * Estaba en `--color-text-subtle`: un gris que sobre el papel entintado daba
+   * 5.15 y se perdía entre el título y el filete. En cobre-700 mide 5.88 y,
+   * sobre todo, deja de ser gris: es el único color de la sección, y marca
+   * cuáles son los tres hitos sin necesidad de agrandar nada.
+   *
+   * Se usa el 700 y no el 600 porque el fondo de esta sección es el mas oscuro
+   * de los claros: el 600 daría 4.55, que pasa AA pero por muy poco para un
+   * texto de este cuerpo.
+   */
   .paso__n {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--color-text-subtle);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-cobre-700);
     font-variant-numeric: tabular-nums;
   }
 
@@ -122,10 +138,13 @@ import { processSteps } from '@/data/content';
     letter-spacing: -0.02em;
   }
 
+  /* El cuerpo sube de `text-muted` a `text`: el papel se hizo más hondo, así
+     que el gris intermedio perdía contraste justo donde queríamos ganarlo. La
+     jerarquía contra el título la siguen dando el tamaño y la familia. */
   .paso__cuerpo {
     max-width: 34ch;
     margin-top: 0.6rem;
-    color: var(--color-text-muted);
+    color: var(--color-text);
     font-size: var(--text-base);
   }
 
@@ -156,7 +175,7 @@ import { processSteps } from '@/data/content';
     .paso:last-child::before {
       display: block;
       /* El último tramo se desvanece: el recorrido termina, no se corta seco. */
-      background: linear-gradient(to right, var(--color-border-strong), transparent);
+      background: linear-gradient(to right, var(--color-marfil-500), transparent);
     }
 
     .paso__marca {

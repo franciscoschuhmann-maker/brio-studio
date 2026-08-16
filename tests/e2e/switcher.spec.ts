@@ -1,9 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Portfolio v2: un caso destacado grande y tres secundarios, cada uno con UNA
- * frase comercial. Se eliminaron los pares "Objetivo" / "Qué resuelve", que
- * obligaban a leer dos etiquetas por caso.
+ * Portfolio v3: cuatro casos del mismo peso en una grilla 2×2, numerados 01…04.
+ *
+ * La v2 tenía un destacado a todo el ancho y tres filas que se alternaban de
+ * lado; leídos los cuatro seguidos el recorrido del ojo era demasiado largo.
+ * Cada caso conserva número, rubro, nombre, captura, el par problema/solución
+ * y su salida a la demo completa.
  */
 test.describe('Portfolio comercial', () => {
   test.beforeEach(async ({ page }) => {
@@ -12,12 +15,23 @@ test.describe('Portfolio comercial', () => {
     await page.waitForTimeout(400);
   });
 
-  test('presenta los cuatro casos', async ({ page }) => {
+  test('presenta los cuatro casos numerados', async ({ page }) => {
     const casos = page.locator('#portfolio article');
     await expect(casos).toHaveCount(4);
     await expect(casos.first()).toBeVisible();
-    // El primero es el destacado y tiene su propia composición.
-    await expect(casos.first()).toHaveClass(/caso--grande/);
+
+    // Antes esto exigía que el primer caso llevara `caso--grande`: el portfolio
+    // tenía un destacado a todo el ancho y tres filas alternadas. Ahora los
+    // cuatro pesan igual en una grilla, así que esa clase no existe más.
+    //
+    // Se comprueba lo que el capítulo garantiza HOY y no una clase de CSS: que
+    // los cuatro casos estén numerados 01…04 y en ese orden. Eso es lo que
+    // convierte cuatro piezas sueltas en una serie, y no depende de cómo esté
+    // compuesta la grilla.
+    await expect(page.locator('#portfolio .caso__num')).toHaveText(['01', '02', '03', '04']);
+
+    // Y que cada uno conserve su salida a la demo completa.
+    await expect(page.locator('#portfolio .caso__link')).toHaveCount(4);
   });
 
   test('identifica cada proyecto y su tipo', async ({ page }) => {
