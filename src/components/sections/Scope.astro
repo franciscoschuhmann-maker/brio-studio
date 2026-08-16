@@ -297,12 +297,26 @@ const arte = {
     margin-top: 2.5rem;
   }
 
-  /* Hueco mínimo garantizado antes de la banda del pie. `margin-top: auto` en
-     el pie reparte el espacio SOBRANTE, y en el recuadro más largo no sobra
-     nada: sin esto la última línea de "Incluye" quedaba a 12px de la banda en
-     uno de los dos y a 60 en el otro. */
-  .solucion__capa:last-of-type {
-    margin-bottom: 2.25rem;
+  /*
+   * Hueco mínimo garantizado entre la última zona y la banda del pie.
+   *
+   * `margin-top: auto` en el pie reparte el espacio SOBRANTE, y en el recuadro
+   * más largo no sobra nada: medido, "Dominio conectado" quedaba a 24px de la
+   * línea en un paquete y a **0px** en el otro. Literalmente tocándola.
+   *
+   * ── Por qué el intento anterior no hizo nada ────────────────────────────
+   *
+   * La regla decía `.solucion__capa:last-of-type`. Los tres bloques del
+   * recuadro —las dos capas y el pie— son `div`, así que "el último de su
+   * tipo" es EL PIE, no la segunda capa. El margen se le aplicaba al elemento
+   * equivocado y el ajuste no existía en pantalla aunque estuviera escrito.
+   *
+   * `:has(+ .solucion__pie)` dice lo que hay que decir: la zona que precede al
+   * pie necesita aire. Si mañana se agrega una tercera capa, sigue apuntando a
+   * la correcta sola.
+   */
+  .solucion__capa:has(+ .solucion__pie) {
+    margin-bottom: 2.75rem;
   }
 
   /* El rótulo ancla su zona: más oscuro y más pesado que antes, y un punto más

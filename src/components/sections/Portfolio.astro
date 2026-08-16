@@ -299,19 +299,80 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    * bloque. El radio lo recorta el `overflow: hidden` de `.caso`.
    */
   .caso__marco {
+    position: relative;
     display: block;
     margin-inline: calc(var(--space-5) * -1);
-    /* Filete al pie de la lámina. Sin él, una captura que termina en claro
-       —Mora y Elena— se funde con el papel de la ficha y la obra deja de tener
-       borde por abajo. Con él, la captura siempre es una lámina apoyada. */
-    border-bottom: 1px solid var(--color-border-strong);
     background: var(--color-marfil-200);
   }
 
+  /*
+   * El pie de la captura se desvanece en el papel de la ficha.
+   *
+   * El recorte 16/10 corta la demo donde le toca, y donde le toca puede ser la
+   * mitad de un renglón: en Filo el corte cae justo sobre "PRECIO CERRADO, SIN
+   * SORPRESAS" y deja media línea de mayúsculas, que no se lee como un recorte
+   * sino como un error de carga.
+   *
+   * Antes había acá un filete de 1px, puesto para que las capturas que
+   * terminan en claro —Mora y Elena— no se fundieran con el papel. Resolvía
+   * eso y endurecía el corte de las otras dos, que es el problema más visible.
+   * Un filete y un desvanecido son incompatibles: si la imagen se disuelve y
+   * enseguida hay una línea dura, se ve el truco.
+   *
+   * ── Por qué el degradado no es lineal ──────────────────────────────────
+   *
+   * Probé cuatro perfiles y los miré en la captura más oscura (Filo) y en la
+   * más clara (Mora). Un lineal al 18 % tiñe de gris una franja ancha, porque
+   * sobre negro el camino hacia el marfil pasa por el gris a mitad de camino.
+   * Al 12 % la transición es tan corta que el borde sigue leyéndose duro. Al
+   * 26 % se empieza a comer la barra de precios de Filo, que es contenido.
+   *
+   * El que quedó cubre el 20 % pero con las paradas corridas: casi opaco en el
+   * cuarto de abajo y ya casi transparente a mitad del recorrido. Así la barra
+   * de precios se lee entera y nítida, el renglón cortado de abajo desaparece
+   * del todo, y la franja lavada es la mitad de ancha que con un lineal.
+   *
+   * Sobre las capturas claras el efecto es casi imperceptible, que es
+   * exactamente lo que corresponde: ahí nunca hubo un corte duro.
+   *
+   * `pointer-events: none` porque el marco entero es un enlace a la demo y
+   * esta capa no puede robarle el clic.
+   */
+  .caso__marco::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 20%;
+    background: linear-gradient(
+      to top,
+      var(--color-surface-raised) 0%,
+      color-mix(in srgb, var(--color-surface-raised) 82%, transparent) 28%,
+      color-mix(in srgb, var(--color-surface-raised) 42%, transparent) 60%,
+      transparent 100%
+    );
+    content: '';
+    pointer-events: none;
+  }
+
+  /*
+   * La captura, protagonista de la ficha.
+   *
+   * Recorte 16/10 anclado arriba: ahí está el hero de cada demo, que es la
+   * pantalla que define el mundo. Centrado cortaba por la mitad del contenido
+   * y no se entendía qué se estaba mirando.
+   *
+   * Estas declaraciones estaban partidas en DOS reglas `.caso__marco img`
+   * separadas por 190 líneas. No se pisaban —cada una tocaba propiedades
+   * distintas— pero es exactamente la forma en que este archivo ya se rompió
+   * dos veces: una regla duplicada más abajo gana por cascada y el ajuste de
+   * arriba deja de existir sin que nada avise. Van juntas.
+   */
   .caso__marco img {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
     transition: transform var(--duration-slow) var(--ease-out-quart);
   }
 
@@ -488,19 +549,6 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
       align-items: center;
       justify-content: space-between;
     }
-  }
-
-  /*
-   * La captura, protagonista de la celda.
-   *
-   * Recorte 16/10 anclado arriba: ahí está el hero de cada demo, que es la
-   * pantalla que define el mundo. Centrado cortaba por la mitad del contenido
-   * y no se entendía qué se estaba mirando.
-   */
-  .caso__marco img {
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
   }
 
   /*
