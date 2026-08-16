@@ -250,6 +250,7 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     border: 1px solid var(--color-marfil-500);
     border-radius: var(--radius-sm);
     background: var(--color-surface-raised);
+    transition: border-color var(--duration-base) var(--ease-out-quart);
     /* Sin relleno arriba: la captura tiene que tocar el borde. */
     padding: 0 var(--space-5) var(--space-5);
   }
@@ -298,59 +299,38 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    * la ficha volvería a ser un contenedor con cosas adentro en vez de un
    * bloque. El radio lo recorta el `overflow: hidden` de `.caso`.
    */
+  /*
+   * `overflow: hidden` es lo que faltaba, y es la causa de la línea negra.
+   *
+   * Al reescribir esta regla para poder anclar el degradado se perdió el
+   * recorte que tenía. Con la imagen escalando en hover y el marco sin
+   * recortar, la captura se salía 2.98px por abajo —medido, en las cuatro
+   * fichas— y esos tres píxeles caían FUERA del desvanecido, que está anclado
+   * al marco y no crece con ella. Sobre Filo, que es casi negra, eso es
+   * literalmente una línea negra sobre el papel.
+   *
+   * El zoom se fue igual (ver el hover más abajo), así que hoy no hay nada que
+   * recortar. Queda de todos modos: cualquier cosa que en el futuro se mueva
+   * acá adentro queda contenida y no puede volver a pisar la ficha.
+   */
   .caso__marco {
     position: relative;
     display: block;
+    overflow: hidden;
     margin-inline: calc(var(--space-5) * -1);
-    background: var(--color-marfil-200);
-  }
-
-  /*
-   * El pie de la captura se desvanece en el papel de la ficha.
-   *
-   * El recorte 16/10 corta la demo donde le toca, y donde le toca puede ser la
-   * mitad de un renglón: en Filo el corte cae justo sobre "PRECIO CERRADO, SIN
-   * SORPRESAS" y deja media línea de mayúsculas, que no se lee como un recorte
-   * sino como un error de carga.
-   *
-   * Antes había acá un filete de 1px, puesto para que las capturas que
-   * terminan en claro —Mora y Elena— no se fundieran con el papel. Resolvía
-   * eso y endurecía el corte de las otras dos, que es el problema más visible.
-   * Un filete y un desvanecido son incompatibles: si la imagen se disuelve y
-   * enseguida hay una línea dura, se ve el truco.
-   *
-   * ── Por qué el degradado no es lineal ──────────────────────────────────
-   *
-   * Probé cuatro perfiles y los miré en la captura más oscura (Filo) y en la
-   * más clara (Mora). Un lineal al 18 % tiñe de gris una franja ancha, porque
-   * sobre negro el camino hacia el marfil pasa por el gris a mitad de camino.
-   * Al 12 % la transición es tan corta que el borde sigue leyéndose duro. Al
-   * 26 % se empieza a comer la barra de precios de Filo, que es contenido.
-   *
-   * El que quedó cubre el 20 % pero con las paradas corridas: casi opaco en el
-   * cuarto de abajo y ya casi transparente a mitad del recorrido. Así la barra
-   * de precios se lee entera y nítida, el renglón cortado de abajo desaparece
-   * del todo, y la franja lavada es la mitad de ancha que con un lineal.
-   *
-   * Sobre las capturas claras el efecto es casi imperceptible, que es
-   * exactamente lo que corresponde: ahí nunca hubo un corte duro.
-   *
-   * `pointer-events: none` porque el marco entero es un enlace a la demo y
-   * esta capa no puede robarle el clic.
-   */
-  .caso__marco::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 20%;
-    background: linear-gradient(
-      to top,
-      var(--color-surface-raised) 0%,
-      color-mix(in srgb, var(--color-surface-raised) 82%, transparent) 28%,
-      color-mix(in srgb, var(--color-surface-raised) 42%, transparent) 60%,
-      transparent 100%
-    );
-    content: '';
-    pointer-events: none;
+    /*
+     * El fondo del marco tiene que ser EL PAPEL DE LA FICHA, no marfil-200.
+     *
+     * Era marfil-200 como color de espera mientras carga la captura. Con el
+     * desvanecido hecho por máscara eso deja de ser inocente: al volverse
+     * transparente la imagen, lo que asoma por detrás es este fondo, no el de
+     * la ficha. Quedaba una banda un paso más oscura con su propio borde
+     * inferior —justo la costura que había que sacar—.
+     *
+     * Con el mismo crema que la ficha la disolución termina en la nada, y de
+     * paso el color de espera deja de verse mientras la imagen carga.
+     */
+    background: var(--color-surface-raised);
   }
 
   /*
@@ -373,11 +353,66 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
-    transition: transform var(--duration-slow) var(--ease-out-quart);
+
+    /*
+     * El pie de la captura se disuelve en la ficha. Con MÁSCARA, no con una capa
+     * de color encima.
+     *
+     * ── Por qué el degradado pintado encima no alcanzaba ────────────────────
+     *
+     * La primera versión ponía un `::after` con un degradado hacia el papel de
+     * la ficha. Funcionaba en Filo, que termina casi en negro y por lo tanto
+     * tiene mucho recorrido hasta el marfil. En Nodal no: esa captura termina en
+     * un bloque liso de gris FRÍO, y lo que lo separa del papel no es
+     * luminosidad sino temperatura. Un degradado hacia crema sobre un gris
+     * clarito casi no lo mueve, así que el escalón quedaba igual de recto.
+     *
+     * El problema de fondo es que un color pintado encima no es adaptativo:
+     * siempre tiñe hacia el mismo lado con la misma fuerza, sin importar con qué
+     * termine cada imagen.
+     *
+     * `mask-image` no tiñe: BORRA. La captura se vuelve progresivamente
+     * transparente y lo que aparece debajo es el papel real de la ficha, sea
+     * cual sea. Con eso el mismo perfil sirve para una imagen que termina en
+     * negro, en blanco frío o en terracota, y no hay forma de que aparezca una
+     * costura: no hay ninguna capa con borde propio.
+     *
+     * Y no puede desincronizarse. Si mañana cambia el fondo de la ficha, el
+     * degradado pintado habría quedado apuntando a un color viejo; la máscara no
+     * conoce ningún color.
+     *
+     * El perfil está corrido hacia abajo —opaco hasta el 55 % del tramo— para
+     * que la disolución se concentre al final y no lave contenido: en Filo la
+     * barra de precios se lee entera, en Nodal la fila de datos también.
+     */
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 74%,
+      rgb(0 0 0 / 0.86) 84%,
+      rgb(0 0 0 / 0.45) 93%,
+      transparent 100%
+    );
   }
 
-  .caso__marco:hover img {
-    transform: scale(1.015);
+  /*
+   * El hover ya no toca la captura.
+   *
+   * Había un `scale(1.015)` sobre la imagen. Era el origen de la línea negra,
+   * y para sostenerlo hacía falta recorte, un contexto de apilamiento propio y
+   * que el desvanecido siguiera a un elemento que cambia de tamaño: tres cosas
+   * que pueden desincronizarse por un gesto que casi no se percibe.
+   *
+   * La respuesta al hover ahora está donde tiene sentido: el marco de la ficha
+   * se firma un paso, y la flecha de "Ver el proyecto" se corre. Ninguna de
+   * las dos mueve un píxel de layout, así que no hay salto ni recomposición.
+   */
+  .caso:hover {
+    border-color: var(--color-text-subtle);
+  }
+
+  .caso:focus-within {
+    border-color: var(--color-accent);
   }
 
   /*
