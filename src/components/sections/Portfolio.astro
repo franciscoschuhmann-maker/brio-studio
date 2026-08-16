@@ -295,9 +295,9 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    */
   .caso__ficha {
     display: flex;
-    /* El aire entre la captura y la ficha. Vivia en `.caso__texto`, el div que
+    /* El aire entre la captura y la ficha. Vivía en `.caso__texto`, el div que
        envolvía el texto cuando la celda era imagen | texto en dos columnas. */
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
     align-items: baseline;
     gap: var(--space-3);
     border-bottom: 1px solid var(--color-border-strong);
@@ -321,9 +321,18 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     color: var(--color-text-subtle);
   }
 
+  /*
+   * El nombre, con aire propio.
+   *
+   * Medido, colgaba a 8px del filete de la ficha y dejaba 12px hasta "El
+   * problema": el dato más importante de la celda era el que menos espacio
+   * tenía. Ahora respira a los dos lados, y es lo que se lee al recorrer la
+   * grilla en diagonal.
+   */
   .caso__marca {
-    margin-top: var(--space-2);
-    font-size: var(--text-2xl);
+    margin-top: var(--space-4);
+    font-size: var(--text-xl);
+    line-height: 1.15;
   }
 
   /*
@@ -335,8 +344,8 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
    */
   .caso__par {
     display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    gap: 0.4rem;
+    margin-top: var(--space-5);
   }
 
   .caso__par dt {
@@ -348,19 +357,44 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     color: var(--color-accent);
   }
 
+  /*
+   * La etiqueta pega con su texto; los dos pares se separan entre sí.
+   *
+   * Antes había 4px entre un rótulo y su desarrollo y 12px entre un par y el
+   * siguiente: ocho píxeles de diferencia para dos jerarquías distintas. Leído
+   * de corrido, "El problema", su texto, "Qué hicimos" y el suyo formaban una
+   * sola columna de cuatro cosas sin agrupar. Con 6 y 24 los pares se ven como
+   * pares.
+   */
   .caso__par dd {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
     max-width: 58ch;
     color: var(--color-text-muted);
     font-size: var(--text-base);
+    font-weight: 450;
+    line-height: 1.5;
   }
 
   .caso__par dd:last-child {
     margin-bottom: 0;
   }
 
+  /*
+   * Dominio y enlace son el PIE de la celda, y el filete lo dice.
+   *
+   * El dominio flotaba entre el texto de la solución y el enlace con el mismo
+   * hueco a los dos lados, así que no pertenecía a ninguno de los dos. Con la
+   * regla arriba, los dos últimos datos —dónde vive y cómo entrar— quedan
+   * agrupados como el cierre de la ficha, igual que la ficha de arriba cierra
+   * el encabezado. La celda pasa a tener cabeza, cuerpo y pie.
+   *
+   * `margin-top: auto` vive acá y ya no en el enlace: lo que se empuja al
+   * fondo de la celda es el pie entero, no su última línea.
+   */
   .caso__dominio {
-    margin-top: var(--space-4);
+    margin-top: auto;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
     color: var(--color-text-subtle);
     font-size: var(--text-xs);
   }
@@ -380,6 +414,7 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    margin-top: var(--space-1);
     min-height: 2.75rem;
     color: var(--color-cobre);
     font-size: var(--text-sm);
@@ -433,26 +468,15 @@ const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 
     object-position: top center;
   }
 
-  .caso__marca {
-    font-size: var(--text-xl);
-  }
-
-  .caso__par {
-    margin-top: var(--space-3);
-    gap: var(--space-1);
-  }
-
-  .caso__par dd {
-    margin-bottom: var(--space-2);
-    font-size: var(--text-sm);
-  }
-
-  .caso__dominio {
-    margin-top: var(--space-3);
-  }
-
-  /* Al fondo de la celda, siempre. */
-  .caso__link {
-    margin-top: auto;
-  }
+  /*
+   * Acá vivían copias de `.caso__marca`, `.caso__par`, `.caso__par dd` y
+   * `.caso__dominio` con los valores compactos que usaban las filas del
+   * portfolio anterior. Al pasar a la grilla les saqué el `.caso--fila` de
+   * adelante y quedaron como reglas sin calificar MÁS ABAJO en el archivo que
+   * las buenas: por orden de cascada ganaban ellas, y el ajuste de agrupación
+   * de esta pasada no se veía por más que estuviera escrito.
+   *
+   * Se borran. Los valores que había que conservar —el nombre un paso más
+   * chico que en el destacado— ya están en la regla principal.
+   */
 </style>

@@ -74,17 +74,42 @@ import { processSteps } from '@/data/content';
   }
 
   .paso {
+    /*
+     * La geometría de la marca vive en variables porque la línea se dibuja en
+     * un pseudo-elemento aparte, y la primera versión de esto quedó con el
+     * filete 7px por debajo de los puntos en escritorio: el punto estaba en
+     * `top: 0` y la línea en un valor escrito a mano que suponía otro origen.
+     * Con `--marca-eje` los dos leen el MISMO número y no pueden separarse.
+     */
+    --marca: 0.4375rem;
+    --marca-radio: 0.21875rem;
+    /* En vertical la marca baja para alinearse con la primera línea del texto. */
+    --marca-arriba: 0.42rem;
+    --marca-eje: calc(var(--marca-arriba) + var(--marca-radio));
+
     position: relative;
     /* Espacio para la línea y la marca, que viven a la izquierda. */
     padding-left: 2.25rem;
   }
 
-  /* La línea del recorrido: continua entre pasos, cortada en el último. */
+  /*
+   * La línea va de MARCA a MARCA, y nada más.
+   *
+   * Antes cada tramo cubría la celda entera, así que arrancaba a la izquierda
+   * del primer punto y —en escritorio— seguía 389px más allá del último,
+   * desvaneciéndose en un degradado sobre la nada. Una escala que sigue
+   * después de su última marca no es una escala: es una línea que se olvidaron
+   * de cortar. Eso era lo que se veía raro.
+   *
+   * Cada paso dibuja el tramo que lo une con el SIGUIENTE, centrado en el eje
+   * de las marcas, y el último no dibuja ninguno. El recorrido empieza en el
+   * punto 01 y termina en el 03.
+   */
   .paso::before {
     position: absolute;
-    top: 0.6rem;
+    top: var(--marca-eje);
     bottom: -2.5rem;
-    left: 0.3rem;
+    left: calc(var(--marca-radio) - 0.5px);
     width: 1px;
     background: var(--color-marfil-500);
     content: '';
@@ -94,18 +119,27 @@ import { processSteps } from '@/data/content';
     display: none;
   }
 
+  /*
+   * La marca del paso.
+   *
+   * Era un disco de 10px en carbón pleno con un halo del color del papel. Tres
+   * problemas juntos: el halo abría un HUECO visible en la línea justo antes
+   * de cada punto —se leía como un corte, no como una marca—, el peso entre un
+   * disco negro macizo y un filete de 1px era desproporcionado, y el punto
+   * quedaba pegado al borde de la celda con la línea asomando a su izquierda.
+   *
+   * Ahora es un círculo de 7px en el mismo cobre que la numeración. Marca y
+   * número pasan a ser la misma señal, el filete no tiene que esquivar nada, y
+   * la diferencia de peso entre marca y línea deja de ser un salto.
+   */
   .paso__marca {
     position: absolute;
-    top: 0.45rem;
+    top: var(--marca-arriba);
     left: 0;
-    width: 0.6rem;
-    height: 0.6rem;
+    width: var(--marca);
+    height: var(--marca);
     border-radius: 50%;
-    background: var(--color-accent);
-    /* Halo del color del papel: separa la marca de la línea que la cruza. Sin
-       él, el punto y el filete se leen como un engrosamiento y no como una
-       marca sobre un recorrido. */
-    box-shadow: 0 0 0 3px var(--color-surface-sunken);
+    background: var(--color-cobre-700);
   }
 
   /*
@@ -162,25 +196,32 @@ import { processSteps } from '@/data/content';
       padding-left: 0;
     }
 
-    /* Horizontal, y el último tramo se corta: la línea no sobra al final. */
+    /*
+     * Horizontal, del centro de esta marca al centro de la siguiente.
+     *
+     * `right: calc(-1 * gap - radio)` no hace falta porque las celdas son
+     * contiguas: el borde derecho de una es el izquierdo de la otra. Alcanza
+     * con arrancar en el centro de la marca propia y estirarse el mismo radio
+     * hacia adentro de la celda de al lado.
+     */
     .paso::before {
-      top: 0.3rem;
-      right: 0;
+      top: calc(var(--marca-eje) - 0.5px);
+      right: calc(var(--marca-radio) * -1);
       bottom: auto;
-      left: 0;
+      left: var(--marca-radio);
       width: auto;
       height: 1px;
     }
 
+    /* El último no dibuja tramo: el recorrido termina en su marca. */
     .paso:last-child::before {
-      display: block;
-      /* El último tramo se desvanece: el recorrido termina, no se corta seco. */
-      background: linear-gradient(to right, var(--color-marfil-500), transparent);
+      display: none;
     }
 
-    .paso__marca {
-      top: 0;
-      left: 0;
+    /* Acostado, la marca se apoya en el tope de la celda. El eje se recalcula
+       solo y la línea lo sigue. */
+    .paso {
+      --marca-arriba: 0rem;
     }
   }
 </style>
