@@ -73,6 +73,67 @@ grande. La regla no admite excepciones "porque casi no se ve".
 
 ---
 
+---
+
+## Imágenes generadas para las demos — NO son de Unsplash
+
+Hay **dos orígenes distintos** de fotografía en este proyecto y no se mezclan.
+Todo lo que está más arriba viene de Unsplash y se rige por la Unsplash
+License. Lo de esta sección, no.
+
+### Procedencia
+
+Estas imágenes se **generaron específicamente para los cuatro proyectos
+conceptuales de Brio Studio mediante generación de imágenes con inteligencia
+artificial**. Las aportó el estudio ya aprobadas.
+
+No corresponde atribuirles:
+
+- fotógrafo
+- Unsplash, Pexels ni ningún otro banco
+- autoría de terceros
+
+Y no son fotografías documentales: no registran un local, una persona ni una
+obra que existan. Pertenecen al mismo plano de ficción que las marcas, los
+precios y las direcciones de las demos, que ya está declarado como proyecto
+conceptual arriba y abajo de cada página.
+
+### Pipeline propio
+
+```bash
+node scripts/procesar-assets-locales.mjs
+```
+
+Lee los originales de `assets-originales/` y genera **AVIF y WebP** en los
+anchos que cada pieza necesita. Es un script separado de `fetch-assets.mjs`
+justamente para que la procedencia no se confunda: dos orígenes, dos scripts,
+dos secciones en este documento.
+
+Los originales no se versionan —pesan y sólo sirven para regenerar—; lo que va
+al repositorio son los derivados de `public/demos/`.
+
+### Inventario
+
+| Archivo destino   | Demo  | Qué muestra                             |
+| ----------------- | ----- | --------------------------------------- |
+| `mora/desayuno-*` | Mora  | Café + croissant + pastelería           |
+| `mora/interior-*` | Mora  | Interior cálido del local               |
+| `mora/tostada-*`  | Mora  | Tostada de palta + café                 |
+| `mora/torta-*`    | Mora  | Porción de torta + café                 |
+| `filo/salon2-*`   | Filo  | Interior oscuro de la barbería          |
+| `filo/corte-*`    | Filo  | Corte con tijera                        |
+| `filo/afeitado-*` | Filo  | Afeitado clásico                        |
+| `elena/retrato-*` | Elena | Retrato editorial de la autora          |
+| `nodal/viga-*`    | Nodal | Estructura metálica                     |
+| `nodal/equipo-*`  | Nodal | Equipo técnico revisando una estructura |
+
+### Anchos por pieza
+
+No son iguales para todas, a propósito: una foto a sangre completa necesita
+1600 y una que vive en un tercio de columna no pasa de 900. Pedir 1600 para
+una miniatura es peso que nadie ve. Los valores exactos están en el arreglo
+`PIEZAS` del script.
+
 ## Reglas al agregar una imagen
 
 1. Descargarla con `scripts/fetch-assets.mjs`, no a mano.

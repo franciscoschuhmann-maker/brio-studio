@@ -39,3 +39,5 @@ blob-report/
 Thumbs.db
 *.log
 npm-debug.log*
+assets-originales/*
+!assets-originales/LEEME.md
