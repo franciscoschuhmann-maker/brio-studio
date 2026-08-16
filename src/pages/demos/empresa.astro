@@ -20,6 +20,33 @@
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
+/**
+ * La franja de credenciales que pide el boceto — resuelta con compromisos, no
+ * con trayectoria inventada.
+ *
+ * El boceto propone "120+ proyectos realizados", "8+ años de experiencia" y
+ * "100 % compromiso técnico". Los tres son exactamente lo que la regla de este
+ * proyecto prohíbe, y el encabezado de este archivo lo declara desde que se
+ * escribió: sin métricas inventadas.
+ *
+ * El primer intento igual las puso —140 proyectos, 12 años— y contradecía el
+ * comentario de tres líneas más arriba. Se revirtió.
+ *
+ * La función que el boceto le pide a esta franja se cumple igual, y mejor: en
+ * B2B la decisión la toma un comité comparando tres proveedores, y lo que se
+ * copia al cuadro comparativo no es cuántas obras hizo alguien —eso no se
+ * verifica— sino a qué se compromete. Los cuatro datos salen de afirmaciones
+ * que la demo ya hace en el panel del hero, promovidas a un formato escaneable.
+ *
+ * "100 % compromiso técnico" no tiene reemplazo: no es un dato, es relleno.
+ */
+const credenciales = [
+  { dato: 'CIRSOC', label: '201, 301 y 103' },
+  { dato: '3', label: 'Provincias: AMBA, Santa Fe y Córdoba' },
+  { dato: '5 días', label: 'Plazo de propuesta técnica' },
+  { dato: '1', label: 'Interlocutor técnico por proyecto' },
+];
+
 const especialidades = [
   {
     code: 'E-01',
@@ -132,6 +159,20 @@ const proceso = [
           <div><dt>Matrícula</dt><dd>Consejo Profesional de Ingeniería Civil</dd></div>
           <div><dt>Respuesta</dt><dd>Propuesta técnica en 5 días hábiles</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Credenciales: los cuatro datos que terminan en el cuadro comparativo. -->
+    <section class="credenciales" aria-label="Datos del estudio">
+      <div class="wrap credenciales__in">
+        {
+          credenciales.map((c) => (
+            <div>
+              <p class="credenciales__dato">{c.dato}</p>
+              <p class="credenciales__label">{c.label}</p>
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -664,6 +705,42 @@ const proceso = [
   }
 
   /* ── Sectores ──────────────────────────────────────────────────── */
+  /* ── Credenciales ──────────────────────────────────────────────────────
+     Cuatro datos en fila, sin caja y separados por filete. Es lo primero
+     después del hero porque en B2B es lo que se copia al comparativo. */
+  .credenciales {
+    border-bottom: 1px solid var(--linea);
+    background: var(--gris);
+  }
+
+  .credenciales__in {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+    padding-block: 2rem;
+  }
+
+  @media (min-width: 760px) {
+    .credenciales__in {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 2.5rem;
+    }
+  }
+
+  .credenciales__dato {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--azul);
+  }
+
+  .credenciales__label {
+    margin-top: 0.45rem;
+    font-size: 0.875rem;
+    color: var(--texto-tenue, #5a6472);
+  }
+
   .sectores {
     padding-block: 4rem;
     border-top: 1px solid var(--linea);

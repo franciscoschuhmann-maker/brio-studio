@@ -17,6 +17,22 @@
  */
 import DemoLayout from '@/layouts/DemoLayout.astro';
 
+/**
+ * La obra, con tapa propia.
+ *
+ * El boceto aprobado muestra los libros como TAPAS, no como una lista de
+ * títulos: en la página de una autora, la obra es el objeto, y verla es lo que
+ * separa "una web de escritora" de "un currículum con años".
+ *
+ * Cada tapa se dibuja en CSS —el mismo recurso que ya existía para el libro
+ * del hero— así que no hace falta ni una imagen nueva. `tinta` y `papel` son
+ * los dos colores de cada tapa, derivados de la paleta de la demo: vino,
+ * tierra, noche y humo.
+ *
+ * Se conservan los resúmenes, que son el contenido más específico que tiene
+ * esta demo. El boceto los dejaba afuera; el criterio del proyecto es que si
+ * el contenido bueno choca con la maqueta, se adapta la maqueta.
+ */
 const obra = [
   {
     anio: '2026',
@@ -24,18 +40,36 @@ const obra = [
     tipo: 'Novela',
     resumen:
       'Una mujer vuelve a vaciar la casa de su abuela y encuentra treinta relojes detenidos.',
+    papel: 'linear-gradient(150deg, #24202c 0%, #171420 60%, #211d2a 100%)',
+    tinta: '#f0ece3',
+    sello: '#c98b96',
   },
   {
     anio: '2023',
     titulo: 'Nadie cierra las puertas',
     tipo: 'Novela',
     resumen: 'Tres generaciones que nunca aprendieron a irse del todo de ningún lado.',
+    papel: 'linear-gradient(150deg, #7d2233 0%, #611b28 60%, #74202f 100%)',
+    tinta: '#f7ece9',
+    sello: '#f0cbc5',
   },
   {
     anio: '2020',
     titulo: 'Trabajos de invierno',
     tipo: 'Cuentos',
     resumen: 'Once relatos sobre oficios que desaparecen y la gente que los sostiene.',
+    papel: 'linear-gradient(150deg, #6b543a 0%, #55432d 60%, #634e36 100%)',
+    tinta: '#fbf5ea',
+    sello: '#e9d5b4',
+  },
+  {
+    anio: '2018',
+    titulo: 'La distancia que nos queda',
+    tipo: 'Novela',
+    resumen: 'Dos hermanos reparten una herencia que no es más que una casa y un rencor.',
+    papel: 'linear-gradient(150deg, #4a5560 0%, #38414b 60%, #454f59 100%)',
+    tinta: '#eef0f2',
+    sello: '#ccd4da',
   },
 ];
 
@@ -137,16 +171,25 @@ const agenda = [
       <div class="wrap">
         <h2 id="t-obra" class="al-margen"><span>02</span> La obra</h2>
 
-        <ol class="lista-obra">
+        <ol class="obra__lista">
           {
             obra.map((libro) => (
-              <li>
-                <p class="anio">{libro.anio}</p>
-                <div>
-                  <h3>{libro.titulo}</h3>
-                  <p class="tipo">{libro.tipo}</p>
-                  <p class="resumen">{libro.resumen}</p>
+              <li class="libro">
+                <div
+                  class="libro__tapa"
+                  style={`--papel: ${libro.papel}; --tinta: ${libro.tinta}; --sello: ${libro.sello}`}
+                  aria-hidden="true"
+                >
+                  <span class="libro__sello">{libro.tipo}</span>
+                  <span class="libro__nombre">{libro.titulo}</span>
+                  <span class="libro__filete" />
+                  <span class="libro__autora">Elena Vidal</span>
                 </div>
+
+                <p class="libro__anio">{libro.anio}</p>
+                <h3>{libro.titulo}</h3>
+                <p class="tipo">{libro.tipo}</p>
+                <p class="resumen">{libro.resumen}</p>
                 <a href="#newsletter" class="enlace">
                   Dónde conseguirlo →
                 </a>
@@ -558,6 +601,103 @@ const agenda = [
     .agenda {
       padding-block: 5rem;
     }
+  }
+
+  /* ── La obra, en tapas ─────────────────────────────────────────────────
+     Cuatro columnas en escritorio, dos en tablet y una en celular. La tapa
+     manda el ritmo; el texto va debajo, con la medida corta que ya usa toda
+     la demo. */
+  .obra__lista {
+    display: grid;
+    gap: 2.75rem 1.75rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 560px) {
+    .obra__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .obra__lista {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.25rem 2rem;
+    }
+  }
+
+  /*
+   * La tapa: el mismo objeto del hero, en chico y sin rotar.
+   *
+   * En el hero está inclinada porque es una pieza suelta apoyada sobre la
+   * página. Acá son cuatro en fila: si cada una girara, la fila se leería
+   * desordenada en vez de como un estante.
+   */
+  .libro__tapa {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 0.95rem;
+    border-radius: 2px 4px 4px 2px;
+    aspect-ratio: 2 / 3;
+    background: var(--papel);
+    box-shadow:
+      0 14px 26px rgb(26 24 21 / 0.22),
+      0 3px 7px rgb(26 24 21 / 0.14);
+    color: var(--tinta);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Lomo, igual que la tapa grande. */
+  .libro__tapa::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.4rem;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.38), transparent);
+    content: '';
+  }
+
+  .libro__sello {
+    font-size: 0.75rem;
+    font-style: italic;
+    letter-spacing: 0.07em;
+    color: var(--sello);
+  }
+
+  .libro__nombre {
+    margin-top: auto;
+    font-size: 1.0625rem;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .libro__filete {
+    width: 1.6rem;
+    height: 1px;
+    margin-block: 0.7rem 0.5rem;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
+  .libro__autora {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  .libro__anio {
+    margin-top: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--vino);
+  }
+
+  .libro h3 {
+    margin-top: 0.3rem;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.25;
   }
 
   .lista-obra,
