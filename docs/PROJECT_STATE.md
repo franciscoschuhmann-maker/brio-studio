@@ -101,7 +101,7 @@ Pendientes conocidos, ninguno bloqueante:
 - `scripts/auditar-responsive.mjs` apunta por defecto al puerto 4399. Conviene
   pasarle la URL explícita.
 
-### Qué cambió en esta fase
+### Fase 21 · Pulido de paquetes, portfolio y proceso (2026-08-16)
 
 - **Paquetes.** Cada oferta es un recuadro con marco de 1px en marfil-500 y un
   pie en marfil-100 que cierra la caja con el precio y el CTA. Las capas están
@@ -127,19 +127,6 @@ Pendientes conocidos, ninguno bloqueante:
    Filo (casi negra) y no sobre Nodal, que termina en un gris frío separado del
    papel por temperatura y no por luminosidad. La máscara borra en vez de
    teñir, así que deja ver el papel real de la ficha sea cual sea la imagen.
-
-### Próxima acción exacta
-
-Ninguna pendiente. El sitio está publicado, indexable y recibiendo consultas.
-
-Si se retoma:
-
-- El pendiente conocido de las anclas sin JavaScript sigue abierto (ver
-  Fase 19). Se arregla con un `@font-face` de respaldo con `size-adjust`, que
-  es la misma corrección que cerraría el CLS.
-- La zona tiene activada **Email Address Obfuscation** de Cloudflare: reescribe
-  las direcciones visibles y las decodifica con JavaScript. Sin JS se lee
-  "[email protected]". Se desactiva en Scrape Shield.
 
 ### Fase 19 · Pulido de anclas, espaciado, casos y formulario (2026-08-16)
 
