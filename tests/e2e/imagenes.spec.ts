@@ -49,13 +49,29 @@ for (const pagina of PAGINAS) {
     });
 
     test('ninguna queda rota', async ({ page }) => {
-      const rotas = await page
-        .locator('img')
-        .evaluateAll((imgs) =>
-          imgs
-            .filter((img) => !img.complete || img.naturalWidth === 0)
-            .map((img) => img.currentSrc),
-        );
+      /*
+       * Se miran las imágenes RENDERIZADAS, no todas las del DOM.
+       *
+       * La carta de Mora tiene una foto por categoría y sólo un panel visible
+       * a la vez: las otras dos están dentro de un contenedor en
+       * `display: none`, así que el navegador —correctamente— ni las pide.
+       * `naturalWidth === 0` en una imagen que nunca se mostró no es una
+       * imagen rota: es una imagen que todavía no hizo falta.
+       *
+       * Verificado a mano: al cambiar de pestaña cargan y quedan cero rotas.
+       * Lo que esta prueba tiene que atrapar es una ruta equivocada en algo
+       * que el visitante SÍ está viendo, y eso lo sigue atrapando —de hecho
+       * lo hizo en esta misma pasada, con un `desayuno-720` que no existía.
+       */
+      const rotas = await page.locator('img').evaluateAll((imgs) =>
+        imgs
+          .filter((img) => {
+            const caja = img.getBoundingClientRect();
+            if (caja.width === 0 || caja.height === 0) return false;
+            return !img.complete || img.naturalWidth === 0;
+          })
+          .map((img) => img.currentSrc || img.getAttribute('src') || '(sin src)'),
+      );
       expect(rotas).toEqual([]);
     });
 

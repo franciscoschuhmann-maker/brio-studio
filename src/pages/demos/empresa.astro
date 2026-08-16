@@ -205,17 +205,34 @@ const proceso = [
 
     <section id="sectores" class="sectores" aria-labelledby="t-sec">
       <div class="wrap sectores__in">
+        {
+          /*
+          La viga contra el cielo, en vez de una obra apuntalada genérica.
+
+          Esta sección habla de sectores y de cargas: lo que tiene que
+          comunicar la imagen es geometría y escala, no polvo de obra. El
+          recorte se ancla arriba para que se lean los nudos y las uniones,
+          que es lo que un ingeniero mira primero.
+        */
+        }
         <figure class="sectores__foto">
-          <img
-            src="/demos/nodal/estructura-900.webp"
-            srcset="/demos/nodal/estructura-400.webp 400w, /demos/nodal/estructura-560.webp 560w, /demos/nodal/estructura-900.webp 900w"
-            sizes="(min-width: 900px) 35vw, 92vw"
-            alt="Estructura de hormigón en construcción apuntalada con puntales metálicos"
-            width="900"
-            height="1092"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/nodal/viga-400.avif 400w, /demos/nodal/viga-720.avif 720w, /demos/nodal/viga-1200.avif 1200w"
+              sizes="(min-width: 900px) 35vw, 92vw"
+            />
+            <img
+              src="/demos/nodal/viga-1200.webp"
+              srcset="/demos/nodal/viga-400.webp 400w, /demos/nodal/viga-720.webp 720w, /demos/nodal/viga-1200.webp 1200w"
+              sizes="(min-width: 900px) 35vw, 92vw"
+              alt="Estructura metálica de vigas y columnas recortada contra el cielo"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </figure>
 
         <div>
@@ -241,6 +258,35 @@ const proceso = [
 
     <section id="proceso" class="seccion seccion--gris" aria-labelledby="t-proc">
       <div class="wrap">
+        {
+          /*
+          El equipo va en Proceso y no en el hero.
+
+          En el hero competiría con el titular y volvería la página una landing
+          corporativa de "conocé a nuestro equipo". Acá, al lado de las cuatro
+          etapas, aporta lo único que le faltaba a la sección: que del otro
+          lado del plazo hay gente revisando algo.
+        */
+        }
+        <figure class="proceso__foto">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/nodal/equipo-400.avif 400w, /demos/nodal/equipo-720.avif 720w, /demos/nodal/equipo-1200.avif 1200w"
+              sizes="(min-width: 900px) 44vw, 94vw"
+            />
+            <img
+              src="/demos/nodal/equipo-1200.webp"
+              srcset="/demos/nodal/equipo-400.webp 400w, /demos/nodal/equipo-720.webp 720w, /demos/nodal/equipo-1200.webp 1200w"
+              sizes="(min-width: 900px) 44vw, 94vw"
+              alt="Tres profesionales revisando una maqueta estructural sobre planos, en una oficina técnica"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
         <div class="cabeza">
           <p class="kicker">Proceso</p>
           <h2 id="t-proc">Cómo trabajamos un proyecto</h2>
@@ -739,6 +785,29 @@ const proceso = [
     margin-top: 0.45rem;
     font-size: 0.875rem;
     color: var(--texto-tenue, #5a6472);
+  }
+
+  /* El equipo, dentro de Proceso: media columna en escritorio para que no
+     compita con las cuatro etapas, ancho completo en celular. */
+  .proceso__foto {
+    margin: 0 0 2.5rem;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .proceso__foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .proceso__foto {
+      float: right;
+      width: 44%;
+      margin: 0 0 1.5rem 2.5rem;
+    }
   }
 
   .sectores {

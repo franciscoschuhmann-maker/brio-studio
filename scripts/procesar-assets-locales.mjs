@@ -50,7 +50,7 @@ const ORIGENES = 'assets-originales';
  * de 900. Pedir 1600 para una miniatura es peso que nadie ve.
  */
 const PIEZAS = [
-  { archivo: 'mora-desayuno', demo: 'mora', nombre: 'desayuno', anchos: [400, 800, 1400] },
+  { archivo: 'mora-desayuno', demo: 'mora', nombre: 'desayuno', anchos: [400, 720, 1100] },
   { archivo: 'mora-interior', demo: 'mora', nombre: 'interior', anchos: [400, 960, 1600] },
   { archivo: 'mora-tostada', demo: 'mora', nombre: 'tostada', anchos: [400, 720, 1100] },
   { archivo: 'mora-torta', demo: 'mora', nombre: 'torta', anchos: [400, 720, 1100] },

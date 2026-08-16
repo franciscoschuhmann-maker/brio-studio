@@ -202,88 +202,102 @@ const agenda = [
 
     <section id="sobre" class="sobre" aria-labelledby="t-sobre">
       <div class="wrap sobre__in">
-        <figure class="sobre__foto">
-          <img
-            src="/demos/elena/biblioteca-1200.webp"
-            srcset="/demos/elena/biblioteca-400.webp 400w, /demos/elena/biblioteca-720.webp 720w, /demos/elena/biblioteca-1200.webp 1200w"
+        {
+          /*
+          El retrato reemplaza a la foto de biblioteca.
+
+          Una estantería genérica no humaniza a nadie, y esta sección se llama
+          "Sobre mí". El retrato entra acá y no en el hero a propósito: la
+          jerarquía de esta demo es obra → libro → escritura → autora, y si la
+          cara sube al hero la página deja de ser el sitio de una escritora y
+          pasa a ser una landing de marca personal.
+        */
+        }
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/demos/elena/retrato-400.avif 400w, /demos/elena/retrato-640.avif 640w, /demos/elena/retrato-900.avif 900w"
             sizes="(min-width: 960px) 28vw, 90vw"
-            alt="Estantería de biblioteca con luces cálidas colgando entre los estantes"
-            width="1200"
-            height="800"
-            loading="lazy"
-            decoding="async"
           />
-        </figure>
-
-        <div class="sobre__texto">
-          <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
-          <p>
-            Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
-            en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
-            escribir de noche.
-          </p>
-          <p>
-            No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
-            mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
-          </p>
-          <dl class="sobre__datos">
-            <div><dt>Publicados</dt><dd>Tres novelas, un libro de cuentos</dd></div>
-            <div><dt>Taller</dt><dd>Desde 2019</dd></div>
-            <div><dt>Columna</dt><dd>Mensual, sobre lecturas</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section id="agenda" class="agenda" aria-labelledby="t-agenda">
-      <div class="wrap">
-        <h2 id="t-agenda" class="al-margen"><span>04</span> Agenda</h2>
-        <ul class="lista-agenda">
-          {
-            agenda.map((item) => (
-              <li>
-                <p class="fecha">{item.fecha}</p>
-                <div>
-                  <p class="evento">{item.evento}</p>
-                  <p class="lugar">{item.lugar}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <section id="newsletter" class="newsletter" aria-labelledby="t-newsletter">
-      <div class="wrap newsletter__in">
-        <figure class="newsletter__foto">
           <img
-            src="/demos/elena/lectura-900.webp"
-            srcset="/demos/elena/lectura-400.webp 400w, /demos/elena/lectura-560.webp 560w, /demos/elena/lectura-900.webp 900w"
-            sizes="(min-width: 900px) 25vw, 90vw"
-            alt="Libro abierto sobre una manta, junto a una taza de café y unos anteojos"
+            src="/demos/elena/retrato-900.webp"
+            srcset="/demos/elena/retrato-400.webp 400w, /demos/elena/retrato-640.webp 640w, /demos/elena/retrato-900.webp 900w"
+            sizes="(min-width: 960px) 28vw, 90vw"
+            alt="Retrato de Elena Vidal sentada a su escritorio, entre libros y una lámpara encendida"
             width="900"
-            height="600"
+            height="1125"
             loading="lazy"
             decoding="async"
           />
-        </figure>
+        </picture>
+      </div>
 
-        <div>
-          <h2 id="t-newsletter">Una carta por mes</h2>
-          <p>
-            Escribo sobre lo que estoy leyendo y sobre cómo va la novela nueva. Sin promociones.
-          </p>
-          <form class="nl" aria-label="Suscripción al boletín">
-            <label for="nl-mail" class="sr-only">Tu correo electrónico</label>
-            <input id="nl-mail" type="email" placeholder="tu@correo.com" autocomplete="email" />
-            <button type="button">Anotarme</button>
-          </form>
-          <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
-        </div>
+      <div class="sobre__texto">
+        <h2 id="t-sobre" class="al-margen"><span>03</span> Sobre mí</h2>
+        <p>
+          Escribo sobre casas que se vacían despacio. Nací en Bahía Blanca en 1984, viví diez años
+          en Córdoba y desde 2016 estoy en Buenos Aires, que es la ciudad donde por fin aprendí a
+          escribir de noche.
+        </p>
+        <p>
+          No creo en la inspiración, creo en la silla. Escribo dos horas todas las mañanas y la
+          mayoría de lo que escribo no sirve, que es exactamente como tiene que ser.
+        </p>
+        <dl class="sobre__datos">
+          <div><dt>Publicados</dt><dd>Tres novelas, un libro de cuentos</dd></div>
+          <div><dt>Taller</dt><dd>Desde 2019</dd></div>
+          <div><dt>Columna</dt><dd>Mensual, sobre lecturas</dd></div>
+        </dl>
       </div>
     </section>
   </div>
+
+  <section id="agenda" class="agenda" aria-labelledby="t-agenda">
+    <div class="wrap">
+      <h2 id="t-agenda" class="al-margen"><span>04</span> Agenda</h2>
+      <ul class="lista-agenda">
+        {
+          agenda.map((item) => (
+            <li>
+              <p class="fecha">{item.fecha}</p>
+              <div>
+                <p class="evento">{item.evento}</p>
+                <p class="lugar">{item.lugar}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="newsletter" class="newsletter" aria-labelledby="t-newsletter">
+    <div class="wrap newsletter__in">
+      <figure class="newsletter__foto">
+        <img
+          src="/demos/elena/lectura-900.webp"
+          srcset="/demos/elena/lectura-400.webp 400w, /demos/elena/lectura-560.webp 560w, /demos/elena/lectura-900.webp 900w"
+          sizes="(min-width: 900px) 25vw, 90vw"
+          alt="Libro abierto sobre una manta, junto a una taza de café y unos anteojos"
+          width="900"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div>
+        <h2 id="t-newsletter">Una carta por mes</h2>
+        <p>Escribo sobre lo que estoy leyendo y sobre cómo va la novela nueva. Sin promociones.</p>
+        <form class="nl" aria-label="Suscripción al boletín">
+          <label for="nl-mail" class="sr-only">Tu correo electrónico</label>
+          <input id="nl-mail" type="email" placeholder="tu@correo.com" autocomplete="email" />
+          <button type="button">Anotarme</button>
+        </form>
+        <p class="nota">Los enlaces de esta demo no llevan a ningún lado: es un ejemplo.</p>
+      </div>
+    </div>
+  </section>
 </DemoLayout>
 
 <style>

@@ -15,6 +15,8 @@ import DemoLayout from '@/layouts/DemoLayout.astro';
 const carta = [
   {
     grupo: 'Café',
+    foto: 'desayuno',
+    alt: 'Croissant y flat white sobre una mesa de madera, con pastelería de almendras al lado',
     items: [
       { n: 'Espresso', d: 'Origen Colombia, tostado medio', p: '$2.800' },
       { n: 'Flat white', d: 'Doble ristretto, leche texturada', p: '$4.200' },
@@ -24,6 +26,8 @@ const carta = [
   },
   {
     grupo: 'Panadería',
+    foto: 'torta',
+    alt: 'Porción de torta de nuez en capas junto a una taza de café',
     items: [
       { n: 'Medialuna de manteca', d: 'Horneadas dos veces por día', p: '$1.900' },
       { n: 'Roll de canela', d: 'Con glaseado de queso crema', p: '$4.500' },
@@ -32,6 +36,8 @@ const carta = [
   },
   {
     grupo: 'Para almorzar',
+    foto: 'tostada',
+    alt: 'Tostada de palta con rúcula, rabanitos y tomates junto a un café con leche',
     items: [
       { n: 'Tostado de campo', d: 'Jamón natural, queso y tomate', p: '$7.400' },
       { n: 'Avocado toast', d: 'Masa madre y huevo pochado', p: '$8.900' },
@@ -182,6 +188,26 @@ const horarios = [
               carta.map((g) => (
                 <div class="grupo">
                   <h3 class="sr-only">{g.grupo}</h3>
+                  {/* Una foto por categoría, no una por plato. */}
+                  <figure class="grupo__foto">
+                    <picture>
+                      <source
+                        type="image/avif"
+                        srcset={`/demos/mora/${g.foto}-400.avif 400w, /demos/mora/${g.foto}-720.avif 720w, /demos/mora/${g.foto}-1100.avif 1100w`}
+                        sizes="(min-width: 900px) 34vw, 94vw"
+                      />
+                      <img
+                        src={`/demos/mora/${g.foto}-720.webp`}
+                        srcset={`/demos/mora/${g.foto}-400.webp 400w, /demos/mora/${g.foto}-720.webp 720w, /demos/mora/${g.foto}-1100.webp 1100w`}
+                        sizes="(min-width: 900px) 34vw, 94vw"
+                        alt={g.alt}
+                        width="1100"
+                        height="825"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </figure>
                   <ul>
                     {g.items.map((i) => (
                       <li>
@@ -236,7 +262,33 @@ const horarios = [
       </div>
     </section>
 
+    {
+      /*
+      El interior va en Visitanos y no en Nosotros: acá es donde alguien decide
+      si se acerca, y lo que decide eso es ver el lugar, no leer la dirección.
+    */
+    }
     <section id="visitanos" class="visitanos" aria-labelledby="t-visitanos">
+      <figure class="visitanos__foto">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/demos/mora/interior-400.avif 400w, /demos/mora/interior-960.avif 960w, /demos/mora/interior-1600.avif 1600w"
+            sizes="100vw"
+          />
+          <img
+            src="/demos/mora/interior-1600.webp"
+            srcset="/demos/mora/interior-400.webp 400w, /demos/mora/interior-960.webp 960w, /demos/mora/interior-1600.webp 1600w"
+            sizes="100vw"
+            alt="Salón de la cafetería con mesas de madera, plantas y la vitrina de pastelería al fondo"
+            width="1600"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </figure>
+
       <div class="wrap visitanos__in">
         <div>
           <p class="kicker">Visitanos</p>
@@ -643,6 +695,73 @@ const horarios = [
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 2.5rem;
+    }
+  }
+
+  /* ── Foto por categoría de la carta ───────────────────────────────────
+     Una imagen grande al lado de la lista, no una miniatura por plato: doce
+     fotitos iguales convierten una carta en una app de delivery. */
+  .grupo__foto {
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+
+  .grupo__foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .carta__paneles > .grupo {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 2.5rem;
+    }
+
+    .carta__radio:nth-of-type(1):checked ~ .carta__paneles > .grupo:nth-child(1),
+    .carta__radio:nth-of-type(2):checked ~ .carta__paneles > .grupo:nth-child(2),
+    .carta__radio:nth-of-type(3):checked ~ .carta__paneles > .grupo:nth-child(3) {
+      display: grid;
+    }
+
+    .grupo__foto {
+      margin-bottom: 0;
+      /* La foto acompaña el alto de la lista en vez de imponer el suyo. */
+      height: 100%;
+    }
+
+    /* Con la foto al lado, la lista vuelve a una sola columna: dos columnas
+       de platos en media sección quedan apretadas. */
+    .carta__paneles > .grupo > ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ── El interior, a sangre completa ───────────────────────────────────
+     Es lo que decide si alguien se acerca, así que ocupa todo el ancho y no
+     una columna. En celular se recorta más alto para que se vea el salón y
+     no una franja. */
+  .visitanos__foto {
+    margin: 0 0 2.5rem;
+    overflow: hidden;
+  }
+
+  .visitanos__foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+
+  @media (min-width: 700px) {
+    .visitanos__foto img {
+      aspect-ratio: 21 / 8;
+      object-position: center 55%;
     }
   }
 

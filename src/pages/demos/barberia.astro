@@ -152,6 +152,47 @@ const pasos = [
           }
         </ul>
 
+        <div class="oficio">
+          <figure class="oficio__foto">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/demos/filo/corte-400.avif 400w, /demos/filo/corte-720.avif 720w, /demos/filo/corte-1100.avif 1100w"
+                sizes="(min-width: 760px) 46vw, 92vw"
+              />
+              <img
+                src="/demos/filo/corte-1100.webp"
+                srcset="/demos/filo/corte-400.webp 400w, /demos/filo/corte-720.webp 720w, /demos/filo/corte-1100.webp 1100w"
+                sizes="(min-width: 760px) 46vw, 92vw"
+                alt="Barbero perfilando un degradado con tijera y peine"
+                width="1100"
+                height="825"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+          <figure class="oficio__foto">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/demos/filo/afeitado-400.avif 400w, /demos/filo/afeitado-720.avif 720w, /demos/filo/afeitado-1100.avif 1100w"
+                sizes="(min-width: 760px) 46vw, 92vw"
+              />
+              <img
+                src="/demos/filo/afeitado-1100.webp"
+                srcset="/demos/filo/afeitado-400.webp 400w, /demos/filo/afeitado-720.webp 720w, /demos/filo/afeitado-1100.webp 1100w"
+                sizes="(min-width: 760px) 46vw, 92vw"
+                alt="Afeitado a navaja con toalla caliente sobre el rostro"
+                width="1100"
+                height="825"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        </div>
+
         <p class="nota">
           Efectivo, transferencia y débito. Los precios se actualizan el primer lunes de cada mes.
         </p>
@@ -161,16 +202,23 @@ const pasos = [
     <section id="salon" class="salon" aria-labelledby="t-salon">
       <div class="wrap salon__in">
         <figure class="salon__foto">
-          <img
-            src="/demos/filo/salon-1200.webp"
-            srcset="/demos/filo/salon-400.webp 400w, /demos/filo/salon-720.webp 720w, /demos/filo/salon-1200.webp 1200w"
-            sizes="(min-width: 960px) 40vw, 92vw"
-            alt="Interior de la barbería con sillones de cuero, pared de ladrillo y lámparas cálidas"
-            width="1200"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/demos/filo/salon2-400.avif 400w, /demos/filo/salon2-960.avif 960w, /demos/filo/salon2-1600.avif 1600w"
+              sizes="(min-width: 960px) 40vw, 92vw"
+            />
+            <img
+              src="/demos/filo/salon2-1600.webp"
+              srcset="/demos/filo/salon2-400.webp 400w, /demos/filo/salon2-960.webp 960w, /demos/filo/salon2-1600.webp 1600w"
+              sizes="(min-width: 960px) 40vw, 92vw"
+              alt="Salón de la barbería a media luz, con sillones de cuero en fila y lámparas de bronce"
+              width="1600"
+              height="1067"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </figure>
 
         <div class="salon__texto">
@@ -745,6 +793,36 @@ const pasos = [
     color: var(--tenue);
     font-size: 0.95rem;
     line-height: 1.5;
+  }
+
+  /* ── Oficio: corte y afeitado ─────────────────────────────────────────
+     Dos imágenes grandes bajo la lista de servicios. Se ven los dos servicios
+     que más se venden, que es más útil que leerlos. Recorte alto y anclado
+     arriba: lo que importa son las manos y la herramienta. */
+  .oficio {
+    display: grid;
+    gap: 1px;
+    margin-top: 2.5rem;
+    background: var(--hair);
+  }
+
+  @media (min-width: 760px) {
+    .oficio {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .oficio__foto {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .oficio__foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 35%;
   }
 
   .salon {

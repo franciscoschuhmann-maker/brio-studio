@@ -113,6 +113,22 @@ for (const vp of ANCHOS) {
         if (estilo.visibility === 'hidden' || estilo.display === 'none') continue;
         if (Number(estilo.opacity) < 0.99) continue;
 
+        /*
+         * Texto sólo para lectores de pantalla.
+         *
+         * `.sr-only` recorta con `clip-path` y deja la caja en 1×1, pero el
+         * RANGO del nodo de texto sigue midiendo lo que mediría el texto si se
+         * viera: un `h3` así reportaba 24px y un contraste de 2.77 que nadie
+         * puede ver, porque está clipeado.
+         *
+         * No tiene requisito de contraste: no se pinta. Se detecta por la caja
+         * del elemento —no por la clase— así que sirve para cualquier técnica
+         * de ocultamiento accesible, no sólo para la de Tailwind.
+         */
+        const cajaEl = el.getBoundingClientRect();
+        if (cajaEl.width <= 1 || cajaEl.height <= 1) continue;
+        if (estilo.clipPath && estilo.clipPath !== 'none' && cajaEl.width < 8) continue;
+
         // Sólo el rango del propio nodo de texto: el rect del elemento incluye
         // padding y hermanos, y eso ensucia la mediana.
         const rango = document.createRange();
