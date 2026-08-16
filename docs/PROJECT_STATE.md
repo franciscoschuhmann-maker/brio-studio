@@ -42,21 +42,64 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 21 — Pulido de paquetes, portfolio y proceso, EN PRODUCCIÓN.**
+**Fase 22 — Bugfix del menú móvil y contraste del CTA, EN PRODUCCIÓN.**
 
-> **`main` está en el merge `40bb326`**, que integra
+> **`main` está en el merge `27154da`**, que integra
 > `claude/pulido-portfolio-paquetes-contraste` con `--no-ff`. La base anterior
-> era `43041a7`. La rama se conserva y está en GitHub.
+> era `fd26464`.
 >
-> **Producción:** https://briostudio.com.ar — deployment `962bfcc0` del
-> proyecto Pages `landing-proyecto`, rama `main`.
+> **Producción:** https://briostudio.com.ar — deployment `0bfcfbf7` del proyecto
+> Pages `landing-proyecto`, rama `main`.
 >
-> **Verificado contra el dominio real después de publicar:** las cuatro demos y
-> las dos legales en 200, 404 en ruta inventada, canonical a
-> `https://briostudio.com.ar/`, sin `x-robots-tag`, `www` y
-> `landing-proyecto.pages.dev` en 301 al apex, http en 301 a https, precios
-> $100.000 y $90.000, formulario entregando (`{"ok":true}`) y antispam
-> rechazando. Sin errores de consola ni respuestas ≥400 a 1440 ni a 390.
+> **Verificado contra el dominio real:** las cuatro demos y las dos legales en
+> 200, 404 en ruta inventada, canonical correcto, sin `x-robots-tag`, `www` y
+> `pages.dev` en 301 al apex, precios $100.000 / $90.000. El menú abre completo
+> desde scrollY 4000 y devuelve el scroll exacto; el CTA del header mide 16.61
+> contra el hero. Sin errores de consola.
+
+### Los dos defectos que se cerraron
+
+1. **El menú móvil no se veía al abrirlo después de scrollear.** Reportado desde
+   un iPhone 13. El panel vivía DENTRO del `<header>`, y al pasar de 24px de
+   scroll el header recibe `backdrop-blur-md`. **`backdrop-filter` crea un
+   bloque contenedor para los descendientes `position: fixed`**, así que el
+   panel pasaba a posicionarse contra el header en vez del viewport: con
+   `top: 4.5rem; bottom: 0` dentro de una caja de 4.5rem, la altura daba cero.
+   Medido: 772px arriba de todo, **1px** apenas se scrolleaba. Se resolvió
+   sacando el panel del header; ningún ancestro puede volver a crear un bloque
+   contenedor.
+
+   El bloqueo de fondo pasó de `body { overflow: hidden }` —que no funciona en
+   iOS Safari— a `position: fixed` con `top: -scrollY`, guardando y restaurando
+   la posición exacta.
+
+2. **El CTA del header era invisible sobre el hero.** Mientras la barra flota
+   sobre el hero no tiene fondo propio, así que el botón quedaba en carbon-900
+   sobre un hero que TAMBIÉN es carbon-900: contraste botón contra fondo
+   **1.00**. El texto pasaba AA de sobra —16.61— y aun así no se veía un botón.
+   Es la lección de fondo: **medir sólo texto contra su fondo no alcanza**. Se
+   resolvió extendiendo al header la misma inversión que el resto del sitio ya
+   aplicaba en secciones oscuras.
+
+### Prevención
+
+`tests/e2e/menu-scrolleado.spec.ts` cubre las dos regresiones. Verificado al
+revés antes de darlo por bueno: **con el bug presente fallan 6 de 8**.
+
+### Próxima acción exacta
+
+Ninguna pendiente. El sitio está publicado y funcionando.
+
+Pendientes conocidos, ninguno bloqueante:
+
+- Anclas sin JavaScript: en 3 de 25 combinaciones el destino queda 58–87px más
+  abajo. Se cierra con un `@font-face` de respaldo con `size-adjust`, que es la
+  misma corrección que bajaría el CLS.
+- La zona tiene **Email Address Obfuscation** de Cloudflare: reescribe las
+  direcciones y las decodifica con JavaScript. Sin JS se lee "[email protected]".
+  Se desactiva en Scrape Shield.
+- `scripts/auditar-responsive.mjs` apunta por defecto al puerto 4399. Conviene
+  pasarle la URL explícita.
 
 ### Qué cambió en esta fase
 
