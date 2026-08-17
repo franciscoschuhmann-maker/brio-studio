@@ -118,6 +118,38 @@ export const analytics = {
    * (formato GTM-XXXXXXX) la política se actualiza sola.
    */
   gtmId: null as string | null,
+
+  /**
+   * Google Ads. Etiqueta global del anunciante, formato `AW-XXXXXXXXXX`.
+   *
+   * Es independiente de `gtmId`: hoy hay Ads y no hay contenedor de GTM. Si
+   * algún día se carga GTM, la etiqueta de Ads debería pasar a vivir adentro
+   * del contenedor y esto volver a `null`, para no cargar gtag dos veces.
+   *
+   * IMPORTANTE: esto instala cookies de publicidad (`_gcl_*`). La política de
+   * privacidad lo lee —igual que lee `gtmId`— y cambia sola lo que declara.
+   * Las dos cosas salen del mismo dato a propósito: si el ID viviera escrito a
+   * mano en un componente, la política podría quedar afirmando que el sitio no
+   * instala cookies mientras las instala.
+   */
+  adsId: 'AW-18393942596' as string | null,
+
+  /**
+   * Etiqueta de conversión de "Envío de formulario para clientes potenciales".
+   *
+   * `send_to` es el par etiqueta/acción que Google Ads entrega al crear la
+   * conversión; sin él el evento llega pero no se atribuye a ninguna acción.
+   *
+   * Se dispara ÚNICAMENTE cuando `/api/consulta` confirma `ok: true`. Ni al
+   * cargar la página, ni al hacer clic en Enviar, ni con un error de
+   * validación, ni si el endpoint falla.
+   */
+  adsConversion: {
+    sendTo: 'AW-18393942596/SW55CKeo9eIcEMSU9cJE',
+    value: 1.0,
+    currency: 'ARS',
+  },
+
   /** Nombres de eventos que el dataLayer va a emitir cuando GTM esté activo. */
   events: {
     formSubmit: 'lead_form_submit',

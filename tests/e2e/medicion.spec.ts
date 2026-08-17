@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { analytics } from '../../src/config/site';
 
 /**
  * Taxonomía de medición: cuatro eventos y ninguno más.
@@ -26,7 +27,18 @@ test.describe('Medición', () => {
     expect(await page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true);
   });
 
-  test('sin ID de medición no se carga ningún script de terceros', async ({ page }) => {
+  test('la única medición de terceros es la etiqueta de Google Ads', async ({ page }) => {
+    /*
+     * Esta prueba decía "sin ID de medición no se carga ningún script de
+     * terceros" y valía mientras el sitio no medía nada. Ahora hay una etiqueta
+     * de Google Ads cargada a propósito, así que el invariante cambió: no es
+     * "ninguna medición", es "ninguna que no sea la declarada".
+     *
+     * Sigue siendo la misma protección de fondo. Que entre un tracker de más
+     * —Analytics, Meta, Hotjar, un chat que espía— es exactamente la clase de
+     * cosa que se cuela sin que nadie la note y que la política de privacidad
+     * pasaría a no declarar.
+     */
     const externos: string[] = [];
     page.on('request', (r) => {
       const url = r.url();
@@ -35,10 +47,25 @@ test.describe('Medición', () => {
 
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    const medicion = externos.filter((u) =>
-      /googletagmanager|google-analytics|doubleclick/.test(u),
+    /* GTM sigue apagado: `analytics.gtmId` es null. */
+    expect(
+      externos.filter((u) => /googletagmanager\.com\/gtm\.js/.test(u)),
+      'no debería cargarse GTM sin un contenedor real',
+    ).toEqual([]);
+
+    /* La etiqueta de Ads, exactamente una y con el ID de la config. */
+    const gtag = externos.filter((u) => /googletagmanager\.com\/gtag\/js/.test(u));
+    expect(gtag, 'la etiqueta de Ads tiene que cargarse una sola vez').toHaveLength(1);
+    expect(gtag[0]).toContain(`id=${analytics.adsId}`);
+
+    /* Y nada más. `doubleclick` queda permitido porque es el propio dominio de
+       medición de Ads, no un tercero distinto. */
+    const permitidos = /googletagmanager\.com|doubleclick\.net|google\.com\/ads/;
+    const intrusos = externos.filter(
+      (u) =>
+        /analytics|facebook|hotjar|clarity|segment|mixpanel|tiktok/i.test(u) && !permitidos.test(u),
     );
-    expect(medicion, 'no debería cargarse GTM sin un contenedor real').toEqual([]);
+    expect(intrusos, 'se coló un tracker que nadie declaró').toEqual([]);
   });
 
   test('un CTA a contacto se registra con su ubicación', async ({ page }) => {

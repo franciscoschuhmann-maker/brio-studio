@@ -1,0 +1,50 @@
+---
+/**
+ * Google Tag de Google Ads (gtag.js).
+ *
+ * Se carga UNA sola vez por página: este componente se incluye únicamente en
+ * `BaseLayout.astro`, que es el layout por el que pasan todas las páginas del
+ * sitio. No lo incluyas en ningún otro lado — dos etiquetas gtag para el mismo
+ * ID duplican los `page_view` y pueden duplicar conversiones.
+ *
+ * La guarda `yaCargado` es el cinturón por si alguna vez el layout se anida:
+ * el segundo intento no vuelve a inyectar el script.
+ *
+ * Sin `adsId` válido no se inyecta absolutamente nada. Eso mantiene honesto el
+ * caso de un fork del sitio sin cuenta de Ads: sin ID no hay cookies, y la
+ * política de privacidad —que lee el mismo dato— lo declara así.
+ */
+import { analytics } from '@/config/site';
+
+const adsId = analytics.adsId;
+const valido = typeof adsId === 'string' && /^AW-\d{6,}$/.test(adsId);
+---
+
+{
+  valido && (
+    <Fragment>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${adsId}`} />
+      <script
+        is:inline
+        set:html={`
+(function () {
+  if (window.__brioGtagCargado) return;
+  window.__brioGtagCargado = true;
+
+  window.dataLayer = window.dataLayer || [];
+  /* La forma canónica de Google: gtag reenvía sus argumentos crudos al
+     dataLayer. Tiene que ser \`arguments\`, no un array armado a mano: gtag.js
+     lee el objeto arguments tal cual. */
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+
+  gtag('js', new Date());
+  gtag('config', '${adsId}');
+})();
+`}
+      />
+    </Fragment>
+  )
+}

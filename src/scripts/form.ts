@@ -18,8 +18,73 @@
  */
 import { getUtms } from './utm';
 import { validarLead, type CamposLead } from '@/lib/lead';
+import { analytics } from '@/config/site';
 
 const ENDPOINT = '/api/consulta';
+
+/**
+ * Conversión de Google Ads: se manda UNA sola vez por carga de página.
+ *
+ * El botón ya se deshabilita al enviar y `enviando` bloquea reentradas, pero
+ * esta bandera es independiente a propósito: cubre cualquier camino que en el
+ * futuro llame a la función de nuevo —un reintento, un segundo formulario en
+ * la misma página, un doble evento `submit`— sin depender de que ese otro
+ * código se acuerde de mirar el estado del botón.
+ */
+let conversionEnviada = false;
+
+/** Cuánto se espera a que gtag confirme antes de navegar igual. */
+const ESPERA_CONVERSION = 800;
+
+/**
+ * Registra la conversión y ejecuta `despues` cuando terminó.
+ *
+ * El detalle que importa: el éxito del formulario navega a `/gracias`
+ * inmediatamente, y una navegación puede matar el pedido de la conversión en
+ * vuelo. Se pierden conversiones REALES, y el síntoma —"Ads registra menos
+ * consultas de las que llegan por mail"— es dificilísimo de diagnosticar
+ * después.
+ *
+ * Por eso se usa `event_callback`, que es el mecanismo que Google documenta
+ * justo para esto: gtag avisa cuando el evento salió y recién ahí se navega.
+ * `event_timeout` es el seguro: si la etiqueta está bloqueada por un adblocker
+ * o tarda, se navega igual a los 800ms. La persona NUNCA se queda esperando
+ * por una herramienta de medición.
+ *
+ * `despues` se llama exactamente una vez, venga del callback o del timeout.
+ */
+function registrarConversion(despues: () => void): void {
+  const conf = analytics.adsConversion;
+  const gtag = window.gtag;
+
+  /* Sin etiqueta —adblocker, o `adsId` en null— no se espera nada. */
+  if (conversionEnviada || typeof gtag !== 'function' || !analytics.adsId) {
+    despues();
+    return;
+  }
+
+  conversionEnviada = true;
+
+  let sigue = false;
+  const continuar = (): void => {
+    if (sigue) return;
+    sigue = true;
+    despues();
+  };
+
+  const reloj = window.setTimeout(continuar, ESPERA_CONVERSION);
+
+  gtag('event', 'conversion', {
+    send_to: conf.sendTo,
+    value: conf.value,
+    currency: conf.currency,
+    event_callback: () => {
+      window.clearTimeout(reloj);
+      continuar();
+    },
+    event_timeout: ESPERA_CONVERSION,
+  });
+}
 
 const CAMPOS = ['nombre', 'contacto'] as const;
 
@@ -179,11 +244,29 @@ function init(): void {
           event: 'lead_form_submit',
           necesidad: String(campos.necesidad ?? ''),
         });
-        // `?ok=1` es la marca de un envío real. Se usa el mismo mecanismo que
-        // la redirección sin JavaScript de la función, para no tener dos.
-        // /gracias la lee y así no afirma haber recibido una consulta cuando
-        // alguien entró a la URL por su cuenta.
-        window.location.assign('/gracias?ok=1');
+
+        /*
+         * ── La conversión va ACÁ y en ningún otro lado ──────────────────
+         *
+         * Dentro de este `if`, que es la única rama donde `/api/consulta`
+         * respondió 2xx **y** el cuerpo trajo `ok: true`. Las dos condiciones,
+         * no una: un 200 con `{ ok: false }` es un fallo.
+         *
+         * Queda fuera, por construcción:
+         *   · cargar la página            — nunca se ejecuta este handler
+         *   · tocar "Enviar"              — antes pasa la validación
+         *   · un campo inválido           — corta arriba con `return`
+         *   · el endpoint falla o 5xx     — `ok` es false, cae al else
+         *   · doble clic                  — `enviando` + botón deshabilitado,
+         *                                   y `conversionEnviada` por si acaso
+         */
+        registrarConversion(() => {
+          // `?ok=1` es la marca de un envío real. Se usa el mismo mecanismo
+          // que la redirección sin JavaScript de la función, para no tener
+          // dos. /gracias la lee y así no afirma haber recibido una consulta
+          // cuando alguien entró a la URL por su cuenta.
+          window.location.assign('/gracias?ok=1');
+        });
         return;
       }
 
