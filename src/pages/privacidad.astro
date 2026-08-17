@@ -130,9 +130,12 @@ const trackingActivo = gtmActivo || adsActivo;
           <p>
             Usamos <strong>Google Ads</strong> para medir qué avisos generan consultas. Cuando
             llegás desde un aviso y nos escribís por el formulario, Google registra que esa consulta
-            vino de ahí. <strong>Instala cookies de publicidad</strong> (las que empiezan con{' '}
-            <code>_gcl</code>) y no registramos ninguna conversión si no completás y enviás el
-            formulario: navegar por el sitio no genera ningún registro de ese tipo.
+            vino de ahí. <strong>Instala cookies de publicidad</strong> —entre ellas{' '}
+            <code>_gcl_au</code> y <code>test_cookie</code>— guarda datos en el almacenamiento local
+            de tu navegador y carga recursos desde dominios de Google (
+            <code>googletagmanager.com</code> y <code>doubleclick.net</code>). No registramos
+            ninguna conversión si no completás y enviás el formulario: navegar por el sitio no
+            genera ningún registro de ese tipo.
           </p>
         )}
         <p>
