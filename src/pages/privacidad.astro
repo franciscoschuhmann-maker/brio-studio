@@ -2,7 +2,14 @@
 import LegalLayout from '@/layouts/LegalLayout.astro';
 import { site, contact, legal, analytics } from '@/config/site';
 
-const trackingActivo = analytics.gtmId !== null;
+/*
+ * Qué medición hay activa. Sale de la config, nunca escrito a mano acá: si el
+ * texto legal y el script leyeran datos distintos, esta página podría afirmar
+ * que el sitio no instala cookies mientras las instala.
+ */
+const gtmActivo = analytics.gtmId !== null;
+const adsActivo = analytics.adsId !== null;
+const trackingActivo = gtmActivo || adsActivo;
 ---
 
 <LegalLayout
@@ -112,11 +119,31 @@ const trackingActivo = analytics.gtmId !== null;
   <h2>Cookies y medición</h2>
   {
     trackingActivo ? (
-      <p>
-        Usamos Google Tag Manager para medir de forma agregada cómo se usa el sitio y qué campañas
-        generan consultas. Esas herramientas pueden instalar cookies en tu navegador. Podés
-        bloquearlas desde la configuración de tu navegador sin que el sitio deje de funcionar.
-      </p>
+      <Fragment>
+        {gtmActivo && (
+          <p>
+            Usamos Google Tag Manager para medir de forma agregada cómo se usa el sitio y qué
+            campañas generan consultas.
+          </p>
+        )}
+        {adsActivo && (
+          <p>
+            Usamos <strong>Google Ads</strong> para medir qué avisos generan consultas. Cuando
+            llegás desde un aviso y nos escribís por el formulario, Google registra que esa consulta
+            vino de ahí. <strong>Instala cookies de publicidad</strong> (las que empiezan con{' '}
+            <code>_gcl</code>) y no registramos ninguna conversión si no completás y enviás el
+            formulario: navegar por el sitio no genera ningún registro de ese tipo.
+          </p>
+        )}
+        <p>
+          Podés bloquear estas cookies desde la configuración de tu navegador, o desde{' '}
+          <a href="https://adssettings.google.com" rel="noopener nofollow">
+            la configuración de anuncios de Google
+          </a>
+          , sin que el sitio deje de funcionar: el formulario, las vías de contacto y todo el
+          contenido siguen igual.
+        </p>
+      </Fragment>
     ) : (
       <p>
         <strong>Hoy este sitio no instala cookies de análisis ni de publicidad.</strong> No hay

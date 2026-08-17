@@ -316,9 +316,21 @@ test.describe('Formulario de consulta', () => {
     }));
 
     const serializado = JSON.stringify(guardado);
-    expect(serializado).not.toContain('Francisco');
-    expect(serializado).not.toContain('hola@ejemplo.com');
-    expect(Object.keys(guardado.local)).toHaveLength(0);
+    expect(serializado, 'el nombre no puede quedar guardado').not.toContain('Francisco');
+    expect(serializado, 'el contacto no puede quedar guardado').not.toContain('hola@ejemplo.com');
+
+    /*
+     * Antes esto exigía que localStorage estuviera VACÍO. Dejó de valer cuando
+     * se instaló la etiqueta de Google Ads: gtag escribe su propia clave
+     * `_gcl_ls`, y es esperable.
+     *
+     * Lo que sigue estando prohibido —y es lo que esta prueba cuida de verdad—
+     * es que EL SITIO guarde algo. Por eso se descartan las claves de Google y
+     * se exige que no quede ninguna otra: si mañana alguien agrega un borrador
+     * automático del formulario en localStorage, esto lo detecta igual.
+     */
+    const propias = Object.keys(guardado.local).filter((k) => !k.startsWith('_gcl'));
+    expect(propias, 'el sitio no debería guardar nada por su cuenta').toEqual([]);
   });
 });
 
