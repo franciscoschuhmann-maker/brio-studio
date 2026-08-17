@@ -42,53 +42,68 @@ estructuralmente distintos.
 
 ## Fase actual
 
-**Fase 22 — Bugfix del menú móvil y contraste del CTA, EN PRODUCCIÓN.**
+**Fase 23 — Conversión de Google Ads, EN PRODUCCIÓN.**
 
-> **`main` está en el merge `27154da`**, que integra
-> `claude/pulido-portfolio-paquetes-contraste` con `--no-ff`. La base anterior
-> era `fd26464`.
+> **`main` está en el merge `99b810e`**, que integra
+> `claude/google-ads-conversion` con `--no-ff`. La base anterior era `19a702e`.
 >
-> **Producción:** https://briostudio.com.ar — deployment `0bfcfbf7` del proyecto
+> **Producción:** https://briostudio.com.ar — deployment `9340615d` del proyecto
 > Pages `landing-proyecto`, rama `main`.
->
-> **Verificado contra el dominio real:** las cuatro demos y las dos legales en
-> 200, 404 en ruta inventada, canonical correcto, sin `x-robots-tag`, `www` y
-> `pages.dev` en 301 al apex, precios $100.000 / $90.000. El menú abre completo
-> desde scrollY 4000 y devuelve el scroll exacto; el CTA del header mide 16.61
-> contra el hero. Sin errores de consola.
 
-### Los dos defectos que se cerraron
+### Qué se instaló
 
-1. **El menú móvil no se veía al abrirlo después de scrollear.** Reportado desde
-   un iPhone 13. El panel vivía DENTRO del `<header>`, y al pasar de 24px de
-   scroll el header recibe `backdrop-blur-md`. **`backdrop-filter` crea un
-   bloque contenedor para los descendientes `position: fixed`**, así que el
-   panel pasaba a posicionarse contra el header en vez del viewport: con
-   `top: 4.5rem; bottom: 0` dentro de una caja de 4.5rem, la altura daba cero.
-   Medido: 772px arriba de todo, **1px** apenas se scrolleaba. Se resolvió
-   sacando el panel del header; ningún ancestro puede volver a crear un bloque
-   contenedor.
+Etiqueta global `AW-18393942596` y la conversión "Envío de formulario para
+clientes potenciales" (`AW-18393942596/SW55CKeo9eIcEMSU9cJE`, valor 1.0 ARS).
 
-   El bloqueo de fondo pasó de `body { overflow: hidden }` —que no funciona en
-   iOS Safari— a `position: fixed` con `top: -scrollY`, guardando y restaurando
-   la posición exacta.
+- **ID y `send_to`** viven en `src/config/site.ts`, nunca en un componente.
+- **La etiqueta** es `src/components/analytics/GoogleAds.astro`, incluida una
+  sola vez en `BaseLayout.astro`. Guarda `__brioGtagCargado` por si el layout
+  se anidara.
+- **La conversión** vive en `src/scripts/form.ts`, dentro del único `if` donde
+  `respuesta.ok && cuerpo.ok === true`. Un 200 con `{ ok: false }` es un fallo.
+- **`event_callback` con `event_timeout` de 800ms**: el éxito navega a
+  `/gracias` de inmediato y una navegación puede matar el pedido en vuelo. Sin
+  esto se pierden conversiones reales y el síntoma —"Ads registra menos
+  consultas de las que llegan por mail"— es dificilísimo de diagnosticar.
 
-2. **El CTA del header era invisible sobre el hero.** Mientras la barra flota
-   sobre el hero no tiene fondo propio, así que el botón quedaba en carbon-900
-   sobre un hero que TAMBIÉN es carbon-900: contraste botón contra fondo
-   **1.00**. El texto pasaba AA de sobra —16.61— y aun así no se veía un botón.
-   Es la lección de fondo: **medir sólo texto contra su fondo no alcanza**. Se
-   resolvió extendiendo al header la misma inversión que el resto del sitio ya
-   aplicaba en secciones oscuras.
+### La trampa de este trabajo
 
-### Prevención
+**Instalar la etiqueta volvía falsa la política de privacidad.** Decía en
+negrita que el sitio no instalaba cookies de publicidad, y Google Ads instala
+`_gcl_au` y `test_cookie`, escribe `_gcl_ls` en localStorage y carga recursos de
+`doubleclick.net`. Se comprobó midiendo, no suponiendo.
 
-`tests/e2e/menu-scrolleado.spec.ts` cubre las dos regresiones. Verificado al
-revés antes de darlo por bueno: **con el bug presente fallan 6 de 8**.
+El proyecto ya estaba diseñado para evitarlo: la política y el script leen el
+mismo dato de la config. Ahora `privacidad.astro` mira `gtmId` **y** `adsId`.
+
+Dos pruebas existentes fallaron con razón y se actualizaron sin perder lo que
+protegían: `medicion.spec.ts` pasó de "ningún tracker" a "ninguno que no sea el
+declarado", y `formulario.spec.ts` dejó de exigir localStorage vacío pero sigue
+exigiendo que no se filtre ningún dato del lead.
+
+### Verificado en producción, contra la red real de Google
+
+Filtrando por la etiqueta `SW55CKeo9eIcEMSU9cJE`, que es lo único que Ads cuenta
+como conversión:
+
+| Caso                                                         | Conversiones |
+| ------------------------------------------------------------ | ------------ |
+| Visita normal · scroll completo · `/gracias` y `/privacidad` | 0            |
+| Formulario vacío · nombre sin contacto                       | 0            |
+| Endpoint 503 · 200 con `ok:false` · red caída                | 0            |
+| Envío exitoso con triple clic                                | **1**        |
+| Envío exitoso en celular 390x844                             | **1**        |
+
+Etiqueta cargada 1 sola vez en home, gracias, privacidad, 404 y demos.
+
+**Ojo al leer Tag Assistant:** `gtag('config')` dispara remarketing en cada
+carga (`viewthroughconversion`, `rmkt/collect`, `ccm/collect`). Eso NO es una
+conversión. Los de carga llevan sólo `18393942596`; la conversión lleva
+`18393942596/SW55CKeo9eIcEMSU9cJE`.
 
 ### Próxima acción exacta
 
-Ninguna pendiente. El sitio está publicado y funcionando.
+Ninguna pendiente. El sitio está publicado y midiendo conversiones.
 
 Pendientes conocidos, ninguno bloqueante:
 
@@ -100,6 +115,9 @@ Pendientes conocidos, ninguno bloqueante:
   Se desactiva en Scrape Shield.
 - `scripts/auditar-responsive.mjs` apunta por defecto al puerto 4399. Conviene
   pasarle la URL explícita.
+- Carpeta basura `E:\APPS\BRIO%20STUDIO\` (con `%20` literal), duplicado
+  mal codificado de `BRIO STUDIO\Clientes`. Y el registro de worktrees de git
+  quedó con rutas viejas tras mudar todo dentro de `BRIO STUDIO\`.
 
 ### Fase 21 · Pulido de paquetes, portfolio y proceso (2026-08-16)
 
