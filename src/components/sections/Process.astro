@@ -39,7 +39,7 @@ import { processSteps } from '@/data/content';
     El número que importa acá es el del paso. Ahora es el único.
   */
   }
-  <IndiceSeccion label="Cómo trabajamos" titleId="proceso-titulo">
+  <IndiceSeccion numero="04" label="Cómo trabajamos" titleId="proceso-titulo">
     Tres pasos, y el precio cerrado antes de empezar.
   </IndiceSeccion>
 
@@ -105,7 +105,13 @@ import { processSteps } from '@/data/content';
     font-family: var(--font-studio-display);
     font-size: var(--text-2xl);
     line-height: 1;
-    color: var(--color-cobre-700);
+    /* `--color-cobre`, no `--color-cobre-700`.
+
+       El 700 es el cobre para papel hundido y está escrito a mano: en tema
+       oscuro el capítulo pasa a carbón y ese cobre queda en 2.27, por debajo
+       del 3 que necesita un texto grande. El token semántico se da vuelta con
+       el tema y da 6.67 sobre carbón. */
+    color: var(--color-cobre);
     font-variant-numeric: tabular-nums;
   }
 

@@ -93,10 +93,25 @@ for (const pagina of PAGINAS) {
             const alt = img.getAttribute('alt');
             if (alt === null) return true; // Falta el atributo: nunca.
             if (alt !== '') return false; // Tiene texto: bien.
-            // alt vacío sólo vale si es decorativa de verdad.
-            return (
-              !img.closest('[aria-hidden="true"]') && img.getAttribute('aria-hidden') !== 'true'
-            );
+            /*
+             * `alt=""` vale en dos casos, y los dos son decorativa de verdad:
+             *
+             * 1. La imagen está dentro de algo marcado `aria-hidden`.
+             * 2. La imagen vive dentro de un control que YA tiene texto propio
+             *    —el riel del portfolio: cada miniatura está adentro de un
+             *    botón que dice el nombre y el rubro del proyecto—. Ahí un alt
+             *    descriptivo haría que el lector de pantalla anuncie el
+             *    proyecto dos veces, que es peor que no ponerlo.
+             *
+             * Sigue fallando con una imagen de contenido sin alt, que es lo que
+             * esta prueba existe para atrapar.
+             */
+            if (img.closest('[aria-hidden="true"]')) return false;
+            if (img.getAttribute('aria-hidden') === 'true') return false;
+
+            const control = img.closest('button, a');
+            const tieneTexto = (control?.textContent ?? '').trim().length > 0;
+            return !tieneTexto;
           })
           .map((img) => img.getAttribute('src')),
       );
@@ -132,31 +147,31 @@ test.describe('Capturas del portfolio', () => {
   test('el dominio de la maqueta coincide con la demo que muestra', async ({ page }) => {
     await page.goto('/');
 
-    // El dominio estaba escrito a mano en dos componentes: al cambiar qué demo
-    // protagonizaba el hero, la barra seguía diciendo el de la anterior.
-    //
-    // La barra falsa de navegador se eliminó —los tres puntitos estilo macOS
-    // son la maqueta de agencia de siempre— y el dominio pasó a ser un pie de
-    // foto. El desfasaje que esta prueba atrapa sigue siendo posible, así que
-    // la prueba sigue: sólo cambió dónde mirar.
-    const barras = page.locator('.caso__dominio');
+    /*
+     * El dominio estaba escrito a mano en dos componentes: al cambiar qué demo
+     * protagonizaba el escenario, la barra seguía diciendo el de la anterior.
+     *
+     * En esta pasada volvió a pasar de otra forma: el escenario nuevo armaba el
+     * dominio a partir del nombre de la marca, y "Nodal Ingeniería" daba
+     * `nodal-ingeniería.example`, con acento y sin parecerse al dominio real de
+     * la demo. Ahora sale de `demoDomain`, que es el campo que ya existía.
+     *
+     * La prueba recorre el riel y comprueba, proyecto por proyecto, que la
+     * barra visible y la captura del riel hablen del mismo mundo.
+     */
+    const barras = page.locator('#portfolio .caso__dominio');
     // Sin esto la prueba pasa en vacío el día que cambie el nombre de la clase.
     expect(await barras.count()).toBeGreaterThan(0);
 
-    for (const barra of await barras.all()) {
-      const dominio = (await barra.textContent())?.trim() ?? '';
-      const captura =
-        (await barra
-          .locator('xpath=ancestor::article[1]')
-          .locator('img')
-          .first()
-          .getAttribute('src')) ?? '';
+    for (const mundo of worlds) {
+      await page.locator('#portfolio [data-visor-tab="' + mundo.id + '"]').click();
 
-      const mundo = worlds.find((w) => w.demoDomain === dominio);
-      expect(mundo, `"${dominio}" no corresponde a ningún mundo`).toBeDefined();
-      expect(captura, `la maqueta dice ${dominio} pero muestra ${captura}`).toContain(
-        `/portfolio/${mundo!.id}-`,
-      );
+      const visible = page.locator('#portfolio .caso__dominio:visible');
+      await expect(visible).toHaveCount(1);
+      expect((await visible.textContent())?.trim()).toBe(mundo.demoDomain);
+
+      const mini = page.locator('#portfolio [data-visor-tab="' + mundo.id + '"] img');
+      expect(await mini.getAttribute('src')).toContain('/portfolio/' + mundo.id + '-');
     }
   });
 });

@@ -1,0 +1,127 @@
+---
+/**
+ * Reseñas — capítulo 05.
+ *
+ * ── Hoy esta sección NO se ve, y está bien ───────────────────────────────
+ *
+ * `testimonios` está vacío en la config, así que el componente devuelve nada.
+ * No hay hueco, ni título huérfano, ni "próximamente": la home pasa de Cómo
+ * trabajamos a Preguntas sin que se note que falta algo.
+ *
+ * Es la misma regla que ya usaban el bloque de la persona y el enlace de
+ * Instagram: **sin dato real no hay bloque**. La alternativa —tres citas de
+ * ejemplo con nombres inventados— es la mentira más cara que puede tener una
+ * página que vende confianza, y además rompe la prueba que recorre la home
+ * buscando clientes y métricas fabricadas.
+ *
+ * ── Cómo se publica ──────────────────────────────────────────────────────
+ *
+ * Se agregan objetos a `testimonios` en `src/config/site.ts`, con permiso de
+ * quien escribió cada uno. La sección aparece sola, con su número de capítulo
+ * y su maqueta, sin tocar este archivo ni la home.
+ *
+ * ── El diseño ────────────────────────────────────────────────────────────
+ *
+ * El export no trae testimonios, así que la maqueta se derivó de la dirección:
+ * la cita en serif editorial —que es la voz protagonista del sistema—, la
+ * atribución en la mono en versalitas, y una regla de cobre arriba de cada
+ * una. Sin comillas dibujadas, sin fotos redondas, sin estrellas.
+ */
+import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { testimonios } from '@/config/site';
+
+const hay = testimonios.length > 0;
+---
+
+{
+  hay && (
+    <Section id="resenas" tone="sunken" aria-labelledby="resenas-titulo" class="resenas">
+      <IndiceSeccion numero="05" label="Reseñas" titleId="resenas-titulo">
+        Lo que dicen quienes ya <em class="resenas__gesto">trabajaron conmigo</em>.
+      </IndiceSeccion>
+
+      <ul class="resenas__lista">
+        {testimonios.map((t) => (
+          <li class="resenas__item">
+            <figure class="resenas__figura">
+              <blockquote class="resenas__cita">
+                <p>{t.cita}</p>
+              </blockquote>
+              <figcaption class="resenas__pie">
+                <span class="resenas__autor">{t.autor}</span>
+                <span class="resenas__detalle">{t.detalle}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+<style>
+  .resenas__gesto {
+    font-style: italic;
+    color: var(--color-cobre);
+  }
+
+  .resenas__lista {
+    list-style: none;
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .resenas__figura {
+    margin: 0;
+    /* La regla de cobre arriba, igual que el primer hecho de "Quién está
+       detrás": es la marca de apertura de un bloque en este sistema. */
+    border-top: 2px solid var(--color-cobre);
+    padding-top: 1.5rem;
+  }
+
+  .resenas__cita {
+    margin: 0 0 1.5rem;
+  }
+
+  .resenas__cita p {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--color-text);
+    margin: 0;
+    /* Sin comillas dibujadas: `<blockquote>` ya dice que es una cita, y unas
+       comillas gigantes en cobre serían el adorno que esta dirección evita. */
+    max-width: 42ch;
+  }
+
+  .resenas__pie {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .resenas__autor {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .resenas__detalle {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  @media (min-width: 48rem) {
+    .resenas__lista {
+      /* `auto-fit` y no un número de columnas: la sección se ve igual de bien
+         con una reseña que con cinco, y hoy no se sabe cuántas van a existir. */
+      grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    }
+  }
+</style>

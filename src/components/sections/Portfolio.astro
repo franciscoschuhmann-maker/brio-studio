@@ -1,600 +1,613 @@
 ---
 /**
- * Casos de estudio.
+ * Proyectos destacados — el escenario con riel.
  *
- * ── Qué cambió y por qué ─────────────────────────────────────────────────
+ * ── Qué pide la dirección 1b ─────────────────────────────────────────────
  *
- * 1. **Se llaman casos de estudio, no "marcas ficticias".** Decir "marcas
- *    ficticias" pone el foco en lo que NO son. Lo que son es trabajo completo:
- *    cuatro sitios diseñados y construidos enteros. El rótulo de conceptual se
- *    declara UNA vez, en el hero, y acá no se repite.
+ * "El portfolio es un escenario con riel de proyectos." Un trabajo grande
+ * arriba, ocupando de verdad, y los otros tres esperando abajo en un riel de
+ * miniaturas. No una grilla 2×2 donde los cuatro pesan igual.
  *
- * 2. **Cada caso dice qué problema resolvía y cómo se resolvió.** Antes eran
- *    cuatro capturas lindas con una frase comercial. Una captura demuestra que
- *    sabemos hacer algo bonito; el par problema/decisión demuestra que sabemos
- *    para qué sirve. Eso es lo que se está evaluando cuando alguien mira esta
- *    página para decidir si nos contrata.
+ * La diferencia no es estética. Una grilla dice "acá hay cuatro cosas"; un
+ * escenario dice "mirá ésta". Y como cada demo es el argumento del estudio
+ * —cuatro mundos resueltos distinto—, conviene que se mire de a una.
  *
- * 3. **Va sobre papel, no sobre el campo verde.** El verde ocupa dos bandas en
- *    todo el sitio —el hero y el cierre— y nada más. Acá manda el color del
- *    cliente: cuatro capturas con mostaza, vino, cobalto y hueso sobre papel
- *    neutro. Es literalmente la regla del sistema, aplicada.
+ * ── De dónde sale el escenario ───────────────────────────────────────────
  *
- * 4. **Se fue el cromo de navegador.** Los tres puntitos estilo macOS son la
- *    maqueta de agencia de siempre. El dominio queda, pero como pie de foto:
- *    es un dato, no una decoración.
+ * Del hero. Hasta la v4 el visor navegable abría la página; la dirección
+ * aprobada lo baja acá, que es su capítulo. El mecanismo es el mismo
+ * (`visor.ts`) y por eso no hay dos conmutadores que hagan lo mismo.
  *
- * 5. **Los tres secundarios dejaron de ser tres columnas angostas.** Eran la
- *    parte más floja de la página: en 219px de ancho no entra un caso, entra
- *    una miniatura. Ahora son tres filas y cada una tiene lugar para decir algo.
+ * ── El riel no son pestañas de texto ─────────────────────────────────────
+ *
+ * Son las capturas reales en webp. Se eligió mirando: cuatro palabras sueltas
+ * obligan a recordar qué era "Mora"; cuatro miniaturas dejan elegir por lo que
+ * se ve, que es lo que hace alguien evaluando a quién contratar.
+ *
+ * Siguen siendo `role="tab"` con el patrón de flechas completo: cambia lo que
+ * se ve, no la semántica.
  */
-import Button from '@/components/ui/Button.astro';
 import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
 import { worlds } from '@/data/worlds';
+import PreviewBarberia from '@/components/worlds/PreviewBarberia.astro';
+import PreviewCafeteria from '@/components/worlds/PreviewCafeteria.astro';
+import PreviewEscritor from '@/components/worlds/PreviewEscritor.astro';
+import PreviewEmpresa from '@/components/worlds/PreviewEmpresa.astro';
 
-const destacado = worlds.find((w) => w.id === 'empresa')!;
-const resto = worlds.filter((w) => w.id !== 'empresa');
+const previews = {
+  barberia: PreviewBarberia,
+  cafeteria: PreviewCafeteria,
+  escritor: PreviewEscritor,
+  empresa: PreviewEmpresa,
+} as const;
 
-/**
- * El orden de lectura del capítulo, numerado.
+/*
+ * Arranca en `empresa` (Nodal), igual que el export.
  *
- * El referente numera los proyectos 01…04 y esa numeración hace un trabajo
- * real: convierte cuatro piezas sueltas en una serie, y le dice a quien mira
- * que hay un recorrido con principio y final. Es la misma lógica por la que
- * "Cómo trabajamos" conserva su número y las demás secciones no.
+ * No es arbitrario: es el mundo más cercano al público que más consulta —una
+ * pyme que necesita explicar un servicio— y el que mejor muestra que el
+ * estudio no hace sólo páginas bonitas.
  */
-const ordenados = [destacado, ...resto];
-const numero = (id: string) => String(ordenados.findIndex((w) => w.id === id) + 1).padStart(2, '0');
+const inicial = 'empresa';
+const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === inicial ? 1 : 0));
 ---
 
 <!--
-  ── La entrada de capítulo va en VERDE ───────────────────────────────────
+  `tone="inverse"` y no `sunken`: el capítulo del portfolio es el CONTRASTE de
+  la página, y ése es el corazón de "capítulos que alternan charcoal y marfil".
 
-  Mirando la home entera, entre el hero y el contacto había un 54 % de página
-  sobre exactamente el mismo papel, y el tramo más largo era Soluciones →
-  Casos: las dos secciones más grandes, una detrás de la otra, sin ningún
-  corte de superficie.
-
-  La banda parte ese tramo justo por el medio. Y no es un recurso decorativo:
-  usa la misma regla que ordena todo el sistema —verde para el estudio, papel
-  para el trabajo—, así que el estudio ANUNCIA el capítulo y después se corre
-  para que entren las obras.
-
-  Altura proporcionada, no un segundo hero: sólo la marca de sección, el
-  título y la bajada. Sin botón, sin imagen, sin altura mínima.
-
-  El id vive acá y no en el cuerpo: al tocar "Ejemplos" se aterriza en el
-  cambio de color, que es lo que hace sentir que empieza otro capítulo.
+  Con `sunken` el capítulo quedaba a un escalón del fondo y en tema oscuro la
+  home entera se leía como un solo bloque de carbón. Con `inverse` se da vuelta
+  con el tema: en claro es el capítulo de carbón que ya tenía el sitio, y en
+  oscuro es el bloque de papel que abre el export.
 -->
-<section id="portfolio" aria-labelledby="portfolio-titulo">
-  <div class="casos__banda surface-inverse bg-carbon-900">
-    <div class="shell casos__entrada">
-      <IndiceSeccion label="Casos de estudio" titleId="portfolio-titulo" class="max-w-2xl">
-        Cuatro proyectos, cuatro mundos.
-      </IndiceSeccion>
+<Section id="portfolio" tone="inverse" aria-labelledby="portfolio-titulo" class="portfolio">
+  <IndiceSeccion numero="03" label="Proyectos destacados" titleId="portfolio-titulo">
+    Cuatro páginas, cuatro maneras <span class="portfolio__quiebre">de resolver</span>.
+  </IndiceSeccion>
 
-      <p class="caso__intro">
-        El mismo estudio resolviendo cuatro problemas distintos. No es un tema de color: cambian la
-        estructura, la tipografía y el ritmo, porque cambia lo que la página tiene que lograr.
-      </p>
+  <p class="portfolio__nota">
+    Proyectos conceptuales. Cada uno tiene su propia dirección de arte: cambian tipografía, densidad
+    y ritmo, no sólo el color.
+  </p>
+
+  <div class="portfolio__visor" data-visor>
+    <div class="portfolio__escena">
+      <!--
+          El marco con cromo de navegador.
+
+          Acá SÍ va el cromo, al revés que en el hero de la v4: el escenario
+          muestra "un sitio publicado", y la barra de direcciones es lo que
+          convierte una imagen en la prueba de que existe una página.
+        -->
+      <div class="portfolio__marco visor__marco">
+        <div class="portfolio__cromo" aria-hidden="true">
+          <span class="portfolio__punto"></span>
+          <span class="portfolio__punto"></span>
+          <span class="portfolio__punto"></span>
+          {
+            worlds.map((w) => (
+              <span
+                class="portfolio__url caso__dominio"
+                data-visor-ficha={w.id}
+                hidden={w.id !== inicial}
+              >
+                {w.demoDomain}
+              </span>
+            ))
+          }
+        </div>
+
+        <div class="portfolio__escenario">
+          {
+            ordenados.map((w) => {
+              const Preview = previews[w.id];
+              const activo = w.id === inicial;
+              return (
+                <div
+                  class="visor__panel portfolio__panel"
+                  id={`portfolio-panel-${w.id}`}
+                  data-visor-panel={w.id}
+                  role="tabpanel"
+                  aria-label={`${w.brand} — ${w.kind}`}
+                  hidden={!activo}
+                >
+                  {/*
+                    Markup real escalado, no una captura: la demo se ve como es.
+
+                    `aria-hidden` porque a esta escala el texto se pinta a 7px y
+                    funciona como ilustración, no como contenido legible. Quien
+                    usa lector de pantalla recibe el nombre del proyecto, su
+                    rubro y el enlace a la demo, que es donde el contenido sí se
+                    puede leer.
+                  */}
+                  <div class="visor__lienzo" data-visor-lienzo aria-hidden="true">
+                    <Preview />
+                  </div>
+                  <noscript>
+                    <img
+                      class="visor__estatico"
+                      src={`/portfolio/${w.id}-720.webp`}
+                      srcset={`/portfolio/${w.id}-400.webp 400w, /portfolio/${w.id}-720.webp 720w, /portfolio/${w.id}-1440.webp 1440w`}
+                      sizes="(min-width: 64rem) 58vw, 92vw"
+                      alt={`Sitio de ${w.brand}, ${w.kind.toLowerCase()}`}
+                      width="1440"
+                      height="900"
+                      loading={activo ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </noscript>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <!--
+        Las fichas se renderizan TODAS visibles y el JS oculta las que no están
+        en escena.
+
+        Al revés —ocultas en el servidor— sin JavaScript se veía UN solo
+        proyecto y los otros tres desaparecían: la grilla anterior mostraba los
+        cuatro, así que habría sido una regresión de contenido a cambio de una
+        mejora visual. Con este orden, sin JS la sección degrada a una lista de
+        los cuatro con su enlace a la demo, y con JS es el escenario del export.
+      -->
+      <div class="portfolio__fichas">
+        {
+          worlds.map((w) => (
+            <article class="portfolio__ficha" data-visor-ficha={w.id}>
+              <p class="portfolio__rubro">{w.kind}</p>
+              <h3 class="portfolio__marca">{w.brand}</h3>
+              <p class="portfolio__headline">{w.headline}</p>
+              <dl class="portfolio__par">
+                <dt class="portfolio__par-t">El problema</dt>
+                <dd class="portfolio__par-d">{w.goal}</dd>
+                <dt class="portfolio__par-t">Qué hicimos</dt>
+                <dd class="portfolio__par-d">{w.solucion}</dd>
+              </dl>
+              <a class="portfolio__demo" href={w.demoPath}>
+                Ver demo completa
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M5 11L11 5M11 5H6M11 5v5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+          ))
+        }
+      </div>
     </div>
-  </div>
 
-  <!--
-    El cuerpo vuelve al papel: acá manda el color de cada obra.
+    <!--
+        El riel.
 
-    Va DENTRO de `#portfolio` y no como sección hermana. El primer intento los
-    separó y las pruebas lo cazaron enseguida: cuatro casos que ya no estaban
-    dentro de `#portfolio`. Y tenían razón, no era un detalle de selector: el
-    ancla de "Ejemplos" tiene que abarcar el capítulo entero, no sólo su cartel
-    de entrada.
-  -->
-  <Section tone="sunken" class="casos__cuerpo">
-    {
-      /*
-      ── Grilla 2×2, no cuatro franjas alternadas ─────────────────────────
-
-      Antes había un caso destacado a todo el ancho y tres filas
-      imagen ↔ texto que se alternaban de lado. Cada caso ocupaba una franja
-      larga, y leídos los cuatro seguidos el ojo hacía un zig-zag de más de
-      2000px: para entender que hay cuatro trabajos había que recorrer el
-      capítulo entero.
-
-      La alternancia estaba puesta para que tres filas iguales no se leyeran
-      como una plantilla repetida. Resolvía eso y creaba el problema de al
-      lado. Una grilla lo resuelve mejor y sin efecto colateral: cuatro celdas
-      iguales no se leen como plantilla, se leen como CATÁLOGO, que es
-      exactamente lo que este capítulo es.
-
-      Con dos columnas los cuatro casos entran casi en una pantalla, la
-      captura sigue siendo lo primero de cada celda y la comparación entre
-      mundos —que es el argumento del portfolio— pasa a ser directa: se ven
-      dos obras al mismo tiempo en vez de una cada vez que se scrollea.
-
-      Se cayó la distinción destacado/fila. Los cuatro pesan igual porque los
-      cuatro valen igual; la jerarquía la sigue dando el número, que dice en
-      qué orden leerlos.
-    */
-    }
-    <div class="casos__grilla">
+        `role="tablist"` con las flechas del patrón: cambia el aspecto, no la
+        semántica. En móvil scrollea en una fila con `scroll-snap`; envolver
+        dejaba dos filas de miniaturas y el riel dejaba de leerse como riel.
+      -->
+    <div class="portfolio__riel" role="tablist" aria-label="Elegí un proyecto">
       {
-        ordenados.map((world) => (
-          <article class="caso">
-            <a href={world.demoPath} class="caso__marco" aria-label={`Ver ${world.brand}`}>
+        ordenados.map((w, i) => {
+          const activo = w.id === inicial;
+          return (
+            <button
+              type="button"
+              role="tab"
+              class="portfolio__slot"
+              data-visor-tab={w.id}
+              aria-selected={activo ? 'true' : 'false'}
+              aria-controls={`portfolio-panel-${w.id}`}
+              tabindex={activo ? 0 : -1}
+            >
               <img
-                src={`/portfolio/${world.id}-720.webp`}
-                srcset={`/portfolio/${world.id}-400.webp 400w, /portfolio/${world.id}-720.webp 720w, /portfolio/${world.id}-1440.webp 1440w`}
-                sizes="(min-width: 900px) 44vw, 92vw"
-                alt={`Sitio de ${world.brand}, ${world.kind.toLowerCase()}`}
+                class="portfolio__mini"
+                src={`/portfolio/${w.id}-400.webp`}
+                srcset={`/portfolio/${w.id}-400.webp 400w, /portfolio/${w.id}-720.webp 720w, /portfolio/${w.id}-1440.webp 1440w`}
+                sizes="(min-width: 64rem) 22vw, 68vw"
+                alt=""
                 width="1440"
                 height="900"
                 loading="lazy"
                 decoding="async"
               />
-            </a>
-
-            <p class="caso__ficha">
-              <span class="caso__num">{numero(world.id)}</span>
-              <span class="caso__tipo">{world.kind}</span>
-            </p>
-            <h3 class="caso__marca">{world.brand}</h3>
-
-            <dl class="caso__par">
-              <dt>El problema</dt>
-              <dd>{world.goal}</dd>
-              <dt>Qué hicimos</dt>
-              <dd>{world.solucion}</dd>
-            </dl>
-
-            <p class="caso__dominio">{world.demoDomain}</p>
-            <a href={world.demoPath} class="caso__link">
-              Ver el proyecto <span aria-hidden="true">→</span>
-            </a>
-          </article>
-        ))
+              <span class="portfolio__slot-meta">
+                <span class="portfolio__slot-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="portfolio__slot-nombre">{w.brand}</span>
+              </span>
+              <span class="portfolio__slot-rubro">{w.tab}</span>
+            </button>
+          );
+        })
       }
     </div>
 
-    <div class="caso__cierre">
-      <p>¿Cuál se parece más a lo que necesitás?</p>
-      <Button href="/#contacto" size="lg">Solicitar cotización</Button>
-    </div>
-  </Section>
-</section>
+    <p class="portfolio__cierre">
+      <span>¿Cuál se parece más a lo que necesitás?</span>
+      <Button href="/#contacto" size="md">Solicitar cotización</Button>
+    </p>
+  </div>
+</Section>
+
+<script>
+  // Sólo la home tiene escenario: las cuatro demos no cargan este código.
+  import { iniciarVisor } from '@/scripts/visor';
+  iniciarVisor();
+</script>
 
 <style>
-  /* Altura de la banda: la mínima que deja respirar al título y la bajada.
-     Con el relleno de `Section` habría quedado un bloque de más de 400px, que
-     ya es un hero secundario y no una entrada de capítulo. */
-  .casos__entrada {
-    padding-block: var(--space-5) var(--space-6);
+  .portfolio__quiebre {
+    /* Empuja "de resolver" al segundo renglón donde hay lugar, sin forzar un
+       <br> que en móvil dejaría una línea huérfana de dos palabras. */
+    display: inline-block;
   }
 
-  @media (min-width: 1024px) {
-    .casos__entrada {
-      padding-block: var(--space-7) var(--space-6);
-    }
-  }
-
-  /*
-   * El aire bajo el título se declara acá, no se resta de otro lado.
-   *
-   * Antes esto era `margin-top: calc(var(--space-5) * -1)`: un tirón de -32px
-   * para compensar el margen inferior del encabezado. En escritorio funcionaba
-   * de casualidad, pero en celular ese margen baja a 28px y el tirón se lo
-   * comía entero: el párrafo quedaba PEGADO al título, sin separación.
-   *
-   * Restarle margen a otro componente siempre es frágil, porque depende de un
-   * valor que ese componente puede cambiar. Se anula el margen del encabezado
-   * y el espacio se declara una sola vez, acá.
-   */
-  .casos__entrada :global(.indice) {
-    margin-bottom: 0;
-  }
-
-  .caso__intro {
-    margin-top: var(--space-4);
+  .portfolio__nota {
+    color: var(--color-text-inverse-subtle);
     max-width: 52ch;
-    /* Sobre el campo verde, no sobre papel. */
-    color: var(--color-text-inverse-muted);
-    font-size: var(--text-lg);
+    margin: 0 0 clamp(2.5rem, 2rem + 3vw, 4rem);
   }
 
-  /*
-   * La grilla del catálogo.
-   *
-   * Dos columnas desde 900px. Abajo de eso una sola: a 768 dos celdas dan
-   * ~350px cada una, y con captura, ficha, par problema/solución y enlace
-   * adentro eso deja líneas de 30 caracteres. La grilla se cae antes de que
-   * empiece a apretar, no cuando ya aprieta.
-   *
-   * El hueco entre filas es más del doble que el de columnas a propósito: son
-   * los dos ejes de lectura y no pesan igual. Dos casos lado a lado se
-   * comparan; dos casos uno debajo del otro son dos entradas distintas del
-   * catálogo y necesitan más aire para no encadenarse.
-   */
-  .casos__grilla {
+  .portfolio__visor {
     display: grid;
-    gap: var(--space-7) var(--space-6);
+    gap: clamp(2rem, 1.5rem + 3vw, 3.5rem);
   }
 
-  @media (min-width: 900px) {
-    .casos__grilla {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .portfolio__escena {
+    display: grid;
+    gap: clamp(1.75rem, 1.25rem + 3vw, 3rem);
+    align-items: start;
   }
 
-  /*
-   * ── Cada caso es una FICHA, con superficie y marco propios ──────────────
-   *
-   * El problema no era el espaciado. Los cuatro casos estaban apoyados sobre
-   * el mismo papel que la sección, así que por más aire que se les pusiera
-   * entre medio seguían leyéndose como una sola mancha continua de contenido:
-   * nada decía dónde terminaba Nodal y empezaba Filo, y la captura de un caso
-   * no pertenecía visiblemente al texto que tenía debajo.
-   *
-   * Se resuelve con figura y fondo, que es lo único que separa de verdad:
-   * el capítulo entero baja a marfil-200 y cada ficha sube a marfil-50. Un
-   * paso de superficie hacia abajo y dos hacia arriba, más un marco de 1px:
-   * ahí ya no hay ambigüedad sobre qué pertenece a qué.
-   *
-   * No es una tarjeta de SaaS y la diferencia no es de opinión: no hay sombra,
-   * no hay degradado, no levita al pasar el mouse y el radio es el chico del
-   * sistema. Es una lámina de catálogo apoyada sobre la mesa.
-   */
-  .caso {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--color-marfil-500);
-    border-radius: var(--radius-sm);
-    background: var(--color-surface-raised);
-    transition: border-color var(--duration-base) var(--ease-out-quart);
-    /* Sin relleno arriba: la captura tiene que tocar el borde. */
-    padding: 0 var(--space-5) var(--space-5);
-  }
+  /* ── El marco ──────────────────────────────────────────────────────── */
 
-  /*
-   * El capítulo de las obras se compone más ancho que el resto de la página.
-   *
-   * El contenedor general mide 78rem; acá pasa a 88rem. No es un capricho de
-   * layout: el sistema dice que el color pertenece al trabajo, y las capturas
-   * estaban centradas con papel a los dos lados, así que el marco se quedaba
-   * con más superficie que el cuadro. Diez rem más de contenedor son ~140px
-   * más de obra en pantalla.
-   *
-   * Sólo por encima de 1280: abajo de eso el contenedor ya no llega a 78rem y
-   * ensancharlo no cambia nada.
-   */
-  /*
-   * El override va sobre el CONTENEDOR, no sobre los hijos.
-   *
-   * Primer intento: `max-width: 88rem` en las tarjetas. No hizo nada, porque
-   * el `.shell` que las envuelve mide 78rem y un bloque no puede ser más ancho
-   * que su contenedor. Había que ensanchar el contenedor.
-   *
-   * `:global` porque `.shell` es una clase del sistema y vive en global.css.
-   * El scoping de Astro le agrega el atributo a `.casos__cuerpo`, así que la
-   * regla queda en (0,3,0) contra el (0,1,0) de `.shell` y gana sin
-   * `!important`.
-   */
-  @media (min-width: 1280px) {
-    .casos__cuerpo :global(.shell) {
-      max-width: 88rem;
-    }
-  }
-
-  /*
-   * Radio chico y sin sombra: la captura es una lámina apoyada en la página,
-   * no una tarjeta flotando. Es la misma forma del visor del hero, que es lo
-   * que hace que la firma se repita en lugar de aparecer una sola vez.
-   */
-  /*
-   * La captura sangra hasta el marco de la ficha.
-   *
-   * Con márgenes negativos del mismo valor que el relleno lateral, la imagen
-   * llega a los tres bordes de arriba. Es lo que hace que la obra y su texto se
-   * lean como UNA pieza: si la captura quedara flotando con papel alrededor,
-   * la ficha volvería a ser un contenedor con cosas adentro en vez de un
-   * bloque. El radio lo recorta el `overflow: hidden` de `.caso`.
-   */
-  /*
-   * `overflow: hidden` es lo que faltaba, y es la causa de la línea negra.
-   *
-   * Al reescribir esta regla para poder anclar el degradado se perdió el
-   * recorte que tenía. Con la imagen escalando en hover y el marco sin
-   * recortar, la captura se salía 2.98px por abajo —medido, en las cuatro
-   * fichas— y esos tres píxeles caían FUERA del desvanecido, que está anclado
-   * al marco y no crece con ella. Sobre Filo, que es casi negra, eso es
-   * literalmente una línea negra sobre el papel.
-   *
-   * El zoom se fue igual (ver el hover más abajo), así que hoy no hay nada que
-   * recortar. Queda de todos modos: cualquier cosa que en el futuro se mueva
-   * acá adentro queda contenida y no puede volver a pisar la ficha.
-   */
-  .caso__marco {
+  .portfolio__marco {
     position: relative;
-    display: block;
     overflow: hidden;
-    margin-inline: calc(var(--space-5) * -1);
-    /*
-     * El fondo del marco tiene que ser EL PAPEL DE LA FICHA, no marfil-200.
-     *
-     * Era marfil-200 como color de espera mientras carga la captura. Con el
-     * desvanecido hecho por máscara eso deja de ser inocente: al volverse
-     * transparente la imagen, lo que asoma por detrás es este fondo, no el de
-     * la ficha. Quedaba una banda un paso más oscura con su propio borde
-     * inferior —justo la costura que había que sacar—.
-     *
-     * Con el mismo crema que la ficha la disolución termina en la nada, y de
-     * paso el color de espera deja de verse mientras la imagen carga.
-     */
-    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-lg);
+    background-color: #faf7f1;
+    /* La sombra más contenida del sitio: levanta el marco del papel sin
+       convertirlo en una tarjeta flotante. */
+    box-shadow: var(--shadow-sm);
+  }
+
+  .portfolio__cromo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    /* Fijos: adentro del marco manda la demo, que es siempre clara. */
+    background-color: #e6dfd2;
+    border-bottom: 1px solid #d5cbba;
+  }
+
+  .portfolio__punto {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background-color: #b9ad99;
+    flex: none;
+  }
+
+  .portfolio__url {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: #5e554c;
+    margin-left: 0.75rem;
+    /* Nunca parte el marco por una URL larga. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   /*
-   * La captura, protagonista de la ficha.
+   * El marco, el lienzo y el panel.
    *
-   * Recorte 16/10 anclado arriba: ahí está el hero de cada demo, que es la
-   * pantalla que define el mundo. Centrado cortaba por la mitad del contenido
-   * y no se entendía qué se estaba mirando.
-   *
-   * Estas declaraciones estaban partidas en DOS reglas `.caso__marco img`
-   * separadas por 190 líneas. No se pisaban —cada una tocaba propiedades
-   * distintas— pero es exactamente la forma en que este archivo ya se rompió
-   * dos veces: una regla duplicada más abajo gana por cascada y el ajuste de
-   * arriba deja de existir sin que nada avise. Van juntas.
+   * Estos estilos estaban en `Visor.astro` con alcance de componente, así que
+   * NO llegaban acá: los estilos con `scope` de Astro sólo aplican al archivo
+   * que los declara. Se copian, no se globalizan, porque el escenario del
+   * portfolio es el único lugar del sitio que los usa.
    */
-  .caso__marco img {
+  .portfolio__marco {
+    /* Reinicia el contexto de color. NO es cosmético: dentro del marco manda
+       la demo, no la superficie del capítulo. Sin esto, lo que la demo no
+       declara hereda el color del capítulo y la carta de Mora sale blanco
+       sobre blanco. La auditoría lo midió en 1.15; a ojo no se ve. */
+    color: var(--color-text);
+  }
+
+  /*
+   * La proporción vive en el ESCENARIO, no en el marco.
+   *
+   * Si viviera en el marco, la barra del navegador se sumaría a la altura y el
+   * lienzo —que se posiciona en `top: 0` del contenedor— quedaría corrido
+   * hacia arriba, tapando el cromo. Es exactamente lo que pasaba.
+   */
+  .portfolio__escenario {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (min-width: 40rem) {
+    .portfolio__escenario {
+      /*
+       * 19/12 y no 16/10, y el número sale de medir las cuatro demos.
+       *
+       * Cada mundo tiene su propio alto natural sobre el lienzo de 1280:
+       * Nodal 673px, Elena 758, Mora 769, Filo 808. Con 16/10 la caja daba
+       * 457px de alto y Filo —la más larga— se recortaba 6px justo en su
+       * franja de precios. 19/12 la deja entrar entera.
+       *
+       * Las más cortas dejan una banda del papel del marco abajo, igual que en
+       * el export. Es preferible a que el marco cambie de alto al cambiar de
+       * proyecto: eso movería el riel debajo cada vez.
+       */
+      aspect-ratio: 19 / 12;
+    }
+  }
+
+  .portfolio__panel {
+    display: block;
+  }
+
+  .portfolio__panel[hidden] {
+    display: none;
+  }
+
+  .portfolio__escenario :global(.visor__lienzo) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--visor-lienzo, 390px);
+    transform: scale(var(--visor-escala, 1));
+    transform-origin: top left;
+    /* Sin JS no hay escala calculada, así que no se muestra: en su lugar
+       aparece la captura del `<noscript>`. */
+    display: none;
+  }
+
+  :global(.js) .portfolio__escenario :global(.visor__lienzo) {
+    display: block;
+  }
+
+  .portfolio__escenario :global(.visor__estatico) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* ── La ficha ──────────────────────────────────────────────────────── */
+
+  .portfolio__rubro {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-cobre-inverse);
+    margin: 0 0 0.75rem;
+  }
+
+  .portfolio__marca {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-inverse);
+    margin: 0 0 1rem;
+  }
+
+  /*
+   * Medida de lectura de la ficha.
+   *
+   * Debajo de 64rem el escenario deja de tener dos columnas y la ficha pasa a
+   * ocupar todo el ancho: a 1023px la auditoría midió 88 caracteres por
+   * renglón, más del doble de lo cómodo. Arriba de ese corte la columna ya
+   * limita sola y el tope no molesta.
+   */
+  .portfolio__ficha {
+    max-width: 62ch;
+  }
+
+  .portfolio__headline {
+    color: var(--color-text-inverse);
+    margin: 0 0 1.5rem;
+  }
+
+  /* El par problema/solución: rótulo en la mono, texto en la sans. Sin caja
+     alrededor, separado por una regla, igual que el resto del sistema. */
+  .portfolio__par {
+    margin: 0 0 1.75rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .portfolio__par-t {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+    border-top: 1px solid var(--color-border-inverse);
+    padding-top: 0.9rem;
+  }
+
+  .portfolio__par-d {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-inverse-muted);
+  }
+
+  .portfolio__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin: clamp(2.5rem, 2rem + 2.5vw, 3.5rem) 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border-inverse);
+    color: var(--color-text-inverse-muted);
+  }
+
+  .portfolio__solucion {
+    color: var(--color-text-muted);
+    margin: 0 0 1.75rem;
+  }
+
+  .portfolio__demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-surface-inverse);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-inverse);
+    color: var(--color-text-inverse);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color 160ms var(--ease-out-quart);
+  }
+
+  .portfolio__demo:hover {
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+  }
+
+  .portfolio__demo svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+  }
+
+  /* ── El riel ───────────────────────────────────────────────────────── */
+
+  .portfolio__riel {
+    display: grid;
+    grid-auto-flow: column;
+    /* 68 % del ancho: la siguiente miniatura asoma y avisa que hay más. Con
+       columnas completas nadie descubre que el riel scrollea. */
+    grid-auto-columns: 68%;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Aire para que el borde de foco no quede recortado por el overflow. */
+    padding-block: 0.25rem;
+  }
+
+  .portfolio__riel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio__slot {
+    scroll-snap-align: start;
+    display: grid;
+    gap: 0;
+    text-align: left;
+    /*
+     * La regla superior es la marca de lo activo, igual que en el export.
+     * Transparente y no ausente: si apareciera al activarse empujaría 2px la
+     * miniatura y el riel entero temblaría al cambiar de proyecto.
+     */
+    border-top: 2px solid transparent;
+    padding-top: 0.875rem;
+    transition: border-color 200ms var(--ease-out-quart);
+  }
+
+  .portfolio__slot[aria-selected='true'] {
+    border-top-color: var(--color-cobre-inverse);
+  }
+
+  .portfolio__mini {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top center;
-
-    /*
-     * El pie de la captura se disuelve en la ficha. Con MÁSCARA, no con una capa
-     * de color encima.
-     *
-     * ── Por qué el degradado pintado encima no alcanzaba ────────────────────
-     *
-     * La primera versión ponía un `::after` con un degradado hacia el papel de
-     * la ficha. Funcionaba en Filo, que termina casi en negro y por lo tanto
-     * tiene mucho recorrido hasta el marfil. En Nodal no: esa captura termina en
-     * un bloque liso de gris FRÍO, y lo que lo separa del papel no es
-     * luminosidad sino temperatura. Un degradado hacia crema sobre un gris
-     * clarito casi no lo mueve, así que el escalón quedaba igual de recto.
-     *
-     * El problema de fondo es que un color pintado encima no es adaptativo:
-     * siempre tiñe hacia el mismo lado con la misma fuerza, sin importar con qué
-     * termine cada imagen.
-     *
-     * `mask-image` no tiñe: BORRA. La captura se vuelve progresivamente
-     * transparente y lo que aparece debajo es el papel real de la ficha, sea
-     * cual sea. Con eso el mismo perfil sirve para una imagen que termina en
-     * negro, en blanco frío o en terracota, y no hay forma de que aparezca una
-     * costura: no hay ninguna capa con borde propio.
-     *
-     * Y no puede desincronizarse. Si mañana cambia el fondo de la ficha, el
-     * degradado pintado habría quedado apuntando a un color viejo; la máscara no
-     * conoce ningún color.
-     *
-     * El perfil está corrido hacia abajo —opaco hasta el 55 % del tramo— para
-     * que la disolución se concentre al final y no lave contenido: en Filo la
-     * barra de precios se lee entera, en Nodal la fila de datos también.
-     */
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 74%,
-      rgb(0 0 0 / 0.86) 84%,
-      rgb(0 0 0 / 0.45) 93%,
-      transparent 100%
-    );
+    border: 1px solid var(--color-border-inverse);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    /* Lo no elegido se atenúa, no se apaga: sigue siendo legible como opción. */
+    opacity: 0.62;
+    transition:
+      opacity 200ms var(--ease-out-quart),
+      border-color 200ms var(--ease-out-quart);
   }
 
-  /*
-   * El hover ya no toca la captura.
-   *
-   * Había un `scale(1.015)` sobre la imagen. Era el origen de la línea negra,
-   * y para sostenerlo hacía falta recorte, un contexto de apilamiento propio y
-   * que el desvanecido siguiera a un elemento que cambia de tamaño: tres cosas
-   * que pueden desincronizarse por un gesto que casi no se percibe.
-   *
-   * La respuesta al hover ahora está donde tiene sentido: el marco de la ficha
-   * se firma un paso, y la flecha de "Ver el proyecto" se corre. Ninguna de
-   * las dos mueve un píxel de layout, así que no hay salto ni recomposición.
-   */
-  .caso:hover {
-    border-color: var(--color-text-subtle);
+  .portfolio__slot[aria-selected='true'] .portfolio__mini,
+  .portfolio__slot:hover .portfolio__mini {
+    opacity: 1;
+    border-color: var(--color-border-inverse-strong);
   }
 
-  .caso:focus-within {
-    border-color: var(--color-accent);
-  }
-
-  /*
-   * La ficha: número y rubro en una línea, con filete abajo.
-   *
-   * El filete es lo que separa la identificación del desarrollo. Sin él los
-   * seis datos del caso se leen como un bloque continuo; con él hay una
-   * cabecera y un cuerpo, que es como se compone una ficha de catálogo.
-   */
-  .caso__ficha {
+  .portfolio__slot-meta {
     display: flex;
-    /* El aire entre la captura y la ficha. Vivía en `.caso__texto`, el div que
-       envolvía el texto cuando la celda era imagen | texto en dos columnas. */
-    margin-top: var(--space-5);
     align-items: baseline;
-    gap: var(--space-3);
-    border-bottom: 1px solid var(--color-border-strong);
-    padding-bottom: var(--space-3);
+    gap: 0.5rem;
+    margin-top: 0.875rem;
   }
 
-  .caso__num {
-    font-family: var(--font-studio-display);
-    font-size: var(--text-lg);
-    line-height: 1;
-    color: var(--color-cobre);
-    font-variant-numeric: tabular-nums;
+  .portfolio__slot-num {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--color-cobre-inverse);
+    flex: none;
   }
 
-  .caso__tipo {
-    font-family: var(--font-studio-display);
-    font-size: var(--text-xs);
-    font-weight: var(--peso-etiqueta);
-    letter-spacing: var(--tracking-etiqueta);
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-  }
-
-  /*
-   * El nombre, con aire propio.
-   *
-   * Medido, colgaba a 8px del filete de la ficha y dejaba 12px hasta "El
-   * problema": el dato más importante de la celda era el que menos espacio
-   * tenía. Ahora respira a los dos lados, y es lo que se lee al recorrer la
-   * grilla en diagonal.
-   */
-  .caso__marca {
-    margin-top: var(--space-4);
-    font-size: var(--text-xl);
-    line-height: 1.15;
-  }
-
-  /*
-   * El par problema/decisión.
-   *
-   * En `dl` y no en párrafos sueltos porque es exactamente eso: un término y
-   * su desarrollo. La etiqueta va en versalita chiquita para que el ojo salte
-   * directo al contenido y pueda comparar los cuatro casos leyendo en diagonal.
-   */
-  .caso__par {
-    display: grid;
-    gap: 0.4rem;
-    margin-top: var(--space-5);
-  }
-
-  .caso__par dt {
-    font-family: var(--font-studio-display);
-    font-size: var(--text-xs);
-    font-weight: var(--peso-etiqueta);
-    letter-spacing: var(--tracking-etiqueta);
-    text-transform: uppercase;
-    color: var(--color-accent);
-  }
-
-  /*
-   * La etiqueta pega con su texto; los dos pares se separan entre sí.
-   *
-   * Antes había 4px entre un rótulo y su desarrollo y 12px entre un par y el
-   * siguiente: ocho píxeles de diferencia para dos jerarquías distintas. Leído
-   * de corrido, "El problema", su texto, "Qué hicimos" y el suyo formaban una
-   * sola columna de cuatro cosas sin agrupar. Con 6 y 24 los pares se ven como
-   * pares.
-   */
-  .caso__par dd {
-    margin-bottom: var(--space-4);
-    max-width: 58ch;
-    color: var(--color-text-muted);
-    font-size: var(--text-base);
-    font-weight: 450;
-    line-height: 1.5;
-  }
-
-  .caso__par dd:last-child {
-    margin-bottom: 0;
-  }
-
-  /*
-   * Dominio y enlace son el PIE de la celda, y el filete lo dice.
-   *
-   * El dominio flotaba entre el texto de la solución y el enlace con el mismo
-   * hueco a los dos lados, así que no pertenecía a ninguno de los dos. Con la
-   * regla arriba, los dos últimos datos —dónde vive y cómo entrar— quedan
-   * agrupados como el cierre de la ficha, igual que la ficha de arriba cierra
-   * el encabezado. La celda pasa a tener cabeza, cuerpo y pie.
-   *
-   * `margin-top: auto` vive acá y ya no en el enlace: lo que se empuja al
-   * fondo de la celda es el pie entero, no su última línea.
-   */
-  .caso__dominio {
-    margin-top: auto;
-    /* De borde a borde de la ficha, como el filete de un pie de página. */
-    margin-inline: calc(var(--space-5) * -1);
-    border-top: 1px solid var(--color-border);
-    padding: var(--space-4) var(--space-5) 0;
-    color: var(--color-text-subtle);
-    font-size: var(--text-xs);
-  }
-
-  /* 44px de alto: es un enlace de navegación en una lista, no un enlace
-     dentro de una oración, así que no le aplica la excepción de WCAG 2.5.8. */
-  /*
-   * El enlace en cobre, con la flecha del referente.
-   *
-   * Es el otro punto donde el acento se gana su lugar: aparece cuatro veces en
-   * todo el capítulo y siempre significa lo mismo —acá se sale del sitio hacia
-   * la obra—. La flecha se corre al pasar por encima; el subrayado lo da un
-   * filete propio y no `text-decoration`, que en una serif corta los trazos
-   * descendentes.
-   */
-  .caso__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-1);
-    min-height: 2.75rem;
-    color: var(--color-cobre);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  .caso__link span {
-    transition: transform var(--duration-base) var(--ease-out-quart);
-  }
-
-  .caso__link:hover span {
-    transform: translateX(0.25rem);
-  }
-
-  .caso__cierre {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-    border-top: 1px solid var(--color-border-strong);
-    padding-top: var(--space-5);
-  }
-
-  .caso__cierre p {
-    font-size: var(--text-xl);
+  .portfolio__slot-nombre {
+    color: var(--color-text-inverse);
+    font-size: 0.9375rem;
     font-weight: 500;
   }
 
-  /* La pregunta y el botón conviven en una linea cuando hay ancho. Apilados
-     ocupaban dos renglones para dos elementos cortos. */
-  @media (min-width: 1024px) {
-    .caso__cierre {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
+  .portfolio__slot-rubro {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+  }
+
+  /*
+   * A partir de 64rem el escenario se parte: el marco ocupa la mayor parte y
+   * la ficha vive al costado, que es la composición del export. Y el riel pasa
+   * a cuatro columnas fijas, sin scroll.
+   */
+  @media (min-width: 64rem) {
+    .portfolio__escena {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .portfolio__riel {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow-x: visible;
     }
   }
 
-  /*
-   * Acá vivían copias de `.caso__marca`, `.caso__par`, `.caso__par dd` y
-   * `.caso__dominio` con los valores compactos que usaban las filas del
-   * portfolio anterior. Al pasar a la grilla les saqué el `.caso--fila` de
-   * adelante y quedaron como reglas sin calificar MÁS ABAJO en el archivo que
-   * las buenas: por orden de cascada ganaban ellas, y el ajuste de agrupación
-   * de esta pasada no se veía por más que estuviera escrito.
-   *
-   * Se borran. Los valores que había que conservar —el nombre un paso más
-   * chico que en el destacado— ya están en la regla principal.
-   */
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio__slot,
+    .portfolio__mini,
+    .portfolio__demo {
+      transition: none;
+    }
+  }
 </style>

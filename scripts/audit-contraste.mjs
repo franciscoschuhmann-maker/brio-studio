@@ -49,6 +49,15 @@ const contraste = (a, b) => {
 };
 const sobre = (frente, alfa, fondo) => frente.map((c, i) => c * alfa + fondo[i] * (1 - alfa));
 
+/*
+ * El tema se pasa por argumento: `node scripts/audit-contraste.mjs URL oscuro`.
+ *
+ * Sin esto la auditoría medía siempre el tema claro, y el oscuro —que es la
+ * dirección aprobada y el que ve cualquiera con el sistema en modo noche—
+ * quedaba sin medir. Los dos tienen que cumplir AA.
+ */
+const TEMA = process.argv[3] === 'oscuro' ? 'oscuro' : 'claro';
+
 const browser = await chromium.launch();
 const fallas = [];
 let medidos = 0;
@@ -57,7 +66,18 @@ for (const vp of ANCHOS) {
   const page = await browser.newPage({
     viewport: { width: vp.width, height: vp.height },
     deviceScaleFactor: 1,
+    colorScheme: TEMA === 'oscuro' ? 'dark' : 'light',
   });
+
+  /* Se fija la preferencia ANTES de navegar: el script del head la lee de
+     localStorage y aplica el tema en el primer paint, sin destello. */
+  await page.addInitScript((t) => {
+    try {
+      localStorage.setItem('brio-tema', t);
+    } catch {
+      /* Modo privado: queda el que decida `prefers-color-scheme`. */
+    }
+  }, TEMA);
 
   for (const ruta of RUTAS) {
     await page.goto(BASE + ruta, { waitUntil: 'networkidle' });

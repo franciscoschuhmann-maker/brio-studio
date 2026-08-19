@@ -16,7 +16,25 @@ test.describe('Navegación y teclado', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(panel).toBeVisible();
 
-    // El primer enlace del panel recibe el foco al abrir.
+    /*
+     * El foco entra al panel al abrir.
+     *
+     * Antes esta prueba exigía que cayera en "Soluciones", que era el primer
+     * elemento enfocable cuando el panel era una cortina de enlaces sueltos. La
+     * hoja de la dirección 1b abre con una barra que tiene la marca y un botón
+     * "Cerrar", así que el primero es ése, y está bien que lo sea: es el patrón
+     * habitual de una hoja y es lo primero que se ve al abrirla.
+     *
+     * Lo que esta prueba cuida no era CUÁL elemento, era que el foco no se
+     * quede afuera del panel. Eso es lo que se verifica ahora, y además que el
+     * primer parador sea algo con nombre accesible.
+     */
+    const enfocado = page.locator('[data-menu-panel] :focus');
+    await expect(enfocado).toHaveCount(1);
+    await expect(enfocado).toHaveAccessibleName(/cerrar|soluciones/i);
+
+    // Y las opciones siguen alcanzables con el teclado desde ahí.
+    await page.keyboard.press('Tab');
     await expect(panel.getByRole('link', { name: 'Soluciones' })).toBeFocused();
 
     // Escape cierra y devuelve el foco al botón.

@@ -89,7 +89,10 @@ test.describe('Medición', () => {
     await page.locator('#portfolio').scrollIntoViewIfNeeded();
     await frenarNavegacion(page);
 
-    await page.locator('#portfolio a[href^="/demos/"]').first().click({ force: true });
+    // La ficha visible es la del proyecto en escena; las otras tres existen
+    // en el DOM pero ocultas, y un clic forzado sobre algo oculto no dispara
+    // nada: la prueba pasaría sin probar nada.
+    await page.locator('#portfolio a[href^="/demos/"]:visible').first().click();
 
     const eventos = await capa(page);
     const cta = eventos.find((e) => e.event === 'cta_click' && e.destino === 'demo');

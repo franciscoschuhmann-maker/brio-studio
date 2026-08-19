@@ -21,10 +21,26 @@ export function iniciarVisor(): void {
   const visor = document.querySelector<HTMLElement>('[data-visor]');
   if (!visor) return;
 
-  const marco = visor.querySelector<HTMLElement>('.visor__marco');
+  /*
+   * El escenario del portfolio o el marco del visor viejo, lo que exista.
+   *
+   * La escala se calcula contra el ancho del contenedor que RECORTA, no contra
+   * el marco entero: en el portfolio el marco incluye la barra del navegador y
+   * medir ahí daba una escala unos píxeles grande.
+   */
+  const marco = visor.querySelector<HTMLElement>('.portfolio__escenario, .visor__marco');
   const tabs = [...visor.querySelectorAll<HTMLButtonElement>('[data-visor-tab]')];
   const paneles = [...visor.querySelectorAll<HTMLElement>('[data-visor-panel]')];
   const enlaces = [...visor.querySelectorAll<HTMLElement>('[data-visor-ir]')];
+  /*
+   * La ficha del proyecto: rubro, nombre, qué resuelve y el enlace a la demo.
+   *
+   * En el hero no existía —el visor era sólo el marco y una línea al pie—, y
+   * en el capítulo de portfolio sí: ahí el escenario muestra el trabajo grande
+   * y al lado tiene que decir de quién es. Se cambia con el mismo mecanismo en
+   * vez de escribir un segundo conmutador que haga lo mismo.
+   */
+  const fichas = [...visor.querySelectorAll<HTMLElement>('[data-visor-ficha]')];
   if (!marco || tabs.length === 0) return;
 
   /** Ajusta la escala para que el lienzo llene el ancho del marco. */
@@ -36,12 +52,20 @@ export function iniciarVisor(): void {
     visor.style.setProperty('--visor-escala', String(ancho / lienzo));
   };
 
+  /*
+   * Las fichas llegan del servidor TODAS visibles, para que sin JavaScript se
+   * vean los cuatro proyectos. Apenas hay JS se pasa al modo escenario, y esta
+   * primera pasada es la que lo hace.
+   */
   const mostrar = (id: string): void => {
     for (const panel of paneles) {
       panel.hidden = panel.dataset.visorPanel !== id;
     }
     for (const enlace of enlaces) {
       enlace.hidden = enlace.dataset.visorIr !== id;
+    }
+    for (const ficha of fichas) {
+      ficha.hidden = ficha.dataset.visorFicha !== id;
     }
     for (const tab of tabs) {
       const activo = tab.dataset.visorTab === id;
@@ -77,6 +101,17 @@ export function iniciarVisor(): void {
       siguiente.focus();
     });
   }
+
+  /*
+   * Pasa a modo escenario.
+   *
+   * Las fichas llegan visibles desde el servidor para que sin JavaScript se
+   * vean los cuatro proyectos; acá se oculta todo menos el que está en escena.
+   * El id sale de la pestaña que el servidor marcó como seleccionada, así que
+   * no hay un valor inicial duplicado entre el componente y este archivo.
+   */
+  const inicial = tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.visorTab;
+  if (inicial) mostrar(inicial);
 
   escalar();
 

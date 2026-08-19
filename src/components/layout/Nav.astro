@@ -1,7 +1,8 @@
 ---
-import { site, nav } from '@/config/site';
+import { site, nav, contact } from '@/config/site';
 import Button from '@/components/ui/Button.astro';
-import Wordmark from '@/components/ui/Wordmark.astro';
+import Marca from '@/components/ui/Marca.astro';
+import InterruptorTema from '@/components/ui/InterruptorTema.astro';
 ---
 
 <header
@@ -29,7 +30,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       class="-mx-2 inline-flex min-h-12 items-center rounded-sm px-2 py-1.5"
       aria-label={`${site.name} — ir al inicio`}
     >
-      <Wordmark />
+      <Marca />
     </a>
 
     <nav aria-label="Principal" class="col-start-2 hidden items-center gap-5 lg:flex">
@@ -45,7 +46,10 @@ import Wordmark from '@/components/ui/Wordmark.astro';
       }
     </nav>
 
-    <div class="hidden justify-self-end lg:block">
+    <!-- Interruptor y CTA comparten la tercera columna: son dos cosas en el
+         mismo lugar, no dos columnas. -->
+    <div class="col-start-3 hidden items-center gap-2 justify-self-end lg:flex">
+      <InterruptorTema />
       <Button href={nav.cta.href} size="sm">{nav.cta.label}</Button>
     </div>
 
@@ -78,6 +82,7 @@ import Wordmark from '@/components/ui/Wordmark.astro';
         botón quedaba casi negro sobre el hero casi negro: **1.03 de
         contraste**, o sea invisible. Y en móvil es la única puerta al menú.
       -->
+      <InterruptorTema class="lg:hidden" />
       <button
         type="button"
         data-menu-toggle
@@ -126,35 +131,56 @@ import Wordmark from '@/components/ui/Wordmark.astro';
   para que el foco pueda entrar sin esperar hidratación. Cerrado usa `hidden`,
   así queda fuera del orden de tabulación.
 -->
+<!--
+  El velo. Oscurece la página congelada detrás de la hoja.
+
+  No es decorativo: sin él, el papel del panel se apoya sobre un fondo del
+  mismo papel y la hoja deja de leerse como una capa. Cierra al tocarlo, que es
+  lo que todo el mundo intenta primero.
+-->
+<div data-menu-velo hidden class="fixed inset-0 z-30 lg:hidden" aria-hidden="true"></div>
+
 <div
   id="menu-movil"
   data-menu-panel
   hidden
-  class="border-border bg-surface fixed inset-x-0 top-18 z-40 overflow-y-auto overscroll-contain border-t lg:hidden"
-  style="height: calc(100dvh - var(--altura-nav, 4.5rem))"
+  class="menu-hoja border-border bg-surface fixed inset-x-0 bottom-0 z-40 overflow-y-auto overscroll-contain border-t lg:hidden"
 >
-  <nav aria-label="Principal móvil" class="shell flex flex-col gap-1 py-5">
+  <!--
+    El asa. Puramente visual —`aria-hidden`— y no arrastrable: dice "esto es
+    una hoja que subió desde abajo", que es lo que hace entender el gesto sin
+    explicarlo. Prometer un arrastre que no existe sería peor que no ponerla.
+  -->
+  <div class="menu-hoja__asa" aria-hidden="true"></div>
+
+  <div class="shell menu-hoja__barra">
+    <Marca />
+    <button type="button" data-menu-cerrar class="menu-hoja__cerrar">Cerrar</button>
+  </div>
+
+  <nav aria-label="Principal móvil" class="shell menu-hoja__nav">
     {
       nav.primary.map((item) => (
-        <a
-          href={item.href}
-          data-menu-link
-          class="text-text hover:text-accent border-border rounded-sm border-b px-1 py-3.5 text-lg transition-colors duration-[160ms]"
-        >
+        <a href={item.href} data-menu-link class="menu-hoja__enlace">
           {item.label}
         </a>
       ))
     }
     <!--
-        La etiqueta sale de la config, igual que el CTA de escritorio. Estaba
-        escrita a mano como "Pedir propuesta" y con el menú abierto quedaban
-        DOS textos distintos para la misma acción a diez píxeles de distancia:
-        "Cotizar" en la barra y "Pedir propuesta" en el panel. Acá hay ancho de
-        sobra para la etiqueta completa.
-      -->
-    <Button href={nav.cta.href} size="lg" class="mt-3 w-full" data-menu-link>
+      La etiqueta sale de la config, igual que el CTA de escritorio. Estaba
+      escrita a mano como "Pedir propuesta" y con el menú abierto quedaban DOS
+      textos distintos para la misma acción a diez píxeles de distancia.
+    -->
+    <Button href={nav.cta.href} size="lg" variant="cobre" class="mt-4 w-full" data-menu-link>
       {nav.cta.label}
     </Button>
+
+    <!-- Los datos salen de la config, nunca escritos acá: hay una prueba que
+         falla si un componente los hardcodea. -->
+    <p class="menu-hoja__pie">
+      <a href={`https://wa.me/${contact.whatsapp}`} rel="noopener" data-menu-link>WhatsApp</a>
+      <span>{contact.responseWindow}</span>
+    </p>
   </nav>
 </div>
 
@@ -166,4 +192,122 @@ import Wordmark from '@/components/ui/Wordmark.astro';
 
 <script>
   import '@/scripts/nav';
+  import { iniciarTema } from '@/scripts/tema';
+
+  iniciarTema();
 </script>
+
+<style>
+  /* ── El menú móvil como hoja inferior ───────────────────────────────── */
+
+  .menu-hoja {
+    /*
+     * Sube desde abajo, no baja desde la barra.
+     *
+     * En un teléfono el pulgar vive en el tercio inferior de la pantalla: una
+     * hoja que aparece ahí pone las opciones donde ya está la mano, en vez de
+     * obligar a estirarse hasta arriba. Es lo que trae el export y es la razón
+     * por la que se adoptó.
+     *
+     * `max-height` y no `height`: con cuatro enlaces la hoja mide lo que
+     * necesita y deja ver la página detrás, que es lo que hace entender que
+     * está encima de algo. El tope evita que en pantallas cortas —o con el
+     * teclado abierto— pase de largo.
+     *
+     * `dvh` y no `vh`: en iOS Safari `vh` cuenta la barra de direcciones que se
+     * esconde al scrollear, y la hoja quedaba cortada por abajo.
+     */
+    max-height: min(78dvh, 34rem);
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+    /* El área segura del iPhone: sin esto el último enlace queda debajo de la
+       barra de gestos. */
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.18);
+  }
+
+  .menu-hoja__asa {
+    width: 2.25rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background-color: var(--color-border-strong);
+    margin: 0.75rem auto 0.25rem;
+  }
+
+  .menu-hoja__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .menu-hoja__cerrar {
+    /* 48px de área táctil sin agrandar el texto. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 0.5rem;
+    margin-right: -0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .menu-hoja__cerrar:hover {
+    color: var(--color-text);
+  }
+
+  .menu-hoja__nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5rem;
+  }
+
+  .menu-hoja__enlace {
+    /*
+     * Los enlaces en la serif editorial, como en el export.
+     *
+     * En escritorio la navegación es la sans —tiene que desaparecer detrás del
+     * contenido—, pero acá el menú ES la pantalla, y la serif es la voz del
+     * sistema. Es el mismo criterio que separa un titular de una etiqueta.
+     */
+    font-family: var(--font-studio-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--color-text);
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: color 160ms var(--ease-out-quart);
+  }
+
+  .menu-hoja__enlace:hover {
+    color: var(--color-cobre);
+  }
+
+  .menu-hoja__pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-subtle);
+  }
+
+  .menu-hoja__pie a {
+    color: var(--color-cobre);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  [data-menu-velo] {
+    background-color: rgb(20 16 14 / 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-hoja__enlace,
+    .menu-hoja__cerrar {
+      transition: none;
+    }
+  }
+</style>

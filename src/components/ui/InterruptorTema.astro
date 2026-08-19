@@ -1,0 +1,86 @@
+---
+/**
+ * Interruptor de tema claro/oscuro.
+ *
+ * Un `button` de verdad con `aria-pressed`, no un checkbox disfrazado: el
+ * lector de pantalla anuncia "botón, Cambiar a tema oscuro, no presionado" y
+ * eso se entiende sin ver nada.
+ *
+ * La etiqueta dice qué VA A PASAR, no en qué estado está. `tema.ts` la
+ * mantiene sincronizada; acá van los valores del primer render, que
+ * corresponden al tema claro. Si el head ya puso el oscuro, el módulo corrige
+ * los atributos apenas hidrata, y mientras tanto lo único que puede estar un
+ * instante desfasado es el `title`.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<button
+  type="button"
+  data-tema-toggle
+  aria-pressed="false"
+  aria-label="Cambiar a tema oscuro"
+  title="Cambiar a tema oscuro"
+  class:list={[
+    'interruptor-tema inline-flex size-11 shrink-0 items-center justify-center rounded-sm transition-colors duration-[160ms]',
+    className,
+  ]}
+>
+  <!-- Luna: se ve en tema CLARO, porque tocarla lleva al oscuro. -->
+  <svg
+    data-icono-oscuro
+    class="size-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.6 6.6 0 0 0 9.5 9.5Z"></path>
+  </svg>
+
+  <!-- Sol: se ve en tema OSCURO. Arranca oculto y `tema.ts` lo corrige. -->
+  <svg
+    data-icono-claro
+    class="hidden size-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4.2"></circle>
+    <path
+      d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"
+    ></path>
+  </svg>
+</button>
+
+<style>
+  .interruptor-tema {
+    color: var(--color-text-muted);
+  }
+
+  .interruptor-tema:hover {
+    color: var(--color-text);
+    background-color: var(--color-border);
+  }
+
+  /* Sobre el hero oscuro la barra es transparente: el interruptor tiene que
+     leerse contra el carbón, no contra el papel que no está. */
+  /* Fijos: el hero es carbón en los dos temas. */
+  :global([data-nav-tone='sobre-oscuro']) .interruptor-tema {
+    color: #cfc6b8;
+  }
+
+  :global([data-nav-tone='sobre-oscuro']) .interruptor-tema:hover {
+    color: #faf7f1;
+    background-color: rgb(250 247 241 / 0.1);
+  }
+</style>

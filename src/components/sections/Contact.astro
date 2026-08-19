@@ -26,10 +26,31 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 
 <!-- Mismo relleno asimétrico que `Section`: menos arriba que abajo, para que
      al aterrizar en #contacto el título quede cerca de la barra. No usa
-     `Section` porque necesita el halo y su propio `overflow-hidden`. -->
+     `Section` porque necesita el halo y su propio `overflow-hidden`. --><!--
+  La banda de cobre, que es el único campo de color pleno del sitio.
+
+  Viene del export, donde cierra la página justo antes del pie. Cumple dos
+  funciones: corta el bloque de capítulos alternados con lo único saturado de
+  toda la pantalla, y pone en palabras la promesa que sostiene el negocio
+  —responde una persona— en el momento exacto en que hay que decidir escribir.
+
+  Va FUERA de `#contacto` a propósito. Si estuviera adentro, el ancla
+  aterrizaría en la banda y el formulario quedaría empujado abajo del fold, que
+  es el defecto que esta sección ya corrigió una vez.
+-->
+<aside class="banda-cobre siempre-carbon" aria-label="Antes de escribir">
+  <div class="shell banda-cobre__in">
+    <p class="banda-cobre__texto">
+      Contame qué necesitás. Te responde {persona.nombre ?? 'una sola persona'}, la misma persona
+      que diseña y programa.
+    </p>
+    <a class="banda-cobre__cta" href="#f-nombre">Solicitar cotización</a>
+  </div>
+</aside>
+
 <section
   id="contacto"
-  class="surface-inverse grain bg-carbon-900 relative overflow-hidden pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24"
+  class="surface-inverse siempre-carbon grain bg-carbon-900 relative overflow-hidden pt-8 pb-16 md:pt-10 md:pb-20 lg:pt-13 lg:pb-24"
   aria-labelledby="contacto-titulo"
 >
   <div class="halo top-[-16rem] left-1/2 h-[38rem] w-[38rem] -translate-x-1/2" aria-hidden="true">
@@ -44,7 +65,7 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
       compuesto. Además, este es el cierre comercial: merece abrir a página
       completa.
     -->
-    <IndiceSeccion label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
+    <IndiceSeccion numero="08" label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
       Contanos tu proyecto y te pasamos una cotización.
     </IndiceSeccion>
 
@@ -256,6 +277,74 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
 </script>
 
 <style>
+  /* ── La banda de cobre ──────────────────────────────────────────────── */
+
+  .banda-cobre {
+    background-color: var(--color-cobre-campo);
+    color: var(--color-text-inverse);
+  }
+
+  .banda-cobre__in {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(3rem, 2.25rem + 3.5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .banda-cobre__texto {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-inverse);
+    margin: 0;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  .banda-cobre__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+    border-radius: var(--radius-sm);
+    /* Carbón sobre el campo de cobre: 3.24, que es lo que pide WCAG 1.4.11
+       para que un componente se distinga de lo que lo rodea. El texto marfil
+       sobre el carbón da 16.61. */
+    background-color: var(--color-carbon-900);
+    color: var(--color-text-inverse);
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 160ms var(--ease-out-quart);
+  }
+
+  .banda-cobre__cta:hover {
+    background-color: var(--color-carbon-950);
+  }
+
+  .banda-cobre__cta:focus-visible {
+    /* El anillo por defecto es carbón y sobre este campo casi no se ve. */
+    outline: 2px solid var(--color-marfil-50);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .banda-cobre__in {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banda-cobre__cta {
+      transition: none;
+    }
+  }
+
   /*
    * El bloque de quién responde.
    *

@@ -9,6 +9,8 @@
 @import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
+/* La sans del estudio en la dirección aprobada 1b. */
+@import '@fontsource-variable/space-grotesk/wght.css';
 
 /* ==========================================================================
    TOKENS — dirección artística "Charcoal, marfil y cobre".
@@ -79,6 +81,18 @@
    * es para fondo oscuro (6.67) y el 600 para fondo claro (4.99).
    */
   --color-cobre-400: #c9945f; /* 6.67 sobre carbón */
+  /* El hover del CTA de cobre: un paso más claro, 8.10 con texto carbón. */
+  --color-cobre-200: #dba473;
+  /*
+   * El cobre de CAMPO: el único color pleno del sitio, en la banda de contacto.
+   *
+   * Es un paso más hondo que el #B4603A del export, y el motivo es medido: con
+   * el del export, el texto marfil daba 4.20 y el carbón 3.95, o sea que
+   * NINGUNO de los dos llegaba al 4.5 de AA. Sobre #a4522f el marfil da 5.13 y
+   * el botón de carbón se distingue del campo con 3.24, que es lo que pide
+   * WCAG 1.4.11 para un componente.
+   */
+  --color-cobre-campo: #a4522f;
   /* 5.47 sobre marfil-100 y 4.86 sobre marfil-200, que es la superficie clara
      MÁS oscura del sistema. El primer valor (#8a5a2b) daba 4.99 sobre el papel
      normal y 4.43 sobre el entintado del capítulo de proceso: pasaba la
@@ -92,7 +106,16 @@
   /* Semánticos sobre marfil */
   --color-surface: var(--color-marfil-100);
   --color-surface-raised: var(--color-marfil-50);
-  --color-surface-sunken: var(--color-marfil-250);
+  /*
+   * Dos escalones de papel hundido, y los dos como TOKEN.
+   *
+   * Antes `Section` los pedía con utilidades literales —`bg-marfil-200` y
+   * `bg-marfil-250`—, y eso rompía el tema oscuro: el fondo se quedaba en
+   * papel mientras el texto se invertía a claro. Medido: 2.19 en el capítulo
+   * de portfolio.
+   */
+  --color-surface-sunken: var(--color-marfil-200);
+  --color-surface-deep: var(--color-marfil-250);
   --color-surface-inverse: var(--color-carbon-900);
   --color-text: #1c1714; /* 15.11 */
   --color-text-muted: #4a423b; /* 8.37 */
@@ -102,6 +125,17 @@
      lo tocable es carbón; el cobre acompaña, no manda. */
   --color-accent: var(--color-carbon-900);
   --color-accent-strong: var(--color-carbon-950);
+  /*
+   * El color que va ENCIMA del acento.
+   *
+   * Existía escrito a mano como `text-marfil-50` en la variante primaria del
+   * botón, y eso rompía el tema oscuro: ahí el acento pasa a ser marfil y el
+   * botón quedaba marfil sobre marfil. Medido: 1.00.
+   *
+   * Atado al acento como par, el botón no puede volver a quedar de un solo
+   * color por más que el acento cambie.
+   */
+  --color-on-accent: var(--color-marfil-50);
   --color-cobre: var(--color-cobre-600);
   --color-border: var(--color-marfil-200);
   --color-border-strong: var(--color-marfil-300);
@@ -113,6 +147,15 @@
   --color-cobre-inverse: var(--color-cobre-400);
   --color-border-inverse: rgb(250 247 241 / 0.14);
   --color-border-inverse-strong: rgb(250 247 241 / 0.26);
+
+  /*
+   * ── Cobre sobre marfil en tema OSCURO ────────────────────────────────
+   *
+   * En tema oscuro los capítulos claros son marfil-50 puro (más claro que el
+   * marfil-100 del tema claro), así que el cobre-600 sube a 5.83 y sobra. Se
+   * deja el mismo token para no multiplicar cobres: la medición dice que
+   * alcanza.
+   */
 
   /*
    * Error de validación sobre carbón. Vivía escrito a mano en Contact.astro,
@@ -150,7 +193,14 @@
   --font-editorial: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --font-studio-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-studio-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Space Grotesk, no Instrument Sans. Es la pareja que define la dirección
+   * 1b: una grotesca geométrica con carácter propio —la 'a' de un solo piso,
+   * las terminales cortadas en ángulo— que le hace contrapunto a la Instrument
+   * Serif en vez de acompañarla en silencio. Instrument Sans era demasiado
+   * neutra al lado de la serif y el conjunto se leía como un solo tono.
+   */
+  --font-studio-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Una serif de alto contraste NO quiere tracking negativo: al cerrarla se
      empastan los remates. Queda casi en cero y la elegancia la da la propia
@@ -271,6 +321,186 @@
 /* ==========================================================================
    BASE
    ========================================================================== */
+/*
+ * ══════════════════════════════════════════════════════════════════════════
+ * TEMAS — claro y oscuro
+ * ══════════════════════════════════════════════════════════════════════════
+ *
+ * El sitio ya tenía DOS paletas conviviendo: el papel de base y los capítulos
+ * en carbón (`.surface-inverse`). El tema no agrega una tercera: invierte cuál
+ * de las dos es la base.
+ *
+ * Tema claro  → base marfil, capítulos en carbón. Es el sitio como estaba.
+ * Tema oscuro → base carbón, capítulos en marfil. Es la dirección 1b, que
+ *               arranca en charcoal y abre el portfolio en papel.
+ *
+ * Por eso la alternancia de capítulos sigue funcionando sin tocar un solo
+ * componente: `.surface-inverse` siempre significa "lo contrario de la base",
+ * y lo que cambia es qué es la base. Ningún componente sabe qué tema hay
+ * puesto, y ésa es exactamente la idea.
+ *
+ * Los contrastes de abajo están MEDIDOS sobre los hex reales, no estimados.
+ * ══════════════════════════════════════════════════════════════════════════
+ */
+
+/*
+ * Tema oscuro. Se aplica por atributo en <html>, que el script del head pone
+ * antes del primer paint.
+ */
+:root[data-tema='oscuro'] {
+  /* Base: el carbón pasa a ser el papel. */
+  --color-surface: var(--color-carbon-900);
+  --color-surface-raised: var(--color-carbon-800);
+  --color-surface-sunken: var(--color-carbon-800);
+  --color-surface-deep: var(--color-carbon-950);
+  --color-surface-inverse: var(--color-marfil-50);
+
+  --color-text: #faf7f1; /* 16.61 sobre carbon-900 */
+  --color-text-muted: #cfc6b8; /* 10.51 */
+  --color-text-subtle: #a0968a; /* 6.11 — el piso */
+
+  /*
+   * Lo tocable sobre carbón es el marfil, igual que el CTA del header que ya
+   * se había corregido en producción: un botón carbón sobre fondo carbón no
+   * se ve, por más que su texto pase AA.
+   */
+  --color-accent: var(--color-marfil-50);
+  --color-accent-strong: #ffffff;
+  --color-on-accent: var(--color-carbon-900);
+  --color-cobre: var(--color-cobre-400); /* 6.67 sobre carbón */
+  --color-border: rgb(250 247 241 / 0.14);
+  --color-border-strong: rgb(250 247 241 / 0.26);
+
+  /* Y los capítulos invertidos son ahora los de papel. */
+  --color-text-inverse: #1c1714; /* 16.61 sobre marfil-50 */
+  --color-text-inverse-muted: #4a423b; /* 9.20 */
+  --color-text-inverse-subtle: #5e554c; /* 6.81 */
+  --color-cobre-inverse: var(--color-cobre-600); /* 5.83 sobre marfil-50 */
+  --color-border-inverse: #e6dfd2;
+  --color-border-inverse-strong: #d5cbba;
+
+  /* Sobre papel el error vuelve a ser un rojo de tinta, no el rosado que se
+     usa sobre carbón: el rosado sobre marfil da 2.4 y no se lee. */
+  --color-error-inverse: #9a2515; /* 7.12 sobre marfil-50 */
+
+  color-scheme: dark;
+}
+
+:root:not([data-tema='oscuro']) {
+  color-scheme: light;
+}
+
+/*
+ * ── El telón: superficies que NO se invierten con el tema ──────────────
+ *
+ * El hero es carbón en los dos temas, y ésa es una decisión de dirección, no
+ * un olvido. La dirección 1b abre en charcoal —el sitio arranca con el telón
+ * bajo— y esa apertura es el gesto de identidad más fuerte de la página. Si se
+ * invirtiera con el tema, en claro el sitio abriría en papel y perdería
+ * exactamente eso.
+ *
+ * Lo que SÍ alterna es todo lo que viene después: en tema claro los capítulos
+ * de base son de papel y los invertidos de carbón; en tema oscuro, al revés.
+ *
+ * Esta clase congela los tokens "sobre carbón" a sus valores de tema claro, y
+ * por eso todo lo que vive adentro se comporta igual en los dos temas sin
+ * saber que hay temas.
+ */
+.siempre-carbon {
+  --color-surface-inverse: var(--color-carbon-900);
+  --color-text-inverse: #faf7f1; /* 16.61 */
+  --color-text-inverse-muted: #cfc6b8; /* 10.51 */
+  --color-text-inverse-subtle: #a0968a; /* 6.11 */
+  --color-cobre-inverse: var(--color-cobre-400); /* 6.67 */
+  --color-border-inverse: rgb(250 247 241 / 0.14);
+  --color-border-inverse-strong: rgb(250 247 241 / 0.26);
+  --color-error-inverse: #f9a68f; /* 9.86 */
+}
+
+/*
+ * ── Las demos NO siguen el tema del estudio ────────────────────────────
+ *
+ * Cada uno de los cuatro mundos tiene su propia dirección de arte, y ésa es
+ * literalmente la mercadería: la demo de Mora tiene que verse igual la vea
+ * quien la vea. Si el interruptor del estudio le diera vuelta los colores,
+ * dejaría de ser la demo y pasaría a ser la demo teñida.
+ *
+ * Sin esto, en tema oscuro los titulares de las demos heredaban el texto
+ * invertido y quedaban claros sobre sus propios fondos claros. Medido: 1.07 en
+ * Nodal y 1.17 en Mora.
+ *
+ * Esta clase vuelve a fijar los semánticos a sus valores de tema claro para
+ * todo lo que cuelga de ella.
+ */
+.tema-fijo {
+  --color-surface: var(--color-marfil-100);
+  --color-surface-raised: var(--color-marfil-50);
+  --color-surface-sunken: var(--color-marfil-200);
+  --color-surface-deep: var(--color-marfil-250);
+  --color-surface-inverse: var(--color-carbon-900);
+  --color-text: #1c1714;
+  --color-text-muted: #4a423b;
+  --color-text-subtle: #5e554c;
+  --color-accent: var(--color-carbon-900);
+  --color-accent-strong: var(--color-carbon-950);
+  /*
+   * El color que va ENCIMA del acento.
+   *
+   * Existía escrito a mano como `text-marfil-50` en la variante primaria del
+   * botón, y eso rompía el tema oscuro: ahí el acento pasa a ser marfil y el
+   * botón quedaba marfil sobre marfil. Medido: 1.00.
+   *
+   * Atado al acento como par, el botón no puede volver a quedar de un solo
+   * color por más que el acento cambie.
+   */
+  --color-on-accent: var(--color-marfil-50);
+  --color-cobre: var(--color-cobre-600);
+  --color-border: var(--color-marfil-200);
+  --color-border-strong: var(--color-marfil-300);
+  --color-text-inverse: #faf7f1;
+  --color-text-inverse-muted: #cfc6b8;
+  --color-text-inverse-subtle: #a0968a;
+  --color-cobre-inverse: var(--color-cobre-400);
+  --color-border-inverse: rgb(250 247 241 / 0.14);
+  --color-border-inverse-strong: rgb(250 247 241 / 0.26);
+  --color-error-inverse: #f9a68f;
+  color-scheme: light;
+
+  /*
+   * Y pinta su propio fondo.
+   *
+   * Redefinir los tokens no alcanzaba: el fondo de la página lo pone `body`,
+   * que está afuera de esta clase y sigue el tema del estudio. Las demos
+   * quedaban con su texto oscuro correcto sobre el carbón del tema. Medido:
+   * 1.00 en la de Elena.
+   */
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/*
+ * La transición al cambiar de tema.
+ *
+ * Sólo color, y sólo cuando el cambio lo dispara una persona: la clase la pone
+ * el script al tocar el interruptor y la saca cuando termina. Si estuviera
+ * puesta siempre, cada hover de un enlace arrastraría una transición de 220ms
+ * y la navegación se sentiría pastosa.
+ */
+:root.cambiando-tema,
+:root.cambiando-tema * {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.cambiando-tema,
+  :root.cambiando-tema * {
+    transition: none !important;
+  }
+}
+
 @layer base {
   *,
   *::before,
@@ -571,7 +801,7 @@
    * pasaba a 2.19. Dos filetes de peso muy distinto en la misma sección se
    * leen como un error, no como jerarquía.
    */
-  .bg-marfil-250 .indice__regla {
+  .bg-surface-deep .indice__regla {
     background: var(--color-marfil-500);
   }
 
@@ -658,31 +888,38 @@
      tono claro; al scrollear toma fondo de papel y vuelve al tono oscuro.
      Antes reservaba su alto con un div y eso dejaba una franja de papel
      encima del hero. */
-  [data-nav-tone='sobre-oscuro'] .nav__link,
-  [data-nav-tone='sobre-oscuro'] .wordmark {
-    color: var(--color-text-inverse);
+  /* `.marca`, no `.wordmark`: el componente se renombró al adoptar el glifo
+     del marco de la dirección 1b. El selector viejo dejó de aplicar y la marca
+     pasó a heredar el color del contenedor — la auditoría lo midió en 1.00
+     sobre el hero, o sea invisible. */
+  /* El color de la marca se resuelve en `Marca.astro`: estas reglas viven en
+     una capa y el `<style>` con alcance del componente, que es sin capa, les
+     gana siempre. */
+  /*
+   * `sobre-oscuro` quiere decir "flotando sobre el hero", y el hero es carbón
+   * en los dos temas. Por eso estos colores son fijos y no el token invertido:
+   * con el token, en tema oscuro `--color-text-inverse` pasa a ser oscuro y la
+   * barra quedaba carbón sobre carbón. Medido: 1.04 en el botón del menú.
+   */
+  [data-nav-tone='sobre-oscuro'] .nav__link {
+    color: #faf7f1;
   }
 
   [data-nav-tone='sobre-oscuro'] .nav__link:hover {
-    border-color: var(--color-text-inverse);
-    color: var(--color-text-inverse);
+    border-color: #faf7f1;
+    color: #faf7f1;
   }
 
   [data-nav-tone='sobre-oscuro'] [data-menu-toggle] {
-    color: var(--color-text-inverse);
+    color: #faf7f1;
   }
 
-  [data-nav-tone='sobre-claro'] .nav__link,
-  [data-nav-tone='sobre-claro'] .wordmark {
+  [data-nav-tone='sobre-claro'] .nav__link {
     color: var(--color-text-muted);
   }
 
   [data-nav-tone='sobre-claro'] .nav__link:hover {
     border-color: var(--color-text);
-    color: var(--color-text);
-  }
-
-  [data-nav-tone='sobre-claro'] .wordmark {
     color: var(--color-text);
   }
 
@@ -717,7 +954,15 @@
    */
   [data-menu-panel] {
     opacity: 0;
-    transform: translateY(-10px);
+    /*
+     * Sube 16px desde abajo, no baja 10 desde arriba.
+     *
+     * El panel dejó de ser una cortina bajo la barra y pasó a ser una hoja
+     * anclada al borde inferior, así que el gesto de entrada tiene que venir
+     * del mismo lado del que viene la hoja. Con el desplazamiento invertido se
+     * veía como si el menú intentara escaparse hacia arriba mientras aparecía.
+     */
+    transform: translateY(16px);
     pointer-events: none;
     transition:
       opacity 150ms var(--ease-out-quart),
@@ -740,9 +985,24 @@
    * para ocultar el panel, así que el cierre es instantáneo de verdad y no
    * "instantáneo pero con 150ms de espera invisible".
    */
+  /* El velo acompaña a la hoja, con la misma curva y los mismos tiempos. */
+  [data-menu-velo] {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms var(--ease-out-quart);
+  }
+
+  [data-menu-velo][data-abierto] {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 200ms var(--ease-out-quart);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-menu-panel],
-    [data-menu-panel][data-abierto] {
+    [data-menu-panel][data-abierto],
+    [data-menu-velo],
+    [data-menu-velo][data-abierto] {
       transform: none;
       transition: none;
     }

@@ -1,269 +1,268 @@
 ---
 /**
- * Hero v4 — la tesis.
+ * Hero — dirección 1b, "Estudio".
  *
- * ── Por qué se rehízo otra vez ───────────────────────────────────────────
+ * ── Qué cambió respecto de la v4 ─────────────────────────────────────────
  *
- * La v3 era tipografía grande sobre una foto de fondo. Es la respuesta
- * genérica: cualquier estudio del rubro tiene ese hero, y sobre todo NO
- * demuestra nada. Un sitio que vende diseño y abre argumentando en texto que
- * sabe diseñar está pidiendo que le crean en vez de mostrar.
+ * La v4 abría con el Visor: un demo navegable arriba de todo, con el argumento
+ * "no se lee, se mira funcionando". Ese argumento sigue siendo bueno y NO se
+ * perdió: la dirección aprobada lo MUEVE al capítulo de portfolio, donde el
+ * trabajo se muestra en un escenario grande con riel de proyectos. El hero
+ * queda para la tesis, que es lo que un hero hace mejor.
  *
- * ── Qué hace ésta ────────────────────────────────────────────────────────
+ * ── La composición ───────────────────────────────────────────────────────
  *
- * Lo más característico de este negocio es el sitio terminado, y hay cuatro
- * completos y navegables. Estaban escondidos a mitad de página. Ahora uno
- * corre ARRIBA DE TODO, con markup real, y se puede cambiar de mundo sin
- * moverse del lugar. El argumento no se lee: se mira funcionando.
+ * Dos columnas asimétricas: el titular ocupa la mayor parte y las tres cifras
+ * viven a la derecha, alineadas abajo. No es un "bento": es un pie del hero, y
+ * por eso comparte la línea de base con el bloque de acciones.
  *
- * ── Qué se sacó ──────────────────────────────────────────────────────────
+ * ── Las cifras son verificables ──────────────────────────────────────────
  *
- * 1. **La foto de fondo.** El campo verde plano deja que el único color de la
- *    pantalla venga de la obra del cliente, que es la regla del sistema.
- * 2. **El segundo CTA, "Ver trabajos".** Mandaba a mirar los trabajos cuando
- *    hay un trabajo funcionando 40px más abajo. Competía con el único botón
- *    que importa.
- * 3. **El número "01".** El hero no es un paso de una secuencia. El número
- *    quedó sólo en "Cómo trabajamos", que sí lo es.
- * 4. **La itálica del verbo.** La display expandida no tiene itálica con
- *    carácter, y forzarla habría sido conservar un gesto de la familia
- *    anterior en una familia que no lo pide.
+ * 4 demos navegables — están en /demos, se pueden contar.
+ * 3 pasos hasta publicar — son los de "Cómo trabajamos", más abajo.
+ * 1 persona que te responde — Francisco, que es quien diseña y programa.
+ *
+ * Ninguna dice "años de experiencia", "clientes felices" ni "proyectos
+ * entregados", que son las tres cifras que todo el mundo infla. Hay una prueba
+ * que recorre la home buscando afirmaciones de ese tipo.
  */
 import Button from '@/components/ui/Button.astro';
-import Visor from '@/components/sections/Visor.astro';
 ---
 
-<section class="hero surface-inverse bg-carbon-900" aria-labelledby="hero-titulo">
+<section class="hero surface-inverse siempre-carbon" aria-labelledby="hero-titulo">
+  <!--
+    Los círculos concéntricos del export.
+
+    Es la única decoración geométrica del sitio y está al 5 % de opacidad: se
+    percibe como una imperfección del papel, no como una forma. `aria-hidden`
+    porque no dice nada, y recortada por el `overflow` de la sección para que
+    no empuje el ancho del documento.
+  -->
+  <div class="hero__aura" aria-hidden="true">
+    <svg viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="298" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="232" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="166" stroke="currentColor"></circle>
+    </svg>
+  </div>
+
   <div class="shell hero__in">
-    <div class="hero__dice">
-      <p class="hero__label">Estudio de diseño y desarrollo web</p>
+    <p class="hero__label">Diseño y desarrollo web · Buenos Aires</p>
 
-      {
-        /*
-        El único gesto en cobre de toda la página.
+    <h1 id="hero-titulo" class="hero__titulo">
+      Tu trabajo ya es bueno.<br />
+      <em class="hero__gesto">Que tu web lo demuestre</em>.
+    </h1>
 
-        Va sobre "traen consultas" y no sobre "consultas" sola: el verbo es la
-        promesa completa —que la página TRAIGA algo— y cortar en el sustantivo
-        dejaba la itálica arrancando a mitad de idea.
-
-        El punto final queda FUERA de la itálica: inclinado se separa de la
-        letra anterior y parece una coma sucia.
-
-        Es itálica real de Instrument Serif, no una inclinación sintetizada por
-        el navegador. Y es el único lugar del sitio donde el cobre toca un
-        titular: si apareciera dos veces dejaría de ser un gesto.
-      */
-      }
-      <h1 id="hero-titulo" class="hero__titulo">
-        Sitios web que muestran tu trabajo y <em class="hero__gesto">traen consultas</em>.
-      </h1>
-
-      <div class="hero__cierra">
+    <div class="hero__pie">
+      <div class="hero__dice">
         <p class="hero__bajada">
-          Diseñamos y construimos el sitio completo: mensaje, diseño, desarrollo y publicación.
-          Pensado para que quien entra entienda qué hacés y te escriba.
+          Mensaje, diseño, desarrollo, celular, publicación, hosting y dominio conectado. Una web
+          completa, con el precio cerrado antes de empezar.
         </p>
 
         <div class="hero__acciones">
-          <Button href="/#contacto" size="lg">Solicitar cotización</Button>
+          <Button href="/#contacto" size="lg" variant="cobre">Solicitar cotización</Button>
+          <a href="/#portfolio" class="hero__enlace">Ver ejemplos</a>
         </div>
       </div>
-    </div>
 
-    <!--
-      El visor no es decoración: es la prueba. Por eso va en el flujo, a ancho
-      completo, y no de fondo detrás del texto.
-    -->
-    <Visor />
+      <!--
+        `<dl>` y no tres `<div>`: son pares dato/etiqueta, y así un lector de
+        pantalla los anuncia emparejados en vez de leer seis textos sueltos.
+      -->
+      <dl class="hero__cifras">
+        <div class="hero__cifra">
+          <dt class="hero__cifra-n">4</dt>
+          <dd class="hero__cifra-t">Demos navegables</dd>
+        </div>
+        <div class="hero__cifra">
+          <dt class="hero__cifra-n">3</dt>
+          <dd class="hero__cifra-t">Pasos hasta publicar</dd>
+        </div>
+        <div class="hero__cifra">
+          <dt class="hero__cifra-n">1</dt>
+          <dd class="hero__cifra-t">Persona que te responde</dd>
+        </div>
+      </dl>
+    </div>
   </div>
 
   <!--
-    Se declara UNA sola vez en toda la página que los cuatro son proyectos
-    conceptuales del estudio. Antes lo decía el hero y lo repetía el portfolio.
+    Marca de fin de hero. La lee `whatsapp.ts` para decidir cuándo aparece el
+    globo flotante.
+
+    Se había perdido al reescribir el hero para la dirección 1b, y la
+    consecuencia era concreta: sin la marca el script entra por su rama de
+    respaldo y muestra el globo DE ENTRADA. Volvían los tres accesos al mismo
+    lugar en el primer pantallazo —barra, hero y globo— que este proyecto ya
+    había resuelto una vez.
   -->
-  <div class="shell">
-    <p class="hero__pie">
-      Los cuatro son casos de estudio conceptuales: proyectos completos que diseñamos y construimos
-      para mostrar cómo trabajamos. Las marcas no existen.
-    </p>
-  </div>
+  <span data-hero-end aria-hidden="true"></span>
 </section>
 
-<div data-hero-end aria-hidden="true" class="h-px w-full"></div>
-
 <style>
-  /*
-   * Sin `min-height` y sin centrado vertical.
-   *
-   * La v3 forzaba 88svh y centraba: en celular eso dejaba el visor abajo del
-   * fold, que es exactamente lo contrario de lo que queremos. Acá el hero mide
-   * lo que mide su contenido, y lo que tiene que entrar en la primera pantalla
-   * —titular, botón y el borde de arriba del visor— entra por espaciado, no
-   * por una altura inventada.
-   */
+  .hero {
+    position: relative;
+    /* Recorta el aura: sin esto los círculos empujan el ancho del documento y
+       aparece scroll horizontal en móvil. */
+    overflow: hidden;
+    background-color: var(--color-surface-inverse);
+  }
+
   .hero__in {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    /* Arriba despeja el encabezado fijo de 4.5rem y nada más: cada píxel de
-       más acá abajo empuja el visor abajo del fold en un teléfono chico. */
-    padding-block: 5.25rem var(--space-5);
+    position: relative;
+    z-index: 1;
+    /*
+     * Relleno asimétrico: menos arriba que abajo. La barra ya ocupa la franja
+     * superior, y repetir ahí el mismo aire que abajo dejaba el titular
+     * flotando demasiado lejos del borde.
+     */
+    padding-block: clamp(5rem, 3.5rem + 7vw, 9.5rem) clamp(4rem, 3rem + 5vw, 7rem);
   }
 
-  @media (min-width: 1024px) {
-    .hero__in {
-      gap: var(--space-6);
-      padding-block: 7.5rem var(--space-6);
-    }
+  .hero__aura {
+    position: absolute;
+    /* Anclada arriba a la derecha, como en el export, y salida de cuadro: se
+       lee como fragmento de algo más grande, no como un círculo puesto ahí. */
+    top: -22%;
+    right: -14%;
+    width: min(46rem, 78vw);
+    aspect-ratio: 1;
+    color: var(--color-text-inverse);
+    opacity: 0.05;
+    pointer-events: none;
   }
 
-  /*
-   * Una sola columna en TODOS los anchos, y el visor a ancho completo.
-   *
-   * El primer intento ponía texto a la izquierda y visor a la derecha. Medido:
-   * el titular caía en SEIS renglones y medía 384px de alto, porque una
-   * grotesca expandida ocupa mucho más ancho que la serif que reemplaza y la
-   * columna de 0.85fr le quedaba chica. Y el visor terminaba en 623px, más
-   * chico que el titular de al lado.
-   *
-   * A ancho completo el titular respira en tres renglones, el visor se ve
-   * grande de verdad, y —lo que más importa— la composición es la MISMA en
-   * celular y en escritorio. "Móvil primero" no es achicar el escritorio: es
-   * que la decisión sirva en los dos lados.
-   */
-  @media (min-width: 900px) {
-    .hero__cierra {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-6);
-    }
-
-    .hero__acciones {
-      flex-shrink: 0;
-      margin-top: 0;
-    }
+  .hero__aura svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
   }
 
   .hero__label {
-    font-family: var(--font-studio-display);
-    font-size: var(--text-xs);
-    font-weight: var(--peso-etiqueta);
-    letter-spacing: var(--tracking-etiqueta);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-text-inverse-muted);
+    color: var(--color-cobre-inverse);
+    margin: 0 0 clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   }
 
-  /*
-   * El titular en la grotesca expandida, a ancho de página.
-   *
-   * La medida es 26ch y no 15: una expandida necesita el ancho, y acotarla
-   * como si fuera una serif la parte en demasiados renglones. Con 26ch cae en
-   * dos o tres, que es lo que hace que el bloque se lea como una masa.
-   */
   .hero__titulo {
-    margin-top: var(--space-3);
-    /* El piso baja a 34px: a 38 el titular caía en cuatro renglones en un
-       teléfono de 360 y cada renglón son 40px que el visor no tiene. */
-    font-size: clamp(2.125rem, 1.1rem + 4.4vw, 4.5rem);
-    line-height: 1.02;
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    /*
+     * Escala fluida con techo y piso. El techo importa: sin él, a 2560px el
+     * titular se come la pantalla y deja de leerse como texto.
+     */
+    /* La pendiente bajó de 4.6vw a 3.6vw (y sube el término fijo para
+       compensar): con la anterior, entre 1280 y 1024 el titular saltaba 12px
+       de golpe, y la auditoría de composición lo marca a partir de 10. */
+    font-size: clamp(2.5rem, 2rem + 3.6vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text-inverse);
+    text-wrap: balance;
+    margin: 0;
+    /* 26ch, no 18: con 18 la segunda línea partía en dos y el titular pasaba a
+       tres renglones. El export lo tiene en dos, y ese ritmo es parte del
+       gesto: una afirmación y su respuesta. */
     max-width: 26ch;
   }
 
-  /*
-   * El gesto: itálica real y cobre.
-   *
-   * `font-style: italic` sin más, porque Instrument Serif trae el corte
-   * itálico dibujado. Si no lo trajera, el navegador inclinaría la romana y se
-   * notaría enseguida en los remates.
-   *
-   * Sin cambio de tamaño ni de peso: si además creciera, dejaría de ser un
-   * acento y pasaría a ser otro nivel de jerarquía.
-   *
-   * ── Por qué la itálica NO puede heredar el tracking del titular ──────────
-   *
-   * Los títulos llevan `--tracking-display: -0.008em`: un cierre óptico chico
-   * que a 72px le sienta bien a la romana. La itálica lo heredaba, y ahí estaba
-   * el defecto.
-   *
-   * Medido, letra por letra, la misma letra en los dos cortes: la itálica de
-   * Instrument Serif avanza un 8 % MÁS que la romana. O sea que el problema no
-   * era que los glifos fueran angostos. Es la inclinación: con ~12° de sesgo,
-   * el remate superior de cada letra se mete sobre el hueco de la siguiente, y
-   * la separación que se ve a la altura de x es bastante menor que el avance
-   * horizontal que dice la métrica. Una itálica necesita MÁS tracking que la
-   * romana para leerse igual de suelta, no menos — y encima acá arrancaba en
-   * negativo. En cobre sobre carbón se nota todavía más, porque el trazo con
-   * menos contraste parece más fino y los huecos parecen más chicos.
-   *
-   * 0.02em: se anula el -0.008 heredado y se abre 0.028em por encima de la
-   * romana. Probado a 1440 en recortes a 3×, de 0.014 a 0.026 em. A 0.026 el
-   * final "…tas" empieza a despegarse y la frase pasa de tipografía compuesta a
-   * lettering espaciado; a 0.014 todavía se tocan la "a" y la "e" de "traen".
-   */
   .hero__gesto {
+    /* Itálica REAL de Instrument Serif, no una inclinación sintetizada: la
+       familia trae el corte y por eso se eligió. El punto final queda fuera,
+       porque inclinado se separa de la letra anterior y parece una coma. */
     font-style: italic;
     color: var(--color-cobre-inverse);
-    letter-spacing: 0.02em;
-    /*
-     * Y acá la corrección que el tracking sola no hace.
-     *
-     * El hueco entre "traen" y "consultas" NUNCA fue el problema: medido, el
-     * espacio de la itálica ya venía 16.6 % más ancho que el de la romana
-     * (0.1621 em contra 0.1390), que es justo la diferencia que una itálica
-     * necesita para no verse pegada. Estaba bien.
-     *
-     * Pero `letter-spacing` también se le suma al espacio. Sin compensar, ese
-     * hueco se iba a 0.188 em —un 35 % por encima del ritmo del titular—, y eso
-     * sí se ve: era lo que hacía que las pruebas más abiertas parecieran
-     * lettering y no tipografía compuesta.
-     *
-     * Con -0.03em el hueco queda en 0.160 em, 15 % sobre la romana: la misma
-     * relación que tenía antes de tocar nada. Las letras respiran; las palabras
-     * siguen en el compás del renglón. Verificado en los nueve anchos, la
-     * dispersión entre 1440 y 360 es de 0.0003 em.
-     */
-    word-spacing: -0.03em;
   }
 
-  .hero__cierra {
-    margin-top: var(--space-4);
+  .hero__pie {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+    margin-top: clamp(2.5rem, 2rem + 3vw, 4rem);
   }
 
   .hero__bajada {
-    max-width: 46ch;
     color: var(--color-text-inverse-muted);
-    font-size: var(--text-lg);
+    max-width: 46ch;
+    margin: 0;
   }
 
   .hero__acciones {
-    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero__enlace {
+    color: var(--color-text-inverse);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-border-inverse-strong);
+    /* Área táctil de 48px sin agrandar el texto. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    transition: text-decoration-color 160ms var(--ease-out-quart);
+  }
+
+  .hero__enlace:hover {
+    text-decoration-color: var(--color-cobre-inverse);
+  }
+
+  .hero__cifras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    /* La regla que las separa del bloque de arriba en móvil. En escritorio
+       desaparece, porque ahí las separa la columna. */
+    border-top: 1px solid var(--color-border-inverse);
+    padding-top: 2rem;
+  }
+
+  .hero__cifra-n {
+    font-family: var(--font-studio-display);
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    line-height: 1;
+    color: var(--color-text-inverse);
+  }
+
+  .hero__cifra-t {
+    margin: 0.625rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    /* 0.12em y no 0.16: con el tracking más abierto "Pasos hasta publicar"
+       partía en dos renglones y las tres cifras dejaban de alinearse. */
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-inverse-subtle);
+    line-height: 1.5;
   }
 
   /*
-   * El pie va FUERA de la grilla, a todo el ancho y contra el borde inferior
-   * del campo. Metido en la columna de texto competía con la bajada; acá es
-   * lo que es: una nota al pie de la pantalla.
-   *
-   * ── Por qué el tope de medida NO puede vivir en el `.shell` ─────────────
-   *
-   * El `<p>` llevaba las dos clases juntas, `shell hero__pie`, y ahí estaba el
-   * defecto. `.shell` centra con `margin-inline: auto`, cosa que no se nota
-   * mientras el elemento ocupa todo el contenedor; pero `max-width: 62ch` deja
-   * la caja mucho más angosta, y entonces las dos márgenes automáticas la
-   * CENTRAN. Medido: la nota arrancaba 314px a la derecha de la columna del
-   * hero a 1440, 202 a 1024 y 74 a 768 —seis de los nueve anchos— flotando sin
-   * alinearse con nada. En celular no se veía, porque 62ch es más ancho que la
-   * pantalla y el tope nunca llegaba a aplicarse.
-   *
-   * Poner `margin-inline-start: 0` lo pegaba al borde del viewport en vez de a
-   * la columna. La corrección es separar los dos trabajos: el `.shell` de
-   * afuera arma la columna, y la medida de lectura queda en el párrafo.
+   * A partir de 64rem el pie se parte en dos columnas asimétricas y las cifras
+   * se alinean con la base del bloque de acciones, que es la composición del
+   * export. Debajo de eso van una sobre otra: en un teléfono, tres columnas de
+   * 100px dejarían cada etiqueta en tres renglones.
    */
-  .hero__pie {
-    padding-bottom: var(--space-6);
-    max-width: 62ch;
-    color: var(--color-text-inverse-subtle);
-    font-size: var(--text-xs);
+  @media (min-width: 64rem) {
+    .hero__pie {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
+    .hero__cifras {
+      border-top: 0;
+      padding-top: 0;
+      gap: 2rem;
+    }
   }
 </style>

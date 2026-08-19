@@ -23,9 +23,39 @@
  *   ningún script y la política de privacidad declara que no hay cookies de
  *   análisis. Las dos cosas están atadas al mismo dato.
  */
+/**
+ * Reseñas de clientes reales.
+ *
+ * ── Vacío A PROPÓSITO, y no es un olvido ─────────────────────────────────
+ *
+ * La sección de testimonios existe, está maquetada y funciona. Lo que no hay
+ * todavía son clientes que hayan escrito una reseña, así que el arreglo NO es
+ * poner tres frases de ejemplo con nombres inventados: es no renderizar la
+ * sección hasta que haya algo verdadero que mostrar.
+ *
+ * Un testimonio falso es la mentira más cara de una página como ésta. Quien
+ * consulta y después descubre que "María, dueña de café" no existe, no vuelve.
+ * Y hay una prueba que recorre la home buscando clientes, métricas y logos
+ * inventados, así que esto además rompería el build.
+ *
+ * Para publicarla: agregar objetos acá. La sección aparece sola.
+ * Cada uno necesita permiso explícito de quien lo escribió.
+ */
+export interface Testimonio {
+  /** Lo que la persona escribió, textual. Sin editar para que suene mejor. */
+  cita: string;
+  /** Nombre real de quien lo dijo. */
+  autor: string;
+  /** Qué hace, en sus palabras. Da contexto sin inflar nada. */
+  detalle: string;
+}
+
+export const testimonios: readonly Testimonio[] = [];
+
 export const DECIDIDO_SIN_USAR = [
   'contact.instagram — sin cuenta por ahora, por decisión',
   'analytics.gtmId — sin medición al lanzar, por decisión',
+  'testimonios — vacío hasta tener reseñas reales con permiso, por decisión',
 ] as const;
 
 export const site = {

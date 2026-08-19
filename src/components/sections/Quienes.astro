@@ -1,0 +1,143 @@
+---
+/**
+ * Quién está detrás de Brio Studio — capítulo 02.
+ *
+ * ── Esta sección NO viene del export ─────────────────────────────────────
+ *
+ * El tablero aprobado trae cuatro capítulos: hero, proyectos, precios y la
+ * banda de contacto. Éste se derivó de la misma dirección: cifra en cobre,
+ * afirmación en serif editorial, texto de apoyo en la sans, mucho aire.
+ *
+ * ── Y no inventa nada ────────────────────────────────────────────────────
+ *
+ * No dice años de experiencia, ni cantidad de clientes, ni premios, ni "más de
+ * X proyectos entregados". No hay dato de ésos que sea verdadero hoy, y hay una
+ * prueba que recorre la home buscando exactamente esas afirmaciones.
+ *
+ * Lo único que afirma es lo que se puede comprobar en el resto de la página:
+ * que responde una sola persona, que esa persona diseña y programa, y que el
+ * precio se cierra antes de empezar. Las tres cosas se sostienen solas.
+ *
+ * Si `persona.nombre` fuera `null` la sección entera no se renderiza, que es la
+ * misma regla que ya usaba el bloque de contacto: sin dato real no hay bloque.
+ */
+import Section from '@/components/ui/Section.astro';
+import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { persona } from '@/config/site';
+
+const hay = typeof persona.nombre === 'string' && persona.nombre.length > 0;
+---
+
+{
+  hay && (
+    <Section id="estudio" aria-labelledby="estudio-titulo" class="quienes">
+      <IndiceSeccion numero="02" label="Quién está detrás" titleId="estudio-titulo">
+        Te responde la misma persona que va a <em class="quienes__gesto">diseñar tu sitio</em>.
+      </IndiceSeccion>
+
+      <div class="quienes__cuerpo">
+        <div class="quienes__texto">
+          <p class="quienes__parrafo">
+            Soy {persona.nombre}. Hago el {persona.rol} de cada proyecto: no hay equipo comercial
+            que tome el pedido y lo pase a otro, ni un formulario que cae en una casilla que nadie
+            mira.
+          </p>
+          <p class="quienes__parrafo">
+            Eso tiene una consecuencia práctica y es la razón por la que está escrito acá: cuando
+            preguntás algo técnico, contesta quien lo va a hacer. Y cuando algo no se puede, te lo
+            digo antes de empezar y no a mitad del proyecto.
+          </p>
+        </div>
+
+        {/*
+          Tres afirmaciones, no tres cifras infladas. Cada una se puede
+          verificar en otra parte de esta misma página, y ésa es la prueba de
+          que no son relleno: el precio está en Precios, el proceso en Cómo
+          trabajamos, y los cuatro trabajos en Proyectos destacados.
+        */}
+        <ul class="quienes__hechos">
+          <li class="quienes__hecho">
+            <span class="quienes__hecho-t">Una sola persona</span>
+            <span class="quienes__hecho-d">Diseña, programa y responde</span>
+          </li>
+          <li class="quienes__hecho">
+            <span class="quienes__hecho-t">Precio cerrado</span>
+            <span class="quienes__hecho-d">Antes de empezar, no después</span>
+          </li>
+          <li class="quienes__hecho">
+            <span class="quienes__hecho-t">Buenos Aires</span>
+            <span class="quienes__hecho-d">Lunes a viernes, 9 a 19 h</span>
+          </li>
+        </ul>
+      </div>
+    </Section>
+  )
+}
+
+<style>
+  .quienes__gesto {
+    font-style: italic;
+    color: var(--color-cobre);
+  }
+
+  .quienes__cuerpo {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .quienes__parrafo {
+    /* Medida de lectura en `ch`: sigue siendo correcta si cambia el cuerpo. */
+    max-width: 58ch;
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .quienes__parrafo:last-child {
+    margin-bottom: 0;
+  }
+
+  .quienes__hechos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .quienes__hecho {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.15rem;
+    /* La regla superior separa sin cajas. Es el mismo recurso que ordena los
+       paquetes y el proceso: líneas, no recuadros. */
+    border-top: 1px solid var(--color-border);
+  }
+
+  .quienes__hecho:first-child {
+    border-top-color: var(--color-cobre);
+  }
+
+  .quienes__hecho-t {
+    font-family: var(--font-studio-display);
+    font-size: 1.375rem;
+    line-height: 1.15;
+    color: var(--color-text);
+  }
+
+  .quienes__hecho-d {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  @media (min-width: 64rem) {
+    .quienes__cuerpo {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+</style>

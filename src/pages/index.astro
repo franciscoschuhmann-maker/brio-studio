@@ -1,20 +1,39 @@
 ---
 /**
- * Home comercial compacta.
+ * Home — arquitectura de la dirección 1b.
  *
- * Arquitectura: hero → soluciones → portfolio → proceso → FAQ → contacto.
+ * El orden de los capítulos no es una preferencia: sale del propio export, que
+ * numera "03 — Proyectos destacados" y "07 — Precios". Con esos dos anclados,
+ * la única secuencia que encaja es ésta, y es la que se aprobó:
  *
- * Se quitaron dos secciones que repetían mensaje:
- * - "Resultados" repetía lo que el hero ya dice (encontrar, entender, contactar).
- * - "Precios" repetía los importes que ya están dentro de los dos paquetes.
- *   El ancla `#precios` vive ahora dentro de Soluciones.
+ *   01  Hero              — la tesis
+ *   02  Quién está detrás — responde una persona
+ *   03  Proyectos         — el escenario con riel
+ *   04  Cómo trabajamos   — los tres pasos
+ *   05  Reseñas           — vacía hasta tener reseñas reales
+ *   06  Preguntas         — objeciones antes de escribir
+ *   07  Precios           — los dos públicos y los dos importes
+ *   08  Contacto          — la banda de cobre y el formulario
+ *
+ * Por qué Precios va DESPUÉS de las preguntas y no antes: el precio se lee
+ * distinto según cuánto sabés. Puesto arriba es un número suelto que se compara
+ * contra cualquier cosa; puesto acá llega después de haber visto cuatro
+ * trabajos, el proceso y las dudas resueltas, y ahí el mismo número se lee como
+ * lo que incluye.
+ *
+ * `05` no se renderiza hoy: `testimonios` está vacío a propósito y la sección
+ * devuelve nada. La numeración de las otras no se corrige por eso —son marcas
+ * editoriales de capítulo, no una cuenta— y el día que haya reseñas entra en su
+ * lugar sin mover nada.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/sections/Hero.astro';
-import Scope from '@/components/sections/Scope.astro';
+import Quienes from '@/components/sections/Quienes.astro';
 import Portfolio from '@/components/sections/Portfolio.astro';
 import Process from '@/components/sections/Process.astro';
+import Testimonios from '@/components/sections/Testimonios.astro';
 import Faq from '@/components/sections/Faq.astro';
+import Scope from '@/components/sections/Scope.astro';
 import Contact from '@/components/sections/Contact.astro';
 import { site } from '@/config/site';
 ---
@@ -26,9 +45,11 @@ import { site } from '@/config/site';
   withServiceSchema
 >
   <Hero />
-  <Scope />
+  <Quienes />
   <Portfolio />
   <Process />
+  <Testimonios />
   <Faq />
+  <Scope />
   <Contact />
 </BaseLayout>

@@ -45,9 +45,17 @@ const tones: Record<string, string> = {
    *               cuatro fichas se lean como piezas apoyadas encima
    *   marfil-250  `deep`   — el más hondo, sólo para el capítulo de proceso
    */
-  sunken: 'bg-marfil-200',
-  deep: 'bg-marfil-250',
-  inverse: 'surface-inverse bg-carbon-900',
+  /* Tokens y no utilidades literales: `--color-surface-sunken` y
+     `--color-surface-deep` se dan vuelta con el tema, y `bg-marfil-*` no. Con
+     las utilidades, en tema oscuro el fondo se quedaba en papel mientras el
+     texto se invertía a claro. */
+  sunken: 'bg-surface-sunken',
+  deep: 'bg-surface-deep',
+  /* Sin `bg-carbon-900`: `.surface-inverse` ya pinta el fondo desde
+     `--color-surface-inverse`, y ese token se da vuelta con el tema. Con la
+     utilidad encima, en tema oscuro el fondo se quedaba en carbón mientras el
+     texto se invertía a oscuro. */
+  inverse: 'surface-inverse',
 };
 
 /*

@@ -42,6 +42,11 @@ function init(): void {
   /** Temporizador de la salida, para poder cancelarlo si se reabre a mitad. */
   let cierre: number | undefined;
 
+  /* El velo y el botón "Cerrar" de la hoja. Los dos son opcionales: si un
+     layout no los trae, el menú sigue funcionando con el botón de la barra. */
+  const velo = document.querySelector<HTMLElement>('[data-menu-velo]');
+  const botonCerrar = document.querySelector<HTMLElement>('[data-menu-cerrar]');
+
   const focusables = (): HTMLElement[] =>
     Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
       (el) => el.offsetParent !== null,
@@ -62,17 +67,18 @@ function init(): void {
   let scrollGuardado = 0;
 
   /*
-   * El panel arranca donde termina el header, y el header puede cambiar de alto
-   * —al girar el teléfono, o si un proyecto le agrega una línea—. Se mide y se
-   * publica en una variable en vez de repetir `4.5rem` en el CSS del panel.
+   * Ya NO se mide el header para posicionar el panel.
+   *
+   * En la versión anterior el panel era una cortina que colgaba justo debajo
+   * de la barra, así que había que medirla y escribirle `top` y `height` por
+   * estilo inline. La dirección 1b lo convirtió en una hoja anclada al borde
+   * INFERIOR, y esos dos estilos inline le ganaban al CSS: la hoja seguía
+   * apareciendo pegada arriba, con la página visible debajo.
+   *
+   * Ahora la posición vive entera en el CSS (`bottom: 0` y un `max-height` en
+   * `dvh`), que además se adapta solo al girar el teléfono sin escuchar
+   * `resize`.
    */
-  function medirHeader(): void {
-    const alto = Math.round(header!.getBoundingClientRect().height);
-    panel!.style.top = `${alto}px`;
-    panel!.style.height = `calc(100dvh - ${alto}px)`;
-  }
-  medirHeader();
-  window.addEventListener('resize', medirHeader, { passive: true });
 
   function bloquearFondo(bloquear: boolean): void {
     const body = document.body;
@@ -147,17 +153,24 @@ function init(): void {
 
     if (next) {
       panel!.hidden = false;
+      if (velo) velo.hidden = false;
       void panel!.offsetHeight;
       panel!.dataset.abierto = '';
+      if (velo) velo.dataset.abierto = '';
     } else {
       delete panel!.dataset.abierto;
+      if (velo) delete velo.dataset.abierto;
       if (REDUCIDO.matches) {
         panel!.hidden = true;
+        if (velo) velo.hidden = true;
       } else {
         cierre = window.setTimeout(() => {
           /* Se vuelve a comprobar: entre el pedido y el disparo el panel pudo
              haberse reabierto. */
-          if (!open) panel!.hidden = true;
+          if (!open) {
+            panel!.hidden = true;
+            if (velo) velo.hidden = true;
+          }
         }, SALIDA);
       }
     }
@@ -181,6 +194,11 @@ function init(): void {
   }
 
   toggle.addEventListener('click', () => setOpen(!open));
+
+  /* Tocar el velo cierra: es lo primero que intenta cualquiera con una hoja
+     abierta encima de la página. */
+  velo?.addEventListener('click', () => setOpen(false));
+  botonCerrar?.addEventListener('click', () => setOpen(false));
 
   // Cualquier enlace del panel cierra el menú: en una SPA-menos como esta el
   // salto a un ancla no recarga la página y el panel quedaría abierto encima.

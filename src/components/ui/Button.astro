@@ -12,7 +12,7 @@
  */
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'quiet';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverse' | 'quiet' | 'cobre';
   size?: 'sm' | 'md' | 'lg';
   type?: 'button' | 'submit';
   class?: string;
@@ -75,16 +75,29 @@ const base =
 const variants: Record<string, string> = {
   // Sobre papel, lo tocable es verde. Es la inversión que reemplaza al acento.
   primary:
-    'bg-accent text-marfil-50 border border-accent hover:border-accent-strong [--btn-relleno:var(--color-accent-strong)]',
+    'bg-accent text-on-accent border border-accent hover:border-accent-strong [--btn-relleno:var(--color-accent-strong)]',
   // Secundario: se invierte. El relleno verde entra y el texto pasa a papel.
   secondary:
-    'bg-transparent text-text border border-border-strong hover:border-accent hover:text-marfil-50 [--btn-relleno:var(--color-accent)]',
+    'bg-transparent text-text border border-border-strong hover:border-accent hover:text-on-accent [--btn-relleno:var(--color-accent)]',
   ghost: 'bg-transparent text-text-muted hover:text-text [--btn-relleno:rgb(23_26_22/0.06)]',
   // Sobre el campo verde, lo tocable es papel: la misma inversión al revés.
   inverse:
     'bg-marfil-50 text-carbon-900 border border-marfil-50 hover:border-white [--btn-relleno:#ffffff]',
   quiet:
     'bg-transparent text-text-inverse border border-border-inverse-strong hover:border-text-inverse [--btn-relleno:rgb(242_241_234/0.12)]',
+  /*
+   * El CTA de cobre del hero, que es donde la dirección 1b lo pide.
+   *
+   * Usa `cobre-400` (#c9945f) y NO el #B4603A del export. Medido: con texto
+   * carbón, el cobre del export da **3.95** y no llega al 4.5 de AA; el 400 da
+   * **6.67**. El mismo #B4603A tampoco servía como texto sobre carbón (3.95),
+   * que es justamente por qué este sistema ya tenía dos pesos de cobre.
+   *
+   * Se conserva el gesto —el único botón lleno de color de la página— con el
+   * valor que sí se lee.
+   */
+  cobre:
+    'bg-cobre-400 text-carbon-900 border border-cobre-400 hover:border-cobre-200 [--btn-relleno:var(--color-cobre-200)]',
 };
 
 const sizes: Record<string, string> = {

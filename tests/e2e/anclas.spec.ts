@@ -106,7 +106,9 @@ test('al llegar a soluciones se ven los dos paquetes con su precio', async ({ pa
   await navegarA(page, 'soluciones', true);
   await esperarScrollQuieto(page);
 
-  await expect(page.getByRole('heading', { name: /Elegí por dónde empezás/ })).toBeInViewport();
+  await expect(
+    page.getByRole('heading', { name: /Dos soluciones, dos públicos/ }),
+  ).toBeInViewport();
   await expect(page.locator('#precios article').first()).toBeVisible();
 });
 
@@ -115,8 +117,12 @@ test('al llegar a portfolio se ve el caso destacado', async ({ page }) => {
   await navegarA(page, 'portfolio', true);
   await esperarScrollQuieto(page);
 
-  await expect(page.getByRole('heading', { name: /Cuatro proyectos/ })).toBeInViewport();
-  await expect(page.locator('#portfolio article').first()).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Cuatro páginas, cuatro maneras/ }),
+  ).toBeInViewport();
+  // `.portfolio__ficha` y no `article` a secas: el escenario renderiza la demo
+  // real adentro y esa maqueta trae sus propios <article>.
+  await expect(page.locator('#portfolio .portfolio__ficha:visible')).toHaveCount(1);
 });
 
 test('entrar directo con hash deja el destino visible', async ({ page }) => {

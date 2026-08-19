@@ -1,0 +1,136 @@
+---
+/**
+ * Marca de Brio Studio: el glifo del marco más el nombre.
+ *
+ * ── Por qué ahora sí hay un glifo ──────────────────────────────────────
+ *
+ * `Wordmark.astro` documentaba lo contrario: "el brío se muestra con ritmo, no
+ * con un ícono", y rechazaba "el cuadrado antes del nombre, el recurso de marca
+ * más repetido que existe". Eso sigue siendo cierto para un cuadrado.
+ *
+ * Esto no es un cuadrado. Son dos corchetes con un trazo en el medio: un
+ * MARCO. Es el concepto que ordena todo el sistema —el estudio enmarca el
+ * trabajo ajeno y no compite con él— dibujado en una sola forma. Y es el único
+ * lugar de la página donde el cobre aparece como trazo y no como texto.
+ *
+ * La dirección aprobada lo trae en la barra y en el pie, así que es la
+ * identidad, no un adorno.
+ *
+ * `currentColor` no: el glifo es SIEMPRE cobre. Cambia de peso de cobre según
+ * el tema —cobre-400 sobre carbón, cobre-600 sobre papel— y de eso se ocupa el
+ * token, no este componente.
+ */
+interface Props {
+  class?: string;
+  /** El pie lo usa más grande. */
+  size?: 'nav' | 'grande';
+}
+const { class: className = '', size = 'nav' } = Astro.props;
+---
+
+<span class:list={['marca', `marca--${size}`, className]}>
+  <svg class="marca__glifo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
+      <path d="M12.5 7.5h-5v17h5"></path>
+      <path d="M19.5 7.5h5v17h-5"></path>
+      <path d="M16 12v8" stroke-width="3"></path>
+    </g>
+  </svg>
+  <span class="marca__nombre">Brio Studio</span>
+</span>
+
+<style>
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42em;
+    /* La marca nunca parte en dos renglones. */
+    white-space: nowrap;
+  }
+
+  .marca__glifo {
+    display: block;
+    flex: none;
+    /* El cobre del tema activo. Sobre capítulos invertidos lo cambia la regla
+       de abajo, porque ahí el fondo es el contrario. */
+    color: var(--color-cobre);
+  }
+
+  :global(.surface-inverse) .marca__glifo {
+    color: var(--color-cobre-inverse);
+  }
+
+  /* Y el nombre acompaña. Sin esto, en el pie —que es superficie invertida— la
+     marca queda en el color del texto normal sobre carbón: 1.06 medido, o sea
+     invisible. Es el mismo defecto que tenía sobre el hero. */
+  :global(.surface-inverse) .marca__nombre {
+    color: var(--color-text-inverse);
+  }
+
+  /*
+   * El tono de la barra se resuelve ACÁ y no en global.css.
+   *
+   * Las reglas `[data-nav-tone]` viven dentro de un `@layer`, y **el CSS sin
+   * capa le gana a todas las capas**: el `<style>` con alcance de este
+   * componente es sin capa, así que su color ganaba siempre y la marca quedaba
+   * carbón sobre el hero carbón. Medido: 1.00.
+   *
+   * Es la misma trampa que ya había mordido al CTA del header. Con el color
+   * del componente resuelto dentro del componente no hay dos archivos
+   * peleando por la misma declaración.
+   */
+  :global([data-nav-tone='sobre-oscuro']) .marca__nombre {
+    /* Fijo y no el token: el hero es carbón en los dos temas, así que el token
+       invertido daría texto oscuro sobre fondo oscuro en tema oscuro. */
+    color: #faf7f1;
+  }
+
+  :global([data-nav-tone='sobre-claro']) .marca__nombre {
+    color: var(--color-text);
+  }
+
+  .marca__nombre {
+    /* Color propio y no heredado.
+
+       El componente anterior dependía de que el contenedor le pasara el color,
+       y al renombrarlo el selector de tono de la barra dejó de alcanzarlo: la
+       marca quedó invisible sobre el hero. Con un color propio, el peor caso
+       es que se vea con el color del texto normal, no que no se vea. */
+    color: var(--color-text);
+    font-family: var(--font-studio-display);
+    /*
+     * Iguala la altura de x de la fuente de respaldo con la de la display.
+     *
+     * Sin esto, cuando Instrument Serif termina de cargar la marca cambia de
+     * tamaño y arrastra toda la barra: era el 100 % del CLS de la home. La
+     * lección viene del wordmark anterior y se conserva.
+     */
+    font-size-adjust: 0.52;
+    /*
+     * 400 y no 700: Instrument Serif carga un solo corte y no tiene eje de
+     * peso. Pedir 700 obliga al navegador a fabricar la negrita engordando el
+     * contorno, y cada motor la fabrica distinto.
+     */
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1;
+  }
+
+  .marca--nav .marca__glifo {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .marca--nav .marca__nombre {
+    font-size: 1.5rem;
+  }
+
+  .marca--grande .marca__glifo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .marca--grande .marca__nombre {
+    font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  }
+</style>

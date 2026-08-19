@@ -1,6 +1,6 @@
 ---
 import { site, contact, nav, services } from '@/config/site';
-import Wordmark from '@/components/ui/Wordmark.astro';
+import Marca from '@/components/ui/Marca.astro';
 
 const year = new Date().getFullYear();
 
@@ -16,11 +16,11 @@ const year = new Date().getFullYear();
  */
 ---
 
-<footer class="surface-inverse border-marfil-300 bg-carbon-950 border-t-2">
+<footer class="surface-inverse siempre-carbon border-marfil-300 bg-carbon-950 border-t-2">
   <div class="shell py-16 md:py-20">
     <div class="grid gap-12 md:grid-cols-[1.6fr_0.7fr_0.7fr] md:gap-10">
       <div>
-        <Wordmark />
+        <Marca />
         <p class="text-text-inverse-muted mt-5 max-w-sm">{site.description}</p>
         <p class="text-text-inverse-subtle mt-6 text-sm">{contact.responseWindow}</p>
       </div>

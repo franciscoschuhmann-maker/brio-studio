@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Sitios web que muestran tu trabajo y traen consultas.',
+      'Tu trabajo ya es bueno.Que tu web lo demuestre.',
     );
     expect(errors).toEqual([]);
   });
@@ -57,7 +57,7 @@ test.describe('Home', () => {
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
     await expect(page.getByRole('heading', { name: /Contanos tu proyecto/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Elegí por dónde empezás/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Dos soluciones, dos públicos/ })).toBeVisible();
 
     await context.close();
   });
@@ -120,7 +120,22 @@ test.describe('Home', () => {
     // cuando hay uno funcionando 40px más abajo, dentro del propio hero. Lo
     // que hay que garantizar es que el hero tenga UNA sola acción.
     await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveCount(0);
-    await expect(hero.locator('.hero__acciones a')).toHaveCount(1);
+    /*
+     * DOS acciones en el hero, no una.
+     *
+     * La versión anterior exigía exactamente un CTA, con el argumento de que un
+     * segundo botón competía con el único que importa. La dirección aprobada
+     * trae un par deliberado y jerarquizado: el botón lleno de cobre —solicitar
+     * cotización— y un enlace subrayado, sin fondo, hacia los ejemplos.
+     *
+     * Lo que esta prueba cuida sigue siendo lo mismo: que haya UNA sola acción
+     * principal. Por eso comprueba que el botón de cotizar sea único y que la
+     * segunda acción no sea otro botón.
+     */
+    const acciones = page.locator('main section').first().locator('.hero__acciones a');
+    await expect(acciones).toHaveCount(2);
+    await expect(acciones.filter({ hasText: 'Solicitar cotización' })).toHaveCount(1);
+    await expect(page.locator('.hero__acciones .hero__enlace')).toHaveCount(1);
   });
 
   test('hay una única acción principal en toda la página', async ({ page }) => {

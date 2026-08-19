@@ -40,9 +40,38 @@ const {
       // Marca que JS está vivo ANTES del primer paint: los reveals sólo ocultan
       // contenido si vamos a poder mostrarlo de nuevo. Sin JS, todo visible.
       document.documentElement.classList.add('js');
+
+      // ── Tema, antes del primer paint ─────────────────────────────────
+      //
+      // Esto TIENE que ser inline y bloqueante. Si el tema se aplicara desde
+      // un módulo diferido, el navegador pintaría primero el tema claro y
+      // después saltaría al oscuro: ese destello blanco de un cuadro es
+      // exactamente lo que se pidió evitar, y en pantalla completa a la noche
+      // es agresivo de verdad.
+      //
+      // Orden: lo que la persona eligió gana; si no eligió nunca, manda el
+      // sistema operativo.
+      (function () {
+        try {
+          var g = localStorage.getItem('brio-tema');
+          var auto = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var oscuro = g === 'oscuro' || (g !== 'claro' && auto);
+          if (oscuro) document.documentElement.setAttribute('data-tema', 'oscuro');
+        } catch (e) {
+          // localStorage puede fallar en modo privado. No es motivo para que
+          // la página no cargue: sin preferencia guardada, queda el tema claro.
+        }
+      })();
     </script>
   </head>
-  <body>
+  <!--
+    `tema-fijo` en las demos: cada mundo tiene su propia dirección de arte y no
+    puede seguir el interruptor del estudio. Va en el `body` y no en un div
+    envolvente porque el fondo de la página lo pinta el `body`: con un wrapper,
+    los tokens quedaban bien pero el fondo seguía al tema y el texto oscuro de
+    la demo caía sobre el carbón del estudio.
+  -->
+  <body class={bare ? 'tema-fijo' : undefined}>
     <a
       href="#contenido"
       class="focus:bg-carbon-950 focus:text-marfil-50 sr-only rounded-md focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-3"

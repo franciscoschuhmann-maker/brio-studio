@@ -1,12 +1,18 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Portfolio v3: cuatro casos del mismo peso en una grilla 2×2, numerados 01…04.
+ * Portfolio v4 — el escenario con riel de la dirección 1b.
  *
- * La v2 tenía un destacado a todo el ancho y tres filas que se alternaban de
- * lado; leídos los cuatro seguidos el recorrido del ojo era demasiado largo.
- * Cada caso conserva número, rubro, nombre, captura, el par problema/solución
- * y su salida a la demo completa.
+ * Cambió la COMPOSICIÓN, no las garantías. Antes eran cuatro casos del mismo
+ * peso en una grilla 2×2 y ahora hay uno en escena y tres esperando en el
+ * riel, así que las pruebas que leían los cuatro a la vez ahora recorren el
+ * riel. Lo que se exige sigue siendo lo mismo, y en los cuatro:
+ *
+ *   · nombre y rubro del proyecto
+ *   · el par rotulado problema / qué hicimos
+ *   · el enlace a su demo completa
+ *   · numeración 01…04 y ninguna jerga de diseño
+ *   · una salida comercial al cierre del capítulo
  */
 test.describe('Portfolio comercial', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,9 +22,11 @@ test.describe('Portfolio comercial', () => {
   });
 
   test('presenta los cuatro casos numerados', async ({ page }) => {
-    const casos = page.locator('#portfolio article');
+    // `.portfolio__ficha` y no `#portfolio article`: el escenario renderiza la
+    // demo real adentro, y esa demo trae sus propios <article>. El selector
+    // ancho contaba markup de la maqueta como si fueran casos.
+    const casos = page.locator('#portfolio .portfolio__ficha');
     await expect(casos).toHaveCount(4);
-    await expect(casos.first()).toBeVisible();
 
     // Antes esto exigía que el primer caso llevara `caso--grande`: el portfolio
     // tenía un destacado a todo el ancho y tres filas alternadas. Ahora los
@@ -28,15 +36,28 @@ test.describe('Portfolio comercial', () => {
     // los cuatro casos estén numerados 01…04 y en ese orden. Eso es lo que
     // convierte cuatro piezas sueltas en una serie, y no depende de cómo esté
     // compuesta la grilla.
-    await expect(page.locator('#portfolio .caso__num')).toHaveText(['01', '02', '03', '04']);
+    await expect(page.locator('#portfolio .portfolio__slot-num')).toHaveText([
+      '01',
+      '02',
+      '03',
+      '04',
+    ]);
 
     // Y que cada uno conserve su salida a la demo completa.
-    await expect(page.locator('#portfolio .caso__link')).toHaveCount(4);
+    await expect(page.locator('#portfolio .portfolio__demo')).toHaveCount(4);
   });
 
   test('identifica cada proyecto y su tipo', async ({ page }) => {
-    for (const brand of ['Filo Barbería', 'Mora Café', 'Elena Vidal', 'Nodal Ingeniería']) {
-      await expect(page.locator('#portfolio').getByRole('heading', { name: brand })).toBeVisible();
+    // Con el escenario hay UNO en escena por vez, así que se recorre el riel.
+    // Es más exigente que antes: además del nombre, comprueba que el riel
+    // realmente cambia lo que se muestra.
+    const { worlds } = await import('../../src/data/worlds.ts');
+    for (const world of worlds) {
+      await page.locator('#portfolio [data-visor-tab="' + world.id + '"]').click();
+      await expect(
+        page.locator('#portfolio').getByRole('heading', { name: world.brand }),
+      ).toBeVisible();
+      await expect(page.locator('#portfolio .portfolio__rubro:visible')).toHaveText(world.kind);
     }
   });
 
@@ -53,22 +74,41 @@ test.describe('Portfolio comercial', () => {
       'falta la aclaración de que las marcas no son reales',
     ).toHaveCount(1);
     await expect(
-      page.locator('#portfolio article').getByText(/fictici|conceptual/i),
-      'la aclaración no debe repetirse tarjeta por tarjeta',
+      page.locator('#portfolio .portfolio__ficha').getByText(/fictici|conceptual/i),
+      'la aclaración no debe repetirse ficha por ficha',
     ).toHaveCount(0);
   });
 
-  test('las capturas tienen tamaño declarado y contenido alternativo', async ({ page }) => {
-    const images = page.locator('#portfolio img');
-    await expect(images).toHaveCount(4);
-    for (const image of await images.all()) {
-      await expect(image).toHaveAttribute('width', '1440');
-      await expect(image).toHaveAttribute('height', '900');
-      // Se exige alt con el nombre del proyecto, no una frase literal: lo
-      // que importa es que describa la imagen, y "Página conceptual de X" ya
-      // no es la redacción. Sigue fallando si alguien deja el alt vacío.
-      const alt = (await image.getAttribute('alt')) ?? '';
-      expect(alt.length, 'la captura necesita un alt que la describa').toBeGreaterThan(10);
+  test('las miniaturas del riel declaran tamaño y no repiten el nombre', async ({ page }) => {
+    const minis = page.locator('#portfolio .portfolio__mini');
+    await expect(minis).toHaveCount(4);
+
+    for (const mini of await minis.all()) {
+      // Sin medidas declaradas la página salta al cargar las imágenes.
+      await expect(mini).toHaveAttribute('width', '1440');
+      await expect(mini).toHaveAttribute('height', '900');
+
+      /*
+       * `alt=""` es lo CORRECTO acá, y es un cambio de requisito, no una
+       * exigencia rebajada.
+       *
+       * En la grilla anterior la captura era el único contenido de la tarjeta y
+       * tenía que describirse. En el riel, cada miniatura vive dentro de un
+       * botón que ya dice el nombre y el rubro en texto: un alt descriptivo
+       * haría que el lector de pantalla anunciara el proyecto dos veces.
+       *
+       * Lo que se exige en su lugar es lo que de verdad importa, y está abajo:
+       * que cada botón del riel tenga nombre accesible.
+       */
+      await expect(mini).toHaveAttribute('alt', '');
+    }
+
+    const { worlds } = await import('../../src/data/worlds.ts');
+    for (const world of worlds) {
+      await expect(
+        page.locator('#portfolio [data-visor-tab="' + world.id + '"]'),
+        'el slot de ' + world.brand + ' necesita nombre accesible',
+      ).toContainText(world.brand);
     }
   });
 
@@ -86,19 +126,21 @@ test.describe('Portfolio comercial', () => {
      * Los pares viejos siguen prohibidos, y ahora se verifica el contenido de
      * los cuatro casos y no de dos.
      */
-    const texto = await page.locator('#portfolio').innerText();
-    expect(texto).not.toContain('Objetivo');
-    expect(texto).not.toContain('Qué resuelve');
-
     const { worlds } = await import('../../src/data/worlds.ts');
+
     for (const world of worlds) {
-      expect(texto, `falta el problema de ${world.brand}`).toContain(world.goal);
-      expect(texto, `falta la solución de ${world.brand}`).toContain(world.solucion);
+      await page.locator('#portfolio [data-visor-tab="' + world.id + '"]').click();
+      const texto = await page.locator('#portfolio').innerText();
+
+      expect(texto).not.toContain('Objetivo');
+      expect(texto).not.toContain('Qué resuelve');
+      expect(texto, 'falta el problema de ' + world.brand).toContain(world.goal);
+      expect(texto, 'falta la solución de ' + world.brand).toContain(world.solucion);
     }
 
-    const articulos = page.locator('#portfolio article');
-    await expect(articulos.getByText('El problema')).toHaveCount(4);
-    await expect(articulos.getByText('Qué hicimos')).toHaveCount(4);
+    const fichas = page.locator('#portfolio .portfolio__ficha');
+    await expect(fichas.getByText('El problema')).toHaveCount(4);
+    await expect(fichas.getByText('Qué hicimos')).toHaveCount(4);
   });
 
   test('el portfolio no habla en jerga de diseño', async ({ page }) => {
@@ -115,7 +157,9 @@ test.describe('Portfolio comercial', () => {
       '/demos/escritor',
       '/demos/empresa',
     ]) {
-      await expect(page.locator(`#portfolio a[href="${route}"]`).first()).toBeVisible();
+      // Con el escenario hay una ficha visible por vez, así que el enlace
+      // existe siempre en el DOM y se ve al poner ese proyecto en escena.
+      await expect(page.locator('#portfolio a[href="' + route + '"]')).toHaveCount(1);
     }
   });
 
