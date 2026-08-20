@@ -72,15 +72,15 @@ const { class: className = '' } = Astro.props;
     background-color: var(--color-border);
   }
 
-  /* Sobre el hero oscuro la barra es transparente: el interruptor tiene que
-     leerse contra el carbón, no contra el papel que no está. */
-  /* Fijos: el hero es carbón en los dos temas. */
-  :global([data-nav-tone='sobre-oscuro']) .interruptor-tema {
-    color: #cfc6b8;
+  /* Sobre el hero la barra es transparente: el interruptor se lee contra el
+     hero, no contra el papel que no está. Tokens y no valores fijos, porque el
+     hero cambia de estrato con el tema. */
+  :global([data-nav-tone='sobre-hero']) .interruptor-tema {
+    color: var(--color-text-muted);
   }
 
-  :global([data-nav-tone='sobre-oscuro']) .interruptor-tema:hover {
-    color: #faf7f1;
-    background-color: rgb(250 247 241 / 0.1);
+  :global([data-nav-tone='sobre-hero']) .interruptor-tema:hover {
+    color: var(--color-text);
+    background-color: var(--color-border);
   }
 </style>

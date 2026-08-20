@@ -29,6 +29,7 @@
  */
 import Section from '@/components/ui/Section.astro';
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { capitulo } from '@/config/capitulos';
 import { testimonios } from '@/config/site';
 
 const hay = testimonios.length > 0;
@@ -37,7 +38,7 @@ const hay = testimonios.length > 0;
 {
   hay && (
     <Section id="resenas" tone="sunken" aria-labelledby="resenas-titulo" class="resenas">
-      <IndiceSeccion numero="05" label="Reseñas" titleId="resenas-titulo">
+      <IndiceSeccion numero={capitulo('resenas')} label="Reseñas" titleId="resenas-titulo">
         Lo que dicen quienes ya <em class="resenas__gesto">trabajaron conmigo</em>.
       </IndiceSeccion>
 
@@ -110,7 +111,8 @@ const hay = testimonios.length > 0;
   }
 
   .resenas__detalle {
-    font-family: var(--font-mono);
+    font-family: var(--font-etiqueta);
+    font-weight: 500;
     font-size: 0.625rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;

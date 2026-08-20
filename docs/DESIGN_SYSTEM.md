@@ -6,6 +6,79 @@ documento y se corrige el código. Los tokens viven en
 
 ---
 
+## v5 · "Estratos" (2026-08-20) — VIGENTE
+
+Híbrido de las direcciones B · Terracota y C · Colofón: la riqueza cálida de B
+con la saturación moderada, y la composición de galería de C.
+
+### Los estratos son el sistema
+
+Cada tema tiene **cuatro superficies** y el reparto es espejo del otro. No hay
+una tercera paleta: hay una rampa cálida por tema y las dos se recorren igual.
+
+| Rol       | Claro            | Oscuro                      |
+| --------- | ---------------- | --------------------------- |
+| `raised`  | marfil `#fdfaf4` | terracota oscura `#33261c`  |
+| `default` | hueso `#f7f2e8`  | carbón amarronado `#251d16` |
+| `sunken`  | crema `#f0e8d9`  | espresso `#1b1512`          |
+| `deep`    | arena `#e4d9c3`  | negro amarronado `#100c09`  |
+
+El croma sube con cada escalón —9 / 15 / 23 / 33 en claro, 7 / 9 / 15 / 23 en
+oscuro— y ésa es la diferencia con la v4, que tenía la misma rampa apenas
+templada (6 / 8 / 14 / 17) y **dos tokens escritos con el mismo valor**.
+
+**Regla:** dos capítulos vecinos nunca comparten superficie. Hay una prueba de
+composición que lo mide.
+
+### El hero y el pie abren y cierran en `deep`
+
+En los dos temas. La página empieza y termina en la nota más grave y en el medio
+aclara: es el mismo arco con la luz invertida. El hero **ya no** es carbón fijo.
+
+### El cobre
+
+Corrido hacia el amarillo a propósito: la terracota de Mora vive en **17°** de
+tono y el cobre del estudio en **28–33°**. Si se acercan, las dos piezas compiten
+en la misma página.
+
+| Token            | Valor     | Dónde                                     |
+| ---------------- | --------- | ----------------------------------------- |
+| `cobre-400`      | `#d9a463` | tinta sobre oscuro — 8.12 sobre base      |
+| `cobre-600`      | `#8a5526` | tinta sobre papel — 5.52 sobre hueso      |
+| `cobre-700`      | `#6e411a` | tinta sobre arena — 6.17 (el 600 da 4.40) |
+| `cobre-campo`    | `#8f5a24` | el CTA lleno en tema claro                |
+| `cta` / `on-cta` | par       | el botón cambia de **peso** con el tema   |
+
+El par `cta` existe porque un cobre claro sobre arena mide **1.35** contra el
+fondo, muy debajo del 3.0 que pide WCAG 1.4.11 para el límite de un componente.
+
+### Tipografía
+
+- **Instrument Serif** — titulares, cifras del colofón, numeración de capítulos.
+- **Instrument Sans** — cuerpo, interfaz y **etiquetas** (`--font-etiqueta`).
+- **JetBrains Mono** — sólo donde hay un DATO: la URL del cromo del navegador y
+  el código de error del 404. En ningún otro lado.
+
+Se fue **Space Grotesk**: es la versión proporcional de Space Mono y arrastraba
+ese origen geométrico. La línea superior y las etiquetas de cifras estaban en
+monoespaciada, y ésa era la señal más fuerte de "consola" que tenía la página.
+
+### El colofón
+
+Las tres cifras del hero cuelgan de **una sola regla**, sin panel ni tarjeta. El
+número va en serif, en cobre, a 112px de techo. La caja se sacó a propósito: era
+el recurso que hacía leer el bloque como un widget de dashboard.
+
+### Numeración de capítulos
+
+Se **deriva** de [`src/config/capitulos.ts`](../src/config/capitulos.ts), no se
+escribe a mano. Reseñas no se renderiza mientras no haya reseñas reales, y con
+los números fijos la página publicada mostraba 04 y después 06.
+
+---
+
+## v4 · "Charcoal, marfil y cobre" (2026-08-19) — reemplazada por la v5
+
 ---
 
 ## v3 · "El marco" (2026-08-15)

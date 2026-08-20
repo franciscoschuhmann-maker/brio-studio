@@ -128,7 +128,7 @@ function init(): void {
     if (next) {
       for (const cls of SCROLLED.split(' ')) header!.classList.add(cls);
       header!.classList.remove('border-transparent');
-      header!.dataset.navTone = 'sobre-claro';
+      header!.dataset.navTone = 'sobre-papel';
     }
     toggle!.setAttribute('aria-expanded', String(next));
 
@@ -258,15 +258,24 @@ function init(): void {
   /*
    * Fondo y tono de la nav.
    *
-   * La nav se superpone al hero, que es oscuro: arriba del todo va en tono
-   * claro y sin fondo. Apenas hay scroll toma fondo de papel y cambia a tono
-   * oscuro, porque atrás ya viene contenido claro.
+   * La nav se superpone al hero: arriba del todo va sin fondo y toma los
+   * colores del tema. Apenas hay scroll toma fondo de papel.
    *
-   * El tono inicial lo decide el propio hero: si la primera sección no es
-   * oscura, la nav arranca directamente en 'sobre-claro'.
+   * El tono inicial lo decide el propio hero: si la primera sección no es el
+   * hero, la nav arranca directamente en 'sobre-papel'.
    */
-  const heroOscuro =
-    document.querySelector('main section')?.classList.contains('surface-inverse') ?? false;
+  /*
+   * ¿La primera sección es el hero?
+   *
+   * Antes preguntaba si era `surface-inverse` —o sea, si era OSCURA—, porque
+   * el tono de la barra se elegía por el color del hero. Desde que el hero
+   * sigue al tema esa pregunta no distingue nada: en tema claro el hero dejó
+   * de ser inverso y la barra perdía su estado transparente de entrada.
+   *
+   * Lo que importa no es de qué color es, sino si hay un hero abajo: mientras
+   * lo haya, la barra flota sin fondo y hereda los colores del tema.
+   */
+  const hayHero = document.querySelector('main section')?.classList.contains('hero') ?? false;
   let ticking = false;
 
   function syncScroll(): void {
@@ -287,7 +296,7 @@ function init(): void {
     const scrolled = window.scrollY > 24;
     for (const cls of SCROLLED.split(' ')) header!.classList.toggle(cls, scrolled);
     header!.classList.toggle('border-transparent', !scrolled);
-    header!.dataset.navTone = !scrolled && heroOscuro ? 'sobre-oscuro' : 'sobre-claro';
+    header!.dataset.navTone = !scrolled && hayHero ? 'sobre-hero' : 'sobre-papel';
     ticking = false;
   }
 

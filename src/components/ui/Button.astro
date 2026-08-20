@@ -88,16 +88,16 @@ const variants: Record<string, string> = {
   /*
    * El CTA de cobre del hero, que es donde la dirección 1b lo pide.
    *
-   * Usa `cobre-400` (#c9945f) y NO el #B4603A del export. Medido: con texto
-   * carbón, el cobre del export da **3.95** y no llega al 4.5 de AA; el 400 da
-   * **6.67**. El mismo #B4603A tampoco servía como texto sobre carbón (3.95),
-   * que es justamente por qué este sistema ya tenía dos pesos de cobre.
+   * No fija un cobre: consume el par `cta` / `on-cta`, que cambia de PESO con
+   * el tema. Sobre papel el relleno es el cobre de campo con texto marfil;
+   * sobre espresso es el cobre claro con texto carbón.
    *
-   * Se conserva el gesto —el único botón lleno de color de la página— con el
-   * valor que sí se lee.
+   * Escrito con valores fijos, este botón quedaba sin borde visible en cuanto
+   * el hero pasó a ser claro: el cobre-400 sobre arena mide 1.35 y WCAG 1.4.11
+   * pide 3.0 para el límite de un componente.
    */
   cobre:
-    'bg-cobre-400 text-carbon-900 border border-cobre-400 hover:border-cobre-200 [--btn-relleno:var(--color-cobre-200)]',
+    'bg-cta text-on-cta border border-cta hover:border-cta-hover [--btn-relleno:var(--color-cta-hover)]',
 };
 
 const sizes: Record<string, string> = {

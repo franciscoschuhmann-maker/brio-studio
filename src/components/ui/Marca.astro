@@ -79,13 +79,13 @@ const { class: className = '', size = 'nav' } = Astro.props;
    * del componente resuelto dentro del componente no hay dos archivos
    * peleando por la misma declaración.
    */
-  :global([data-nav-tone='sobre-oscuro']) .marca__nombre {
-    /* Fijo y no el token: el hero es carbón en los dos temas, así que el token
-       invertido daría texto oscuro sobre fondo oscuro en tema oscuro. */
-    color: #faf7f1;
+  /* El mismo token que usa el hero: la marca se lee contra lo que tenga
+     debajo, sea arena o el fondo del pozo. */
+  :global([data-nav-tone='sobre-hero']) .marca__nombre {
+    color: var(--color-text);
   }
 
-  :global([data-nav-tone='sobre-claro']) .marca__nombre {
+  :global([data-nav-tone='sobre-papel']) .marca__nombre {
     color: var(--color-text);
   }
 

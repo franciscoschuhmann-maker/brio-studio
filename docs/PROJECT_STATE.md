@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-16**
+> Actualizado: **2026-08-20**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -15,6 +15,31 @@ rubro. Mercado inicial Argentina, español rioplatense.
 Posicionamiento: _"Servicio general, diseño específico."_ El sitio no dice
 "hacemos páginas para todos"; lo demuestra con cuatro proyectos conceptuales
 estructuralmente distintos.
+
+## Última fase — dirección visual v5 "Estratos"
+
+Rama `claude/design-v2`. Híbrido B · Terracota + C · Colofón sobre la home
+completa: cuatro estratos cálidos por tema, cobre corrido a 28–33° para no
+competir con Mora, colofón de cifras colgado de una regla, y la monoespaciada
+reducida a los dos lugares donde hay datos.
+
+Defectos medidos que se corrigieron en el camino:
+
+- `surface-raised` y `surface-sunken` estaban escritas con el **mismo valor** en
+  tema oscuro: cuatro superficies declaradas, tres pintadas.
+- El globo de WhatsApp era `carbon-950` fijo: **1.00** de contraste contra el
+  fondo del tema oscuro.
+- El CTA de la barra se forzaba a marfil sobre el hero: **1.34** sobre arena.
+- La numeración de capítulos saltaba de **04 a 06** porque Reseñas no se
+  renderiza. Ahora se deriva de `src/config/capitulos.ts` y hay dos pruebas.
+
+### Próxima acción exacta
+
+Revisar el preview de `claude/design-v2` y decidir si se integra a `main`. Si se
+integra: `git checkout main && git merge --no-ff claude/design-v2`, después
+`npm run verify` y desplegar con `npx wrangler pages deploy dist`.
+
+---
 
 ## Estado Git verificado
 

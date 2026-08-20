@@ -10,7 +10,6 @@
 @import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
 /* La sans del estudio en la dirección aprobada 1b. */
-@import '@fontsource-variable/space-grotesk/wght.css';
 
 /* ==========================================================================
    TOKENS — dirección artística "Charcoal, marfil y cobre".
@@ -43,17 +42,44 @@
      Contrastes MEDIDOS con WCAG 2.1 sobre los hex reales.
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* Carbón: negro CÁLIDO, no neutro. La calidez es lo que separa un estudio
-     boutique de un dashboard. */
-  --color-carbon-950: #14100e;
-  --color-carbon-900: #1c1714;
-  --color-carbon-800: #272019;
-  --color-carbon-700: #362d25;
+  /*
+   * ── Los cuatro estratos oscuros ──────────────────────────────────────
+   *
+   * La escala conserva los nombres `carbon-*` porque hay 64 usos directos en
+   * el sitio y renombrarla sería churn sin efecto visual. Lo que cambió son
+   * los VALORES: antes era un negro apenas templado —croma 6, 8, 14 y 17— y
+   * ahora cada escalón sube de calidez hasta terminar en terracota.
+   *
+   *   950  negro amarronado   croma  7
+   *   900  espresso           croma  9
+   *   800  carbón amarronado  croma 15
+   *   700  terracota oscura   croma 23
+   *   600  bronce oscuro      croma 32 — sólo para filetes
+   *
+   * El tono está corrido a propósito hacia el cobre: la terracota de Mora
+   * —una de las cuatro demos— vive en 17°, y si el estudio se le acerca las
+   * dos piezas empiezan a competir en la misma página.
+   */
+  --color-carbon-950: #100c09;
+  --color-carbon-900: #1b1512;
+  --color-carbon-800: #251d16;
+  --color-carbon-700: #33261c;
+  --color-carbon-600: #493829;
 
-  /* Marfil: papel cálido. */
-  --color-marfil-50: #faf7f1;
-  --color-marfil-100: #f2ece1;
-  --color-marfil-200: #e6dfd2;
+  /*
+   * ── Los cuatro estratos claros ───────────────────────────────────────
+   *
+   *    50  marfil  croma  9 — lo que se levanta del papel
+   *   100  hueso   croma 15 — el papel normal
+   *   200  crema   croma 23 — el capítulo hundido
+   *   250  arena   croma 33 — el más hondo
+   *
+   * Misma lógica que la rampa oscura y misma progresión de croma: los dos
+   * temas son la misma marca vista con la luz al revés, no dos paletas.
+   */
+  --color-marfil-50: #fdfaf4;
+  --color-marfil-100: #f7f2e8;
+  --color-marfil-200: #f0e8d9;
   /*
    * El papel del capítulo hundido. Un paso más hondo que el 200.
    *
@@ -66,12 +92,12 @@
    * tiene que seguir cumpliendo AA sobre este fondo. A #dcd3c2 el cobre-600
    * caía a 4.33 y quedaba abajo del 4.5.
    */
-  --color-marfil-250: #e0d8c9;
-  --color-marfil-300: #d5cbba;
+  --color-marfil-250: #e4d9c3;
+  --color-marfil-300: #d6c8ae;
   /* Filete firme para el papel hundido: sobre marfil-250 mide 2.19, contra el
      1.13 que daba el 300. Es la línea que sostiene el recorrido del proceso y
      antes era casi invisible. */
-  --color-marfil-500: #a09079;
+  --color-marfil-500: #a8926f;
 
   /*
    * Cobre en DOS pesos, y no es un capricho.
@@ -80,9 +106,9 @@
    * bien sobre negro queda en 3.9 sobre papel, por debajo del mínimo. El 400
    * es para fondo oscuro (6.67) y el 600 para fondo claro (4.99).
    */
-  --color-cobre-400: #c9945f; /* 6.67 sobre carbón */
+  --color-cobre-400: #d9a463; /* 8.12 sobre espresso */
   /* El hover del CTA de cobre: un paso más claro, 8.10 con texto carbón. */
-  --color-cobre-200: #dba473;
+  --color-cobre-200: #e9c08a;
   /*
    * El cobre de CAMPO: el único color pleno del sitio, en la banda de contacto.
    *
@@ -92,16 +118,16 @@
    * el botón de carbón se distingue del campo con 3.24, que es lo que pide
    * WCAG 1.4.11 para un componente.
    */
-  --color-cobre-campo: #a4522f;
+  --color-cobre-campo: #8f5a24;
   /* 5.47 sobre marfil-100 y 4.86 sobre marfil-200, que es la superficie clara
      MÁS oscura del sistema. El primer valor (#8a5a2b) daba 4.99 sobre el papel
      normal y 4.43 sobre el entintado del capítulo de proceso: pasaba la
      medición fácil y fallaba la difícil. */
-  --color-cobre-600: #835428;
+  --color-cobre-600: #8a5526;
   /* Cobre para el papel hundido. Sobre marfil-250 el 600 da 4.55 —pasa AA por
      poco— y el 700 da 5.88, que es el margen que corresponde para un texto
      chico como la numeración de los pasos. */
-  --color-cobre-700: #6d451f;
+  --color-cobre-700: #6e411a;
 
   /* Semánticos sobre marfil */
   --color-surface: var(--color-marfil-100);
@@ -117,9 +143,9 @@
   --color-surface-sunken: var(--color-marfil-200);
   --color-surface-deep: var(--color-marfil-250);
   --color-surface-inverse: var(--color-carbon-900);
-  --color-text: #1c1714; /* 15.11 */
-  --color-text-muted: #4a423b; /* 8.37 */
-  --color-text-subtle: #5e554c; /* 6.20 — el piso, nunca más claro */
+  --color-text: #1d1611; /* 16.02 sobre hueso */
+  --color-text-muted: #4e453a; /* 8.42 */
+  --color-text-subtle: #64594c; /* 6.12 — el piso, nunca más claro */
 
   /* `accent` sigue llamándose así porque medio sitio lo consume. Sobre papel
      lo tocable es carbón; el cobre acompaña, no manda. */
@@ -137,13 +163,31 @@
    */
   --color-on-accent: var(--color-marfil-50);
   --color-cobre: var(--color-cobre-600);
+
+  /*
+   * ── El CTA de cobre, como par ────────────────────────────────────────
+   *
+   * El único botón lleno de color del sitio. Existe como PAR —relleno y lo que
+   * va encima— por la misma razón que `accent` / `on-accent`: si el relleno se
+   * escribe suelto, al invertir el tema el botón queda de un solo color.
+   *
+   * Y tiene que cambiar de PESO con el tema, no sólo de valor. Sobre papel el
+   * cobre claro no se despega del fondo: #d9a463 sobre arena mide 1.35, muy por
+   * debajo del 3.0 que pide WCAG 1.4.11 para el límite de un componente. Sobre
+   * espresso pasa lo contrario. Por eso el claro usa el cobre de campo y el
+   * oscuro el cobre claro, igual que las dos tintas del sistema.
+   */
+  --color-cta: var(--color-cobre-campo);
+  --color-cta-hover: #7d4a18;
+  --color-on-cta: var(--color-marfil-50);
+
   --color-border: var(--color-marfil-200);
   --color-border-strong: var(--color-marfil-300);
 
   /* Semánticos sobre carbón */
-  --color-text-inverse: #faf7f1; /* 16.61 */
-  --color-text-inverse-muted: #cfc6b8; /* 10.51 */
-  --color-text-inverse-subtle: #a0968a; /* 6.11 */
+  --color-text-inverse: #f8f3e9; /* 16.33 sobre espresso */
+  --color-text-inverse-muted: #d2c6b3; /* 10.72 */
+  --color-text-inverse-subtle: #a99b87; /* 6.64 */
   --color-cobre-inverse: var(--color-cobre-400);
   --color-border-inverse: rgb(250 247 241 / 0.14);
   --color-border-inverse-strong: rgb(250 247 241 / 0.26);
@@ -194,13 +238,20 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --font-studio-display: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
   /*
-   * Space Grotesk, no Instrument Sans. Es la pareja que define la dirección
-   * 1b: una grotesca geométrica con carácter propio —la 'a' de un solo piso,
-   * las terminales cortadas en ángulo— que le hace contrapunto a la Instrument
-   * Serif en vez de acompañarla en silencio. Instrument Sans era demasiado
-   * neutra al lado de la serif y el conjunto se leía como un solo tono.
+   * Instrument Sans, NO Space Grotesk.
+   *
+   * Space Grotesk es la versión proporcional de Space Mono, y arrastra ese
+   * origen: proporciones geométricas, terminales cortadas en ángulo, un aire
+   * de interfaz. Servía a una dirección que quería carácter de cartel; en una
+   * dirección editorial y cálida empuja la página justo hacia lo que se
+   * decidió evitar.
+   *
+   * Instrument Sans es la compañera de diseño de Instrument Serif: comparten
+   * proporciones, altura de x y tensión de curva, así que un titular y su
+   * bajada se leen del mismo sistema sin forzar tamaños. Es humanista, no
+   * geométrica, y eso es exactamente el registro que busca la dirección.
    */
-  --font-studio-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-studio-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Una serif de alto contraste NO quiere tracking negativo: al cerrarla se
      empastan los remates. Queda casi en cero y la elegancia la da la propia
@@ -215,6 +266,18 @@
    * subtítulos. Abiertas y en cobre se leen como marcas de sección de un
    * impreso; cerradas competirían con el cuerpo.
    */
+  /*
+   * La familia de las VERSALITAS de identidad —línea superior del hero,
+   * etiquetas de las cifras, rótulos de capítulo.
+   *
+   * Existe como token propio porque antes esos textos usaban `--font-mono`, y
+   * una monoespaciada de programador es la señal tipográfica más fuerte que
+   * tiene una página para decir "consola". La monoespaciada se queda donde
+   * representa DATOS —una URL, un código de error, una medida—, que es para lo
+   * que se eligió.
+   */
+  --font-etiqueta: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
   --tracking-etiqueta: 0.14em;
   --peso-etiqueta: 500;
 
@@ -348,16 +411,47 @@
  * antes del primer paint.
  */
 :root[data-tema='oscuro'] {
-  /* Base: el carbón pasa a ser el papel. */
-  --color-surface: var(--color-carbon-900);
-  --color-surface-raised: var(--color-carbon-800);
-  --color-surface-sunken: var(--color-carbon-800);
-  --color-surface-deep: var(--color-carbon-950);
-  --color-surface-inverse: var(--color-marfil-50);
+  /*
+   * Base: el espresso pasa a ser el papel.
+   *
+   * ── El defecto que corrige ─────────────────────────────────────────
+   *
+   * `raised` y `sunken` estaban escritas las dos como carbon-800. El sistema
+   * declaraba cuatro superficies y pintaba TRES, y ésa es la razón medible de
+   * que el tema oscuro se leyera como una pantalla negra con texto encima: no
+   * es que las capas se distinguieran poco, es que dos capas eran el mismo
+   * color.
+   *
+   * Ahora cada una tiene su estrato, y el reparto es el ESPEJO exacto del
+   * tema claro: `raised` es el extremo cálido de la rampa, `base` el segundo,
+   * y de ahí se hunde. Las cuatro superficies de un tema caen en las mismas
+   * posiciones relativas que las del otro.
+   *
+   * El primer intento puso la base en espresso y el fondo en un #0a0706 casi
+   * negro. Medía bien y se veía mal: con el hero, el capítulo de proceso y el
+   * pie los tres en el estrato más hondo, media página quedaba en negro y
+   * volvía el problema que había que resolver. Corrido un escalón hacia el
+   * calor, el tema vive en el marrón y el negro queda para el fondo del pozo.
+   */
+  --color-surface: var(--color-carbon-800); /* carbón amarronado */
+  --color-surface-raised: var(--color-carbon-700); /* terracota oscura */
+  --color-surface-sunken: var(--color-carbon-900); /* espresso */
+  --color-surface-deep: var(--color-carbon-950); /* negro amarronado */
+  /*
+   * El capítulo de papel dentro del tema oscuro: hueso, no marfil.
+   *
+   * Con marfil-50 —el blanco más alto de la rampa— el portfolio no se leía
+   * como una lámina de papel sino como una caja de luz en medio de la página:
+   * el salto desde el espresso es tan grande que corta el scroll. El hueso
+   * conserva el gesto —la obra se presenta sobre papel, como las láminas de
+   * una monografía— sin el destello, y es además el estrato que corresponde:
+   * en tema claro el papel normal también es hueso.
+   */
+  --color-surface-inverse: var(--color-marfil-100);
 
-  --color-text: #faf7f1; /* 16.61 sobre carbon-900 */
-  --color-text-muted: #cfc6b8; /* 10.51 */
-  --color-text-subtle: #a0968a; /* 6.11 — el piso */
+  --color-text: #f8f3e9; /* 16.33 sobre espresso */
+  --color-text-muted: #d2c6b3; /* 10.72 */
+  --color-text-subtle: #a99b87; /* 6.64 — el piso */
 
   /*
    * Lo tocable sobre carbón es el marfil, igual que el CTA del header que ya
@@ -367,17 +461,20 @@
   --color-accent: var(--color-marfil-50);
   --color-accent-strong: #ffffff;
   --color-on-accent: var(--color-carbon-900);
-  --color-cobre: var(--color-cobre-400); /* 6.67 sobre carbón */
+  --color-cobre: var(--color-cobre-400); /* 8.12 sobre espresso */
+  --color-cta: var(--color-cobre-400);
+  --color-cta-hover: var(--color-cobre-200);
+  --color-on-cta: var(--color-carbon-900);
   --color-border: rgb(250 247 241 / 0.14);
   --color-border-strong: rgb(250 247 241 / 0.26);
 
   /* Y los capítulos invertidos son ahora los de papel. */
-  --color-text-inverse: #1c1714; /* 16.61 sobre marfil-50 */
-  --color-text-inverse-muted: #4a423b; /* 9.20 */
-  --color-text-inverse-subtle: #5e554c; /* 6.81 */
-  --color-cobre-inverse: var(--color-cobre-600); /* 5.83 sobre marfil-50 */
-  --color-border-inverse: #e6dfd2;
-  --color-border-inverse-strong: #d5cbba;
+  --color-text-inverse: #1d1611; /* 16.02 sobre hueso */
+  --color-text-inverse-muted: #4e453a; /* 8.74 */
+  --color-text-inverse-subtle: #64594c; /* 6.35 */
+  --color-cobre-inverse: var(--color-cobre-600); /* 5.52 sobre hueso */
+  --color-border-inverse: #f0e8d9;
+  --color-border-inverse-strong: #d6c8ae;
 
   /* Sobre papel el error vuelve a ser un rojo de tinta, no el rosado que se
      usa sobre carbón: el rosado sobre marfil da 2.4 y no se lee. */
@@ -408,9 +505,9 @@
  */
 .siempre-carbon {
   --color-surface-inverse: var(--color-carbon-900);
-  --color-text-inverse: #faf7f1; /* 16.61 */
-  --color-text-inverse-muted: #cfc6b8; /* 10.51 */
-  --color-text-inverse-subtle: #a0968a; /* 6.11 */
+  --color-text-inverse: #f8f3e9; /* 16.33 sobre espresso */
+  --color-text-inverse-muted: #d2c6b3; /* 10.72 */
+  --color-text-inverse-subtle: #a99b87; /* 6.64 */
   --color-cobre-inverse: var(--color-cobre-400); /* 6.67 */
   --color-border-inverse: rgb(250 247 241 / 0.14);
   --color-border-inverse-strong: rgb(250 247 241 / 0.26);
@@ -455,6 +552,24 @@
    */
   --color-on-accent: var(--color-marfil-50);
   --color-cobre: var(--color-cobre-600);
+
+  /*
+   * ── El CTA de cobre, como par ────────────────────────────────────────
+   *
+   * El único botón lleno de color del sitio. Existe como PAR —relleno y lo que
+   * va encima— por la misma razón que `accent` / `on-accent`: si el relleno se
+   * escribe suelto, al invertir el tema el botón queda de un solo color.
+   *
+   * Y tiene que cambiar de PESO con el tema, no sólo de valor. Sobre papel el
+   * cobre claro no se despega del fondo: #d9a463 sobre arena mide 1.35, muy por
+   * debajo del 3.0 que pide WCAG 1.4.11 para el límite de un componente. Sobre
+   * espresso pasa lo contrario. Por eso el claro usa el cobre de campo y el
+   * oscuro el cobre claro, igual que las dos tintas del sistema.
+   */
+  --color-cta: var(--color-cobre-campo);
+  --color-cta-hover: #7d4a18;
+  --color-on-cta: var(--color-marfil-50);
+
   --color-border: var(--color-marfil-200);
   --color-border-strong: var(--color-marfil-300);
   --color-text-inverse: #faf7f1;
@@ -805,6 +920,20 @@
     background: var(--color-marfil-500);
   }
 
+  /*
+   * Sobre el papel más hondo el cobre sube de peso.
+   *
+   * Medido: el cobre-600 sobre arena da 4.40 y NO llega a AA; el 700 da 6.17.
+   * Es la misma trampa que el sistema ya tenía anotada, y ahora aparece en más
+   * lugares porque el hero pasó a ser el estrato más hondo del tema claro.
+   *
+   * En tema oscuro no hace falta lo contrario: ahí `surface-deep` es el fondo
+   * del pozo y el cobre claro mide todavía mejor que sobre el espresso.
+   */
+  :root:not([data-tema='oscuro']) .bg-surface-deep {
+    --color-cobre: var(--color-cobre-700);
+  }
+
   .surface-inverse .indice__regla {
     background: var(--color-border-inverse-strong);
   }
@@ -896,34 +1025,41 @@
      una capa y el `<style>` con alcance del componente, que es sin capa, les
      gana siempre. */
   /*
-   * `sobre-oscuro` quiere decir "flotando sobre el hero", y el hero es carbón
-   * en los dos temas. Por eso estos colores son fijos y no el token invertido:
-   * con el token, en tema oscuro `--color-text-inverse` pasa a ser oscuro y la
-   * barra quedaba carbón sobre carbón. Medido: 1.04 en el botón del menú.
+   * `sobre-hero` quiere decir "flotando sobre el hero, sin fondo propio".
+   *
+   * Antes se llamaba `sobre-oscuro` y fijaba #faf7f1 a mano, porque el hero
+   * era carbón en los dos temas y el token invertido habría dado carbón sobre
+   * carbón. Desde que el hero sigue al tema esa razón desapareció y el color
+   * fijo pasó a ser un defecto: sobre el hero de arena del tema claro, la
+   * barra arrancaba en marfil sobre marfil hasta que corría el JavaScript.
+   *
+   * Ahora usa el token normal, que es exactamente el que usa el hero: sea cual
+   * sea el tema, la barra hereda el mismo color de texto que el titular que
+   * tiene debajo.
    */
-  [data-nav-tone='sobre-oscuro'] .nav__link {
-    color: #faf7f1;
+  [data-nav-tone='sobre-hero'] .nav__link {
+    color: var(--color-text);
   }
 
-  [data-nav-tone='sobre-oscuro'] .nav__link:hover {
-    border-color: #faf7f1;
-    color: #faf7f1;
-  }
-
-  [data-nav-tone='sobre-oscuro'] [data-menu-toggle] {
-    color: #faf7f1;
-  }
-
-  [data-nav-tone='sobre-claro'] .nav__link {
-    color: var(--color-text-muted);
-  }
-
-  [data-nav-tone='sobre-claro'] .nav__link:hover {
+  [data-nav-tone='sobre-hero'] .nav__link:hover {
     border-color: var(--color-text);
     color: var(--color-text);
   }
 
-  [data-nav-tone='sobre-claro'] [data-menu-toggle] {
+  [data-nav-tone='sobre-hero'] [data-menu-toggle] {
+    color: var(--color-text);
+  }
+
+  [data-nav-tone='sobre-papel'] .nav__link {
+    color: var(--color-text-muted);
+  }
+
+  [data-nav-tone='sobre-papel'] .nav__link:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+
+  [data-nav-tone='sobre-papel'] [data-menu-toggle] {
     color: var(--color-text);
   }
 
@@ -1094,7 +1230,7 @@
 /*
  * El primario se INVIERTE sobre cualquier superficie oscura.
  *
- * `[data-nav-tone='sobre-oscuro']` se agregó por un defecto medido: mientras la
+ * `[data-nav-tone='sobre-hero']` se agregó por un defecto medido: mientras la
  * barra flota sobre el hero no tiene fondo propio, así que el CTA quedaba en
  * carbon-900 sobre un hero que TAMBIÉN es carbon-900. Contraste botón contra
  * fondo: **1.00**. El texto pasaba AA de sobra —16.61— y aun así no se veía un
@@ -1108,17 +1244,27 @@
  * del sitio ya aplicaba en las secciones oscuras. El header era el único lugar
  * que se le escapaba, porque señala su contexto con `data-nav-tone` en vez de
  * con la clase `.surface-inverse`.
+ *
+ * ── Por qué el selector del header se FUE ────────────────────────────────
+ *
+ * La inversión sigue valiendo para `.surface-inverse`: ahí la superficie es lo
+ * contrario de la base y el botón tiene que darse vuelta.
+ *
+ * Sobre el hero ya no. Desde que el hero sigue al tema, el botón primario usa
+ * el par `accent` / `on-accent`, que se da vuelta solo: pastilla oscura sobre
+ * el hero de arena, pastilla clara sobre el hero del pozo. Forzar marfil ahí
+ * reintrodujo el mismo defecto que esta regla existía para arreglar, sólo que
+ * al revés: marfil sobre arena medía **1.34**, todavía más lejos del 3.0 de
+ * WCAG 1.4.11 que el 1.00 original. La prueba de `menu-scrolleado` lo agarró.
  */
-.surface-inverse .btn-brio[data-variant='primary'],
-[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary'] {
+.surface-inverse .btn-brio[data-variant='primary'] {
   border-color: var(--color-marfil-50);
   background: var(--color-marfil-50);
   color: var(--color-carbon-900);
   --btn-relleno: #ffffff;
 }
 
-.surface-inverse .btn-brio[data-variant='primary']:hover,
-[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary']:hover {
+.surface-inverse .btn-brio[data-variant='primary']:hover {
   border-color: #ffffff;
 }
 
@@ -1128,21 +1274,24 @@
  * Nada de `translateY`: un botón que se desplaza al presionarlo empuja lo que
  * tiene al lado, y en una fila de dos CTA hace bailar la fila entera.
  */
-.surface-inverse .btn-brio[data-variant='primary']:active,
-[data-nav-tone='sobre-oscuro'] .btn-brio[data-variant='primary']:active {
+.surface-inverse .btn-brio[data-variant='primary']:active {
   background: var(--color-marfil-200);
   border-color: var(--color-marfil-200);
 }
 
 /*
- * Foco visible sobre oscuro.
+ * Foco visible sobre el hero.
  *
- * El anillo por defecto es carbón, y sobre el hero oscuro es invisible. Acá
- * tiene que ser marfil, con `outline-offset` para que no se confunda con el
- * propio borde del botón.
+ * El anillo tiene que contrastar con el hero, y el hero cambia de estrato con
+ * el tema: marfil fijo se veía sobre el carbón viejo y desaparecía sobre el
+ * hero de arena del tema claro. `--color-text` es el mismo token que usa el
+ * titular que hay debajo, así que el anillo contrasta por construcción.
+ *
+ * El `outline-offset` queda: sin él el anillo se confunde con el borde del
+ * propio botón.
  */
-[data-nav-tone='sobre-oscuro'] .btn-brio:focus-visible {
-  outline: 2px solid var(--color-marfil-50);
+[data-nav-tone='sobre-hero'] .btn-brio:focus-visible {
+  outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
 

@@ -10,6 +10,7 @@
  * Sigue usando <details>: el navegador ya resuelve foco, teclado y anuncio.
  */
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { capitulo } from '@/config/capitulos';
 import Section from '@/components/ui/Section.astro';
 import { faqs } from '@/data/content';
 import { contact } from '@/config/site';
@@ -25,7 +26,18 @@ const faqSchema = {
 };
 ---
 
-<Section id="faq" space="tight" aria-labelledby="faq-titulo">
+<!--
+  `sunken` — la crema.
+
+  Preguntas y Precios eran las dos `default`, o sea el mismo hueso, una pegada
+  a la otra: dos capítulos seguidos sin ningún cambio de superficie. Y la
+  crema no la usaba NADIE en tema claro, porque el único que la pedía era
+  Reseñas, que hoy no se renderiza.
+
+  Con esto los cuatro estratos claros entran en juego y no quedan dos
+  capítulos vecinos del mismo color.
+-->
+<Section id="faq" tone="sunken" space="tight" aria-labelledby="faq-titulo">
   <!--
     Dos columnas: el encabezado sostiene la izquierda, las preguntas ocupan la
     derecha.
@@ -37,7 +49,7 @@ const faqSchema = {
   -->
   <div class="faq-bloque">
     <IndiceSeccion
-      numero="06"
+      numero={capitulo('preguntas')}
       label="Preguntas"
       titleId="faq-titulo"
       tamano="compacto"

@@ -20,6 +20,7 @@
  */
 import Section from '@/components/ui/Section.astro';
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { capitulo } from '@/config/capitulos';
 import { processSteps } from '@/data/content';
 ---
 
@@ -39,7 +40,7 @@ import { processSteps } from '@/data/content';
     El número que importa acá es el del paso. Ahora es el único.
   */
   }
-  <IndiceSeccion numero="04" label="Cómo trabajamos" titleId="proceso-titulo">
+  <IndiceSeccion numero={capitulo('proceso')} label="Cómo trabajamos" titleId="proceso-titulo">
     Tres pasos, y el precio cerrado antes de empezar.
   </IndiceSeccion>
 

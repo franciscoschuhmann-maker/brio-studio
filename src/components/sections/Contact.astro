@@ -18,6 +18,7 @@
  * dice.
  */
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { capitulo } from '@/config/capitulos';
 import Button from '@/components/ui/Button.astro';
 import { contact, forms, persona, services } from '@/config/site';
 
@@ -65,7 +66,12 @@ const opciones = [...services.map((s) => s.formChoice), 'Todavía no sé cuál n
       compuesto. Además, este es el cierre comercial: merece abrir a página
       completa.
     -->
-    <IndiceSeccion numero="08" label="Empecemos" titleId="contacto-titulo" class="contacto__abre">
+    <IndiceSeccion
+      numero={capitulo('contacto')}
+      label="Empecemos"
+      titleId="contacto-titulo"
+      class="contacto__abre"
+    >
       Contanos tu proyecto y te pasamos una cotización.
     </IndiceSeccion>
 

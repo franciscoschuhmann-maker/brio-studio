@@ -198,7 +198,7 @@ test.describe('CTA sobre superficie oscura', () => {
     });
 
     expect(r, 'no se encontró el CTA de la barra').not.toBeNull();
-    expect(r!.tono, 'la prueba mide el caso sobre el hero oscuro').toBe('sobre-oscuro');
+    expect(r!.tono, 'la prueba mide el caso de la barra flotando sobre el hero').toBe('sobre-hero');
 
     /* 3:1 es el mínimo de WCAG 1.4.11 para que un componente se distinga de lo
        que lo rodea. Con el bug, esto valía 1.00. */

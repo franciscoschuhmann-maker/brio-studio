@@ -30,6 +30,7 @@
 import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import IndiceSeccion from '@/components/ui/IndiceSeccion.astro';
+import { capitulo } from '@/config/capitulos';
 import { worlds } from '@/data/worlds';
 import PreviewBarberia from '@/components/worlds/PreviewBarberia.astro';
 import PreviewCafeteria from '@/components/worlds/PreviewCafeteria.astro';
@@ -64,7 +65,11 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
   oscuro es el bloque de papel que abre el export.
 -->
 <Section id="portfolio" tone="inverse" aria-labelledby="portfolio-titulo" class="portfolio">
-  <IndiceSeccion numero="03" label="Proyectos destacados" titleId="portfolio-titulo">
+  <IndiceSeccion
+    numero={capitulo('portfolio')}
+    label="Proyectos destacados"
+    titleId="portfolio-titulo"
+  >
     Cuatro páginas, cuatro maneras <span class="portfolio__quiebre">de resolver</span>.
   </IndiceSeccion>
 
@@ -299,6 +304,9 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
     flex: none;
   }
 
+  /* La monoespaciada se QUEDA acá y en ningún otro lado de la sección: una
+     URL es un dato, y una barra de direcciones que no fuera monoespaciada
+     dejaría de leerse como navegador. */
   .portfolio__url {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
@@ -391,9 +399,10 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
   /* ── La ficha ──────────────────────────────────────────────────────── */
 
   .portfolio__rubro {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.16em;
+    font-family: var(--font-etiqueta);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-cobre-inverse);
     margin: 0 0 0.75rem;
@@ -435,9 +444,10 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
   }
 
   .portfolio__par-t {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--font-etiqueta);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-text-inverse-subtle);
     border-top: 1px solid var(--color-border-inverse);
@@ -562,9 +572,10 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
   }
 
   .portfolio__slot-num {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
+    font-family: var(--font-studio-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
     color: var(--color-cobre-inverse);
     flex: none;
   }
@@ -577,9 +588,10 @@ const ordenados = [...worlds].sort((a, b) => (a.id === inicial ? -1 : b.id === i
 
   .portfolio__slot-rubro {
     margin-top: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    font-family: var(--font-etiqueta);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-text-inverse-subtle);
   }
