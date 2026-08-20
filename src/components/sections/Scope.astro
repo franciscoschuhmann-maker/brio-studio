@@ -218,36 +218,146 @@ const arte = {
    */
   .pliegos {
     display: grid;
-    gap: clamp(3rem, 2.5rem + 3vw, 4.5rem);
+    gap: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
     margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   }
 
   @media (min-width: 64rem) {
     .pliegos {
       grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 1rem + 5vw, 5.5rem);
-    }
-
-    /*
-     * El filete que separa las dos propuestas.
-     *
-     * Va en la SEGUNDA columna y no como elemento propio: así mide exactamente
-     * lo que mide la columna más alta, sin tener que igualar alturas a mano ni
-     * meter un `<div>` decorativo en el marcado.
-     */
-    .pliego + .pliego {
-      border-left: 1px solid var(--color-border-strong);
-      padding-left: clamp(3rem, 1rem + 5vw, 5.5rem);
+      /*
+       * La separación baja de 5.5rem a 2.5rem.
+       *
+       * Con el filete central, las dos columnas tenían que estar LEJOS para
+       * que la línea del medio se leyera como eje. Ahora cada propuesta tiene
+       * su propio borde, y un hueco grande entre dos piezas enmarcadas las
+       * aleja: dejan de ser dos páginas de un mismo pliego y pasan a ser dos
+       * objetos sueltos. Con la medianera corta se leen enfrentadas.
+       */
+      gap: clamp(1.75rem, -0.5rem + 3.5vw, 2.5rem);
     }
   }
 
+  /*
+   * ══ El recuadro ═════════════════════════════════════════════════════════
+   *
+   * Cada propuesta vuelve a estar delimitada, y el motivo es comercial: hay
+   * que ver DOS OPCIONES antes de leer una palabra.
+   *
+   * Lo que NO vuelve es la tarjeta: sin sombra, sin degradado, sin superficie
+   * propia en reposo y con el radio chico del sistema. Es el borde de una
+   * lámina impresa, no el contenedor de un plan de suscripción. El aire
+   * interno hace el resto del trabajo: 44px de relleno a ancho completo, más
+   * de lo que tenía el pliego sin borde.
+   *
+   * El FILETE CENTRAL se fue. Con los dos bordes puestos, la medianera quedaba
+   * como una tercera línea entre dos que ya separaban: exactamente el borde
+   * doble que había que evitar.
+   *
+   * Las dos piezas miden lo mismo de alto porque son ítems de una grilla y el
+   * `stretch` es el reparto por defecto; el `margin-top: auto` de la acción
+   * empuja los dos botones al pie aunque las listas tengan largos distintos.
+   */
   .pliego {
+    position: relative;
     display: flex;
     flex-direction: column;
-    /* Debajo de 64rem las dos propuestas se apilan y necesitan su propia
-       separación: el filete horizontal hace de corte entre una y otra. */
-    padding-top: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-    border-top: 1px solid var(--color-border-strong);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+    /* En reposo no tiene superficie propia: se apoya en el papel del capítulo
+       y lo único que la delimita es el borde. */
+    background-color: transparent;
+    /*
+     * ── El desplazamiento usa `translate`, no `transform` ────────────────
+     *
+     * Y es obligatorio, no una preferencia. Cada propuesta lleva también la
+     * clase `.reveal`, y el sistema de aparición es DUEÑO del `transform` de
+     * todo elemento revelado: `.js .reveal.is-visible` lo fija en
+     * `translate3d(0,0,0)`. Un `transform: translateY(-3px)` en el hover se
+     * escribía y no pasaba nada —medido: la matriz seguía en identidad
+     * mientras el borde y el lavado sí cambiaban—, así que el efecto quedaba a
+     * medias sin ningún error a la vista.
+     *
+     * `translate` es una propiedad independiente y el navegador la compone
+     * antes que `transform`, así que las dos conviven sin pisarse.
+     */
+    translate: 0;
+    transition:
+      translate 220ms var(--ease-out-quart),
+      border-color 220ms var(--ease-out-quart),
+      background-color 220ms var(--ease-out-quart);
+  }
+
+  /*
+   * El acento que se despliega.
+   *
+   * Un filete de cobre pegado al borde superior, recortado por el radio del
+   * recuadro. En reposo mide cero y crece desde la izquierda: es el gesto de
+   * una lámina que se separa apenas del papel cuando la tocás.
+   *
+   * `scaleX` y no `width`: la anchura dispara layout en cada cuadro, la escala
+   * no. Es además lo único que el proyecto permite animar junto con la
+   * opacidad.
+   */
+  .pliego::before {
+    content: '';
+    position: absolute;
+    inset: -1px -1px auto;
+    height: 2px;
+    background: var(--color-cobre);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out-quart);
+  }
+
+  /*
+   * `:focus-within` va junto al hover, no aparte: quien navega con teclado
+   * tiene que ver lo mismo que quien usa el mouse. Sin esto, al tabular hasta
+   * el botón de una propuesta no había ninguna señal de en cuál se estaba.
+   */
+  .pliego:hover,
+  .pliego:focus-within {
+    translate: 0 -3px;
+    border-color: var(--color-cobre);
+    /* Lavado de cobre al 5 %: se percibe como que el papel se entibia, no como
+       un cambio de color. Sirve igual en los dos temas porque se mezcla contra
+       lo que haya detrás. */
+    background-color: color-mix(in srgb, var(--color-cobre) 5%, transparent);
+  }
+
+  .pliego:hover::before,
+  .pliego:focus-within::before {
+    transform: scaleX(1);
+  }
+
+  /*
+   * La microrreacción del CTA: un contorno de cobre.
+   *
+   * No compite con el recuadro porque no es el mismo gesto —el recuadro se
+   * mueve, el botón sólo cambia de contorno— y porque el relleno del propio
+   * botón sigue reservado para cuando el mouse está encima de ÉL. Así hay dos
+   * niveles legibles: la pieza activa y el botón activo.
+   */
+  .pliego:hover .pliego__accion :global(.btn-brio),
+  .pliego:focus-within .pliego__accion :global(.btn-brio) {
+    border-color: var(--color-cobre);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pliego,
+    .pliego::before {
+      transition: none;
+    }
+
+    /* El desplazamiento se va; el borde y el lavado se quedan. Son la señal de
+       estado, y quitarla dejaría a quien pide menos movimiento sin saber qué
+       propuesta tiene activa. */
+    .pliego:hover,
+    .pliego:focus-within {
+      translate: 0;
+    }
   }
 
   .pliego__cab {
@@ -305,6 +415,19 @@ const arte = {
     /* Cifras de ancho fijo: los dos precios tienen distinta cantidad de
        dígitos y sin esto las comas no caen en la misma vertical. */
     font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Cuando la cabecera se parte, el precio se alinea a la IZQUIERDA.
+   *
+   * En pantalla angosta el nombre y el precio dejan de compartir renglón y el
+   * precio pasa a ocupar el suyo. Con `text-align: right` el "DESDE" quedaba
+   * colgado sobre la mitad derecha del monto, sin nada a qué alinearse.
+   */
+  @media (max-width: 40rem) {
+    .pliego__precio {
+      text-align: left;
+    }
   }
 
   .pliego__para {
