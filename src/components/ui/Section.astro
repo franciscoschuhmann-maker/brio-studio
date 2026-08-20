@@ -6,7 +6,7 @@
 interface Props {
   id?: string;
   /** `inverse` = superficie tinta. `sunken` = papel apagado para alternar. */
-  tone?: 'default' | 'sunken' | 'deep' | 'inverse';
+  tone?: 'default' | 'raised' | 'sunken' | 'deep' | 'inverse';
   /** Espaciado vertical. `tight` para secciones de apoyo. */
   space?: 'band' | 'tight' | 'default' | 'loose';
   /** Línea fina superior para separar sin cambiar de color. */
@@ -49,6 +49,14 @@ const tones: Record<string, string> = {
      `--color-surface-deep` se dan vuelta con el tema, y `bg-marfil-*` no. Con
      las utilidades, en tema oscuro el fondo se quedaba en papel mientras el
      texto se invertía a claro. */
+  /*
+   * `raised` — el cuarto estrato, y hasta la v6 no lo usaba ninguna sección.
+   *
+   * Es el extremo CÁLIDO de la rampa: marfil en tema claro, terracota oscura
+   * en oscuro. Se reservó para Precios, que es el capítulo más largo de la
+   * home y el único que estaba compartiendo superficie con sus dos vecinos.
+   */
+  raised: 'bg-surface-raised',
   sunken: 'bg-surface-sunken',
   deep: 'bg-surface-deep',
   /* Sin `bg-carbon-900`: `.surface-inverse` ya pinta el fondo desde

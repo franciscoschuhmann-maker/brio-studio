@@ -52,7 +52,6 @@ const faqSchema = {
       numero={capitulo('preguntas')}
       label="Preguntas"
       titleId="faq-titulo"
-      tamano="compacto"
       class="faq-cabeza"
     >
       Antes de escribirnos.
@@ -94,116 +93,129 @@ const faqSchema = {
 
 <style>
   /*
-   * El bloque va desplazado a la derecha, no centrado.
+   * ══ La lectura ══════════════════════════════════════════════════════════
    *
-   * Antes el FAQ era la única sección centrada de toda la home. Alinearlo a la
-   * izquierda, como todas las demás, lo integra al ritmo editorial.
+   * ── Qué se fue: las dos columnas ───────────────────────────────────────
    *
-   * Se probó desplazarlo a la derecha para romper la simetría y se leía como
-   * un error de maquetado, no como una decisión. Se descartó.
+   * El encabezado sostenía la izquierda y las preguntas ocupaban la derecha.
+   * Resolvía un problema real —en una sola columna el título quedaba partido y
+   * medio ancho se iba en blanco— pero producía la MISMA silueta que Quién
+   * está detrás y que el contacto: bloque a un lado, contenido al otro. Tres
+   * capítulos indistinguibles en la miniatura.
+   *
+   * ── Qué lo reemplaza ───────────────────────────────────────────────────
+   *
+   * El único capítulo del sitio compuesto en MEDIDA ANGOSTA. El encabezado va
+   * arriba, la lista debajo, y todo el bloque mide 46rem y está corrido hacia
+   * la derecha del eje. La silueta —una tira angosta de texto en un campo
+   * ancho— no se repite en ningún otro lado.
+   *
+   * El vacío que dejó el título al costado no vuelve: lo ocupa el filete
+   * vertical de cobre que corre por la izquierda de toda la lista. Es la
+   * contención que evita que las preguntas queden flotando en el papel, y es
+   * el mismo recurso que la nota de Precios, en otra escala.
    */
   .faq-bloque {
+    display: grid;
+    justify-content: start;
     max-width: 46rem;
   }
 
-  .faq-lista {
-    display: grid;
-    margin-top: 1rem;
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 64rem) {
+    /* Corrido del eje: el capítulo arranca donde termina la columna del
+       margen, no contra el borde del `shell`. */
     .faq-bloque {
-      display: grid;
-      /* La columna del encabezado es angosta: el título respira en tres o
-         cuatro renglones cortos, que es como se compone un título al margen. */
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-      max-width: none;
-      gap: 0 4rem;
-      align-items: start;
-    }
-
-    .faq-cabeza {
-      /* Acompaña el scroll mientras se recorren las preguntas. */
-      position: sticky;
-      top: 7rem;
-      margin-bottom: 0;
-    }
-
-    .faq-lista {
-      margin-top: 0;
-    }
-
-    .faq-cierre {
-      /* Debajo de las preguntas, alineada con ellas. */
-      grid-column: 2;
+      margin-left: clamp(0rem, -8rem + 14vw, 9rem);
     }
   }
 
-  .faq-cierre {
-    margin-top: 1.75rem;
+  .faq-cabeza {
+    margin-bottom: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   }
 
-  /*
-   * Cuatro cajas con borde y radio apiladas eran una pared de acordeones.
-   * Ahora es una lista con reglas: la separación la da la línea y el aire, que
-   * es como se resuelve en un impreso.
-   */
+  .faq-lista {
+    border-left: 1px solid var(--color-cobre);
+    padding-left: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  }
+
   .faq {
     border-bottom: 1px solid var(--color-border-strong);
   }
 
-  .faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 4.25rem;
-    padding: 1.15rem 0;
-    gap: 1.5rem;
-    cursor: pointer;
-    font-size: var(--text-xl);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    list-style: none;
-    transition: color var(--duration-fast) var(--ease-out-quart);
+  .faq:first-child {
+    border-top: 1px solid var(--color-border-strong);
   }
 
-  .faq summary:hover {
-    color: var(--color-accent);
+  .faq summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    /* 48px de alto táctil sin agrandar el texto. */
+    padding-block: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+    cursor: pointer;
+    list-style: none;
   }
 
   .faq summary::-webkit-details-marker {
     display: none;
   }
 
-  .faq summary svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    flex-shrink: 0;
-    color: var(--color-accent);
-    transition: transform var(--duration-base) var(--ease-out-quart);
+  /*
+   * La pregunta va en la serif del titular y a cuerpo de subtítulo.
+   *
+   * Antes era sans a 17px, o sea el mismo peso visual que la respuesta. En una
+   * lista de preguntas eso obliga a leer todo para encontrar la que importa;
+   * con la pregunta en otra familia y otro tamaño, la lista se puede espigar.
+   */
+  .faq summary > span {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text);
+    transition: color 160ms var(--ease-out-quart);
   }
 
+  .faq summary:hover > span {
+    color: var(--color-cobre);
+  }
+
+  .faq summary svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    color: var(--color-cobre);
+    transition: transform 260ms var(--ease-out-quart);
+  }
+
+  /* La cruz gira a menos: es la única señal de estado y no necesita más. */
   .faq[open] summary svg {
     transform: rotate(45deg);
-  }
-
-  .faq p {
-    max-width: 60ch;
-    padding: 0 3.5rem 1.5rem 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-base);
-  }
-
-  .faq__link {
-    color: var(--color-accent);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .faq summary svg {
       transition: none;
     }
+  }
+
+  .faq p {
+    padding-bottom: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+    max-width: 58ch;
+  }
+
+  .faq-cierre {
+    margin-top: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    padding-left: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  }
+
+  .faq__link {
+    color: var(--color-cobre);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 </style>

@@ -102,6 +102,33 @@ de la panza arman un nudo visible.
 Microefecto: las tres partes entran escalonadas cada 90 ms; el hover calienta el
 cobre un paso y agranda un 6 %.
 
+### Cada capítulo tiene su figura
+
+La identidad común la dan paleta, tipografía, cobre, filetes y ritmo. **Lo que
+cambia entre capítulos es la composición.** Regla de validación: en una
+miniatura de la home entera hay que poder marcar dónde empieza y termina cada
+capítulo sin leer los títulos.
+
+| Capítulo          | Figura         | Recurso que la produce                                                |
+| ----------------- | -------------- | --------------------------------------------------------------------- |
+| Hero              | Apertura       | 100dvh, titular a 88px, arcos que sangran, colofón en prosa           |
+| Quién está detrás | Página anotada | Marginalia a la izquierda + cuerpo en **serif** + firma               |
+| Proyectos         | Galería        | Capítulo de papel, escenario con cromo de navegador y riel            |
+| Cómo trabajamos   | Índice         | Tres **filas** de ancho completo, número a 56px colgado               |
+| Reseñas           | Voces          | Citas grandes en itálica, corrimiento alternado, sin tarjetas         |
+| Precios           | Pliego         | Dos columnas, **filete vertical**, precio a 56px, superficie `raised` |
+| Empecemos         | Cierre         | Capítulo invertido, banda de cobre, formulario                        |
+| Pie               | Colofón        | Estrato más hondo, rótulos en versalitas de cobre                     |
+
+Tres reglas que salieron de este pase:
+
+- **Dos capítulos vecinos nunca comparten superficie.** Los cinco estratos están
+  todos en juego; `raised` se reservó para Precios.
+- **Ninguna figura se repite.** Antes, Quién está detrás, Preguntas y Contacto
+  eran las tres "bloque a un lado, contenido al otro".
+- **Ni una tarjeta.** La contención la dan filetes, alineación colgada y escala
+  tipográfica.
+
 ### Numeración de capítulos
 
 Se **deriva** de [`src/config/capitulos.ts`](../src/config/capitulos.ts), no se

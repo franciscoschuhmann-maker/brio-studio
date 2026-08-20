@@ -80,6 +80,20 @@ function inspeccionar() {
     if (c.width === 0 || c.height === 0) continue;
     const t = (el.textContent ?? '').trim();
     if (t.length < 60) continue;
+    /*
+     * Los CONTENEDORES no se miden.
+     *
+     * Un `<li>` que es una grilla con título y cuerpo adentro no tiene un
+     * renglón de texto propio: su ancho es el de la fila entera y su texto es
+     * la suma de los hijos. Medido así, el recorrido del proceso daba 85ch
+     * cuando su párrafo real mide 44. Si un hijo se lleva buena parte del
+     * texto, el que hay que medir es el hijo —y ya está en este mismo
+     * recorrido—, no el padre.
+     */
+    const hijoGordo = [...el.children].some(
+      (h) => (h.textContent ?? '').trim().length >= t.length * 0.4,
+    );
+    if (hijoGordo) continue;
     // Sólo cuenta si el texto DE VERDAD llena el ancho. Un enlace corto dentro
     // de un <p> a ancho completo daba 103ch y no hay nada que corregir ahí.
     const linea = parseFloat(getComputedStyle(el).lineHeight) || 1;

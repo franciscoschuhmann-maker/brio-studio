@@ -59,86 +59,87 @@ import { processSteps } from '@/data/content';
 
 <style>
   /*
-   * ── El recurso gráfico se rehízo entero ─────────────────────────────────
+   * ══ El índice ═══════════════════════════════════════════════════════════
    *
-   * Había una línea continua con tres puntos encima, y arriba de eso DOS
-   * filetes más a todo el ancho: el del índice de sección y el de apertura del
-   * recorrido. Tres reglas horizontales apiladas en 250px, la última con
-   * discos montados encima. Se leía como un dibujo roto, y con razón: dos de
-   * esas líneas no separaban nada que no estuviera ya separado.
+   * ── Qué se fue: las tres columnas ──────────────────────────────────────
    *
-   * Lo que quedó es el recurso más viejo del oficio y el que no puede fallar:
-   * **cada paso lleva su propia regla arriba**, las tres a la misma altura y
-   * del mismo largo que su columna. Se leen como una sola línea interrumpida,
-   * y la interrupción ES la separación entre pasos. No hay nada que alinear
-   * contra nada, así que no hay superposición posible.
+   * Los tres pasos eran tres columnas del mismo ancho, cada una con su filete
+   * arriba. Estaba bien resuelto y aun así fallaba en lo que importa acá: tres
+   * columnas iguales se leen como tres cosas SIMULTÁNEAS. Un proceso es lo
+   * contrario —una cosa y después la otra— y la composición estaba negando el
+   * contenido.
    *
-   * El punto se fue. La marca ahora es el número, que ya estaba ahí y no
-   * necesitaba un disco al lado repitiendo la misma información.
+   * En la miniatura de la home el problema era otro y el mismo: tres columnas
+   * de texto es la figura que ya usaban Quién está detrás y Preguntas.
+   *
+   * ── Qué lo reemplaza ───────────────────────────────────────────────────
+   *
+   * Tres FILAS de ancho completo, separadas por filetes de borde a borde, con
+   * el número colgado en el margen izquierdo a 56px. Es la figura de un índice
+   * o de un sumario, y se lee de arriba hacia abajo: el orden vuelve a estar
+   * en la composición y no sólo en el número.
+   *
+   * Cambia además la DENSIDAD: filas anchas y bajas contra las columnas
+   * angostas y altas del resto de la página. Eso solo ya separa el capítulo.
    */
   .recorrido {
-    display: grid;
-    gap: 2.5rem;
-    margin-top: 2.5rem;
+    margin-top: clamp(2rem, 1.6rem + 2vw, 3rem);
+    border-top: 1px solid var(--color-border-strong);
   }
 
-  /*
-   * La regla de cada paso, en carbón y de 2px.
-   *
-   * Es gruesa a propósito: un filete de 1px en marfil sobre el papel más
-   * hondo del sitio es exactamente lo que venía viéndose débil. Acá la línea
-   * tiene que sostener la columna, no insinuarla.
-   */
   .paso {
-    border-top: 2px solid var(--color-carbon-900);
-    padding-top: 1.15rem;
+    display: grid;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    padding-block: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    border-bottom: 1px solid var(--color-border-strong);
   }
 
   /*
-   * El número pasa a ser la marca del paso.
+   * El número cuelga del margen y es lo más grande de la fila.
    *
-   * Era mono a cuerpo de nota al pie. Ahora es la serif de display en cobre,
-   * grande, colgando de la regla: la misma figura con que el portfolio numera
-   * sus cuatro casos, así que el sitio numera de una sola manera.
+   * `tabular-nums` no hace falta —son 01, 02 y 03, todos de dos dígitos— pero
+   * sí `line-height: 0.9`: con el interlineado normal la caja del número es
+   * más alta que su dibujo y la primera fila quedaba desalineada respecto de
+   * las otras dos.
    */
   .paso__n {
-    display: block;
     font-family: var(--font-studio-display);
-    font-size: var(--text-2xl);
-    line-height: 1;
-    /* `--color-cobre`, no `--color-cobre-700`.
-
-       El 700 es el cobre para papel hundido y está escrito a mano: en tema
-       oscuro el capítulo pasa a carbón y ese cobre queda en 2.27, por debajo
-       del 3 que necesita un texto grande. El token semántico se da vuelta con
-       el tema y da 6.67 sobre carbón. */
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.7rem + 2vw, 3.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
     color: var(--color-cobre);
-    font-variant-numeric: tabular-nums;
   }
 
   .paso__titulo {
-    margin-top: 0.75rem;
+    font-family: var(--font-studio-display);
+    font-weight: 400;
     font-size: var(--text-2xl);
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-text);
   }
 
   .paso__cuerpo {
-    max-width: 34ch;
-    margin-top: 0.65rem;
-    color: var(--color-text);
+    color: var(--color-text-muted);
     font-size: var(--text-base);
-    line-height: 1.55;
+    max-width: 44ch;
   }
 
-  /* ── Escritorio: las tres reglas quedan alineadas ───────────────────── */
-  @media (min-width: 900px) {
-    .recorrido {
-      grid-template-columns: repeat(3, 1fr);
-      /* El hueco entre columnas es lo que corta la línea. Sin él las tres
-         reglas se tocarían y volvería a haber una sola línea continua. */
-      gap: var(--space-6);
-      margin-top: 3.5rem;
+  /*
+   * A partir de 48rem la fila se abre en tres: número, título y cuerpo.
+   *
+   * El número lleva ancho FIJO —no `auto`— para que las tres filas compartan
+   * el mismo eje aunque el dibujo de cada cifra mida distinto. Con `auto`, el
+   * "01" y el "03" empujaban el título unos píxeles distintos y la columna
+   * quedaba temblando.
+   */
+  @media (min-width: 48rem) {
+    .paso {
+      grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 2.5rem;
+      align-items: baseline;
     }
   }
 </style>

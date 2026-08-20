@@ -39,6 +39,18 @@ Hero a pantalla completa, franja `4 / 3 / 1` eliminada y pasada a prosa, arcos
 con deriva de 46 s, isotipo nuevo (la B) en marca, favicon y touch icon. El
 favicon todavía traía el bermellón `#de4326` de una dirección anterior.
 
+### Composición por capítulo
+
+Cada sección de la home pasó a tener una figura propia. Precios dejó de ser dos
+tarjetas y es un pliego con filete vertical y el precio a 56px sobre el estrato
+`raised`, que no usaba nadie. Quién está detrás es marginalia con el cuerpo en
+serif. Cómo trabajamos pasó de tres columnas a tres filas de índice. Preguntas
+es el único capítulo en medida angosta, con filete de cobre. Reseñas quedó
+resuelto como voces para cuando haya reseñas reales.
+
+De paso: la auditoría de composición medía contenedores de grilla como si
+fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
+
 ### Próxima acción exacta
 
 Revisar el preview de `claude/design-v2` y decidir si se integra a `main`. Si se
@@ -137,6 +149,18 @@ conversión. Los de carga llevan sólo `18393942596`; la conversión lleva
 Hero a pantalla completa, franja `4 / 3 / 1` eliminada y pasada a prosa, arcos
 con deriva de 46 s, isotipo nuevo (la B) en marca, favicon y touch icon. El
 favicon todavía traía el bermellón `#de4326` de una dirección anterior.
+
+### Composición por capítulo
+
+Cada sección de la home pasó a tener una figura propia. Precios dejó de ser dos
+tarjetas y es un pliego con filete vertical y el precio a 56px sobre el estrato
+`raised`, que no usaba nadie. Quién está detrás es marginalia con el cuerpo en
+serif. Cómo trabajamos pasó de tres columnas a tres filas de índice. Preguntas
+es el único capítulo en medida angosta, con filete de cobre. Reseñas quedó
+resuelto como voces para cuando haya reseñas reales.
+
+De paso: la auditoría de composición medía contenedores de grilla como si
+fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 

@@ -262,11 +262,16 @@ import Button from '@/components/ui/Button.astro';
     font-family: var(--font-studio-display);
     font-weight: 400;
     /*
-     * Sube de 5.25rem a 6rem de techo. Con el hero a pantalla completa y sin la
-     * franja de cifras abajo, el titular es lo único que sostiene la
-     * composición y a 84px se quedaba corto para el espacio que tiene.
+     * Techo en 5.5rem —88px— y pendiente de 3.8vw.
+     *
+     * El primer intento fue 6rem con 4.4vw, y la auditoría lo marcó: entre
+     * 1280 y 1024 el titular saltaba 12px, dos por encima del límite. No era
+     * un escalón de breakpoint sino la propia pendiente, pero el efecto al
+     * achicar la ventana es el mismo. Con 3.8vw el salto en ese tramo queda en
+     * 9.7px y el titular sigue llegando a 88px, cuatro más que antes de este
+     * rediseño.
      */
-    font-size: clamp(2.75rem, 1.9rem + 4.4vw, 6rem);
+    font-size: clamp(2.75rem, 2.08rem + 3.8vw, 5.5rem);
     line-height: 1.02;
     letter-spacing: var(--tracking-display);
     color: var(--color-text);
@@ -440,10 +445,6 @@ import Button from '@/components/ui/Button.astro';
       padding-block: 5.5rem 2rem;
     }
 
-    .hero__titulo {
-      font-size: 2.5rem;
-    }
-
     /* La cabecera entra en un renglón con el tracking un punto más cerrado.
        Partida en dos —que es lo que hacía— pierde el filete de la derecha y
        deja de leerse como cabecera. */
@@ -529,6 +530,47 @@ import Button from '@/components/ui/Button.astro';
       .hero__arcos {
         opacity: 0.1;
       }
+    }
+  }
+  /*
+   * ── Pantallas cortas ───────────────────────────────────────────────────
+   *
+   * En un teléfono bajo —360×740 y para abajo— el hero no entra entero: mide
+   * 786px de contenido real. Acá se recorta todo lo que es AIRE y nada que sea
+   * contenido ni área táctil, que es donde estaría la tentación: bajar el
+   * botón de 48px o achicar el titular resolvería el número y empeoraría el
+   * sitio.
+   *
+   * Con esto el umbral baja a unos 750px de alto. Por debajo de eso el colofón
+   * queda apenas abajo del pliegue y se ve al primer scroll. Los teléfonos de
+   * uso corriente —375×812, 390×844, 393×852, 412×915, 430×932— entran
+   * completos.
+   *
+   * Va DESPUÉS del bloque de teléfono y no antes: los dos tienen la misma
+   * especificidad, así que gana el que está más abajo. Puesto arriba, el
+   * bloque de teléfono le pisaba los cuatro valores y el recorte no hacía
+   * absolutamente nada.
+   */
+  @media (max-width: 34rem) and (max-height: 800px) {
+    .hero__cuerpo {
+      padding-block: 5rem 1.5rem;
+    }
+
+    .hero__label {
+      margin-bottom: 1rem;
+    }
+
+    .hero__bajada {
+      margin-top: 1rem;
+    }
+
+    .hero__acciones {
+      margin-top: 1.25rem;
+    }
+
+    .hero__colofon {
+      gap: 0.75rem;
+      padding-block: 0.9rem 1rem;
     }
   }
 </style>

@@ -62,68 +62,101 @@ const hay = testimonios.length > 0;
 }
 
 <style>
+  /*
+   * ══ Las voces ═══════════════════════════════════════════════════════════
+   *
+   * Hoy no se renderiza —`testimonios` está vacío hasta tener reseñas reales
+   * con permiso— pero la composición está resuelta para cuando haya.
+   *
+   * ── Por qué NO son tarjetas iguales ────────────────────────────────────
+   *
+   * Tres recuadros del mismo tamaño en fila convierten a tres personas en tres
+   * unidades intercambiables, y ésa es la figura que hace que nadie crea un
+   * testimonio. Acá cada cita es una VOZ: tipografía grande, itálica, y la
+   * atribución colgando debajo de un filete corto.
+   *
+   * El ritmo es alternado. Las citas impares arrancan del margen izquierdo y
+   * las pares están corridas hacia la derecha, así que la columna nunca se
+   * lee como una lista: se lee como una conversación que va y viene. Es el
+   * único capítulo del sitio con desplazamiento alternado.
+   */
   .resenas__gesto {
     font-style: italic;
     color: var(--color-cobre);
   }
 
   .resenas__lista {
-    list-style: none;
-    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
-    padding: 0;
     display: grid;
-    gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+    gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    margin-top: clamp(2rem, 1.6rem + 2vw, 3rem);
   }
 
-  .resenas__figura {
-    margin: 0;
-    /* La regla de cobre arriba, igual que el primer hecho de "Quién está
-       detrás": es la marca de apertura de un bloque en este sistema. */
-    border-top: 2px solid var(--color-cobre);
-    padding-top: 1.5rem;
+  .resenas__item {
+    max-width: 44rem;
   }
 
-  .resenas__cita {
-    margin: 0 0 1.5rem;
+  /* El corrimiento alternado. Sólo desde 60rem: en un teléfono no hay ancho
+     para desplazar nada y el corrimiento sería un margen raro. */
+  @media (min-width: 60rem) {
+    .resenas__item:nth-child(even) {
+      margin-left: auto;
+    }
   }
 
   .resenas__cita p {
     font-family: var(--font-studio-display);
+    font-style: italic;
     font-weight: 400;
-    font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
-    line-height: 1.35;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1.32;
+    letter-spacing: var(--tracking-display);
     color: var(--color-text);
-    margin: 0;
-    /* Sin comillas dibujadas: `<blockquote>` ya dice que es una cita, y unas
-       comillas gigantes en cobre serían el adorno que esta dirección evita. */
-    max-width: 42ch;
+    text-wrap: balance;
+  }
+
+  /*
+   * Las comillas las pone el CSS, no el texto.
+   *
+   * Escritas en el contenido se irían en cualquier lectura automática —un
+   * lector de pantalla las deletrea— y además obligarían a cada reseña a
+   * traerlas bien puestas. Van colgadas fuera de la medida, que es como se
+   * componen en un impreso.
+   */
+  .resenas__cita p::before {
+    content: 'C';
+    color: var(--color-cobre);
+    margin-left: -0.42em;
+  }
+
+  .resenas__cita p::after {
+    content: 'D';
+    color: var(--color-cobre);
   }
 
   .resenas__pie {
-    display: grid;
-    gap: 0.3rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    /* Filete CORTO, no de borde a borde: firma la cita, no separa capítulos. */
+    border-top: 1px solid var(--color-border-strong);
+    width: fit-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
   }
 
   .resenas__autor {
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-family: var(--font-studio-display);
+    font-size: var(--text-lg);
     color: var(--color-text);
   }
 
   .resenas__detalle {
     font-family: var(--font-etiqueta);
+    font-size: 0.6875rem;
     font-weight: 500;
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-text-subtle);
-  }
-
-  @media (min-width: 48rem) {
-    .resenas__lista {
-      /* `auto-fit` y no un número de columnas: la sección se ve igual de bien
-         con una reseña que con cinco, y hoy no se sabe cuántas van a existir. */
-      grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-    }
   }
 </style>

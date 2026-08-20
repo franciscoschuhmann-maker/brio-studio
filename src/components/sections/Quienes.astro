@@ -41,6 +41,35 @@ const hay = typeof persona.nombre === 'string' && persona.nombre.length > 0;
       </IndiceSeccion>
 
       <div class="quienes__cuerpo">
+        {/*
+          Las tres afirmaciones pasan a NOTAS AL MARGEN.
+
+          Eran una columna de tres bloques a la derecha del texto, y ésa es la
+          misma figura que usaban Preguntas y el contacto: encabezado o texto a
+          un lado, contenido al otro. Tres capítulos con la misma silueta.
+
+          Al margen izquierdo cambian de función: dejan de ser una columna
+          paralela y pasan a ser apostillas de lo que se está leyendo, como en
+          un libro anotado. Cada una se puede verificar en otra parte de esta
+          misma página —el precio en Precios, el proceso en Cómo trabajamos,
+          los cuatro trabajos en Proyectos destacados—, así que anotan el texto
+          de verdad y no lo decoran.
+        */}
+        <ul class="quienes__notas">
+          <li class="quienes__nota">
+            <span class="quienes__nota-t">Una sola persona</span>
+            <span class="quienes__nota-d">Diseña, programa y responde</span>
+          </li>
+          <li class="quienes__nota">
+            <span class="quienes__nota-t">Precio cerrado</span>
+            <span class="quienes__nota-d">Antes de empezar, no después</span>
+          </li>
+          <li class="quienes__nota">
+            <span class="quienes__nota-t">Buenos Aires</span>
+            <span class="quienes__nota-d">Lunes a viernes, 9 a 19 h</span>
+          </li>
+        </ul>
+
         <div class="quienes__texto">
           <p class="quienes__parrafo">
             Soy {persona.nombre}. Hago el {persona.rol} de cada proyecto: no hay equipo comercial
@@ -52,34 +81,32 @@ const hay = typeof persona.nombre === 'string' && persona.nombre.length > 0;
             preguntás algo técnico, contesta quien lo va a hacer. Y cuando algo no se puede, te lo
             digo antes de empezar y no a mitad del proyecto.
           </p>
-        </div>
 
-        {/*
-          Tres afirmaciones, no tres cifras infladas. Cada una se puede
-          verificar en otra parte de esta misma página, y ésa es la prueba de
-          que no son relleno: el precio está en Precios, el proceso en Cómo
-          trabajamos, y los cuatro trabajos en Proyectos destacados.
-        */}
-        <ul class="quienes__hechos">
-          <li class="quienes__hecho">
-            <span class="quienes__hecho-t">Una sola persona</span>
-            <span class="quienes__hecho-d">Diseña, programa y responde</span>
-          </li>
-          <li class="quienes__hecho">
-            <span class="quienes__hecho-t">Precio cerrado</span>
-            <span class="quienes__hecho-d">Antes de empezar, no después</span>
-          </li>
-          <li class="quienes__hecho">
-            <span class="quienes__hecho-t">Buenos Aires</span>
-            <span class="quienes__hecho-d">Lunes a viernes, 9 a 19 h</span>
-          </li>
-        </ul>
+          {/* La firma cierra el bloque como se cierra una carta: es lo que
+              termina de darle voz de primera persona a la sección. */}
+          <p class="quienes__firma">
+            <span class="quienes__firma-n">{persona.nombre}</span>
+            <span class="quienes__firma-r">{persona.rol}</span>
+          </p>
+        </div>
       </div>
     </Section>
   )
 }
 
 <style>
+  /*
+   * ══ La marginalia ═══════════════════════════════════════════════════════
+   *
+   * La figura de este capítulo es una PÁGINA ANOTADA: un texto en primera
+   * persona, compuesto en la serif del titular, con tres apostillas colgando
+   * del margen izquierdo y una firma al pie.
+   *
+   * Es lo único del sitio que usa serif para el cuerpo. No es un capricho: el
+   * argumento de la sección es que del otro lado hay una persona, y una voz en
+   * primera persona compuesta en la misma familia que la interfaz suena a
+   * texto de sistema. En la serif suena a alguien escribiendo.
+   */
   .quienes__gesto {
     font-style: italic;
     color: var(--color-cobre);
@@ -87,63 +114,94 @@ const hay = typeof persona.nombre === 'string' && persona.nombre.length > 0;
 
   .quienes__cuerpo {
     display: grid;
-    gap: clamp(2.5rem, 2rem + 3vw, 4rem);
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+    gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+    margin-top: clamp(2rem, 1.6rem + 2vw, 3rem);
+  }
+
+  /*
+   * A partir de 60rem el texto se corre a la derecha y las notas ocupan el
+   * margen. La proporción es 1 : 2.2, no 1 : 2: con columnas más parejas las
+   * notas dejaban de leerse como margen y volvían a ser una segunda columna,
+   * que es justo lo que había que evitar.
+   */
+  @media (min-width: 60rem) {
+    .quienes__cuerpo {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: clamp(2.5rem, 1rem + 4vw, 4.5rem);
+      align-items: start;
+    }
+  }
+
+  .quienes__notas {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .quienes__nota {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .quienes__nota-t {
+    display: block;
+    font-family: var(--font-etiqueta);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-cobre);
+  }
+
+  .quienes__nota-d {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+    line-height: 1.5;
   }
 
   .quienes__parrafo {
-    /* Medida de lectura en `ch`: sigue siendo correcta si cambia el cuerpo. */
-    max-width: 58ch;
-    color: var(--color-text-muted);
-    margin: 0 0 1.25rem;
-  }
-
-  .quienes__parrafo:last-child {
-    margin-bottom: 0;
-  }
-
-  .quienes__hechos {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-  }
-
-  .quienes__hecho {
-    display: grid;
-    gap: 0.35rem;
-    padding-block: 1.15rem;
-    /* La regla superior separa sin cajas. Es el mismo recurso que ordena los
-       paquetes y el proceso: líneas, no recuadros. */
-    border-top: 1px solid var(--color-border);
-  }
-
-  .quienes__hecho:first-child {
-    border-top-color: var(--color-cobre);
-  }
-
-  .quienes__hecho-t {
     font-family: var(--font-studio-display);
-    font-size: 1.375rem;
-    line-height: 1.15;
+    font-weight: 400;
+    /* 22 → 30px. Es un texto para leer, no un titular: por eso sube el
+       interlineado en vez de bajar el cuerpo. */
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    line-height: 1.38;
+    letter-spacing: -0.005em;
     color: var(--color-text);
+    /* 40ch y no 34: a 34 el bloque terminaba mucho antes que su columna y
+       quedaba un vacío de casi 400px a la derecha que no separaba nada. */
+    max-width: 40ch;
   }
 
-  .quienes__hecho-d {
+  .quienes__parrafo + .quienes__parrafo {
+    margin-top: 1.1rem;
+  }
+
+  .quienes__firma {
+    margin-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    max-width: 40ch;
+  }
+
+  .quienes__firma-n {
+    font-family: var(--font-studio-display);
+    font-style: italic;
+    font-size: var(--text-xl);
+    color: var(--color-cobre);
+  }
+
+  .quienes__firma-r {
     font-family: var(--font-etiqueta);
+    font-size: 0.6875rem;
     font-weight: 500;
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-text-subtle);
-  }
-
-  @media (min-width: 64rem) {
-    .quienes__cuerpo {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 4.5rem;
-      align-items: start;
-    }
   }
 </style>
