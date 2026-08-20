@@ -33,6 +33,12 @@ Defectos medidos que se corrigieron en el camino:
 - La numeración de capítulos saltaba de **04 a 06** porque Reseñas no se
   renderiza. Ahora se deriva de `src/config/capitulos.ts` y hay dos pruebas.
 
+### Rediseño del hero — "Apertura"
+
+Hero a pantalla completa, franja `4 / 3 / 1` eliminada y pasada a prosa, arcos
+con deriva de 46 s, isotipo nuevo (la B) en marca, favicon y touch icon. El
+favicon todavía traía el bermellón `#de4326` de una dirección anterior.
+
 ### Próxima acción exacta
 
 Revisar el preview de `claude/design-v2` y decidir si se integra a `main`. Si se
@@ -125,6 +131,12 @@ Etiqueta cargada 1 sola vez en home, gracias, privacidad, 404 y demos.
 carga (`viewthroughconversion`, `rmkt/collect`, `ccm/collect`). Eso NO es una
 conversión. Los de carga llevan sólo `18393942596`; la conversión lleva
 `18393942596/SW55CKeo9eIcEMSU9cJE`.
+
+### Rediseño del hero — "Apertura"
+
+Hero a pantalla completa, franja `4 / 3 / 1` eliminada y pasada a prosa, arcos
+con deriva de 46 s, isotipo nuevo (la B) en marca, favicon y touch icon. El
+favicon todavía traía el bermellón `#de4326` de una dirección anterior.
 
 ### Próxima acción exacta
 

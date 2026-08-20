@@ -63,11 +63,44 @@ Se fue **Space Grotesk**: es la versión proporcional de Space Mono y arrastraba
 ese origen geométrico. La línea superior y las etiquetas de cifras estaban en
 monoespaciada, y ésa era la señal más fuerte de "consola" que tenía la página.
 
-### El colofón
+### El hero — "Apertura"
 
-Las tres cifras del hero cuelgan de **una sola regla**, sin panel ni tarjeta. El
-número va en serif, en cobre, a 112px de techo. La caja se sacó a propósito: era
-el recurso que hacía leer el bloque como un widget de dashboard.
+Ocupa **100dvh** y no comparte el primer pantallazo con nada. Tres bandas:
+cabecera, bloque de texto centrado, colofón apoyado en un filete.
+
+**La franja `4 / 3 / 1` se eliminó.** El problema no era el estilo: las tres
+cifras no son paralelas —un inventario, un proceso y una estructura— y tres
+columnas iguales prometen una simetría que el contenido no tiene. Además tres
+dígitos grandes en fila es la figura exacta de un panel de métricas.
+
+La información pasó a **prosa**: una frase en la itálica del titular, con los
+tres números en palabras y en cobre. Se siguen espigando; ya no fingen ser tabla.
+
+### Los arcos
+
+Cinco círculos concéntricos que entran por abajo a la derecha y salen de cuadro
+por dos lados. Deriva de **46 s** (3.5° de giro, 2 % de desplazamiento) más
+respiración de opacidad de **19 s**: los dos ciclos son primos, así que la
+combinación no se repite a ojo.
+
+Sólo `transform` y `opacity`. `prefers-reduced-motion` los deja quietos.
+
+En teléfono se corren a la banda entre las acciones y el colofón: el aire que en
+escritorio es composición, en una columna angosta se leía como un hueco.
+
+### El isotipo — la B
+
+Reemplaza al marco `[ ]`, que a 20px se empastaba en una mancha. También se
+descartó un arco concéntrico: a tamaño de favicon colapsa en una bolita.
+
+La B tiene **contraste de trazo** —asta 2.5, panzas 1.5—, que es la proporción
+de una serif de alto contraste y lo que la separa de una B geométrica de
+monolínea. Panza superior más chica que la inferior. El asta termina **a tope** y
+las panzas redondeadas: con las tres redondas, el remate del asta y el arranque
+de la panza arman un nudo visible.
+
+Microefecto: las tres partes entran escalonadas cada 90 ms; el hover calienta el
+cobre un paso y agranda un 6 %.
 
 ### Numeración de capítulos
 

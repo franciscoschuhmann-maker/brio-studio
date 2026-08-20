@@ -1,126 +1,121 @@
 ---
 /**
- * Hero — dirección híbrida, "Colofón".
+ * Hero — dirección "Apertura".
  *
- * ── El hero SIGUE al tema ────────────────────────────────────────────────
+ * ── Qué se fue, y por qué ────────────────────────────────────────────────
  *
- * Antes era carbón en los dos temas: el telón bajo, siempre oscuro. Era una
- * decisión defendible mientras el tema claro fuera "el sitio de siempre", pero
- * la dirección nueva pide que claro y oscuro sean dos expresiones de la MISMA
- * identidad, y un hero que no cambia rompe eso justo en el primer pantallazo:
- * el visitante elegía papel y el sitio abría en negro igual.
+ * La franja de cifras `4 / 3 / 1`.
  *
- * Ahora el hero es el estrato MÁS HONDO del tema puesto —arena en claro, el
- * fondo del pozo en oscuro— y el gesto se conserva en los dos: la página abre
- * con la nota más grave y va aclarando. Es el mismo movimiento con la luz al
- * revés.
+ * El problema no era el tamaño ni el color: era que las tres cifras NO son
+ * paralelas. Cuatro demos es un inventario, tres pasos es un proceso y una
+ * persona es una estructura. Ponerlas en tres columnas iguales promete una
+ * simetría que el contenido no tiene, y por eso se leía forzado. Encima, tres
+ * dígitos enormes en fila es la figura exacta de un panel de métricas, que es
+ * justo el registro que esta dirección evita.
  *
- * Para volver atrás alcanza con `surface-inverse siempre-carbon` en la
- * sección; los estilos de adentro ya no dependen de eso.
- *
- * ── Qué cambió respecto de la v4 ─────────────────────────────────────────
- *
- * La v4 abría con el Visor: un demo navegable arriba de todo, con el argumento
- * "no se lee, se mira funcionando". Ese argumento sigue siendo bueno y NO se
- * perdió: la dirección aprobada lo MUEVE al capítulo de portfolio, donde el
- * trabajo se muestra en un escenario grande con riel de proyectos. El hero
- * queda para la tesis, que es lo que un hero hace mejor.
+ * La información no se perdió: se pasó a PROSA. Una sola frase, en la itálica
+ * del titular, apoyada en el borde inferior del hero. Los tres números van en
+ * palabras y en cobre, así que se siguen pudiendo espigar, pero ya no
+ * pretenden ser una tabla.
  *
  * ── La composición ───────────────────────────────────────────────────────
  *
- * Dos columnas asimétricas: el titular ocupa la mayor parte y las tres cifras
- * viven a la derecha, alineadas abajo. No es un "bento": es un pie del hero, y
- * por eso comparte la línea de base con el bloque de acciones.
+ * El hero ocupa el alto completo del viewport y no comparte pantalla con
+ * nada. Tres bandas: la cabecera arriba, el bloque de texto centrado
+ * verticalmente, y el colofón apoyado abajo contra un filete. Entre el bloque
+ * y el colofón hay aire de sobra, y ése es el material principal.
  *
- * ── Las cifras son verificables ──────────────────────────────────────────
+ * ── Las cifras siguen siendo verificables ────────────────────────────────
  *
- * 4 demos navegables — están en /demos, se pueden contar.
- * 3 pasos hasta publicar — son los de "Cómo trabajamos", más abajo.
- * 1 persona que te responde — Francisco, que es quien diseña y programa.
- *
- * Ninguna dice "años de experiencia", "clientes felices" ni "proyectos
- * entregados", que son las tres cifras que todo el mundo infla. Hay una prueba
- * que recorre la home buscando afirmaciones de ese tipo.
+ * Cuatro demos están en /demos y se pueden contar. Tres pasos son los de
+ * "Cómo trabajamos". Una persona es Francisco, que diseña y programa. Ninguna
+ * dice "años de experiencia" ni "clientes felices": hay una prueba que recorre
+ * la home buscando afirmaciones de ese tipo.
  */
 import Button from '@/components/ui/Button.astro';
 ---
 
 <section class="hero bg-surface-deep" aria-labelledby="hero-titulo">
   <!--
-    Los círculos concéntricos del export.
+    La iluminación del hero: el ÚNICO gradiente del sitio.
 
-    Es la única decoración geométrica del sitio y está al 5 % de opacidad: se
-    percibe como una imperfección del papel, no como una forma. `aria-hidden`
-    porque no dice nada, y recortada por el `overflow` de la sección para que
-    no empuje el ancho del documento.
+    No es decoración: es lo que impide que el estrato más hondo se lea como una
+    superficie plana. Cae desde arriba a la derecha, en el mismo lugar de donde
+    vienen los arcos, así que las dos cosas se leen como una sola fuente de luz.
   -->
-  <div class="hero__aura" aria-hidden="true">
+  <div class="hero__luz" aria-hidden="true"></div>
+
+  <!--
+    Los arcos.
+
+    Antes eran tres círculos concéntricos chicos, anclados arriba a la derecha
+    y quietos. Ahora son cinco, entran por abajo a la derecha y salen de cuadro
+    por dos lados: se leen como el fragmento de algo mucho más grande que la
+    pantalla, que es lo que les da presencia sin subir la opacidad.
+
+    El movimiento es una deriva de 46 segundos —tres grados y medio de giro,
+    dos por ciento de desplazamiento— más una respiración de opacidad
+    desfasada, de 19 segundos. Los dos ciclos son primos entre sí, así que la
+    combinación no se repite a ojo y nunca se percibe el bucle.
+
+    Sólo `transform` y `opacity`, como pide el proyecto, y `prefers-reduced-motion`
+    lo deja completamente quieto.
+  -->
+  <div class="hero__arcos" aria-hidden="true">
     <svg viewBox="0 0 600 600" fill="none">
       <circle cx="300" cy="300" r="298" stroke="currentColor"></circle>
-      <circle cx="300" cy="300" r="232" stroke="currentColor"></circle>
-      <circle cx="300" cy="300" r="166" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="236" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="174" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="112" stroke="currentColor"></circle>
+      <circle cx="300" cy="300" r="50" stroke="currentColor"></circle>
     </svg>
   </div>
 
-  <div class="shell hero__in">
-    <p class="hero__label">Diseño y desarrollo web · Buenos Aires</p>
+  <div class="shell hero__cuerpo">
+    <div>
+      <p class="hero__label">
+        <span>Diseño y desarrollo web</span>
+        <span class="hero__label-lugar">Buenos Aires</span>
+      </p>
 
-    <h1 id="hero-titulo" class="hero__titulo">
-      Tu trabajo ya es bueno.<br />
-      <em class="hero__gesto">Que tu web lo demuestre</em>.
-    </h1>
+      <h1 id="hero-titulo" class="hero__titulo">
+        Tu trabajo ya es bueno.<br />
+        <em class="hero__gesto">Que tu web lo demuestre</em>.
+      </h1>
 
-    <div class="hero__pie">
-      <div class="hero__dice">
-        <p class="hero__bajada">
-          Mensaje, diseño, desarrollo, celular, publicación, hosting y dominio conectado. Una web
-          completa, con el precio cerrado antes de empezar.
-        </p>
+      <p class="hero__bajada">
+        Mensaje, diseño, desarrollo, celular, publicación, hosting y dominio conectado. Una web
+        completa, con el precio cerrado antes de empezar.
+      </p>
 
-        <div class="hero__acciones">
-          <Button href="/#contacto" size="lg" variant="cobre">Solicitar cotización</Button>
-          <a href="/#portfolio" class="hero__enlace">Ver ejemplos</a>
-        </div>
+      <div class="hero__acciones">
+        <Button href="/#contacto" size="lg" variant="cobre">Solicitar cotización</Button>
+        <a href="/#portfolio" class="hero__enlace">Ver ejemplos</a>
       </div>
     </div>
+  </div>
 
-    <!--
-      El colofón.
+  <div class="shell">
+    <div class="hero__colofon">
+      <p class="hero__nota">
+        <em>Cuatro</em> demos navegables, <em>tres</em> pasos hasta publicar y <em>una</em> sola persona
+        que te responde.
+      </p>
 
-      `<dl>` y no tres `<div>`: son pares dato/etiqueta, y así un lector de
-      pantalla los anuncia emparejados en vez de leer seis textos sueltos.
-
-      Ya no viven en una columna a la derecha del pie ni dentro de un panel:
-      cuelgan de una sola regla que cruza la página. La caja desapareció a
-      propósito —es el recurso que hacía leer el bloque como un widget de
-      dashboard— y lo que sostiene la composición ahora es el filete más el
-      tamaño del número.
-    -->
-    <dl class="hero__cifras">
-      <div class="hero__cifra">
-        <dt class="hero__cifra-n">4</dt>
-        <dd class="hero__cifra-t">Demos navegables</dd>
-      </div>
-      <div class="hero__cifra">
-        <dt class="hero__cifra-n">3</dt>
-        <dd class="hero__cifra-t">Pasos hasta publicar</dd>
-      </div>
-      <div class="hero__cifra">
-        <dt class="hero__cifra-n">1</dt>
-        <dd class="hero__cifra-t">Persona que te responde</dd>
-      </div>
-    </dl>
+      <!-- Enlace de verdad, no un adorno: lleva al capítulo siguiente y se puede
+           tabular. Un indicador de scroll que no hace nada es ruido. -->
+      <a href="/#estudio" class="hero__seguir">
+        <span class="hero__seguir-linea" aria-hidden="true"></span>
+        Seguir
+      </a>
+    </div>
   </div>
 
   <!--
     Marca de fin de hero. La lee `whatsapp.ts` para decidir cuándo aparece el
-    globo flotante.
-
-    Se había perdido al reescribir el hero para la dirección 1b, y la
-    consecuencia era concreta: sin la marca el script entra por su rama de
-    respaldo y muestra el globo DE ENTRADA. Volvían los tres accesos al mismo
-    lugar en el primer pantallazo —barra, hero y globo— que este proyecto ya
-    había resuelto una vez.
+    globo flotante. Sin ella el script entra por su rama de respaldo y muestra
+    el globo de entrada, y vuelven los tres accesos al mismo lugar en el primer
+    pantallazo.
   -->
   <span data-hero-end aria-hidden="true"></span>
 </section>
@@ -128,65 +123,114 @@ import Button from '@/components/ui/Button.astro';
 <style>
   .hero {
     position: relative;
-    /* Recorta el aura: sin esto los círculos empujan el ancho del documento y
-       aparece scroll horizontal en móvil. */
+    /*
+     * El primer pantallazo es SÓLO el hero.
+     *
+     * `dvh` y no `vh`: en móvil la barra del navegador aparece y desaparece, y
+     * con `vh` el colofón quedaba tapado justo al entrar, que es el único
+     * momento en que alguien lo mira.
+     *
+     * Es `min-height` y no `height` porque en pantallas muy bajas —un teléfono
+     * apaisado— el contenido tiene que poder empujar en vez de recortarse.
+     */
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* Recorta los arcos: sin esto empujan el ancho del documento y aparece
+       scroll horizontal en móvil. */
     overflow: hidden;
     background-color: var(--color-surface-deep);
   }
 
-  .hero__in {
-    position: relative;
-    z-index: 1;
-    /*
-     * Relleno asimétrico: menos arriba que abajo. La barra ya ocupa la franja
-     * superior, y repetir ahí el mismo aire que abajo dejaba el titular
-     * flotando demasiado lejos del borde.
-     */
-    padding-block: clamp(5rem, 3.5rem + 7vw, 9.5rem) clamp(4rem, 3rem + 5vw, 7rem);
+  .hero__luz {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      82% 68% at 78% 12%,
+      color-mix(in srgb, var(--color-cobre) 11%, transparent),
+      transparent 62%
+    );
   }
 
-  .hero__aura {
+  .hero__arcos {
     position: absolute;
-    /* Anclada arriba a la derecha, como en el export, y salida de cuadro: se
-       lee como fragmento de algo más grande, no como un círculo puesto ahí. */
-    top: -22%;
+    /* Sale de cuadro por abajo y por la derecha: fragmento, no figura. */
     right: -14%;
-    width: min(46rem, 78vw);
+    bottom: -38%;
+    width: min(60rem, 96vw);
     aspect-ratio: 1;
     color: var(--color-text);
-    opacity: 0.05;
+    opacity: 0.07;
     pointer-events: none;
+    will-change: transform;
+    animation:
+      hero-deriva 46s ease-in-out infinite,
+      hero-respirar 19s ease-in-out infinite;
   }
 
-  .hero__aura svg {
+  .hero__arcos svg {
     width: 100%;
     height: 100%;
     stroke-width: 1;
+    /* Sin esto el trazo engorda con la escala de la animación y el anillo
+       exterior late de grosor, que es exactamente el "efecto de plantilla"
+       que había que evitar. */
     vector-effect: non-scaling-stroke;
   }
 
-  /*
-   * La cabecera del hero.
-   *
-   * Antes era una etiqueta de 11px en monoespaciada, y tenía los dos defectos
-   * a la vez: demasiado chica para aportar identidad y demasiado técnica para
-   * el registro del estudio. Ahora es una cabecera compuesta —filete corto,
-   * texto, filete que corre hasta el margen— en la sans del estudio.
-   *
-   * Los filetes no decoran: son lo que la ancla al ancho de la página y lo que
-   * la hace leer como marca de sección de un impreso en vez de como dato.
-   */
+  @keyframes hero-deriva {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      transform: translate3d(-1.8%, 2.2%, 0) rotate(3.5deg) scale(1.035);
+    }
+  }
+
+  @keyframes hero-respirar {
+    0%,
+    100% {
+      opacity: 0.055;
+    }
+    50% {
+      opacity: 0.088;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__arcos {
+      animation: none;
+      opacity: 0.07;
+    }
+  }
+
+  .hero__cuerpo {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    /* Arriba despeja la barra fija de 4.5rem; abajo sólo separa del colofón. */
+    padding-block: clamp(7rem, 5rem + 6vw, 10rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+
   .hero__label {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
+    /* Sin `gap`: el hueco entre los filetes y el texto lo ponen los propios
+       filetes con su margen. Con `gap` se aplicaba TAMBIÉN entre el oficio y
+       la ciudad, y ahí ya hay un punto medio con su propio espacio: quedaban
+       dos separaciones sumadas y el punto flotaba lejos de las dos palabras. */
+    gap: 0;
     font-family: var(--font-etiqueta);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--color-cobre);
-    margin: 0 0 clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    margin: 0 0 clamp(1.5rem, 1.2rem + 1.6vw, 2.5rem);
   }
 
   .hero__label::before,
@@ -199,52 +243,49 @@ import Button from '@/components/ui/Button.astro';
   .hero__label::before {
     width: 2rem;
     flex: none;
+    margin-right: 1.15rem;
   }
 
   .hero__label::after {
     flex: 1;
+    margin-left: 1.15rem;
+  }
+
+  /* El punto medio es del CSS y no del texto: en teléfono la cabecera se parte
+     en dos renglones y ahí el separador sobra. */
+  .hero__label-lugar::before {
+    content: '·';
+    margin-inline: 0.55em;
   }
 
   .hero__titulo {
     font-family: var(--font-studio-display);
     font-weight: 400;
     /*
-     * Escala fluida con techo y piso. El techo importa: sin él, a 2560px el
-     * titular se come la pantalla y deja de leerse como texto.
+     * Sube de 5.25rem a 6rem de techo. Con el hero a pantalla completa y sin la
+     * franja de cifras abajo, el titular es lo único que sostiene la
+     * composición y a 84px se quedaba corto para el espacio que tiene.
      */
-    /* La pendiente bajó de 4.6vw a 3.6vw (y sube el término fijo para
-       compensar): con la anterior, entre 1280 y 1024 el titular saltaba 12px
-       de golpe, y la auditoría de composición lo marca a partir de 10. */
-    font-size: clamp(2.5rem, 2rem + 3.6vw, 5.25rem);
-    line-height: 1.04;
+    font-size: clamp(2.75rem, 1.9rem + 4.4vw, 6rem);
+    line-height: 1.02;
     letter-spacing: var(--tracking-display);
     color: var(--color-text);
     text-wrap: balance;
     margin: 0;
-    /* 26ch, no 18: con 18 la segunda línea partía en dos y el titular pasaba a
-       tres renglones. El export lo tiene en dos, y ese ritmo es parte del
-       gesto: una afirmación y su respuesta. */
-    max-width: 26ch;
+    max-width: 19ch;
   }
 
   .hero__gesto {
-    /* Itálica REAL de Instrument Serif, no una inclinación sintetizada: la
-       familia trae el corte y por eso se eligió. El punto final queda fuera,
-       porque inclinado se separa de la letra anterior y parece una coma. */
+    /* Itálica REAL de Instrument Serif, no una inclinación sintetizada. El
+       punto final queda fuera: inclinado se separa y parece una coma. */
     font-style: italic;
     color: var(--color-cobre);
-  }
-
-  .hero__pie {
-    display: grid;
-    gap: clamp(2.5rem, 2rem + 3vw, 4rem);
-    margin-top: clamp(2.5rem, 2rem + 3vw, 4rem);
   }
 
   .hero__bajada {
     color: var(--color-text-muted);
     max-width: 46ch;
-    margin: 0;
+    margin: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem) 0 0;
   }
 
   .hero__acciones {
@@ -252,7 +293,7 @@ import Button from '@/components/ui/Button.astro';
     flex-wrap: wrap;
     align-items: center;
     gap: 1.25rem 1.75rem;
-    margin-top: 2rem;
+    margin-top: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
   }
 
   .hero__enlace {
@@ -272,60 +313,222 @@ import Button from '@/components/ui/Button.astro';
     text-decoration-color: var(--color-cobre);
   }
 
-  /*
-   * El colofón: una regla y tres números colgados.
-   *
-   * La regla es de `border-inverse-strong` y no de `border-inverse` porque
-   * ahora es lo ÚNICO que sostiene el bloque. Cuando había panel, el filete
-   * sólo separaba en móvil y podía ser tenue; acá carga con la composición.
-   */
-  .hero__cifras {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 4vw, 3.5rem);
-    margin: clamp(3.5rem, 3rem + 4vw, 6rem) 0 0;
+  /* ── El colofón ──────────────────────────────────────────────────────── */
+
+  .hero__colofon {
+    position: relative;
+    z-index: 1;
     border-top: 1px solid var(--color-border-strong);
-    padding-top: clamp(1.75rem, 1.4rem + 1.6vw, 3rem);
+    padding-block: 1.4rem clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
   }
 
-  /*
-   * El número en cobre y grande es donde el acento organiza la jerarquía.
-   *
-   * Sube de 40px a 112px en escritorio. Es el segundo tamaño de la página
-   * después del titular, y ésa es la intención: las tres cifras son el
-   * argumento verificable del hero, no un pie.
-   */
-  .hero__cifra-n {
+  .hero__nota {
     font-family: var(--font-studio-display);
-    font-size: clamp(3.25rem, 2.2rem + 4.4vw, 7rem);
-    line-height: 0.82;
-    color: var(--color-cobre);
-    font-variant-numeric: lining-nums;
+    font-style: italic;
+    font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    max-width: 54ch;
+    margin: 0;
   }
 
-  .hero__cifra-t {
-    margin: clamp(0.75rem, 0.6rem + 0.5vw, 1.1rem) 0 0;
+  /* Los tres números, en palabras y en cobre: se siguen espigando sin armar
+     una tabla. `font-style: normal` los saca de la itálica para que resalten
+     por forma además de por color. */
+  .hero__nota em {
+    font-style: normal;
+    color: var(--color-cobre);
+  }
+
+  .hero__seguir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3rem;
     font-family: var(--font-etiqueta);
     font-size: 0.6875rem;
     font-weight: 500;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--color-text-subtle);
-    line-height: 1.5;
+    white-space: nowrap;
+    transition: color 200ms var(--ease-out-quart);
+  }
+
+  .hero__seguir-linea {
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-border-strong);
+    transform-origin: left center;
+    transition:
+      transform 260ms var(--ease-out-quart),
+      background-color 260ms var(--ease-out-quart);
+  }
+
+  .hero__seguir:hover {
+    color: var(--color-text);
+  }
+
+  .hero__seguir:hover .hero__seguir-linea {
+    transform: scaleX(1.35);
+    background: var(--color-cobre);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__seguir-linea {
+      transition: none;
+    }
+    .hero__seguir:hover .hero__seguir-linea {
+      transform: none;
+    }
   }
 
   /*
-   * A partir de 64rem el pie se parte en dos columnas asimétricas y las cifras
-   * se alinean con la base del bloque de acciones, que es la composición del
-   * export. Debajo de eso van una sobre otra: en un teléfono, tres columnas de
-   * 100px dejarían cada etiqueta en tres renglones.
-   */
-  /*
-   * Ya no hay media query para el pie.
+   * ── Móvil ───────────────────────────────────────────────────────────────
    *
-   * Cuando las cifras vivían a la derecha, a partir de 64rem el pie se partía
-   * en dos columnas asimétricas. Con el colofón cruzando la página entera esa
-   * regla sobra: el pie es una sola columna en todos los anchos y las cifras
-   * son una banda aparte.
+   * Dos cambios, los dos por la misma razón: en una pantalla angosta el
+   * colofón y el enlace no entran en una línea, y forzarlos deja la frase
+   * partida en cinco renglones cortos contra un "Seguir" colgado a la derecha.
+   *
+   * Apilados, la frase usa el ancho completo y el enlace queda debajo, con su
+   * filete corriendo hacia el borde. Y los arcos suben y se corren: abajo a la
+   * derecha chocaban con el colofón y dejaban un hueco raro entre las dos
+   * cosas.
    */
+  @media (max-width: 52rem) {
+    .hero__colofon {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    /*
+     * Los arcos se van casi enteros fuera de cuadro.
+     *
+     * En el primer intento quedaron a `right: -46%` y se veían POR DETRÁS del
+     * titular y de la bajada: dejaban de leerse como un fragmento que entra
+     * desde afuera y pasaban a ser un dibujo debajo del texto. En una pantalla
+     * angosta no hay margen libre a la derecha donde apoyarlos, así que la
+     * única salida honesta es dejar entrar sólo la esquina.
+     */
+    .hero__arcos {
+      right: -68%;
+      bottom: -26%;
+      width: 40rem;
+    }
+  }
+
+  /*
+   * ── Teléfono ────────────────────────────────────────────────────────────
+   *
+   * El hero tiene que entrar ENTERO en el primer pantallazo, colofón incluido.
+   * Medido a 390×844: con los valores de escritorio daba 870px y el colofón
+   * quedaba 26px abajo del fold, o sea que la frase que reemplazó a las cifras
+   * no se veía justo en el único momento en que alguien la mira.
+   *
+   * Se recortan seis cosas de a poco en vez de una de golpe: bajar sólo el
+   * titular lo hubiera dejado chico al lado de la bajada.
+   */
+  @media (max-width: 34rem) {
+    .hero__cuerpo {
+      padding-block: 5.5rem 2rem;
+    }
+
+    .hero__titulo {
+      font-size: 2.5rem;
+    }
+
+    /* La cabecera entra en un renglón con el tracking un punto más cerrado.
+       Partida en dos —que es lo que hacía— pierde el filete de la derecha y
+       deja de leerse como cabecera. */
+    /*
+     * La cabecera pasa a DOS renglones, y a propósito.
+     *
+     * Entera no entra: 38 caracteres en versalitas con tracking abierto piden
+     * más ancho del que hay a 390px. Antes se partía sola, y al partirse el
+     * filete de la derecha —que es `flex: 1`— se quedaba sin lugar y
+     * desaparecía: quedaba un texto cortado a la mitad de la frase, sin la
+     * figura que lo hacía leer como cabecera.
+     *
+     * Compuesta en grilla, el filete se queda con el primer renglón y la
+     * ciudad baja alineada bajo el oficio. Es la misma figura de un membrete
+     * impreso, y ahora el corte es una decisión y no un accidente.
+     */
+    .hero__label {
+      display: grid;
+      grid-template-columns: 1.25rem 1fr;
+      align-items: center;
+      gap: 0.1rem 0.75rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero__label::before {
+      width: 1.25rem;
+      grid-column: 1;
+      grid-row: 1;
+      margin-right: 0;
+    }
+
+    .hero__label::after {
+      display: none;
+    }
+
+    .hero__label > span {
+      grid-column: 2;
+    }
+
+    .hero__label-lugar {
+      color: var(--color-text-subtle);
+    }
+
+    .hero__label-lugar::before {
+      content: none;
+    }
+
+    .hero__bajada {
+      margin-top: 1.25rem;
+    }
+
+    .hero__acciones {
+      margin-top: 1.5rem;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .hero__colofon {
+      gap: 1rem;
+      padding-block: 1.15rem 1.25rem;
+    }
+
+    /*
+     * Los arcos se corren a la banda vacía.
+     *
+     * Al llenar el alto de la pantalla queda aire entre las acciones y el
+     * colofón. En escritorio ese aire es composición; en un teléfono, con la
+     * columna angosta, se leía como un hueco. En vez de recortarlo —que
+     * apretaría el hero y le sacaría lo que lo hace respirar— se le da
+     * contenido: los arcos cruzan justo esa franja.
+     *
+     * Y ahí sí suben de 0.07 a 0.1, porque en esa banda no hay texto encima.
+     */
+    .hero__arcos {
+      right: -50%;
+      bottom: -8%;
+      width: 36rem;
+      opacity: 0.1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__arcos {
+        opacity: 0.1;
+      }
+    }
+  }
 </style>

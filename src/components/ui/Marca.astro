@@ -1,20 +1,36 @@
 ---
 /**
- * Marca de Brio Studio: el glifo del marco más el nombre.
+ * Marca de Brio Studio: la B más el nombre.
  *
- * ── Por qué ahora sí hay un glifo ──────────────────────────────────────
+ * ── Por qué se fue el marco ────────────────────────────────────────────
  *
- * `Wordmark.astro` documentaba lo contrario: "el brío se muestra con ritmo, no
- * con un ícono", y rechazaba "el cuadrado antes del nombre, el recurso de marca
- * más repetido que existe". Eso sigue siendo cierto para un cuadrado.
+ * El glifo anterior eran dos corchetes con un trazo al medio. El concepto —el
+ * estudio enmarca el trabajo ajeno— era bueno; el dibujo, no. A 20px, que es
+ * el tamaño al que se ve el 90 % de las veces, los dos corchetes y el punto se
+ * empastan y queda una mancha que se lee como un signo de puntuación suelto.
+ * Se probó también un arco concéntrico —el fragmento de los círculos del
+ * hero— y falla igual: a tamaño de favicon colapsa en una bolita.
  *
- * Esto no es un cuadrado. Son dos corchetes con un trazo en el medio: un
- * MARCO. Es el concepto que ordena todo el sistema —el estudio enmarca el
- * trabajo ajeno y no compite con él— dibujado en una sola forma. Y es el único
- * lugar de la página donde el cobre aparece como trazo y no como texto.
+ * La B pasa las tres pruebas que el marco no pasaba: se reconoce a 20px, dice
+ * el nombre de la marca sin explicación, y no se parece a nada más de la
+ * página.
  *
- * La dirección aprobada lo trae en la barra y en el pie, así que es la
- * identidad, no un adorno.
+ * ── Por qué esta B y no una B cualquiera ───────────────────────────────
+ *
+ * Tiene CONTRASTE de trazo: el asta pesa 2.5 y las panzas 1.5. Ésa es la
+ * proporción de una serif de alto contraste, que es la familia del titular, y
+ * es lo que la separa de una B geométrica de monolínea —que sería justamente
+ * el registro que esta dirección evita—. La panza de arriba es más chica que
+ * la de abajo, como en cualquier B tipográfica bien dibujada.
+ *
+ * Las panzas terminan redondeadas y el asta NO.
+ *
+ * No es capricho: con las tres terminales redondas, el remate del asta y el
+ * arranque de la panza se superponen y arman un nudo visible arriba a la
+ * izquierda —se nota recién a tamaño grande, que es donde una marca no puede
+ * fallar—. Con el asta a tope y estirada media pluma para arriba y para abajo,
+ * las tres terminales caen sobre la misma línea y la unión desaparece. Además
+ * es lo que hace una serif de verdad: el asta termina plana, las curvas no.
  *
  * `currentColor` no: el glifo es SIEMPRE cobre. Cambia de peso de cobre según
  * el tema —cobre-400 sobre carbón, cobre-600 sobre papel— y de eso se ocupa el
@@ -30,10 +46,17 @@ const { class: className = '', size = 'nav' } = Astro.props;
 
 <span class:list={['marca', `marca--${size}`, className]}>
   <svg class="marca__glifo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
-      <path d="M12.5 7.5h-5v17h5"></path>
-      <path d="M19.5 7.5h5v17h-5"></path>
-      <path d="M16 12v8" stroke-width="3"></path>
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path class="marca__asta" d="M10.6 4.65V27.35" stroke-width="2.5" stroke-linecap="butt"
+      ></path>
+      <path
+        class="marca__panza marca__panza--alta"
+        d="M10.6 5.4h6.2a5 5 0 0 1 0 10H10.6"
+        stroke-width="1.5"></path>
+      <path
+        class="marca__panza marca__panza--baja"
+        d="M10.6 15.4h7.5a5.6 5.6 0 0 1 0 11.2H10.6"
+        stroke-width="1.5"></path>
     </g>
   </svg>
   <span class="marca__nombre">Brio Studio</span>
@@ -48,9 +71,80 @@ const { class: className = '', size = 'nav' } = Astro.props;
     white-space: nowrap;
   }
 
+  /*
+   * ── El microefecto ────────────────────────────────────────────────────
+   *
+   * Al entrar, las tres partes de la B aparecen en orden —asta, panza de
+   * arriba, panza de abajo— con 90 ms entre una y otra. Se lee como si la
+   * letra se estuviera escribiendo, sin dibujar el trazo: eso pediría
+   * `stroke-dashoffset`, que no es ni `opacity` ni `transform` y el proyecto no
+   * lo permite.
+   *
+   * El desplazamiento es de 3px y la escala arranca en 0.9 desde el asta. A
+   * ojo es casi nada, y ésa es la idea: tiene que notarse que pasó algo, no
+   * qué pasó.
+   */
+  @keyframes marca-entra {
+    from {
+      opacity: 0;
+      transform: translateY(3px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .marca__asta,
+  .marca__panza {
+    transform-origin: 10.6px 16px;
+    animation: marca-entra 520ms var(--ease-out-quart) both;
+  }
+
+  .marca__panza--alta {
+    animation-delay: 90ms;
+  }
+
+  .marca__panza--baja {
+    animation-delay: 180ms;
+  }
+
+  /* El hover calienta el cobre un paso y agranda un 6 %. El grupo entero, no
+     cada trazo: si crecieran por separado la letra se desarma. */
+  .marca:hover .marca__glifo,
+  a:hover > .marca .marca__glifo {
+    transform: scale(1.06);
+    color: var(--color-cobre-200);
+  }
+
+  :global(.surface-inverse) .marca:hover .marca__glifo,
+  :global(.surface-inverse) a:hover > .marca .marca__glifo {
+    color: var(--color-cobre-700);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marca__asta,
+    .marca__panza {
+      animation: none;
+    }
+
+    .marca__glifo {
+      transition: none;
+    }
+
+    .marca:hover .marca__glifo,
+    a:hover > .marca .marca__glifo {
+      transform: none;
+    }
+  }
+
   .marca__glifo {
     display: block;
     flex: none;
+    /* `overflow: visible` para que el leve crecimiento del hover no recorte el
+       trazo contra la caja del SVG. */
+    overflow: visible;
+    transition: transform 260ms var(--ease-out-quart);
     /* El cobre del tema activo. Sobre capítulos invertidos lo cambia la regla
        de abajo, porque ahí el fondo es el contrario. */
     color: var(--color-cobre);
