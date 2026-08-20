@@ -257,9 +257,13 @@ const arte = {
    * Las dos piezas miden lo mismo de alto porque son ítems de una grilla y el
    * `stretch` es el reparto por defecto; el `margin-top: auto` de la acción
    * empuja los dos botones al pie aunque las listas tengan largos distintos.
+   *
+   * Hubo un filete de cobre que se desplegaba sobre el borde superior al pasar
+   * el mouse. Se sacó: pegado al marco no se leía como acento sino como un
+   * defecto de dibujo del propio borde. El estado activo lo dan el borde en
+   * cobre, el lavado y el desplazamiento, que ya alcanzan.
    */
   .pliego {
-    position: relative;
     display: flex;
     flex-direction: column;
     border: 1px solid var(--color-border-strong);
@@ -290,29 +294,6 @@ const arte = {
   }
 
   /*
-   * El acento que se despliega.
-   *
-   * Un filete de cobre pegado al borde superior, recortado por el radio del
-   * recuadro. En reposo mide cero y crece desde la izquierda: es el gesto de
-   * una lámina que se separa apenas del papel cuando la tocás.
-   *
-   * `scaleX` y no `width`: la anchura dispara layout en cada cuadro, la escala
-   * no. Es además lo único que el proyecto permite animar junto con la
-   * opacidad.
-   */
-  .pliego::before {
-    content: '';
-    position: absolute;
-    inset: -1px -1px auto;
-    height: 2px;
-    background: var(--color-cobre);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 220ms var(--ease-out-quart);
-  }
-
-  /*
    * `:focus-within` va junto al hover, no aparte: quien navega con teclado
    * tiene que ver lo mismo que quien usa el mouse. Sin esto, al tabular hasta
    * el botón de una propuesta no había ninguna señal de en cuál se estaba.
@@ -325,11 +306,6 @@ const arte = {
        un cambio de color. Sirve igual en los dos temas porque se mezcla contra
        lo que haya detrás. */
     background-color: color-mix(in srgb, var(--color-cobre) 5%, transparent);
-  }
-
-  .pliego:hover::before,
-  .pliego:focus-within::before {
-    transform: scaleX(1);
   }
 
   /*
@@ -346,8 +322,7 @@ const arte = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pliego,
-    .pliego::before {
+    .pliego {
       transition: none;
     }
 
