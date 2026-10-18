@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-08-20**
+> Actualizado: **2026-10-18**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -748,16 +748,43 @@ presupone su estado desde Codex.
 
 ---
 
+## Última fase — precio único y dominio fuera del paquete
+
+Rama `claude/precios-200k-sin-dominio`. Dos cambios de producto, no de diseño:
+
+- Los dos paquetes pasan a `priceFrom: 200000`. Antes eran 100.000 (empresas) y
+  90.000 (personal). Ahora valen lo mismo: la diferencia entre ellos es el
+  **público**, no el precio.
+- Se cae `'Dominio conectado'` del `incluye` de los dos paquetes y del hero.
+
+El segundo cambio cierra una **contradicción que ya existía en el sitio**: la
+home prometía "Dominio conectado" mientras `terminos.astro` decía que los
+importes "no incluyen el costo del dominio". Ganan los términos.
+
+Lo que SÍ se conserva, a propósito: la línea de `Scope.astro` que ofrece
+encargarse del dominio si el cliente no lo tiene. Ofrecer el servicio no es lo
+mismo que incluirlo en el precio.
+
+Dos pruebas E2E hubo que corregir porque **codificaban una suposición
+accidental**: que cada paquete tiene un precio distinto.
+
+- `los precios salen de la config centralizada` usaba `getByText(importe)`, que
+  con precios iguales resuelve a dos nodos y rompe por modo estricto. Ahora
+  recorre los `.pliego` en orden y compara cada `.pliego__monto` con su servicio.
+  Queda **más fuerte**: verifica que el importe esté en el paquete correcto.
+- `la home no repite... los precios` exigía exactamente 1 ocurrencia por importe.
+  Ahora espera una ocurrencia **por paquete que use ese precio**, que es el
+  requisito real: atrapar el importe repetido fuera de su paquete.
+
+El guard se verificó en negativo: filtrando el precio al hero a propósito, la
+prueba falla con "debería aparecer 2 vez/veces". No se debilitó la suite.
+
 ## Próxima acción exacta
 
-Abrir https://claude-v2.landing-proyecto-preview.pages.dev desde escritorio y
-celular y aprobar o pedir cambios. Si se aprueba, integrar
-`claude/redisenio-conversion-v2` en `main` con merge `--no-ff` según
-`docs/coordination/PROTOCOL.md`; no desarrollar ni fusionar directamente sobre
-`main`.
+Integrar `claude/precios-200k-sin-dominio` en `main` con merge `--no-ff` según
+`docs/coordination/PROTOCOL.md`, y volver a desplegar: el proyecto de Pages
+tiene Git Provider = No, así que **un push a `main` no dispara build**. El
+deploy es manual con wrangler sobre el proyecto `landing-proyecto`.
 
-La publicación definitiva sigue bloqueada hasta que el usuario aporte los datos
-reales listados arriba. Antes de producción hay que completar esos valores,
-cargar las variables de entorno del formulario en Cloudflare, regenerar assets,
-definir la CSP, correr `npm run verify` y `npm run listo-produccion`, y volver a
-medir contra el dominio real.
+Después del deploy, confirmar contra https://briostudio.com.ar que los dos
+paquetes muestran $ 200.000 y que no quedó ninguna promesa de dominio incluido.

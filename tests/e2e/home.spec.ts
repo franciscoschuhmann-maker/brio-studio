@@ -158,19 +158,31 @@ test.describe('Home', () => {
      *
      * Antes estaban fijos en '$ 250.000' y '$ 350.000', así que al cambiar la
      * estrategia de precios la prueba fallaba por desactualizada y no por un
-     * defecto. Lo que hay que garantizar es que los dos precios de la config
-     * aparezcan dentro de Soluciones, sea cual sea su valor: eso sigue
+     * defecto. Lo que hay que garantizar es que cada paquete muestre el importe
+     * que le corresponde en la config, sea cual sea su valor: eso sigue
      * atrapando el error real, que es escribir un precio a mano en un
      * componente.
+     *
+     * Se compara paquete por paquete y no por texto suelto: los dos servicios
+     * pueden compartir importe, y en ese caso un `getByText` resuelve a dos
+     * nodos y la prueba falla por estricta, no por un defecto. Recorrer los
+     * `.pliego` en orden además es MÁS fuerte, porque verifica que el importe
+     * esté en el paquete correcto y no sólo presente en la sección.
      */
     const { services, currency } = await import('../../src/config/site.ts');
 
-    for (const service of services) {
-      const importe = currency.format(service.priceFrom);
-      await expect(
-        page.locator('#precios').getByText(importe),
-        `falta el precio de ${service.id}`,
-      ).toBeVisible();
+    const pliegos = page.locator('#precios .pliego');
+    await expect(pliegos).toHaveCount(services.length);
+
+    for (const [i, service] of services.entries()) {
+      // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0).
+      const monto = (await pliegos.nth(i).locator('.pliego__monto').innerText()).replace(
+        /\u00a0/g,
+        ' ',
+      );
+      expect(monto, `el precio de ${service.id} no sale de la config`).toBe(
+        currency.format(service.priceFrom).replace(/\u00a0/g, ' '),
+      );
     }
   });
 
@@ -221,16 +233,27 @@ test.describe('Home', () => {
     // v2: tampoco vuelven los pares etiqueta/valor del portfolio.
     expect(texto).not.toContain('Decisión de diseño');
 
-    // Cada importe aparece una sola vez, dentro de su paquete.
-    // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que
-    // hay que normalizar antes de comparar o la búsqueda nunca encuentra nada.
-    const plano = texto.replace(/ /g, ' ');
+    /*
+     * Cada importe aparece una sola vez POR PAQUETE que lo usa. Si dos
+     * servicios comparten precio, el mismo texto sale dos veces y eso es
+     * correcto; contar siempre 1 era asumir que los precios son distintos, y
+     * eso nunca fue el requisito.
+     *
+     * Lo que hay que atrapar es el importe repetido FUERA de su paquete: el
+     * hero volviendo a cantar el precio, o una sección que lo recita de nuevo.
+     *
+     * OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que
+     * hay que normalizar antes de comparar o la búsqueda nunca encuentra nada.
+     */
+    const plano = texto.replace(/\u00a0/g, ' ');
     const { services, currency } = await import('../../src/config/site.ts');
 
-    for (const service of services) {
-      const precio = currency.format(service.priceFrom).replace(/\u00a0/g, ' ');
+    const importes = services.map((s) => currency.format(s.priceFrom).replace(/\u00a0/g, ' '));
+
+    for (const precio of new Set(importes)) {
+      const esperadas = importes.filter((i) => i === precio).length;
       const ocurrencias = plano.split(precio).length - 1;
-      expect(ocurrencias, `"${precio}" debería aparecer una sola vez`).toBe(1);
+      expect(ocurrencias, `"${precio}" debería aparecer ${esperadas} vez/veces`).toBe(esperadas);
     }
   });
 });

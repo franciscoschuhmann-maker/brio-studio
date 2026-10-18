@@ -238,7 +238,10 @@ export interface Service {
   priceFrom: number;
   priceNote: string;
   /**
-   * Lo que entra en el precio, en cuatro entradas cortas.
+   * Lo que entra en el precio, en tres entradas cortas.
+   *
+   * El dominio NO entra: su costo lo paga el cliente y se registra a su nombre,
+   * como ya decían los términos. Prometerlo acá era una contradicción.
    *
    * Se muestra como una línea corrida, no como una lista con tildes: la idea
    * es que se perciba simple y completo, no que parezca una tabla de
@@ -265,14 +268,9 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
-    priceFrom: 100000,
+    priceFrom: 200000,
     priceNote: 'El número final depende del alcance y la cantidad de secciones.',
-    incluye: [
-      'Diseño y desarrollo',
-      'Adaptada a celular',
-      'Publicada y con hosting',
-      'Dominio conectado',
-    ],
+    incluye: ['Diseño y desarrollo', 'Adaptada a celular', 'Publicada y con hosting'],
     para: ['Empresas y pymes', 'Comercios y negocios', 'Estudios profesionales'],
     includes: [
       'Presentación y diferenciales',
@@ -296,14 +294,9 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para profesionales independientes, autores, artistas, creadores y personas que trabajan con su nombre.',
-    priceFrom: 90000,
+    priceFrom: 200000,
     priceNote: 'El número final depende del alcance y la cantidad de secciones.',
-    incluye: [
-      'Diseño y desarrollo',
-      'Adaptada a celular',
-      'Publicada y con hosting',
-      'Dominio conectado',
-    ],
+    incluye: ['Diseño y desarrollo', 'Adaptada a celular', 'Publicada y con hosting'],
     para: ['Profesionales independientes', 'Autores y artistas', 'Creadores y marcas personales'],
     includes: [
       'Biografía y propuesta profesional',
