@@ -1,0 +1,94 @@
+---
+/**
+ * Franja de garantías. Va pegada a la portada, sin aire entre las dos.
+ *
+ * No es una sección: es el pie de la portada separado por un filete. Cuatro
+ * hechos que el sitio puede sostener —y que los términos respaldan— justo
+ * después de la promesa, para que no quede sola.
+ *
+ * Las cuatro son verificables a propósito: "precio cerrado por escrito" está
+ * en el proceso, "hosting incluido" en `services[].incluye`, "pensada para
+ * celular" también, y "trato directo" es cierto porque el estudio es una
+ * persona. Ninguna dice cuántos clientes hay ni cuánto mejora nada.
+ */
+const garantias = [
+  { que: 'Precio cerrado', detalle: 'Por escrito, antes de empezar' },
+  { que: 'Hosting incluido', detalle: 'Te la entregamos online' },
+  { que: 'Pensada para celular', detalle: 'Donde te busca la mayoría' },
+  { que: 'Trato directo', detalle: 'Hablás con quien diseña' },
+] as const;
+---
+
+<section class="garantias" aria-label="Qué incluye trabajar con nosotros">
+  <ul class="garantias__lista">
+    {
+      garantias.map((item) => (
+        <li class="garantias__item">
+          <strong>{item.que}</strong>
+          <span>{item.detalle}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .garantias {
+    background-color: var(--color-tinta-950);
+    border-block: 1px solid rgb(255 255 255 / 0.08);
+    font-family: var(--font-brio-sans);
+  }
+
+  .garantias__lista {
+    display: grid;
+    /* `auto-fit` con mínimo 15rem: 4 columnas en escritorio, 2 en tablet, 1 en
+       celular, sin un solo media query. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    max-width: 77.5rem;
+    margin-inline: auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .garantias__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1.875rem 1.75rem;
+    /*
+     * El filete va a la DERECHA de cada celda y se le quita a la última de
+     * cada fila con `:last-child`... que no alcanza cuando `auto-fit` arma dos
+     * filas de dos. Se resuelve con un filete izquierdo y un `:first-child`
+     * negativo: el borde izquierdo nunca sobra, porque el primero de cada fila
+     * siempre está contra el margen del contenedor.
+     */
+    border-left: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .garantias__item:first-child {
+    border-left: 0;
+  }
+
+  .garantias__item strong {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-hueso-50);
+  }
+
+  .garantias__item span {
+    font-size: 0.875rem;
+    color: var(--color-gris-400);
+  }
+
+  /* A una sola columna el filete vertical no separa nada: pasa a horizontal. */
+  @media (max-width: 30rem) {
+    .garantias__item {
+      border-left: 0;
+      border-top: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    .garantias__item:first-child {
+      border-top: 0;
+    }
+  }
+</style>

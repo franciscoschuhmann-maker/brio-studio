@@ -1,0 +1,208 @@
+/* ==========================================================================
+   "Tinta y brasa" — piezas compartidas por los capítulos de la home.
+
+   Sólo vive acá lo que usan DOS o más secciones. Todo lo demás va en el
+   `<style>` del componente, que Astro encapsula.
+
+   Los tokens están en el `@theme` de global.css. Acá no se declara ni un
+   color nuevo: si hace falta uno, va allá.
+   ========================================================================== */
+
+/* ── Botones ───────────────────────────────────────────────────────────── */
+
+.brio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  /* 3.375rem = 54px. Por encima del mínimo de 44px de WCAG 2.5.5. */
+  min-height: 3.375rem;
+  padding-inline: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-brio);
+  font-family: var(--font-brio-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart);
+}
+
+/* La flecha avanza en el hover. Es el único movimiento de un botón. */
+.brio-btn__flecha {
+  flex: none;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+}
+
+.brio-btn:hover .brio-btn__flecha {
+  transform: translateX(3px);
+}
+
+/*
+ * Brasa con tinta encima: 6.38:1 medido. El naranja cumple AA en los dos
+ * sentidos, y por eso puede ser a la vez acento y fondo de botón.
+ */
+.brio-btn--brasa {
+  background-color: var(--color-brasa-500);
+  color: var(--color-tinta-950);
+}
+
+.brio-btn--brasa:hover {
+  background-color: #ff7240;
+}
+
+/* Sobre tinta: sólo contorno, para que no compita con el botón de brasa. */
+.brio-btn--linea {
+  border-color: rgb(255 255 255 / 0.24);
+  color: var(--color-hueso-50);
+  font-weight: 500;
+}
+
+.brio-btn--linea:hover {
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+/* Tinta plena: el botón de los capítulos claros, donde la brasa grita. */
+.brio-btn--tinta {
+  background-color: var(--color-tinta-950);
+  color: var(--color-hueso-50);
+}
+
+.brio-btn--tinta:hover {
+  background-color: #2a2a33;
+}
+
+.brio-btn--ancho {
+  width: 100%;
+}
+
+/* ── Secciones ─────────────────────────────────────────────────────────── */
+
+.brio-sec {
+  padding: 6.875rem 1.75rem;
+  font-family: var(--font-brio-sans);
+}
+
+/* Los dos fondos que alternan por toda la home. */
+.brio-sec--tinta {
+  background-color: var(--color-tinta-950);
+  color: var(--color-hueso-50);
+}
+
+.brio-sec--hueso {
+  background-color: var(--color-hueso-50);
+  color: var(--color-tinta-950);
+}
+
+.brio-sec__in {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 77.5rem;
+  margin-inline: auto;
+}
+
+/*
+ * El encabezado de capítulo: título a la izquierda, apoyo a la derecha,
+ * los dos alineados por la BASE y no por el centro. Es lo que hace que el
+ * párrafo corto parezca colgado del título en vez de flotando al lado.
+ */
+.brio-cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+
+.brio-cab__dicho {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 42.5rem;
+}
+
+/* La etiqueta numerada. La mono marca que es un dato, no una frase. */
+.brio-cab__ante {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-family: var(--font-brio-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brio-cab__punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.brio-cab__titulo {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.brio-cab__apoyo {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Sobre tinta */
+.brio-sec--tinta .brio-cab__ante {
+  color: var(--color-gris-400);
+}
+.brio-sec--tinta .brio-cab__punto {
+  background: var(--color-brasa-500);
+}
+.brio-sec--tinta .brio-cab__apoyo {
+  color: var(--color-gris-300);
+}
+
+/* Sobre hueso: el naranja se oscurece a brasa-600 para cumplir AA. */
+.brio-sec--hueso .brio-cab__ante {
+  color: var(--color-piedra-400);
+}
+.brio-sec--hueso .brio-cab__punto {
+  background: var(--color-brasa-600);
+}
+.brio-sec--hueso .brio-cab__apoyo {
+  color: var(--color-piedra-600);
+}
+
+/* ── Enlaces sobre tinta ───────────────────────────────────────────────── */
+
+.brio-enlace {
+  color: var(--color-brasa-400);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.brio-enlace:hover {
+  color: var(--color-brasa-300);
+}
+
+@media (max-width: 56.25rem) {
+  .brio-sec {
+    padding-block: 4.5rem;
+  }
+
+  .brio-sec__in {
+    gap: 2.5rem;
+  }
+}

@@ -1,0 +1,757 @@
+---
+/**
+ * 01 · PORTADA — la tesis, con una web construyéndose al lado.
+ *
+ * ── De dónde sale ────────────────────────────────────────────────────────
+ *
+ * De una maqueta que traía los estilos inline y los datos escritos a mano.
+ * Acá la forma es la de la maqueta; los datos salen de `site.ts`, porque hay
+ * tests que fallan si un precio o un teléfono se escriben en un componente.
+ *
+ * El precio en particular: la maqueta decía "$150.000" y el precio real es
+ * `services[].priceFrom`. Publicarlo a mano habría puesto un importe
+ * equivocado en la primera pantalla de un sitio comercial.
+ *
+ * ── La maqueta de navegador, y por qué se anima así ──────────────────────
+ *
+ * Un bucle de 12 s que cuenta el servicio sin una palabra: se escribe el
+ * dominio, se arman los bloques, aparece el sitio terminado, el cursor hace
+ * clic y entra una consulta. Es el argumento comercial entero en una figura.
+ *
+ * La regla del proyecto es "sólo `opacity` y `transform`", y existe para que
+ * ninguna animación provoque layout. La maqueta la rompía en tres lugares:
+ * animaba `width` para tipear el dominio, `top` para la línea de barrido y
+ * `left`/`top` para el cursor. Las tres causan layout en cada fotograma.
+ *
+ * Portadas: el tipeo pasa a `clip-path` y el barrido y el cursor a
+ * `translate`. `clip-path` no es `transform`, pero tampoco dispara layout —
+ * que es lo que la regla protege— y es la única forma de revelar texto por
+ * ancho sin reflow. Queda escrito para que no parezca un descuido.
+ */
+import { contact, services, currency } from '@/config/site';
+import { worlds } from '@/data/worlds';
+
+/*
+ * El precio de partida más bajo de la oferta. Hoy los dos paquetes valen lo
+ * mismo, así que el `Math.min` da el mismo número que cualquiera de los dos;
+ * está escrito así para que el día que se separen, la portada siga diciendo
+ * "desde" el menor y no el del primer elemento del array.
+ */
+const desde = Math.min(...services.map((servicio) => servicio.priceFrom));
+
+/*
+ * La cafetería protagoniza la maqueta. El dominio ficticio sale del propio
+ * mundo (`.example`, que la RFC 2606 reserva para ejemplos) y no de una
+ * cadena escrita acá: al cambiar qué demo protagoniza, la barra lo seguía
+ * diciendo mal.
+ *
+ * El `throw` y no un `?? worlds[0]`: con `noUncheckedIndexedAccess`, indexar
+ * un array da `World | undefined`, así que el fallback no resolvía el tipo y
+ * encima tapaba el problema. Si el mundo no está, la portada no tiene qué
+ * mostrar en la barra del navegador: mejor que el BUILD se caiga con el
+ * motivo escrito que publicar "undefined" en la primera pantalla.
+ */
+const protagonista = worlds.find((mundo) => mundo.id === 'cafeteria');
+if (!protagonista) {
+  throw new Error(
+    'Falta el mundo "cafeteria" en src/data/worlds.ts, y la portada lo usa para la barra de la maqueta.',
+  );
+}
+---
+
+<section id="inicio" class="portada" aria-labelledby="portada-titulo">
+  <div class="portada__reticula" aria-hidden="true"></div>
+  <div class="portada__fundido" aria-hidden="true"></div>
+
+  <div class="portada__in">
+    <div class="portada__dicho">
+      <p class="portada__ante">
+        <span class="portada__punto" aria-hidden="true"></span>
+        Estudio de diseño web · Buenos Aires
+      </p>
+
+      <h1 id="portada-titulo" class="portada__titulo">
+        Sitios web que muestran tu trabajo y <em>traen consultas.</em>
+      </h1>
+
+      <p class="portada__bajada">
+        Diseñamos, desarrollamos y publicamos el sitio de tu negocio o de tu marca personal. Precio
+        cerrado por escrito antes de empezar y trato directo con quien lo hace.
+      </p>
+
+      <div class="portada__acciones">
+        <a class="brio-btn brio-btn--brasa" href="#contacto">
+          Pedir propuesta
+          <svg
+            class="brio-btn__flecha"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <a class="brio-btn brio-btn--linea" href="#trabajos">Ver trabajos</a>
+      </div>
+
+      <p class="portada__pie">
+        Desde <strong>{currency.format(desde)}</strong> · Hosting incluido · {
+          contact.responseWindow
+        }
+      </p>
+    </div>
+
+    <!--
+      `aria-hidden` en toda la figura y no sólo en los esqueletos.
+
+      Es una ilustración decorativa: un lector de pantalla que la recorra
+      escucha "tunegocio.com.ar", "Nueva consulta recibida" y una captura de
+      un café que no es nuestro cliente. Nada de eso aporta y lo último
+      confunde. Lo que la figura dice en imágenes ya está dicho en el título,
+      la bajada y el pie, que sí se leen.
+    -->
+    <div class="portada__figura" aria-hidden="true">
+      <div class="maqueta">
+        <div class="maqueta__barra">
+          <span class="maqueta__luz"></span><span class="maqueta__luz"></span><span
+            class="maqueta__luz"></span>
+          <div class="maqueta__url">
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <span class="maqueta__dominio">{protagonista.demoDomain}</span>
+          </div>
+        </div>
+
+        <div class="maqueta__lienzo">
+          <div class="maqueta__huesos">
+            <div class="maqueta__fila">
+              <div class="hueso" style="width: 14%; height: 12px"></div>
+              <div class="maqueta__fila-der">
+                <div class="hueso" style="width: 22%; height: 8px; --d: 100ms"></div>
+                <div class="hueso" style="width: 22%; height: 8px; --d: 150ms"></div>
+                <div class="hueso hueso--brasa" style="width: 26%; height: 22px; --d: 200ms"></div>
+              </div>
+            </div>
+            <div class="maqueta__cuerpo">
+              <div class="maqueta__col">
+                <div class="hueso" style="width: 90%; height: 24px; --d: 250ms"></div>
+                <div class="hueso" style="width: 68%; height: 24px; --d: 350ms"></div>
+                <div class="hueso hueso--tenue" style="width: 85%; height: 8px; --d: 450ms"></div>
+                <div class="hueso hueso--tenue" style="width: 74%; height: 8px; --d: 500ms"></div>
+                <div class="maqueta__botones">
+                  <div class="hueso hueso--brasa" style="width: 34%; height: 30px; --d: 600ms">
+                  </div>
+                  <div class="hueso" style="width: 28%; height: 30px; --d: 650ms"></div>
+                </div>
+              </div>
+              <div class="hueso maqueta__bloque" style="--d: 550ms"></div>
+            </div>
+          </div>
+
+          <img
+            class="maqueta__captura"
+            src="/portfolio/cafeteria-720.webp"
+            srcset="/portfolio/cafeteria-720.webp 720w, /portfolio/cafeteria-1440.webp 1440w"
+            sizes="(min-width: 64rem) 36rem, 92vw"
+            width="1440"
+            height="900"
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+
+          <div class="maqueta__barrido"></div>
+
+          <!--
+            La "pista" mide lo mismo que el lienzo y es la que se mueve.
+
+            Un `translate` en porcentaje se calcula sobre el PROPIO elemento,
+            así que trasladar el cursor —24px— un 84% lo corre 20px y no al
+            84% del lienzo. Moviendo un contenedor que mide 100% del lienzo,
+            el porcentaje vuelve a significar lo que uno quiere decir, y sigue
+            siendo `transform`: lo resuelve el compositor.
+          -->
+          <div class="maqueta__pista">
+            <svg class="maqueta__cursor" width="24" height="24" viewBox="0 0 24 24">
+              <path
+                d="M4 2l16 9.5-7 1.6L9.6 20z"
+                fill="var(--color-hueso-50)"
+                stroke="var(--color-tinta-950)"
+                stroke-width="1.5"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="aviso">
+        <span class="aviso__icono">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--color-brasa-500)"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6h16v12H4z"></path>
+            <path d="M4 7l8 6 8-6"></path>
+          </svg>
+        </span>
+        <span class="aviso__texto">
+          <strong>Nueva consulta recibida</strong>
+          <span>desde el formulario de tu web</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portada {
+    position: relative;
+    overflow: hidden;
+    padding: 10.5rem 1.75rem 6.875rem;
+    background-color: var(--color-tinta-950);
+    color: var(--color-hueso-50);
+    font-family: var(--font-brio-sans);
+  }
+
+  /*
+   * La retícula de fondo. Es el único lugar del capítulo donde hay un patrón,
+   * y existe para que la tinta plana no se lea como un vacío: da escala y
+   * sugiere papel milimetrado antes de que aparezca la maqueta.
+   */
+  .portada__reticula {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    pointer-events: none;
+  }
+
+  /*
+   * El fundido inferior corta la retícula contra el capítulo siguiente.
+   *
+   * El proyecto permite UN gradiente de iluminación: éste. Los dos
+   * `linear-gradient` de la retícula de arriba no cuentan como iluminación —
+   * son un patrón de líneas de 1px, no una transición de color— pero el
+   * fundido sí, y por eso es el único.
+   */
+  .portada__fundido {
+    position: absolute;
+    inset: auto 0 0;
+    height: 16.25rem;
+    background: linear-gradient(180deg, transparent, var(--color-tinta-950));
+    pointer-events: none;
+  }
+
+  .portada__in {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 31.25rem), 1fr));
+    gap: 4rem;
+    align-items: center;
+    max-width: 77.5rem;
+    margin-inline: auto;
+  }
+
+  .portada__dicho {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .portada__ante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gris-300);
+  }
+
+  .portada__punto {
+    width: 8px;
+    height: 8px;
+    background: var(--color-brasa-500);
+  }
+
+  .portada__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(2.5rem, 4.3vw, 3.875rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  /*
+   * El `em` no es énfasis tipográfico: es dónde cae el acento de la frase.
+   * Va en "traen consultas" porque eso es lo que se compra. En cursiva no,
+   * que Geist no tiene una itálica que sostenga 62px.
+   */
+  .portada__titulo em {
+    font-style: normal;
+    color: var(--color-brasa-500);
+  }
+
+  .portada__bajada {
+    max-width: 33.75rem;
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--color-gris-300);
+  }
+
+  .portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .portada__pie {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-gris-400);
+  }
+
+  .portada__pie strong {
+    font-weight: 600;
+    color: var(--color-hueso-50);
+  }
+
+  /* --- La maqueta ------------------------------------------------------- */
+
+  .portada__figura {
+    position: relative;
+    padding-block: 1.5rem;
+  }
+
+  .maqueta {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius-brio-lg);
+    background: var(--color-tinta-900);
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.85);
+  }
+
+  .maqueta__barra {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    height: 2.625rem;
+    padding-inline: 0.875rem;
+    background: var(--color-tinta-800);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .maqueta__luz {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-tinta-500);
+  }
+
+  .maqueta__url {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    height: 1.625rem;
+    margin-left: 0.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-brio-sm);
+    background: var(--color-tinta-950);
+    font-family: var(--font-brio-mono);
+    font-size: 0.75rem;
+    color: var(--color-gris-400);
+  }
+
+  /*
+   * El tipeo por `clip-path` y no por `width`.
+   *
+   * Animar `width` sobre un inline-block recalcula el layout de la barra en
+   * cada fotograma. `clip-path` recorta sin tocar la caja, así que el ancho
+   * final está reservado desde el primer fotograma y nada se mueve alrededor.
+   */
+  .maqueta__dominio {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+    animation: tipear 12s steps(16) infinite;
+  }
+
+  @keyframes tipear {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    12%,
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .maqueta__lienzo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--color-tinta-900);
+  }
+
+  .maqueta__huesos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4%;
+    padding: 5% 6%;
+  }
+
+  .maqueta__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .maqueta__fila-der {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    width: 40%;
+  }
+
+  .maqueta__cuerpo {
+    display: flex;
+    flex: 1;
+    gap: 6%;
+    align-items: center;
+  }
+
+  .maqueta__col {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .maqueta__botones {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.625rem;
+  }
+
+  .maqueta__bloque {
+    width: 44%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-brio);
+    background: #24242c;
+  }
+
+  /* Los huesos crecen desde la izquierda, escalonados por `--d`. */
+  .hueso {
+    border-radius: 3px;
+    background: var(--color-tinta-700);
+    transform-origin: left center;
+    animation: crecer 12s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .hueso--tenue {
+    background: #24242c;
+  }
+
+  .hueso--brasa {
+    border-radius: var(--radius-brio-sm);
+    background: var(--color-brasa-500);
+  }
+
+  @keyframes crecer {
+    0%,
+    2% {
+      transform: scaleX(0);
+    }
+    10%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  /* La captura se imprime de arriba hacia abajo sobre los huesos. */
+  .maqueta__captura {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    animation: imprimir 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  @keyframes imprimir {
+    0%,
+    20% {
+      clip-path: inset(0 0 100% 0);
+      opacity: 1;
+    }
+    38%,
+    93% {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+    98%,
+    100% {
+      clip-path: inset(0 0 0 0);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * El barrido baja con `translateY` y no con `top`.
+   *
+   * `top` en porcentaje sobre un elemento absoluto recalcula posición en cada
+   * fotograma; `translateY` lo resuelve el compositor. El elemento vive
+   * anclado arriba y se mueve el 100% del alto del lienzo.
+   */
+  .maqueta__barrido {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: barrer 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  /*
+   * El elemento que se anima mide el alto COMPLETO del lienzo y la línea es su
+   * `::before`. Así `translateY(100%)` recorre exactamente el lienzo, sin
+   * necesidad de conocer su alto: con un elemento de 2px, ese 100% eran 2px.
+   */
+  .maqueta__barrido::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--color-brasa-500);
+  }
+
+  @keyframes barrer {
+    0%,
+    20% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    21% {
+      opacity: 1;
+    }
+    38% {
+      transform: translateY(100%);
+      opacity: 1;
+    }
+    39%,
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * El recorrido va en la pista; el clic, en el cursor.
+   *
+   * Están separados porque un `scale` sobre la pista escalaría una caja del
+   * tamaño del lienzo: el cursor se desplazaría desde el centro de esa caja
+   * en vez de pulsar en su lugar. Dos animaciones del mismo largo, cada una
+   * sobre el elemento al que de verdad le corresponde.
+   */
+  .maqueta__pista {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: senalar 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .maqueta__cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.45));
+    animation: clic 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Del botón del navegador al CTA del sitio recién impreso. */
+  @keyframes senalar {
+    0%,
+    42% {
+      transform: translate(84%, 90%);
+      opacity: 0;
+    }
+    46% {
+      transform: translate(84%, 90%);
+      opacity: 1;
+    }
+    58%,
+    90% {
+      transform: translate(15%, 56%);
+      opacity: 1;
+    }
+    95%,
+    100% {
+      transform: translate(15%, 56%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes clic {
+    0%,
+    59% {
+      transform: scale(1);
+    }
+    60% {
+      transform: scale(0.85);
+    }
+    62%,
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* El aviso de consulta recibida: el final del relato. */
+  .aviso {
+    position: absolute;
+    right: 1.125rem;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-brio-lg);
+    background: var(--color-hueso-50);
+    color: var(--color-tinta-950);
+    box-shadow: 0 20px 40px -14px rgb(0 0 0 / 0.6);
+    opacity: 0;
+    animation: avisar 12s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+  }
+
+  @keyframes avisar {
+    0%,
+    63% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    67%,
+    91% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  .aviso__icono {
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 0.5rem;
+    background: var(--color-tinta-950);
+  }
+
+  .aviso__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .aviso__texto strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .aviso__texto span {
+    font-family: var(--font-brio-mono);
+    font-size: 0.6875rem;
+    color: var(--color-piedra-400);
+  }
+
+  /*
+   * Movimiento reducido: la figura queda en su estado FINAL, no en el inicial.
+   *
+   * Es la diferencia entre "sin animación" y "sin contenido". Quien pide menos
+   * movimiento tiene que ver el sitio terminado, el dominio completo y el
+   * aviso de consulta recibida —el relato entero en una sola imagen— y no una
+   * pantalla de esqueletos a medio construir.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .maqueta__dominio,
+    .hueso,
+    .maqueta__captura,
+    .maqueta__barrido,
+    .maqueta__pista,
+    .maqueta__cursor,
+    .aviso {
+      animation: none;
+    }
+
+    /* El cursor queda apoyado en el CTA, que es donde termina el relato. */
+    .maqueta__pista {
+      transform: translate(15%, 56%);
+    }
+
+    .maqueta__dominio {
+      clip-path: none;
+    }
+
+    .maqueta__captura {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+
+    .hueso {
+      transform: scaleX(1);
+    }
+
+    .maqueta__barrido {
+      opacity: 0;
+    }
+
+    .aviso {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 56.25rem) {
+    .portada {
+      padding-top: 7.5rem;
+    }
+
+    /* El cursor y el barrido no aportan a 390px: la maqueta mide 320px. */
+    .maqueta__pista,
+    .maqueta__barrido {
+      display: none;
+    }
+  }
+</style>

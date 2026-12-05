@@ -11,6 +11,31 @@
 @import '@fontsource-variable/instrument-sans/wght.css';
 /* La sans del estudio en la dirección aprobada 1b. */
 
+/*
+ * Geist, para la dirección "tinta y brasa".
+ *
+ * La maqueta las pedía desde `fonts.googleapis.com`. No se portó así: un
+ * `<link>` a Google es una petición bloqueante en el camino crítico y le manda
+ * la IP de cada visitante a un tercero, cuando TODO el resto del sitio se
+ * sirve desde el propio dominio. La política de privacidad declara qué
+ * terceros intervienen, así que agregar uno no es una decisión de tipografía.
+ */
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+ * Piezas compartidas de "tinta y brasa": botones y encabezado de capítulo.
+ *
+ * Va acá arriba y no al final porque el estándar exige que todo `@import`
+ * preceda a cualquier regla. Al final TAMBIÉN funcionaba —Lightning CSS lo
+ * levanta— y eso es exactamente lo que lo hacía peligroso: dependía de que el
+ * bundler arregle un CSS inválido.
+ *
+ * No hace falta que vaya después del `@theme` para leer los tokens: una
+ * variable CSS se resuelve en el punto de USO, no en el de declaración.
+ */
+@import './brio.css';
+
 /* ==========================================================================
    TOKENS — dirección artística "Charcoal, marfil y cobre".
    La fuente de verdad conceptual es docs/DESIGN_SYSTEM.md.
@@ -379,6 +404,82 @@
   --duration-base: 260ms;
   --duration-slow: 420ms;
   --duration-deliberate: 620ms;
+
+  /* ══ "Tinta y brasa" — la dirección de la home ════════════════════════
+   *
+   * Se AGREGA, no reemplaza. Las paletas `carbon`, `marfil` y `cobre` de
+   * arriba siguen vivas: las usan las cuatro demos conceptuales y las dos
+   * páginas legales, y pisarlas para rediseñar la home habría cambiado seis
+   * páginas que nadie pidió tocar. Dos direcciones conviven mientras la home
+   * sea la única que usa ésta.
+   *
+   * Los valores vienen de una maqueta que los traía escritos a mano en cada
+   * elemento. Acá viven una vez.
+   *
+   * ── Contraste, medido y no estimado ──────────────────────────────────
+   *
+   * Sobre `tinta-950`:
+   *   hueso-50   #F3F0EA  17.39:1   texto normal
+   *   gris-300   #C9C9D1  12.02:1   párrafos
+   *   brasa-400  #FF8A4C   8.47:1   enlaces
+   *   gris-400   #A6A6B0   8.20:1   etiquetas
+   *   brasa-500  #FF5B1F   6.38:1   acento y texto sobre acento
+   *
+   * Los cinco pasan AA para texto normal (4.5:1). `brasa-500` cumple en los
+   * dos sentidos —sobre la tinta y con la tinta encima—, que es la razón por
+   * la que puede ser a la vez color de acento y fondo de botón.
+   */
+
+  /* La tinta: cinco profundidades, de la página al filete. */
+  --color-tinta-950: #0a0a0c;
+  --color-tinta-900: #131317;
+  --color-tinta-800: #1a1a20;
+  --color-tinta-700: #2a2a33;
+  --color-tinta-600: #33333d;
+  --color-tinta-500: #3a3a44;
+
+  /*
+   * La brasa. `500` es el acento; `400` existe sólo para enlaces sobre tinta,
+   * donde el 500 cumple AA pero se lee apagado; `600` es el mismo naranja
+   * calibrado para fondos claros, donde el 500 no llegaría.
+   */
+  --color-brasa-600: #b5390a;
+  --color-brasa-500: #ff5b1f;
+  --color-brasa-400: #ff8a4c;
+  --color-brasa-300: #ffb287;
+
+  /* El hueso: el papel de los capítulos claros. */
+  --color-hueso-50: #f3f0ea;
+  --color-hueso-100: #e8e3d8;
+  --color-hueso-200: #ddd7cb;
+  --color-hueso-300: #c9c2b4;
+  --color-hueso-400: #8c8578;
+
+  /* Grises fríos, sólo para texto sobre tinta. */
+  --color-gris-200: #e3e3e8;
+  --color-gris-300: #c9c9d1;
+  --color-gris-400: #a6a6b0;
+
+  /* Grises cálidos, sólo para texto sobre hueso. */
+  --color-piedra-700: #2a2826;
+  --color-piedra-600: #3a3835;
+  --color-piedra-500: #4a4742;
+  --color-piedra-400: #55524d;
+  --color-piedra-300: #7a766f;
+
+  /* La pareja Geist. La mono no es decorativa: marca etiquetas y datos. */
+  --font-brio-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-brio-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /*
+   * Los radios de esta dirección. Son más chicos y más parejos que los del
+   * estudio, que están escalonados a propósito: acá la figura la da la
+   * retícula y el color, no la curvatura.
+   */
+  --radius-brio-sm: 6px;
+  --radius-brio: 10px;
+  --radius-brio-lg: 12px;
+  --radius-brio-xl: 16px;
 }
 
 /* ==========================================================================
