@@ -4,12 +4,66 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
 - **Rol:** integrador designado
-- **Fecha:** 2026-08-15
-- **Worktree:** `E:\APPS\LANDING-PROYECTO-V2`
-- **Rama de git:** `claude/redisenio-conversion-v2` (`claude-v2` es la rama de
-  Cloudflare Pages, no de git)
-- **`main`:** `a9223e3`, **sin tocar**
-- **Estado:** limpio
+- **Fecha:** 2026-12-05
+- **Worktree:** `E:\APPS\BRIO STUDIO\LANDING PROYECTO`
+- **Rama de git:** `claude/seo-aeo`, salida de `claude/v2-cuatro-mundos` en
+  `721711c`
+- **`main`:** **sin tocar**
+- **Estado:** commit `ccd8454` cerrado; el árbol tiene la V2 sin commitear
+
+---
+
+## Etapa: SEO y AEO para buscadores de IA (última)
+
+Auditoría integral de SEO y corrección de cinco defectos. El detalle completo
+—qué estaba bien, qué se corrigió y qué queda— está en `docs/PROJECT_STATE.md`.
+Acá va sólo lo que importa para el handoff con Codex.
+
+### Aviso para quien siga: el árbol está sucio a propósito
+
+`claude/seo-aeo` se creó **en el lugar**, sin `git stash` y sin cambiar de
+árbol. No fue comodidad: `src/components/sections/` estaba entero como
+untracked mientras los archivos viejos figuraban staged como borrados. Un
+`git stash -u` sobre ese estado es donde se pierde trabajo.
+
+El commit se hizo con pathspec explícito:
+
+```
+git commit -m "..." -- src/components/seo/Schema.astro \
+  src/components/seo/BaseHead.astro src/pages/llms.txt.ts \
+  astro.config.mjs tests/unit/seo.test.js
+```
+
+Y no con `git add` + `git commit`, porque el índice **ya traía staged 3548
+líneas de borrados de la V2** antes de que esta sesión empezara. Un
+`git add` de los archivos de SEO seguido de `commit` se los habría llevado
+puestos. Se verificó con `git diff --cached --stat` antes de commitear, y con
+`git status` después: la V2 quedó byte por byte como estaba.
+
+**Si vas a mergear esta rama, mirá el estado del árbol primero.**
+
+### `npm run verify` está rojo, y hay que saber por qué
+
+`npm run lint` falla en `src/components/layout/Footer.astro` y
+`src/config/site.ts`. Los dos son de la V2 sin commitear y **ya fallaban antes
+de esta sesión** — se corrió el lint como línea de base justamente para poder
+afirmarlo. No se corrieron sobre ellos ni `prettier --write` ni `npm run
+format`: son archivos en vuelo de otra tarea y no corresponde tocarlos.
+
+Se arregla con `npm run format` cuando la V2 se cierre.
+
+Los gates del commit de SEO se corrieron por separado y pasaron: `prettier
+--check` en sus cinco archivos (sin cambios), `astro check` con 0 errores,
+45 tests unitarios en verde (28 que ya existían + 17 nuevos) y `build`
+completo con `/llms.txt` y el sitemap generados.
+
+### Trampa nueva, registrada
+
+`legal.jurisdiccion.split(',')[0].trim()` **no compila** en este proyecto.
+Con `noUncheckedIndexedAccess` el índice `[0]` es `string | undefined`, y
+`astro check` lo frena. Se resolvió con `?.trim() ?? legal.jurisdiccion`, que
+además deja el comportamiento definido si algún día la jurisdicción se escribe
+sin coma. No se usó `!`.
 
 ---
 

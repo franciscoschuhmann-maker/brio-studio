@@ -123,6 +123,12 @@ viejo, borrá `node_modules/.vite` y `.astro`, y reiniciá el dev server.
 **`'X' in window` estrecha `window` a `never` en la rama else.** Usá
 `typeof X !== 'undefined'`.
 
+**Indexar un array es `T | undefined`.** Con `noUncheckedIndexedAccess`,
+`cadena.split(',')[0].trim()` no compila: `astro check` lo frena con
+`ts(2532)`. Resolvelo con `?.` y un `??` que deje el comportamiento definido,
+nunca con `!`. El build de Astro **no** typechequea, así que esto pasa el
+`build` y rompe el `verify`.
+
 ## Engram
 
 Memoria persistente por MCP. Proyecto canónico: **`landing-proyecto`**.

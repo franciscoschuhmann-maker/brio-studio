@@ -779,12 +779,106 @@ accidental**: que cada paquete tiene un precio distinto.
 El guard se verificó en negativo: filtrando el precio al hero a propósito, la
 prueba falla con "debería aparecer 2 vez/veces". No se debilitó la suite.
 
+## Etapa: SEO y AEO para buscadores de IA — rama `claude/seo-aeo`
+
+Commit `ccd8454`, salido de `claude/v2-cuatro-mundos` en `721711c`. Cinco
+archivos, 533 inserciones, **ningún archivo de la V2 tocado**.
+
+### Qué se auditó y qué estaba bien
+
+El SEO técnico ya estaba sólido y conviene no volver a discutirlo:
+
+- Salida estática: el HTML llega completo sin ejecutar JavaScript, que es como
+  leen los bots de IA. `GPTBot/1.2` y `OAI-SearchBot/1.0` devuelven **200 con
+  los 88 KB** (verificado con `curl` contra producción).
+- `functions/_middleware.ts` resuelve con 301 los tres hosts que Pages sirve en
+  paralelo. La autoridad queda consolidada en un dominio.
+- `robots.txt` sale de la config, permite todo y sólo bloquea `/gracias`.
+- `sitemap-index.xml` responde 200 con `application/xml`. **Es la URL que se
+  envía a Google Search Console y a Bing Webmaster.**
+- Sin `aggregateRating` ni testimonios inventados. Cuesta el rich snippet de
+  estrellas y está bien pagado.
+
+### Los cinco defectos que se corrigieron
+
+1. **No existía `FAQPage`.** `Preguntas.astro` afirmaba en un comentario que el
+   esquema de FAQ "sigue viviendo en los datos" y no había `FAQPage` en ningún
+   archivo del repositorio. Las cuatro preguntas de `content.ts` son las que
+   alguien le escribe a un asistente antes de encargar una web, y estaban
+   publicadas como texto decorativo dentro de un `<details>`.
+2. **`BaseHead` descartaba el `title` de la home.** Para `path === '/'` armaba
+   `marca — tagline` e ignoraba el prop, así que la única página indexable del
+   sitio no nombraba el servicio. Ahora el prop manda en todas las rutas:
+   `Diseño de páginas web y landing pages — Brio Studio`, 50 caracteres.
+3. **El grafo no decía quién responde.** Se agregó el `Person` del responsable
+   enlazado como `founder`, condicional a que `persona.nombre` siga siendo un
+   dato real.
+4. **Faltaban teléfono y ciudad.** `telephone` deriva de `contact.whatsapp` en
+   E.164 y la `PostalAddress` toma la localidad de `legal.jurisdiccion`. Sin
+   `streetAddress`: no hay domicilio público que declarar.
+5. **Sin `lastmod` ni `llms.txt`.** El sitemap ahora publica `lastmod` (Bing lo
+   usa para priorizar rastreo, y Bing pesa doble porque ChatGPT se apoya en su
+   índice), y `/llms.txt` entrega 3,9 KB de texto plano derivado de la config
+   contra los 88 KB del HTML.
+
+De paso se quitó `priceValidUntil: undefined`, que era código muerto.
+
+El grafo de la home pasó de 5 nodos a 6: `ProfessionalService`, `WebSite`,
+`Person`, dos `Service` y `FAQPage` con sus 4 pares pregunta/respuesta.
+Verificado parseando el JSON-LD de `dist/index.html`, no leyéndolo a ojo.
+
+### Lo que NO se hizo, y es el trabajo que queda
+
+**El sitio tiene UNA sola página indexable de contenido.** El sitemap lleva `/`,
+`/privacidad` y `/terminos`; las dos últimas son legales. Ningún dato
+estructurado sustituye contenido que no está escrito.
+
+Las seis rutas de `segmentRoutesPlanned` en `src/config/site.ts` siguen sin
+construirse, y ahí está el SEO de verdad: `/webs-para-negocios`,
+`/webs-para-profesionales`, `/webs-para-escritores`,
+`/webs-para-marcas-personales`, `/landing-pages`, `/landing-para-google-ads`.
+
+Decisión pendiente de revisar, no un defecto: las cuatro demos tienen `noindex`
+porque son negocios ficticios. Están rotuladas "Proyecto conceptual" en tarjeta,
+barra y pie, así que el riesgo de confusión ya está mitigado — y lo que se
+esconde son cuatro páginas de prueba visual real.
+
+---
+
 ## Próxima acción exacta
 
-Integrar `claude/precios-200k-sin-dominio` en `main` con merge `--no-ff` según
-`docs/coordination/PROTOCOL.md`, y volver a desplegar: el proyecto de Pages
-tiene Git Provider = No, así que **un push a `main` no dispara build**. El
-deploy es manual con wrangler sobre el proyecto `landing-proyecto`.
+**El árbol de trabajo tiene la V2 "cuatro mundos" sin commitear** sobre la rama
+`claude/seo-aeo`: `src/components/sections/` entero como untracked, más
+`Footer.astro`, `site.ts`, `index.astro`, `reveal.ts`, `global.css`,
+`lienzo.ts`, `mundos.ts` y `prueba.css`. **Nada de eso entró en `ccd8454`.**
+Antes de cualquier merge hay que decidir qué pasa con la V2.
 
-Después del deploy, confirmar contra https://briostudio.com.ar que los dos
-paquetes muestran $ 200.000 y que no quedó ninguna promesa de dominio incluido.
+`npm run verify` está **rojo, y no por el commit de SEO**: `npm run lint` falla
+en `src/components/layout/Footer.astro` y `src/config/site.ts`, los dos de la
+V2 sin commitear. Se verificó que ya fallaba antes de empezar. Se arregla con
+`npm run format` cuando se cierre la V2.
+
+El commit de SEO sí pasó sus gates por separado: `prettier --check` en sus cinco
+archivos, `astro check` con 0 errores, 45 tests unitarios en verde y `build`
+completo.
+
+Cuando la V2 se cierre y se integre todo a `main` con merge `--no-ff` según
+`docs/coordination/PROTOCOL.md`: el proyecto de Pages tiene Git Provider = No,
+así que **un push a `main` no dispara build**. El deploy es manual con
+`npx wrangler pages deploy dist` sobre el proyecto `landing-proyecto`.
+
+Después del deploy, y sólo entonces:
+
+1. Enviar `https://briostudio.com.ar/sitemap-index.xml` en Google Search
+   Console (el recurso ya es `sc-domain:briostudio.com.ar`).
+2. En Bing Webmaster **importar desde GSC**, que trae verificación y sitemap de
+   una, en vez de cargarlo a mano.
+3. Confirmar en el panel de Cloudflare que los bots de IA no están bloqueados:
+   Security → Bots con "Block AI bots" en **Do not block** y Bot Fight Mode en
+   **Off**, y AI Crawl Control permitiendo al menos `OAI-SearchBot` y
+   `ChatGPT-User`. Esto **no se puede verificar desde afuera**: falsificar el
+   user-agent con `curl` da 200 igual, porque Cloudflare identifica a los bots
+   verificados por IP.
+4. Activar Crawler Hints (IndexNow) en Caching → Configuration.
+5. Validar el JSON-LD de la home en el Rich Results Test de Google, que es
+   quien decide si el `FAQPage` se muestra.
