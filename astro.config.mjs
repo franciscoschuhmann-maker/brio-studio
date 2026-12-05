@@ -31,6 +31,24 @@ export default defineConfig({
       // El sitemap sólo contiene URLs indexables. Las demos son piezas de
       // portfolio con `noindex`, y /gracias es una pantalla de conversión.
       filter: (page) => !page.includes('/gracias') && !page.includes('/demos/'),
+
+      /**
+       * `lastmod` es la fecha del build, y es una aproximación declarada.
+       *
+       * Bing lo usa para decidir qué vale la pena volver a rastrear, y acá Bing
+       * pesa doble: las búsquedas de ChatGPT se apoyan en su índice. Sin este
+       * campo las tres URLs salían desnudas y no había señal de frescura.
+       *
+       * La aproximación: marca cuándo se PUBLICÓ esta versión del sitio, no
+       * cuándo cambió cada página. Con tres URLs indexables que se rehacen
+       * sólo cuando hay algo nuevo, las dos fechas coinciden casi siempre. Si
+       * algún día hay muchas páginas que cambian por separado, esto pasa a
+       * `serialize` con una fecha por entrada.
+       *
+       * Los buscadores lo tratan como pista, no como hecho: inflarlo en cada
+       * build no acelera nada y hace que dejen de creerlo.
+       */
+      lastmod: new Date(),
     }),
   ],
   vite: {

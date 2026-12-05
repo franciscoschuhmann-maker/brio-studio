@@ -19,7 +19,25 @@ const { title, description, path, noindex = false, ogType = 'website' } = Astro.
 
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og/default.png', site.url).href;
-const fullTitle = path === '/' ? `${site.name} — ${site.tagline}` : `${title} — ${site.name}`;
+
+/*
+ * El `title` del prop manda en TODAS las rutas, la home incluida.
+ *
+ * Antes la home era un caso especial: para `path === '/'` se armaba
+ * `${site.name} — ${site.tagline}` y se DESCARTABA el `title` que la página
+ * pasaba. O sea que la única página indexable del sitio se titulaba
+ * "Brio Studio — Sitios web que muestran tu trabajo y traen consultas." y no
+ * nombraba el servicio en ninguna parte.
+ *
+ * Alguien que necesita una web no busca "Brio Studio": busca "diseño de
+ * páginas web". El prop ya traía ese texto escrito con intención desde
+ * `index.astro` y una condición lo anulaba.
+ *
+ * La marca no se pierde: va al final, que es además donde Google la recorta
+ * último. Y la tagline sigue viva en la descripción, en el `og:image:alt` y
+ * en el H1 de la portada, que es donde una persona la lee.
+ */
+const fullTitle = `${title} — ${site.name}`;
 ---
 
 <meta charset="utf-8" />
