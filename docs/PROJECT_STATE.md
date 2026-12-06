@@ -296,6 +296,16 @@ adivines: las tres letras finales identifican la cuadra.
    trabajo y algo que pruebe que administrás el negocio. Google aclara que un
    negocio desde casa **no** tiene que simular ser un local a la calle.
    **Hasta que esto pase, la ficha no la ve nadie.**
+
+   > **El video tiene que ser EN VIVO: una sola toma, sin cortar y sin
+   > editar, grabada desde el celular adentro del propio flujo de Google.**
+   > No se sube un archivo. O sea que no sirve preparar algo lindo de
+   > antemano: hay que estar en el lugar y salir bien a la primera. Si
+   > Google lo rechaza, NO regrabes lo mismo: el panel dice qué prueba
+   > faltó. Se confirmó en vivo que video es el ÚNICO método ofrecido —
+   > «Más opciones» no esconde ninguno— y la documentación aclara que el
+   > método lo decide Google y no se puede elegir.
+
 2. **Fotos.** El alta las pide dos veces y se saltearon las dos. Ojo con esto:
    Google avisa que **los metadatos de ubicación de las fotos pueden mover el
    pin de tu empresa en Maps**. No subas una foto de tu puerta. Lo que
