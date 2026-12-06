@@ -99,12 +99,16 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 >
 > **`main` está pusheada** a `origin/main` (`2cd91ad..150a5a2`).
 >
-> **NO está desplegada.** El proyecto de Pages tiene Git Provider = No, así
-> que el push no dispara build: el deploy es manual. Quedó frenado porque la
-> sesión de wrangler existe pero **el token venció** y no se puede refrescar
-> sin una terminal interactiva. Lo destraba Francisco con `npx wrangler
-login` y después `npx wrangler pages deploy dist --project-name=landing-proyecto --branch=main`.
-> Producción sigue mostrando la V5 "Estratos" hasta que eso corra.
+> **Desplegada a producción** el 2026-12-06. Deployment
+> `https://499b201b.landing-proyecto.pages.dev`; 28 archivos subidos, 142 ya
+> estaban. El proyecto de Pages tiene Git Provider = No, así que el push NO
+> dispara build: el deploy siempre es manual.
+>
+> Verificado por HTTPS sobre `briostudio.com.ar`, no sobre la salida del
+> comando: el `<title>` es `Diseño de páginas web y landing pages — Brío
+Studio` —el formato nuevo, con el servicio adelante—, `llms.txt` arranca
+> con `# Brío Studio`, y la hoja de estilos sirve `fd4614` con **cero**
+> `ff5b1f`.
 
 > **Corrección de un hecho que este archivo venía afirmando mal.** Decía que
 > `main` estaba en `99b810e`. No era cierto desde octubre: `main` había
@@ -1071,27 +1075,9 @@ esconde son cuatro páginas de prueba visual real.
 
 ## Próxima acción exacta
 
-**El árbol de trabajo tiene la V2 "cuatro mundos" sin commitear** sobre la rama
-`claude/seo-aeo`: `src/components/sections/` entero como untracked, más
-`Footer.astro`, `site.ts`, `index.astro`, `reveal.ts`, `global.css`,
-`lienzo.ts`, `mundos.ts` y `prueba.css`. **Nada de eso entró en `ccd8454`.**
-Antes de cualquier merge hay que decidir qué pasa con la V2.
-
-`npm run verify` está **rojo, y no por el commit de SEO**: `npm run lint` falla
-en `src/components/layout/Footer.astro` y `src/config/site.ts`, los dos de la
-V2 sin commitear. Se verificó que ya fallaba antes de empezar. Se arregla con
-`npm run format` cuando se cierre la V2.
-
-El commit de SEO sí pasó sus gates por separado: `prettier --check` en sus cinco
-archivos, `astro check` con 0 errores, 45 tests unitarios en verde y `build`
-completo.
-
-Cuando la V2 se cierre y se integre todo a `main` con merge `--no-ff` según
-`docs/coordination/PROTOCOL.md`: el proyecto de Pages tiene Git Provider = No,
-así que **un push a `main` no dispara build**. El deploy es manual con
-`npx wrangler pages deploy dist` sobre el proyecto `landing-proyecto`.
-
-Después del deploy, y sólo entonces:
+El rediseño está integrado, pusheado y **en producción** desde el 2026-12-06.
+No hay trabajo de código pendiente. Lo que queda es de panel, no de repo, y
+ahora sí está desbloqueado porque el sitio nuevo ya es el que se sirve:
 
 1. Enviar `https://briostudio.com.ar/sitemap-index.xml` en Google Search
    Console (el recurso ya es `sc-domain:briostudio.com.ar`).
@@ -1106,3 +1092,19 @@ Después del deploy, y sólo entonces:
 4. Activar Crawler Hints (IndexNow) en Caching → Configuration.
 5. Validar el JSON-LD de la home en el Rich Results Test de Google, que es
    quien decide si el `FAQPage` se muestra.
+
+Dos cosas abiertas que no son tareas, son decisiones:
+
+- **El precio.** En octubre los dos paquetes se igualaron a $200.000 y el
+  rediseño de diciembre los volvió a separar en $200.000 y $300.000. Está
+  razonado más arriba; si se prefiere el precio único, es una línea en
+  `site.ts` y hay una prueba que ya lo lee de ahí.
+- **La rama de Codex.** `codex/redisenio-identidad-humana` es otra dirección
+  visual sobre la misma home y ahora diverge fuerte. Hay que decidir si se
+  archiva o se reconvierte; integrarla tal cual pisaría lo que acaba de salir.
+
+> El bloque anterior de esta sección describía un árbol de trabajo con la V2
+> sin commitear y `verify` en rojo. Eso se resolvió hace varias fases y el
+> texto quedó colgado: el handoff estuvo meses apuntando a un estado que ya no
+> existía. Si volvés a leer algo así acá, verificá contra `git` antes de
+> actuar.

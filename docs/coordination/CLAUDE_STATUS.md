@@ -9,14 +9,25 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 - **Rama de git:** `main` (el trabajo venía de `claude/rediseno-brio`)
 - **`main`:** **integrada** en el merge `fc70e02`, de `2cd91ad` al rediseño
   completo. 12 commits. Sin conflictos.
-- **Pusheada:** **sí**, `2cd91ad..150a5a2` a `origin/main`.
-- **Desplegada:** **no, y está frenada.** El proyecto de Pages tiene Git
-  Provider = No, así que el push no dispara build. Al correr el deploy,
-  wrangler respondió que la sesión guardada existe pero **el token venció y no
-  se puede refrescar en un entorno no interactivo**. Lo destraba Francisco:
-  `npx wrangler login` y después
+- **Pusheada:** **sí**, hasta `8c7a6a1` en `origin/main`.
+- **Desplegada:** **sí**, 2026-12-06. Deployment
+  `https://499b201b.landing-proyecto.pages.dev`; 28 archivos nuevos sobre 142
+  ya subidos. Pages tiene Git Provider = No: **el push nunca dispara build**,
+  el deploy es siempre manual con
   `npx wrangler pages deploy dist --project-name=landing-proyecto --branch=main`.
-  El `dist/` del repo ya corresponde a `150a5a2`, verificado por fecha.
+  Verificado por HTTPS, no por la salida del comando: `briostudio.com.ar`
+  sirve el `<title>` nuevo, `llms.txt` con tilde y `fd4614` en el CSS, con
+  cero `ff5b1f`.
+
+  > Dos tropiezos del deploy que vale la pena no repetir. Wrangler pedía
+  > `wrangler login` porque el token guardado había vencido y no se refresca
+  > en un entorno no interactivo. Y en `cmd.exe`, `cd` a otra UNIDAD no
+  > cambia de unidad: hay que usar `cd /d` —o `pushd`, que anda en cmd y en
+  > PowerShell—. Las dos veces el síntoma fue el mismo `ENOENT` buscando
+  > `dist` en la carpeta equivocada. Lo más simple es pasarle la ruta
+  > absoluta al `dist` y olvidarse del directorio actual: el proyecto no
+  > tiene `wrangler.toml`, así que no necesita que estés parado adentro.
+
 - **Estado:** `verify` verde · **327** e2e verdes · `listo-para-produccion.mjs`
   sin datos de mentira en los 24 archivos del build
 - **Codex:** no estaba integrando. Su rama
