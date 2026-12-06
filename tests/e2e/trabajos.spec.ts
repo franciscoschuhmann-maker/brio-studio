@@ -33,7 +33,23 @@ import { test, expect } from '@playwright/test';
  * captura suelta y crea que Filo Barbería es un cliente nuestro.
  *
  * Lo que se exige ahora es lo contrario: que esté en LAS CUATRO.
+ *
+ * ── Y desde que hay trabajos publicados, también lo inverso ──────────────
+ *
+ * El capítulo tiene dos grupos: `[data-grupo="publicados"]`, que son sitios
+ * reales en producción, y `[data-grupo="conceptuales"]`, que son las cuatro
+ * demos. La regla de honestidad corre para los dos lados y vale igual:
+ * ponerle "Proyecto conceptual" a un sitio que existe es tan falso como
+ * sacárselo a uno que no.
+ *
+ * Por eso las pruebas de acá abajo están ACOTADAS a su grupo. Sin acotar,
+ * un `toHaveCount(4)` sobre `#trabajos .trabajo` se convierte en una cuenta
+ * de cuántas tarjetas hay en total, que no es lo que nadie quiso garantizar,
+ * y pasa a romperse cada vez que se publica un trabajo nuevo.
  */
+const CONCEPTUALES = '#trabajos [data-grupo="conceptuales"]';
+const PUBLICADOS = '#trabajos [data-grupo="publicados"]';
+
 test.describe('Trabajos', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
@@ -43,16 +59,16 @@ test.describe('Trabajos', () => {
 
   test('presenta los cuatro casos con su nombre y su rubro', async ({ page }) => {
     const { worlds } = await import('../../src/data/worlds.ts');
-    const casos = page.locator('#trabajos .trabajo');
+    const casos = page.locator(CONCEPTUALES + ' .trabajo');
     await expect(casos).toHaveCount(4);
 
     for (const world of worlds) {
       await expect(
-        page.locator('#trabajos').getByRole('heading', { name: world.brand }),
+        page.locator(CONCEPTUALES).getByRole('heading', { name: world.brand }),
         'falta el nombre de ' + world.brand,
       ).toBeVisible();
       await expect(
-        page.locator('#trabajos').getByText(world.kind + ' · Proyecto conceptual'),
+        page.locator(CONCEPTUALES).getByText(world.kind + ' · Proyecto conceptual'),
         'falta el rubro de ' + world.brand,
       ).toBeVisible();
     }
@@ -60,7 +76,7 @@ test.describe('Trabajos', () => {
 
   test('el rótulo conceptual está en las cuatro tarjetas', async ({ page }) => {
     await expect(
-      page.locator('#trabajos .trabajo').getByText(/Proyecto conceptual/i),
+      page.locator(CONCEPTUALES + ' .trabajo').getByText(/Proyecto conceptual/i),
       'el rótulo tiene que estar en cada tarjeta, no una sola vez arriba',
     ).toHaveCount(4);
   });
@@ -85,7 +101,7 @@ test.describe('Trabajos', () => {
       expect(texto, 'falta la solución de ' + world.brand).toContain(world.solucion);
     }
 
-    const casos = page.locator('#trabajos .trabajo');
+    const casos = page.locator(CONCEPTUALES + ' .trabajo');
     await expect(casos.getByText('El problema')).toHaveCount(4);
     await expect(casos.getByText('Qué hicimos')).toHaveCount(4);
   });
@@ -111,7 +127,7 @@ test.describe('Trabajos', () => {
   test('las capturas declaran tamaño y texto alternativo', async ({ page }) => {
     const { worlds } = await import('../../src/data/worlds.ts');
     const imgs = page.locator('#trabajos .trabajo img');
-    await expect(imgs).toHaveCount(4);
+    await expect(imgs).toHaveCount(6);
 
     for (const img of await imgs.all()) {
       // Sin medidas declaradas la página salta al cargar las imágenes.
@@ -143,6 +159,128 @@ test.describe('Trabajos', () => {
     await expect(
       page.locator('#trabajos').getByRole('link', { name: 'Pedir propuesta' }),
     ).toHaveAttribute('href', '/#contacto');
+  });
+});
+
+/**
+ * Los trabajos publicados.
+ *
+ * Son la mitad del capítulo que NO se puede regenerar desde este repositorio:
+ * viven en producción, en dominios ajenos, y la captura envejece sola. Lo que
+ * se puede garantizar desde acá es que el sitio no mienta sobre ellos.
+ */
+test.describe('Trabajos publicados', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#trabajos').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+  });
+
+  test('presenta cada sitio con su nombre, su rubro y su dominio', async ({ page }) => {
+    const { publicados } = await import('../../src/data/publicados.ts');
+    await expect(page.locator(PUBLICADOS + ' .trabajo')).toHaveCount(publicados.length);
+
+    for (const trabajo of publicados) {
+      await expect(
+        page.locator(PUBLICADOS).getByRole('heading', { name: trabajo.brand }),
+        'falta el nombre de ' + trabajo.brand,
+      ).toBeVisible();
+      /*
+       * El dominio, visible y completo.
+       *
+       * Es lo único de la tarjeta que alguien puede VERIFICAR sin confiar en
+       * nosotros: lo escribe en la barra y comprueba que el sitio existe y
+       * que es el de la captura. Sin él, una tarjeta "publicada" vale lo
+       * mismo que una conceptual sin rótulo.
+       */
+      await expect(
+        page.locator(PUBLICADOS).getByText(trabajo.host, { exact: true }),
+        'falta el dominio de ' + trabajo.brand,
+      ).toBeVisible();
+    }
+  });
+
+  test('ningún trabajo publicado se declara conceptual', async ({ page }) => {
+    /*
+     * La regla de honestidad para el otro lado.
+     *
+     * El rótulo "Proyecto conceptual" es obligatorio en las cuatro demos
+     * justamente porque esas marcas no existen. Ponérselo a un sitio que SÍ
+     * existe no es prudencia: es decirle a un cliente real que su trabajo es
+     * un ejercicio, en la página que lo usa como referencia.
+     */
+    await expect(
+      page.locator(PUBLICADOS).getByText(/conceptual|fictici/i),
+      'estos sitios existen: el rótulo de proyecto conceptual no va acá',
+    ).toHaveCount(0);
+  });
+
+  test('cada tarjeta enlaza al sitio real y se abre aparte', async ({ page }) => {
+    const { publicados } = await import('../../src/data/publicados.ts');
+
+    for (const trabajo of publicados) {
+      const enlace = page.locator(PUBLICADOS + ' a[href="' + trabajo.url + '"]');
+      await expect(enlace, 'falta el enlace a ' + trabajo.url).toHaveCount(1);
+      await expect(enlace).toHaveAttribute('target', '_blank');
+      /*
+       * `noreferrer` además de `noopener`.
+       *
+       * Las demos son de este mismo sitio y les alcanza con `noopener`. Acá
+       * el destino es de otro: sin `noreferrer` le estamos contando a un
+       * servidor ajeno desde qué página salió cada visita.
+       */
+      await expect(enlace).toHaveAttribute('rel', /noopener/);
+      await expect(enlace).toHaveAttribute('rel', /noreferrer/);
+    }
+  });
+
+  test('las capturas existen de verdad', async ({ page }) => {
+    /*
+     * `naturalWidth` y no la presencia del `<img>`.
+     *
+     * Las capturas de los publicados las genera un script distinto al de las
+     * demos, contra sitios que pueden no responder. Si alguna no se generó,
+     * el `<img>` está igual en el HTML y lo que se publica es un recuadro
+     * roto en el capítulo que tiene que convencer.
+     */
+    const rotas = await page.evaluate((sel) => {
+      const imgs = [...document.querySelectorAll<HTMLImageElement>(sel + ' .trabajo img')];
+      return imgs.filter((img) => img.naturalWidth === 0).map((img) => img.currentSrc || img.src);
+    }, PUBLICADOS);
+
+    expect(rotas, 'capturas que no cargan').toEqual([]);
+  });
+
+  test('lo publicado va antes que lo conceptual', async ({ page }) => {
+    /*
+     * El orden es el argumento. Una demo conceptual prueba que sabemos
+     * diseñar; un sitio entregado prueba que sabemos terminar. Quien está
+     * evaluando contratarnos tiene que ver lo segundo primero.
+     */
+    const orden = await page.evaluate(() =>
+      [...document.querySelectorAll('#trabajos [data-grupo]')].map(
+        (el) => el.getAttribute('data-grupo') ?? '',
+      ),
+    );
+    expect(orden).toEqual(['publicados', 'conceptuales']);
+  });
+
+  test('no se le atribuyen métricas a ningún cliente', async ({ page }) => {
+    const texto = (await page.locator(PUBLICADOS).innerText()).toLowerCase();
+    for (const prohibido of [
+      '%',
+      'aumenta',
+      'duplic',
+      'triplic',
+      'más ventas',
+      'más consultas',
+      'roi',
+      'conversión',
+    ]) {
+      expect(texto, `no se midió nada: el capítulo no puede decir "${prohibido}"`).not.toContain(
+        prohibido,
+      );
+    }
   });
 });
 
