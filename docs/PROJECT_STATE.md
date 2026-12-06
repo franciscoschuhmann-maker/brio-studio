@@ -125,6 +125,60 @@ El refresco tarda de días a semanas. Ver la marca anterior en los resultados
 durante la semana siguiente es lo ESPERADO, no un defecto que haya que
 arreglar.
 
+### Auditoría SEO contra el dominio real — 2026-12-06
+
+Medido sobre `https://briostudio.com.ar`, no en local ni con una herramienta
+de terceros.
+
+**Sitemaps, confirmados en los dos buscadores.** `sitemap-index.xml` enviado y
+leído el 2026-12-06: Google lo da **Correcto** con **3 páginas descubiertas**,
+Bing lo da **Success**. Bing reporta "1 URL" porque cuenta la entrada del
+índice y no las finales; Google cuenta 3, que es el número real. No es una
+discrepancia a investigar.
+
+**Core Web Vitals:**
+
+|             | medido     | umbral "bueno" |
+| ----------- | ---------- | -------------- |
+| LCP         | **148 ms** | 2500 ms        |
+| CLS         | **0**      | 0.1            |
+| TTFB        | 97 ms      | 800 ms         |
+| Carga total | 317 ms     | —              |
+
+21 recursos, 0 scripts bloqueantes, 7 imágenes con dimensiones declaradas y 6
+con `lazy`.
+
+**Lo demás, en las tres páginas indexables:** un solo `h1` por página,
+jerarquía anidada (9 `h2` + 14 `h3` en la home), `title` de 51/36/36
+caracteres, `description` presentes y distintas, canonical correcto,
+`lang="es"`, y las cuatro demos en `noindex, follow` —el `follow` a propósito,
+para que el enlazado interno siga valiendo—.
+
+El `@graph` de JSON-LD parsea sin errores y declara `ProfessionalService` (con
+dirección y `areaServed`), `WebSite`, `Person` como fundador, dos `Service`
+con sus `offers` y un `FAQPage`.
+
+> **El `<loc>` de la home va sin barra final y el canonical con barra. No es
+> un defecto.** Para la raíz de un dominio, el camino vacío y `/` son la MISMA
+> URL por RFC 3986, y los buscadores la normalizan. No lo "arregles": tocar
+> `trailingSlash` por esto rompería el formato `file` del build, que está
+> elegido para evitar el 308 de Cloudflare Pages.
+
+### Lo que falta NO es técnico
+
+Nada que optimizar queda pendiente. El límite es otro y conviene no
+confundirlo: **el sitio tiene tres páginas indexables** y 1.411 palabras en la
+home, sobre un dominio nuevo y sin backlinks. El SEO técnico no hace rankear
+—permite rankear—, así que más meta tags sobre lo mismo no mueven nada.
+
+La palanca real ya está escrita y sin construir: `segmentRoutesPlanned` en
+`src/config/site.ts`, seis rutas (`/webs-para-negocios`,
+`/webs-para-profesionales`, `/webs-para-escritores`,
+`/webs-para-marcas-personales`, `/landing-pages`,
+`/landing-para-google-ads`). Construirlas lleva el sitio de 3 a 9 páginas
+indexables, cada una contra una búsqueda distinta. Es contenido, no código, y
+la decisión es del dueño del estudio.
+
 ### Bing / Microsoft — hecho el 2026-12-06
 
 La cuenta de Bing Webmaster Tools entra **con Google**, no con cuenta
