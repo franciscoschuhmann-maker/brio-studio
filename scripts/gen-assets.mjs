@@ -136,3 +136,65 @@ for (const { file, svg } of targets) {
   writeFileSync(file, png);
   console.log(`✓ ${file} (${(png.length / 1024).toFixed(1)} KB)`);
 }
+
+/*
+ * `public/favicon.ico`, y por qué existe si ya hay un PNG declarado.
+ *
+ * El sitio declara tres iconos en el `<head>` y con eso le alcanza a
+ * cualquier cliente que lea el HTML. `/favicon.ico` es para los que NO lo
+ * leen: piden la raíz por convención y, si no está, se quedan sin icono.
+ *
+ * El caso concreto que lo motivó: Bing. Microsoft no publica requisitos de
+ * favicon —se verificó, no hay documentación oficial—, así que lo que
+ * circula es de terceros y se contradice. Una respuesta de Microsoft Q&A
+ * pide `.ico`; otras guías dicen que acepta PNG y SVG. Cuando no hay
+ * especificación que leer, la salida barata es cumplir las dos: el archivo
+ * pesa poco más de 1 KB y elimina la pregunta.
+ *
+ * ── Por qué está escrito a mano y no con una librería ───────────────────
+ *
+ * Un ICO es un contenedor tonto: seis bytes de cabecera, dieciséis por cada
+ * tamaño, y los PNG pegados atrás. Meter una dependencia para eso es
+ * agregarle a este proyecto una superficie de supply chain a cambio de
+ * treinta líneas. El empaquetado de PNG dentro de ICO lo entiende todo
+ * desde Windows Vista; lo único que no, es Internet Explorer sobre XP.
+ *
+ * Los tres tamaños salen del MISMO SVG que `favicon-96.png`, que a su vez
+ * sale de `marca.ts`. Esa es la regla que este archivo existe para sostener:
+ * el dibujo vive en un solo lugar.
+ */
+const LADOS_ICO = [16, 32, 48];
+
+const imagenes = await Promise.all(
+  LADOS_ICO.map((lado) =>
+    sharp(Buffer.from(favicon)).resize(lado, lado).png({ compressionLevel: 9 }).toBuffer(),
+  ),
+);
+
+const CABECERA = 6;
+const ENTRADA = 16;
+const ico = Buffer.alloc(CABECERA + ENTRADA * imagenes.length);
+ico.writeUInt16LE(0, 0); // reservado
+ico.writeUInt16LE(1, 2); // 1 = icono
+ico.writeUInt16LE(imagenes.length, 4);
+
+let offset = ico.length;
+imagenes.forEach((png, i) => {
+  const p = CABECERA + ENTRADA * i;
+  const lado = LADOS_ICO[i] ?? 0;
+  ico.writeUInt8(lado === 256 ? 0 : lado, p); // 0 significa 256
+  ico.writeUInt8(lado === 256 ? 0 : lado, p + 1);
+  ico.writeUInt8(0, p + 2); // paleta: ninguna
+  ico.writeUInt8(0, p + 3); // reservado
+  ico.writeUInt16LE(1, p + 4); // planos
+  ico.writeUInt16LE(32, p + 6); // bits por pixel
+  ico.writeUInt32LE(png.length, p + 8);
+  ico.writeUInt32LE(offset, p + 12);
+  offset += png.length;
+});
+
+const bytesIco = Buffer.concat([ico, ...imagenes]);
+writeFileSync('public/favicon.ico', bytesIco);
+console.log(
+  `✓ public/favicon.ico (${(bytesIco.length / 1024).toFixed(1)} KB, ${LADOS_ICO.join('/')})`,
+);

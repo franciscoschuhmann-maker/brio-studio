@@ -134,3 +134,45 @@ test('se declara un favicon en un formato que Google pueda usar', () => {
     'sólo hay iconos SVG declarados, y Google no los usa: hace falta un PNG o un ICO',
   );
 });
+
+test('hay un favicon.ico servible en la raíz, y es un ICO de verdad', () => {
+  /*
+   * `/favicon.ico` no se declara en el `<head>` A PROPÓSITO: existe para los
+   * clientes que NO leen el HTML y piden la raíz por convención. Declararlo
+   * además sería ofrecerle a un navegador moderno un raster chico cuando ya
+   * tiene el SVG y el PNG de 96.
+   *
+   * Por eso esta prueba no mira el `<head>`: mira el ARCHIVO. Un ICO roto no
+   * da error en ningún lado —el servidor lo entrega igual y el cliente se
+   * queda sin icono en silencio—, así que se verifica la estructura: la
+   * cabecera, que cada entrada apunte a un PNG, y que el último byte
+   * declarado sea el final del archivo. Esto último es lo que atrapa un
+   * offset mal calculado, que es el error típico al escribir el contenedor.
+   */
+  const ico = readFileSync('public/favicon.ico');
+
+  assert.equal(ico.readUInt16LE(0), 0, 'el campo reservado tiene que ser 0');
+  assert.equal(ico.readUInt16LE(2), 1, 'el tipo tiene que ser 1 (icono), no 2 (cursor)');
+
+  const cantidad = ico.readUInt16LE(4);
+  assert.ok(cantidad >= 1, 'el ICO no declara ninguna imagen');
+
+  const PNG = '89504e470d0a1a0a';
+  let fin = 0;
+
+  for (let i = 0; i < cantidad; i++) {
+    const p = 6 + 16 * i;
+    const largo = ico.readUInt32LE(p + 8);
+    const offset = ico.readUInt32LE(p + 12);
+    const lado = ico.readUInt8(p) === 0 ? 256 : ico.readUInt8(p);
+
+    assert.equal(
+      ico.subarray(offset, offset + 8).toString('hex'),
+      PNG,
+      `la entrada de ${lado}px no apunta a un PNG: el offset está mal`,
+    );
+    fin = Math.max(fin, offset + largo);
+  }
+
+  assert.equal(fin, ico.length, 'los offsets no cubren el archivo entero: hay bytes sueltos');
+});
