@@ -132,6 +132,14 @@ queda tinta sobre tinta, invisible. No es especificidad y no se arregla con
 guardián en `home.spec.ts` que recorre los títulos de la home y nombra el que
 falta.
 
+**El isotipo de la marca se llena si alguien "ordena" el path.** La B es un
+solo `<path>` con cuatro subcaminos: dos cuerpos y dos contraformas. Los
+cuerpos giran en un sentido y los triángulos en el contrario, y eso —vía
+`fill-rule: nonzero`— es lo único que hace los huecos. Invertir un subcamino
+o pasar a `evenodd` no rompe el código: rompe el DIBUJO, y lo puede hacer un
+optimizador de SVG sin avisar. `marca.spec.ts` lo dibuja en un canvas y
+pregunta si un punto que debe estar hueco está relleno.
+
 **Lo compartido asume cosas del hero.** `nav.ts` pregunta si la primera sección
 es `.hero, .portada` para el tono de la barra, y `whatsapp.ts` busca
 `[data-hero-end]` para mostrar el globo. Los dos fallan EN SILENCIO: la barra

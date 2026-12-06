@@ -448,6 +448,27 @@
   --color-brasa-400: #ff8a4c;
   --color-brasa-300: #ffb287;
 
+  /*
+   * El naranja de la MARCA, medido sobre el logo: idéntico en la versión
+   * clara y en la oscura. Es el único color del sitio que no se elige: viene
+   * dado, y por eso vive en un token propio en vez de reusar `brasa-500`.
+   *
+   * No son el mismo naranja. Están a ΔE ≈ 8, que lado a lado se nota, y en
+   * la barra el isotipo y el botón "Pedir propuesta" quedan a unos
+   * centímetros. Contrastes medidos:
+   *
+   *            sobre tinta-950   sobre hueso-50
+   *   #fd4614       5.71:1           3.05:1
+   *   #ff5b1f       6.38:1           2.78:1
+   *
+   * Un logotipo está exento del mínimo de WCAG 1.4.11, así que ninguno de
+   * los dos es un problema de accesibilidad; es un problema de coherencia.
+   * Mover `brasa-500` a `#fd4614` no rompería nada —el botón del nav pasa de
+   * 6.38 a 5.71, que sigue siendo AA, y sobre papel MEJORA de 2.78 a 3.05—,
+   * pero cambia el acento de todo el sitio y esa decisión es de Francisco.
+   */
+  --color-marca: #fd4614;
+
   /* El hueso: el papel de los capítulos claros. */
   --color-hueso-50: #f3f0ea;
   --color-hueso-100: #e8e3d8;

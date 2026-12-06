@@ -77,6 +77,19 @@ segundo, todo lo que la paleta no repinta explícito seguía al tema guardado.
 `tests/e2e/tema.spec.ts` compara la home consigo misma con y sin preferencia y
 exige que sea idéntica.
 
+**7 · La marca es SVG y el isotipo se llena si tocás el sentido del path.**
+
+La B es un solo path con cuatro subcaminos: dos cuerpos en un sentido de giro
+y dos contraformas en el contrario. Con `fill-rule: nonzero` eso es lo único
+que hace los huecos. Un optimizador de SVG que normalice el sentido llena la
+letra sin romper nada del código. Está en CLAUDE.md y lo vigila
+`tests/e2e/marca.spec.ts`, que lo dibuja en un canvas en vez de leer
+atributos.
+
+El logotipo es Outfit 700 con tracking -45/1000 em, convertido a contornos.
+Outfit NO está instalada en el proyecto: se usó para generar el path y nada
+más. Si hay que regenerarlo, `docs/LOGO_NUEVO.md` tiene todos los números.
+
 ### Qué NO toqué, y por qué
 
 - **La superficie del panel del menú móvil** sigue en papel claro, y eso es

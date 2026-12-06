@@ -93,6 +93,23 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 > `npm run verify` verde (lint, typecheck, 47 unitarios, build).
 > `npx playwright test` verde: **311 pasan, 0 fallan**, 11 salteados.
 
+### La marca nueva, en contornos
+
+Isotipo y logotipo reconstruidos como SVG y aplicados en la barra, el pie, la
+hoja del menú de celular, el favicon y el apple-touch-icon. El detalle completo
+está en `docs/LOGO_NUEVO.md`; lo que importa acá:
+
+- **La B no es un calco.** El trazado automático del PNG daba 289 puntos con
+  las irregularidades del borde adentro. Se rehizo con cuatro primitivas y se
+  validó por optimización: ~3 % de error de área, todo en el borde.
+- **El logotipo es Outfit 700 convertido a contornos**, elegido midiendo entre
+  trece familias. Outfit NO es dependencia del sitio: se usó para generar el
+  path y nada más.
+- **Mata el CLS de la marca.** Era el 100 % del de la home, por las dos
+  familias tipográficas que se cargaban tarde. Hay una prueba que lo vigila.
+- Quedan dos decisiones de Francisco: los dos naranjas (ΔE ≈ 8) y el tilde de
+  "Brío", que el dibujo tiene y `site.name` no.
+
 ### El interruptor de tema salió de la home
 
 La home lleva `temaFijo`, la prop que ya usaban las cuatro demos por el mismo
