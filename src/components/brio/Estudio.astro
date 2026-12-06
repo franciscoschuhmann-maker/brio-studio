@@ -1,0 +1,177 @@
+---
+/**
+ * 06 · QUIÉN ESTÁ DETRÁS — la señal de confianza.
+ *
+ * Para un servicio de este precio, saber que del otro lado hay una persona
+ * con nombre —y no un formulario que cae en un buzón— pesa más que cualquier
+ * argumento del copy. Por eso tiene capítulo propio y no un renglón al pie.
+ *
+ * ── La foto que NO está ──────────────────────────────────────────────────
+ *
+ * La maqueta traía un marco con "[ Foto de Francisco ]" adentro, de relleno.
+ * No se portó, y no por estética: el proyecto tiene una prueba que recorre la
+ * fuente buscando marcadores de relleno, y publicar un recuadro punteado que
+ * dice "acá va una foto" es peor que no tener la sección. Un sitio que vende
+ * diseño no puede mostrar un placeholder.
+ *
+ * Así que la composición se resolvió SIN foto: el nombre a tamaño de titular
+ * hace el trabajo que haría el retrato. El día que haya una foto real entra
+ * acá y la figura ya tiene dónde ponerla.
+ *
+ * ── Y si algún día no hay nombre ─────────────────────────────────────────
+ *
+ * `persona.nombre` puede volver a `null` por decisión, igual que Instagram o
+ * GTM. Si eso pasa, el capítulo entero no se renderiza. No hay texto genérico
+ * de reemplazo: "un equipo de profesionales apasionados" es exactamente lo
+ * que este sitio no dice.
+ */
+import { persona, site } from '@/config/site';
+---
+
+{
+  persona.nombre && (
+    <section id="estudio" class="estudio" aria-labelledby="estudio-titulo">
+      <div class="estudio__in">
+        <header class="estudio__cab">
+          <p class="estudio__ante">
+            <span class="estudio__punto" aria-hidden="true" />
+            05 · Quién está detrás
+          </p>
+          <h2 id="estudio-titulo" class="estudio__titulo">
+            Hablás directo con quien diseña tu web.
+          </h2>
+        </header>
+
+        <div class="estudio__dicho">
+          <p class="estudio__cuerpo">
+            Soy {persona.nombre}. Diseño y programo cada sitio, y soy quien lee y responde tu
+            consulta. Sin vendedores en el medio: lo que acordamos al principio es lo que se
+            construye.
+          </p>
+
+          {/* La firma. El filete de brasa la separa del cuerpo sin una etiqueta. */}
+          <p class="estudio__firma">
+            <span class="estudio__nombre">{persona.nombre}</span>
+            {persona.rol && (
+              <span class="estudio__rol">
+                {persona.rol} · {site.name}
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  /*
+   * `hueso-100` y no `hueso-50`.
+   *
+   * Entre dos capítulos de tinta, este va en el papel un paso más oscuro que
+   * el de Problema y Trabajos. Es el único momento de la página con esa
+   * superficie, y es lo que lo hace leerse como un aparte y no como otra
+   * sección clara más.
+   */
+  .estudio {
+    padding: 6.25rem 1.75rem;
+    background-color: var(--color-hueso-100);
+    color: var(--color-tinta-950);
+    font-family: var(--font-brio-sans);
+  }
+
+  /*
+   * Dos columnas desparejas: el encabezado ocupa menos que el cuerpo.
+   *
+   * Sin foto, una sola columna centrada dejaba una sección enorme con tres
+   * renglones en el medio. Partida, el título sostiene la izquierda y el
+   * testimonio la derecha, que es la figura que la maqueta lograba con el
+   * retrato.
+   */
+  .estudio__in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+    align-items: start;
+    max-width: 77.5rem;
+    margin-inline: auto;
+  }
+
+  .estudio__cab {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .estudio__ante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-piedra-500);
+  }
+
+  .estudio__punto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--color-brasa-600);
+  }
+
+  .estudio__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 3.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .estudio__dicho {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .estudio__cuerpo {
+    max-width: 38.75rem;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-piedra-700);
+  }
+
+  .estudio__firma {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-brasa-600);
+  }
+
+  .estudio__nombre {
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+
+  .estudio__rol {
+    font-size: 0.9375rem;
+    color: var(--color-piedra-500);
+  }
+
+  @media (max-width: 56.25rem) {
+    .estudio {
+      padding-block: 4.5rem;
+    }
+
+    .estudio__in {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

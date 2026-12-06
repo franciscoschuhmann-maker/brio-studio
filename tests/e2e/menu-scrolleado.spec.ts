@@ -27,7 +27,7 @@ import { test, expect } from '@playwright/test';
  */
 
 /** Puntos de la página que cubren el recorrido real de una visita. */
-const PUNTOS = ['#soluciones', '#portfolio', '#contacto'] as const;
+const PUNTOS = ['#servicios', '#trabajos', '#contacto'] as const;
 
 test.describe('Menú móvil abierto desde cualquier posición', () => {
   test.beforeEach(({ isMobile }) => {
@@ -39,7 +39,10 @@ test.describe('Menú móvil abierto desde cualquier posición', () => {
       await page.goto('/');
 
       await page.evaluate((sel) => {
-        const el = document.querySelector(sel)!;
+        const el = document.querySelector(sel);
+        // Sin esto el fallo es "Cannot read properties of null", que no dice
+        // nada. Pasó al renombrar los capítulos y costó más de lo que debía.
+        if (!el) throw new Error(`no existe la sección ${sel}`);
         window.scrollTo({
           top: el.getBoundingClientRect().top + window.scrollY - 100,
           behavior: 'instant' as ScrollBehavior,
@@ -178,7 +181,7 @@ test.describe('CTA sobre superficie oscura', () => {
     const r = await page.evaluate(() => {
       const nav = document.querySelector('[data-nav]')!;
       const cta = [...nav.querySelectorAll('a')].find((a) =>
-        /Solicitar cotizaci|Cotizar/i.test(a.textContent ?? ''),
+        /Pedir propuesta|Solicitar cotizaci|Cotizar/i.test(a.textContent ?? ''),
       );
       if (!cta) return null;
       const cs = getComputedStyle(cta);
@@ -189,7 +192,10 @@ test.describe('CTA sobre superficie oscura', () => {
         const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
         return (x! + 0.05) / (y! + 0.05);
       };
-      const hero = canal(getComputedStyle(document.querySelector('.hero')!).backgroundColor);
+      // `.portada` con el rediseño; `.hero` en las páginas que todavía
+      // abren con la portada de la versión anterior.
+      const abre = document.querySelector('.portada, .hero')!;
+      const hero = canal(getComputedStyle(abre).backgroundColor);
       return {
         tono: (nav as HTMLElement).dataset.navTone,
         botonVsFondo: ratio(canal(cs.backgroundColor), hero),

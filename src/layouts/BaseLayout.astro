@@ -17,6 +17,19 @@ interface Props {
   withServiceSchema?: boolean;
   /** Las demos usan su propio chrome: ocultan la nav y el footer del estudio. */
   bare?: boolean;
+  /**
+   * La página no sigue al interruptor de tema: tiene paleta propia.
+   *
+   * Nació con las demos, donde cada mundo tiene su dirección de arte y no
+   * puede cambiar de tema sin dejar de ser ese mundo. La home de la dirección
+   * "tinta y brasa" es el mismo caso: sus nueve capítulos tienen color fijo.
+   *
+   * Son dos cosas distintas de `bare`, aunque en las demos vayan juntas:
+   * `bare` es "sin el chrome del estudio", esto es "sin tema conmutable". La
+   * home lleva chrome y no lleva tema. Por eso el valor por omisión sigue a
+   * `bare` —para que las demos no cambien— pero se puede pedir aparte.
+   */
+  temaFijo?: boolean;
 }
 
 const {
@@ -26,6 +39,7 @@ const {
   noindex = false,
   withServiceSchema = false,
   bare = false,
+  temaFijo = bare,
 } = Astro.props;
 ---
 
@@ -65,13 +79,20 @@ const {
     </script>
   </head>
   <!--
-    `tema-fijo` en las demos: cada mundo tiene su propia dirección de arte y no
-    puede seguir el interruptor del estudio. Va en el `body` y no en un div
-    envolvente porque el fondo de la página lo pinta el `body`: con un wrapper,
-    los tokens quedaban bien pero el fondo seguía al tema y el texto oscuro de
-    la demo caía sobre el carbón del estudio.
+    `tema-fijo`: la página tiene paleta propia y no sigue al interruptor.
+
+    Va en el `body` y no en un div envolvente porque el fondo de la página lo
+    pinta el `body`: con un wrapper, los tokens quedaban bien pero el fondo
+    seguía al tema y el texto oscuro de la demo caía sobre el carbón del
+    estudio.
+
+    Lo usan las demos —cada mundo tiene su dirección de arte— y la home, cuyos
+    capítulos tienen color fijo. En la home no es sólo prolijidad: sin esto,
+    todo lo que la paleta nueva no repinta explícitamente seguía al tema
+    guardado. Medido: con tema oscuro, el panel del menú quedaba en
+    `rgb(37 29 22)`, un marrón del tema anterior que no es ni tinta ni hueso.
   -->
-  <body class={bare ? 'tema-fijo' : undefined}>
+  <body class={temaFijo ? 'tema-fijo' : undefined}>
     <a
       href="#contenido"
       class="focus:bg-carbon-950 focus:text-marfil-50 sr-only rounded-md focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-3"
@@ -79,7 +100,15 @@ const {
       Saltar al contenido
     </a>
 
-    {!bare && <Nav />}
+    {
+      /*
+      Sin interruptor donde el tema no se puede cambiar.
+
+      Un botón que está y no responde es peor que no tenerlo: el visitante lo
+      toca, no pasa nada, y lo que aprende es que la página está rota.
+    */
+    }
+    {!bare && <Nav conInterruptorTema={!temaFijo} />}
 
     <main id="contenido">
       <slot />

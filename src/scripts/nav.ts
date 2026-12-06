@@ -275,7 +275,17 @@ function init(): void {
    * Lo que importa no es de qué color es, sino si hay un hero abajo: mientras
    * lo haya, la barra flota sin fondo y hereda los colores del tema.
    */
-  const hayHero = document.querySelector('main section')?.classList.contains('hero') ?? false;
+  /*
+   * `.portada` entró en la lista con el rediseño.
+   *
+   * La home dejó de abrir con `.hero` y abre con `.portada`, así que esta
+   * pregunta devolvía `false` y la barra arrancaba en 'sobre-papel': texto
+   * piedra sobre el fondo de tinta, a 1.1:1. Invisible, y medido.
+   *
+   * Se pregunta por las dos porque las legales y `/gracias` siguen abriendo
+   * con el hero del tema anterior.
+   */
+  const hayHero = document.querySelector('main section')?.matches('.hero, .portada') ?? false;
   let ticking = false;
 
   function syncScroll(): void {

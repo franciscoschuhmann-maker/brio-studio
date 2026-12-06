@@ -1,0 +1,114 @@
+---
+/**
+ * 05 · PROCESO — los tres pasos.
+ *
+ * Los pasos salen de `processSteps` en `src/data/content.ts`, que es donde
+ * vive el copy estructurado de la home. No se duplican acá: la misma lista la
+ * lee `llms.txt`, así que un texto escrito en el markup habría quedado fuera
+ * de lo que leen los modelos.
+ *
+ * ── La figura: tres columnas colgadas de un filete ───────────────────────
+ *
+ * El capítulo anterior son tarjetas con marco y el siguiente es un retrato.
+ * Éste no tiene caja: las tres columnas cuelgan de una regla de brasa de 2px
+ * que cruza la sección. Es lo que lo hace reconocible a 260px de ancho sin
+ * leer una palabra, que es el criterio del proyecto.
+ */
+import { processSteps } from '@/data/content';
+---
+
+<section id="proceso" class="brio-sec brio-sec--tinta" aria-labelledby="proceso-titulo">
+  <div class="brio-sec__in">
+    <header class="brio-cab">
+      <div class="brio-cab__dicho">
+        <p class="brio-cab__ante">
+          <span class="brio-cab__punto" aria-hidden="true"></span>
+          04 · Proceso
+        </p>
+        <h2 id="proceso-titulo" class="brio-cab__titulo">
+          De la idea a tu web online, en tres pasos.
+        </h2>
+      </div>
+      <p class="brio-cab__apoyo">
+        Sabés qué se hace, cuánto cuesta y qué vas a recibir antes de que empiece el trabajo.
+      </p>
+    </header>
+
+    <ol class="pasos">
+      {
+        processSteps.map((paso, i) => (
+          <li class="paso reveal" style={`--reveal-delay: ${i * 90}ms`}>
+            <span class="paso__num">Paso {paso.step}</span>
+            <h3 class="paso__titulo">{paso.title}</h3>
+            <p class="paso__cuerpo">{paso.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    /* La regla de la que cuelgan los tres pasos. Es el gesto del capítulo. */
+    border-top: 2px solid var(--color-brasa-500);
+    list-style: none;
+  }
+
+  .paso {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    /* Relleno asimétrico: aire a la derecha para separar las columnas entre
+       sí, y casi nada abajo para que cuelguen de la regla y no floten. */
+    padding: 2rem 2rem 0.5rem 0;
+  }
+
+  /* La última columna no necesita el aire derecho: la separa el margen. */
+  .paso:last-child {
+    padding-right: 0;
+  }
+
+  .paso__num {
+    font-family: var(--font-brio-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-brasa-400);
+  }
+
+  .paso__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .paso__cuerpo {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-gris-300);
+  }
+
+  /*
+   * A una columna, cada paso recupera un filete propio.
+   *
+   * Sin esto los tres se leen como una sola lista corrida y se pierde lo
+   * único que el capítulo quiere decir: que son tres momentos separados.
+   */
+  @media (max-width: 56.25rem) {
+    .paso {
+      padding: 1.75rem 0 1.25rem;
+      border-top: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    .paso:first-child {
+      border-top: 0;
+    }
+  }
+</style>

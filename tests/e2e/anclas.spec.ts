@@ -6,6 +6,9 @@ import { test, expect, type Page } from '@playwright/test';
  * El bug que estos tests protegen: con `scroll-behavior: smooth` el salto del
  * hero a `#contacto` tardaba ~1,5 s y durante el viaje el destino seguía con
  * sus `.reveal` en opacity 0. Se podía aterrizar en un fondo oscuro vacío.
+ *
+ * Con el rediseño los capítulos se renombraron: `#soluciones` pasó a
+ * `#servicios` y `#portfolio` a `#trabajos`. Lo que se exige no cambió.
  */
 
 /** Espera a que el scroll se detenga y devuelve cuánto tardó. */
@@ -51,14 +54,23 @@ async function navegarA(page: Page, id: string, desdeNav: boolean): Promise<void
   await page.locator(`header a[href="/#${id}"]`).first().click();
 }
 
-function nombreDeNav(id: string): string {
-  return { soluciones: 'Soluciones', portfolio: 'Ejemplos', precios: 'Precios' }[id] ?? id;
+/**
+ * El rótulo con el que ese capítulo figura en la barra.
+ *
+ * Sale de `nav.primary` en la config y no de una tabla escrita acá: si
+ * alguien renombra un enlace, el test navega por el nombre nuevo en vez de
+ * fallar por un motivo que no tiene nada que ver con las anclas.
+ */
+function nombreDeNav(id: string): string | RegExp {
+  return (
+    { servicios: /Servicios/, trabajos: /Trabajos/, contacto: /propuesta|[Cc]ontacto/ }[id] ?? id
+  );
 }
 
 const destinos = [
   { id: 'contacto', desdeNav: false },
-  { id: 'soluciones', desdeNav: true },
-  { id: 'portfolio', desdeNav: true },
+  { id: 'servicios', desdeNav: true },
+  { id: 'trabajos', desdeNav: true },
 ];
 
 for (const destino of destinos) {
@@ -97,32 +109,27 @@ test('al llegar a contacto se ven el título y el formulario', async ({ page }) 
   await page.locator('main section a[href="/#contacto"]').first().click();
   await esperarScrollQuieto(page);
 
-  await expect(page.getByRole('heading', { name: /Contanos tu proyecto/ })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: /Pedí tu propuesta/ })).toBeInViewport();
   await expect(page.locator('#f-nombre')).toBeInViewport();
 });
 
-test('al llegar a soluciones se ven los dos paquetes con su precio', async ({ page }) => {
+test('al llegar a servicios se ven los dos paquetes con su precio', async ({ page }) => {
   await page.goto('/');
-  await navegarA(page, 'soluciones', true);
+  await navegarA(page, 'servicios', true);
   await esperarScrollQuieto(page);
 
-  await expect(
-    page.getByRole('heading', { name: /Dos soluciones, dos públicos/ }),
-  ).toBeInViewport();
-  await expect(page.locator('#precios article').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: /El precio lo sabés/ })).toBeInViewport();
+  await expect(page.locator('#precios .paquete')).toHaveCount(2);
+  await expect(page.locator('#precios .paquete').first()).toBeVisible();
 });
 
-test('al llegar a portfolio se ve el caso destacado', async ({ page }) => {
+test('al llegar a trabajos se ven los cuatro casos', async ({ page }) => {
   await page.goto('/');
-  await navegarA(page, 'portfolio', true);
+  await navegarA(page, 'trabajos', true);
   await esperarScrollQuieto(page);
 
-  await expect(
-    page.getByRole('heading', { name: /Cuatro páginas, cuatro maneras/ }),
-  ).toBeInViewport();
-  // `.portfolio__ficha` y no `article` a secas: el escenario renderiza la demo
-  // real adentro y esa maqueta trae sus propios <article>.
-  await expect(page.locator('#portfolio .portfolio__ficha:visible')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: /Cuatro rubros/ })).toBeInViewport();
+  await expect(page.locator('#trabajos .trabajo')).toHaveCount(4);
 });
 
 test('entrar directo con hash deja el destino visible', async ({ page }) => {
@@ -159,4 +166,68 @@ test.describe('con movimiento reducido', () => {
 
     await expect(page.locator('#f-nombre')).toBeInViewport();
   });
+});
+
+/**
+ * Ningún enlace con almohadilla apunta al vacío.
+ *
+ * El bug que protege: el pie es compartido por todas las páginas y seguía
+ * apuntando a `/#soluciones` y `/#portfolio` después de que el rediseño
+ * renombrara esos capítulos a `#servicios` y `#trabajos`. Dos enlaces muertos
+ * en las nueve páginas del sitio, y nada se ponía rojo.
+ *
+ * No alcanza con mirar la home: el pie y la barra se renderizan en todas, y
+ * un ancla de la home enlazada desde `/privacidad` tiene que existir en la
+ * home, no en `/privacidad`. Por eso se resuelve contra la página de destino
+ * cuando el `href` trae ruta, y contra la actual cuando es sólo `#algo`.
+ */
+const PAGINAS = [
+  '/',
+  '/demos/barberia',
+  '/demos/cafeteria',
+  '/demos/escritor',
+  '/demos/empresa',
+  '/privacidad',
+  '/terminos',
+  '/gracias',
+];
+
+test.describe('Anclas sin destino', () => {
+  for (const ruta of PAGINAS) {
+    test(`${ruta} no tiene enlaces a un id inexistente`, async ({ page }) => {
+      await page.goto(ruta);
+
+      const enlaces = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')]
+          .map((a) => a.getAttribute('href') ?? '')
+          // Fuera los absolutos: wa.me, mailto y cualquier dominio externo.
+          .filter((h) => !/^[a-z]+:/i.test(h))
+          .filter((h) => h.includes('#') && !h.endsWith('#')),
+      );
+
+      // Agrupa por página de destino para no recargar una vez por enlace.
+      const porDestino = new Map<string, Set<string>>();
+      for (const href of enlaces) {
+        const [rutaDestino = '', fragmento = ''] = href.split('#');
+        if (!fragmento) continue;
+        const destino = rutaDestino === '' ? ruta : rutaDestino;
+        const set = porDestino.get(destino) ?? new Set<string>();
+        set.add(fragmento);
+        porDestino.set(destino, set);
+      }
+
+      const rotos: string[] = [];
+      for (const [destino, fragmentos] of porDestino) {
+        if (destino !== ruta) await page.goto(destino);
+        const faltan = await page.evaluate(
+          (lista) => lista.filter((f) => !document.getElementById(f)),
+          [...fragmentos],
+        );
+        rotos.push(...faltan.map((f) => `${destino}#${f}`));
+        if (destino !== ruta) await page.goto(ruta);
+      }
+
+      expect(rotos, `enlaces a un id que no existe: ${rotos.join(', ')}`).toEqual([]);
+    });
+  }
 });

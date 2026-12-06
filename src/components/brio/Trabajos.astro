@@ -1,0 +1,356 @@
+---
+/**
+ * 04 · TRABAJOS — los cuatro mundos.
+ *
+ * Es la sección que sostiene el posicionamiento del estudio: "servicio
+ * general, diseño específico". Cuatro rubros con cuatro direcciones de arte
+ * distintas, no cuatro veces la misma plantilla con otro color.
+ *
+ * Todo sale de `src/data/worlds.ts`: nombre, rubro y ruta de la demo. Las
+ * capturas viven en `public/portfolio/{id}-{400,720,1440}.webp`, que es el
+ * tamaño que ya genera el pipeline de imágenes del proyecto.
+ *
+ * ── "Proyecto conceptual", en cada tarjeta ───────────────────────────────
+ *
+ * No es un detalle de maqueta: es la regla de honestidad del proyecto y hay
+ * una prueba que recorre la home buscando clientes inventados. Las marcas son
+ * ficticias y el rótulo tiene que estar donde se ve el trabajo, no sólo
+ * adentro de la demo.
+ *
+ * ── Por qué abren en pestaña nueva ───────────────────────────────────────
+ *
+ * Normalmente un enlace interno no debería, y con razón. Acá sí: la demo es
+ * una pieza completa con su propia navegación, y quien está evaluando
+ * contratarnos estaba a mitad de la home. Volver con el botón de atrás pierde
+ * la posición de scroll y la sección recién vista.
+ *
+ * ── El par problema / qué hicimos ────────────────────────────────────────
+ *
+ * La maqueta traía sólo la captura, el nombre y el rubro, y así estuvo
+ * primero. Se restituyó el par, que es contenido que la versión anterior ya
+ * tenía y que una prueba defendía con un argumento difícil de discutir:
+ * cuatro capturas lindas, solas, demuestran que sabemos hacer algo bonito y
+ * nada más. Quien está evaluando contratarnos necesita ver que entendimos un
+ * problema y que lo resolvimos.
+ *
+ * Sale de `goal` y `solucion` en `worlds.ts`, NUNCA de `rationale` ni de
+ * `contrasts`: esos dos hablan de retículas y medidas de lectura, y hay una
+ * prueba que recorre esta sección buscando esa jerga. El público de esta
+ * página no es de diseño.
+ *
+ * No numera los casos, y es a propósito. La home numera los CAPÍTULOS
+ * (01 Problema, 02 Servicios, 03 Trabajos…). Numerar también las piezas de
+ * adentro del 03 arma una numeración anidada que no ordena nada: la serie ya
+ * la arma la grilla.
+ */
+import { worlds } from '@/data/worlds';
+---
+
+<section id="trabajos" class="brio-sec brio-sec--hueso" aria-labelledby="trabajos-titulo">
+  <div class="brio-sec__in">
+    <header class="brio-cab">
+      <div class="brio-cab__dicho">
+        <p class="brio-cab__ante">
+          <span class="brio-cab__punto" aria-hidden="true"></span>
+          03 · Trabajos
+        </p>
+        <h2 id="trabajos-titulo" class="brio-cab__titulo">
+          Cuatro rubros, cuatro identidades distintas.
+        </h2>
+      </div>
+      <p class="brio-cab__apoyo">
+        Proyectos conceptuales y navegables. Entrá y recorrelos: cada uno tiene su propia dirección
+        de arte.
+      </p>
+    </header>
+
+    <div class="trabajos">
+      {
+        worlds.map((mundo, i) => (
+          <a
+            class="trabajo reveal"
+            href={mundo.demoPath}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Ver el sitio conceptual de ${mundo.brand}, se abre en una pestaña nueva`}
+            style={`--reveal-delay: ${i * 70}ms`}
+          >
+            <div class="trabajo__marco">
+              <img
+                src={`/portfolio/${mundo.id}-720.webp`}
+                srcset={`/portfolio/${mundo.id}-400.webp 400w, /portfolio/${mundo.id}-720.webp 720w, /portfolio/${mundo.id}-1440.webp 1440w`}
+                sizes="(min-width: 64rem) 36rem, 92vw"
+                width="1440"
+                height="900"
+                alt={`Sitio conceptual de ${mundo.brand}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="trabajo__pie">
+              <span class="trabajo__dicho">
+                {/* `h3` y no `span`: cada caso es una subsección del capítulo,
+                    y así se puede llegar saltando por encabezados. */}
+                <h3 class="trabajo__marca">{mundo.brand}</h3>
+                <span class="trabajo__rubro">{mundo.kind} · Proyecto conceptual</span>
+              </span>
+              <span class="trabajo__flecha" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 17L17 7M8 7h9v9" />
+                </svg>
+              </span>
+            </div>
+
+            {/* `dl` y no dos párrafos: son pares rótulo/valor, y el navegador
+                ya sabe anunciarlos como tales. */}
+            <dl class="trabajo__caso">
+              <div class="trabajo__par">
+                <dt>El problema</dt>
+                <dd>{mundo.goal}</dd>
+              </div>
+              <div class="trabajo__par">
+                <dt>Qué hicimos</dt>
+                <dd>{mundo.solucion}</dd>
+              </div>
+            </dl>
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      /*
+      La salida comercial del capítulo.
+
+      Va FUERA de las tarjetas porque cada tarjeta ya es un `<a>`, y un enlace
+      dentro de otro enlace es markup inválido: el navegador lo desarma y el
+      resultado depende de cuál esté usando el visitante.
+
+      Y va acá porque éste es el momento de la página en que alguien acaba de
+      ver que sabemos hacerlo. Sin esto, el capítulo que más convence termina
+      sin ninguna manera de actuar y hay que seguir scrolleando tres secciones.
+    */
+    }
+    <div class="trabajos__cierre">
+      <p class="trabajos__nota">
+        Son proyectos conceptuales: las marcas no existen. El tuyo arranca de cero, con tu nombre y
+        lo que vendés.
+      </p>
+      {
+        /*
+        Dice "Pedir propuesta" y no "Solicitar cotización".
+
+        El sitio tiene UN nombre para la acción genérica —el de la barra, el
+        de la portada y el del cierre— y nombres propios sólo donde el botón
+        vive dentro de un paquete y puede decir cuál ("Cotizar mi web
+        personal"). "Solicitar cotización" era el nombre de la versión
+        anterior: dejarlo acá metía un tercer rótulo para la misma acción.
+      */
+      }
+      <a class="brio-btn brio-btn--tinta" href="/#contacto">
+        Pedir propuesta
+        <span class="brio-btn__flecha" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trabajos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+
+  .trabajo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    color: var(--color-tinta-950);
+    text-decoration: none;
+  }
+
+  .trabajo__marco {
+    overflow: hidden;
+    border: 1px solid var(--color-hueso-200);
+    border-radius: var(--radius-brio-lg);
+    background: #ffffff;
+    box-shadow: 0 24px 50px -32px rgb(10 10 12 / 0.35);
+  }
+
+  /*
+   * 16/9 y no 16/10, que es la relación de la captura.
+   *
+   * Las capturas se toman con un viewport de 1440x900 —16/10 exacto—, así
+   * que con esa misma relación `cover` no recorta nada y la tarjeta muestra
+   * el archivo entero. El problema es qué hay en el último décimo: la altura
+   * del viewport cae donde cae, y en `barberia-720.webp` parte al medio el
+   * titular «PRECIO CERRADO, SIN SORPRESAS». Un titular cortado por la mitad
+   * no se lee como una captura, se lee como un error de render, y está en la
+   * primera tarjeta del capítulo que tiene que convencer.
+   *
+   * Recortando a 16/9 desde arriba se va justo esa franja. No es maquillaje:
+   * lo que una miniatura tiene que mostrar es el PRIMER pantallazo del
+   * sitio, que es lo que define su dirección de arte. Lo que entre después
+   * se ve entrando a la demo, que para eso está el enlace.
+   *
+   * Arregla las cuatro de una y no toca ningún activo: el día que se
+   * regeneren con otra altura, esto sigue funcionando igual.
+   */
+  .trabajo__marco img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    transition: transform var(--duration-deliberate) cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /*
+   * El acercamiento es de 2,5% y no de 5%.
+   *
+   * Son capturas de sitios: a más escala se empieza a ver el pixelado del
+   * texto renderizado, y lo que debería sugerir "entrá a verlo" sugiere "la
+   * imagen está en baja".
+   */
+  .trabajo:hover .trabajo__marco img {
+    transform: scale(1.025);
+  }
+
+  .trabajo__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .trabajo__dicho {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .trabajo__marca {
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .trabajo__rubro {
+    font-size: 0.875rem;
+    color: var(--color-piedra-400);
+  }
+
+  /*
+   * El par problema / qué hicimos.
+   *
+   * Cuelga de un filete superior en vez de ir en una caja: la tarjeta ya
+   * tiene el marco de la captura, y meter una segunda caja debajo arma dos
+   * recuadros apilados que compiten. El filete separa sin encerrar.
+   */
+  .trabajo__caso {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--color-hueso-200);
+  }
+
+  .trabajo__par {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    align-items: baseline;
+  }
+
+  .trabajo__par dt {
+    font-family: var(--font-brio-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-piedra-500);
+  }
+
+  .trabajo__par dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-piedra-700);
+  }
+
+  /* En celular el rótulo pasa arriba: a 7,5rem de columna fija, el valor
+     quedaba en una canaleta de cuatro palabras por renglón. */
+  @media (max-width: 30rem) {
+    .trabajo__par {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+
+  /*
+   * El cierre del capítulo.
+   */
+  .trabajos__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-hueso-200);
+  }
+
+  .trabajos__nota {
+    max-width: 34rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-piedra-500);
+  }
+
+  .trabajo__flecha {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-hueso-400);
+    border-radius: var(--radius-brio);
+    transition:
+      background-color var(--duration-base) var(--ease-out-quart),
+      border-color var(--duration-base) var(--ease-out-quart),
+      color var(--duration-base) var(--ease-out-quart);
+  }
+
+  .trabajo:hover .trabajo__flecha {
+    border-color: var(--color-brasa-500);
+    background-color: var(--color-brasa-500);
+    color: var(--color-tinta-950);
+  }
+
+  /* El foco va al ENLACE entero y no al marco: es un solo destino. */
+  .trabajo:focus-visible {
+    outline: 2px solid var(--color-brasa-600);
+    outline-offset: 4px;
+    border-radius: var(--radius-brio-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trabajo__marco img,
+    .trabajo:hover .trabajo__marco img {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

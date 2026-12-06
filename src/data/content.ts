@@ -60,4 +60,20 @@ export const faqs: readonly FaqItem[] = [
     q: '¿Qué pasa después de publicar?',
     a: 'Te entregamos el sitio online y te explicamos cómo actualizar las secciones editables. Si preferís no tocar nada, podemos encargarnos nosotros.',
   },
+  {
+    /*
+     * La pregunta del dominio.
+     *
+     * Es la que más vuelve y la que peor se contesta por omisión: el hosting
+     * está incluido y el dominio no, y esa distinción se perdía entre una
+     * línea del paquete y un párrafo de los términos.
+     *
+     * Entra acá y no en un componente porque desde esta lista la lee la
+     * sección de preguntas, el `FAQPage` del JSON-LD y `llms.txt`. Escrita en
+     * el markup habría quedado fuera de los dos últimos, que son justamente
+     * los que leen los buscadores y los modelos.
+     */
+    q: '¿El dominio está incluido?',
+    a: 'El hosting sí. El dominio se registra a tu nombre, así es tuyo de verdad, y su costo corre por tu cuenta. Si no tenés uno, te guiamos para elegirlo y registrarlo.',
+  },
 ];

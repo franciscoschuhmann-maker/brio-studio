@@ -44,18 +44,18 @@ test('las transiciones quedan en cero', async ({ page }) => {
   await page.goto('/');
 
   const duracion = await page
-    .getByRole('link', { name: 'Solicitar cotización' })
+    .getByRole('link', { name: 'Pedir propuesta' })
     .first()
     .evaluate((el) => getComputedStyle(el).transitionDuration);
 
   expect(parseFloat(duracion)).toBeLessThan(0.05);
 });
 
-test('el portfolio sigue completo sin animación', async ({ page }) => {
+test('los trabajos siguen completos sin animación', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#portfolio').scrollIntoViewIfNeeded();
+  await page.locator('#trabajos').scrollIntoViewIfNeeded();
 
-  const images = page.locator('#portfolio img');
+  const images = page.locator('#trabajos .trabajo img');
   await expect(images).toHaveCount(4);
   const duration = await images.first().evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThan(0.05);

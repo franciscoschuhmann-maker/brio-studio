@@ -3,6 +3,19 @@ import { site, nav, contact } from '@/config/site';
 import Button from '@/components/ui/Button.astro';
 import Marca from '@/components/ui/Marca.astro';
 import InterruptorTema from '@/components/ui/InterruptorTema.astro';
+
+interface Props {
+  /**
+   * Si esta página puede cambiar de tema.
+   *
+   * `false` en las que tienen paleta propia, hoy la home. Lo decide
+   * `BaseLayout` a partir de `temaFijo`, no la barra: la barra no sabe en qué
+   * página está y no tiene por qué saberlo.
+   */
+  conInterruptorTema?: boolean;
+}
+
+const { conInterruptorTema = true } = Astro.props;
 ---
 
 <header
@@ -49,7 +62,7 @@ import InterruptorTema from '@/components/ui/InterruptorTema.astro';
     <!-- Interruptor y CTA comparten la tercera columna: son dos cosas en el
          mismo lugar, no dos columnas. -->
     <div class="col-start-3 hidden items-center gap-2 justify-self-end lg:flex">
-      <InterruptorTema />
+      {conInterruptorTema && <InterruptorTema />}
       <Button href={nav.cta.href} size="sm">{nav.cta.label}</Button>
     </div>
 
@@ -82,7 +95,7 @@ import InterruptorTema from '@/components/ui/InterruptorTema.astro';
         botón quedaba casi negro sobre el hero casi negro: **1.03 de
         contraste**, o sea invisible. Y en móvil es la única puerta al menú.
       -->
-      <InterruptorTema class="lg:hidden" />
+      {conInterruptorTema && <InterruptorTema class="lg:hidden" />}
       <button
         type="button"
         data-menu-toggle

@@ -1,0 +1,187 @@
+---
+/**
+ * 07 · PREGUNTAS — el acordeón, con el encabezado al costado.
+ *
+ * Las preguntas salen de `faqs` en `src/data/content.ts`. Esa misma lista la
+ * leen el `FAQPage` del JSON-LD y `llms.txt`, así que una pregunta escrita en
+ * el markup quedaría fuera de lo que ven los buscadores y los modelos. Es el
+ * activo de AEO más directo que tiene el sitio: "¿Cuánto cuesta?" es
+ * literalmente lo que alguien le escribe a un asistente.
+ *
+ * ── El `<details>` nativo, y por qué no se reemplaza ─────────────────────
+ *
+ * Funciona sin JavaScript, es navegable por teclado sin escribir una línea de
+ * ARIA y el navegador ya sabe anunciarlo. Cambiarlo por botones con
+ * `aria-expanded` sería trabajo extra para quedar igual o peor.
+ *
+ * `name="faq"` agrupa los `<details>`: abrir uno cierra el anterior. Es un
+ * atributo nativo —no hace falta JS— y evita que la sección crezca a cuatro
+ * pantallas si alguien abre todo.
+ *
+ * ── La primera abierta ───────────────────────────────────────────────────
+ *
+ * `open` en la primera a propósito: es la del precio, la que todos vienen a
+ * buscar, y dejar las cinco cerradas obliga a un clic para leer lo único que
+ * de verdad decide.
+ */
+import { faqs } from '@/data/content';
+import { contact } from '@/config/site';
+
+/*
+ * El saludo que se precarga en WhatsApp, UNA vez. Estaba escrito dos veces
+ * —en el `href` renderizado y en `data-wa-text`— y eso se puede desincronizar
+ * EN SILENCIO: `whatsapp.ts` reescribe el `href` desde el atributo al cargar,
+ * así que una discrepancia sólo la ve alguien sin JavaScript.
+ */
+const CONSULTA = 'Hola Brío, tengo una consulta.';
+---
+
+<section id="faq" class="brio-sec brio-sec--tinta" aria-labelledby="faq-titulo">
+  <div class="faq__in">
+    <header class="faq__cab">
+      <p class="brio-cab__ante">
+        <span class="brio-cab__punto" aria-hidden="true"></span>
+        06 · Preguntas
+      </p>
+      <h2 id="faq-titulo" class="brio-cab__titulo">Preguntas frecuentes</h2>
+      <p class="faq__mas">
+        ¿Otra duda? <a
+          class="brio-enlace"
+          href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(CONSULTA)}`}
+          data-whatsapp
+          data-wa-base={`https://wa.me/${contact.whatsapp}`}
+          data-wa-text={CONSULTA}
+          data-source="faq"
+          target="_blank"
+          rel="noopener noreferrer">Escribinos por WhatsApp</a
+        >.
+      </p>
+    </header>
+
+    <div class="faq__lista">
+      {
+        faqs.map((item, i) => (
+          <details class="faq__det" name="faq" open={i === 0}>
+            <summary class="faq__q">
+              <span class="faq__pregunta">{item.q}</span>
+              <span class="faq__mas-menos" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p class="faq__a">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * Encabezado al costado y no arriba.
+   *
+   * Es la figura del capítulo: viene después de un retrato centrado y antes
+   * del cierre, y es el único momento de la página partido en dos columnas
+   * desparejas con la lista a la derecha. Puesto arriba, era un acordeón
+   * dentro de una caja, que es el que tiene toda landing.
+   */
+  .faq__in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5rem;
+    align-items: flex-start;
+    max-width: 77.5rem;
+    margin-inline: auto;
+  }
+
+  .faq__cab {
+    display: flex;
+    flex: 1 1 20rem;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .faq__mas {
+    max-width: 22.5rem;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-gris-300);
+  }
+
+  .faq__lista {
+    display: flex;
+    flex: 1 1 40rem;
+    flex-direction: column;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .faq__det {
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    /* 4.625rem = 74px. Muy por encima del mínimo de 44px: es el blanco más
+       tocado de la sección y en celular se aprieta con el pulgar. */
+    min-height: 4.625rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  /* El triángulo propio de Safari y Chrome. Se saca para poner el signo. */
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__pregunta {
+    font-weight: 500;
+    font-size: 1.1875rem;
+    color: var(--color-hueso-50);
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .faq__q:hover .faq__pregunta,
+  .faq__det[open] .faq__pregunta {
+    color: var(--color-brasa-400);
+  }
+
+  /*
+   * El "+" gira 45° y se vuelve "×". Es `transform`, así que no hay dos
+   * glifos ni un swap de contenido: el mismo signo dice abierto y cerrado.
+   */
+  .faq__mas-menos {
+    flex: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-brasa-500);
+    transition: transform var(--duration-base) var(--ease-out-quart);
+  }
+
+  .faq__det[open] .faq__mas-menos {
+    transform: rotate(45deg);
+  }
+
+  .faq__a {
+    max-width: 40rem;
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-gris-300);
+  }
+
+  .faq__q:focus-visible {
+    outline: 2px solid var(--color-brasa-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__mas-menos,
+    .faq__pregunta {
+      transition: none;
+    }
+  }
+</style>

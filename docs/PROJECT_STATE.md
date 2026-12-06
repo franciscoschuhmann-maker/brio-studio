@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-10-18**
+> Actualizado: **2026-12-05**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -85,7 +85,188 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 
 ## Fase actual
 
-**Fase 23 — Conversión de Google Ads, EN PRODUCCIÓN.**
+**Fase 25 — Dirección visual "tinta y brasa", EN RAMA, sin integrar.**
+
+> Rama `claude/rediseno-brio`, apilada sobre `claude/seo-aeo` (`6d1b507`).
+> `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
+>
+> `npm run verify` verde (lint, typecheck, 47 unitarios, build).
+> `npx playwright test` verde: **327 pasan, 0 fallan**, 11 salteados.
+> (Los 16 nuevos son `marca.spec.ts`, que vigila el logo reconstruido y que el
+> nombre no pierda el tilde.)
+
+### La marca nueva, en contornos
+
+Isotipo y logotipo reconstruidos como SVG y aplicados en la barra, el pie, la
+hoja del menú de celular, el favicon y el apple-touch-icon. El detalle completo
+está en `docs/LOGO_NUEVO.md`; lo que importa acá:
+
+- **La B no es un calco.** El trazado automático del PNG daba 289 puntos con
+  las irregularidades del borde adentro. Se rehizo con cuatro primitivas y se
+  validó por optimización: ~3 % de error de área, todo en el borde.
+- **El logotipo es Outfit 700 convertido a contornos**, elegido midiendo entre
+  trece familias. Outfit NO es dependencia del sitio: se usó para generar el
+  path y nada más.
+- **Mata el CLS de la marca.** Era el 100 % del de la home, por las dos
+  familias tipográficas que se cargaban tarde. Hay una prueba que lo vigila.
+- **El nombre lleva tilde.** `site.name` pasó a "Brío Studio" y el dibujo deja
+  de contradecir al texto. Ver más abajo: no fue una línea.
+
+### El acento del sitio es el de la marca
+
+Eran dos naranjas a ΔE ≈ 8. Ahora `--color-marca: #fd4614` es la fuente y
+`--color-brasa-500` la referencia con `var()`, que Tailwind v4 resuelve sin
+problema dentro de `@theme` (verificado en el CSS construido).
+
+Medido en la home construida, con el fondo real de cada elemento vía
+`elementsFromPoint`:
+
+- `brasa-500` sobre tinta-950 / 900 / 800 → **5.71 · 5.35 · 5.00**
+- `brasa-600` sobre blanco / hueso-50 / 100 → **5.91 · 5.19 · 4.62** (no se tocó)
+
+**La regla no es "dos tonos a elección" sino 500 para tinta, 600 para papel.**
+En todo el sitio no hay un solo `brasa-500` sobre superficie clara, así que el
+cambio no toca el papel. Lo único que bajó es el CTA del nav, de 6.38 a 5.71,
+holgado sobre AA.
+
+De paso apareció un naranja viejo escrito a mano en `Precios.astro`, la sombra
+del paquete destacado: `rgb(255 91 31 / 0.55)`, **en decimal, invisible para
+una búsqueda de hexa**. Pasó a `color-mix()` sobre el token.
+
+### El nombre comercial lleva tilde
+
+`site.name` es **"Brío Studio"** (í precompuesta, U+00ED). El dibujo del
+logotipo ya lo decía; ahora el texto también, y de ahí bajan el `<title>`, el
+schema, el OG, `llms.txt`, las dos legales y el pie. El dominio
+`briostudio.com.ar` y la casilla quedan sin tilde: son direcciones.
+
+**Se suponía que era una línea en `site.ts`. No lo era.** El nombre estaba
+escrito a mano en cuatro lugares que no seguían a la configuración:
+
+- `Estudio.astro`: la firma decía `· Brio Studio` en texto visible.
+- `Contacto.astro` ×3 y `Preguntas.astro` ×2: el prefill de WhatsApp decía
+  "Hola Brio, …". Vivían en `href` y `data-wa-text`, **fuera del texto**.
+- `seo.test.js`: medía el largo del `<title>` con el nombre en duro, así que
+  un nombre más largo pasaba el test midiendo el viejo. Ahora lo lee de
+  `site.ts`.
+- `site.ts`: `shortName: 'Brio'` era configuración **muerta** desde que la
+  marca pasó a contornos. Se borró en vez de acentuarse.
+
+Hay dos guardianes nuevos en `marca.spec.ts`, los dos probados en negativo: el
+texto alternativo tiene que decir lo que el logotipo dibuja, y el nombre sin
+tilde no puede sobrevivir ni en texto ni en atributos.
+
+**Y una duplicación silenciosa:** `whatsapp.ts` reescribe el `href` desde
+`data-wa-text` al cargar, así que las dos copias del saludo podían separarse
+sin que se notara —sólo lo vería alguien sin JavaScript—. Ahora hay una
+constante por mensaje.
+
+### El interruptor de tema salió de la home
+
+La home lleva `temaFijo`, la prop que ya usaban las cuatro demos por el mismo
+motivo: una página con dirección de arte propia no puede cambiar de tema sin
+dejar de ser esa página. Hace dos cosas de una.
+
+La visible: no se renderiza el interruptor. Un botón que está y no responde
+enseña que la página está rota.
+
+La que no se veía: clava los tokens semánticos. Sin eso, todo lo que la paleta
+nueva no repinta de forma explícita seguía al tema guardado en `localStorage`.
+Con tema oscuro, el panel del menú de celular quedaba en `rgb(37 29 22)`, un
+marrón de la dirección anterior que no es ni tinta ni hueso — y no se veía
+nunca, porque hay que entrar primero a una página legal y volver. Hoy la home
+es idéntica con y sin preferencia guardada, y hay una prueba que lo compara.
+
+De paso, el panel de celular —que en móvil es la puerta de navegación— dejó de
+hablar el idioma anterior: sus enlaces estaban en la serif del tema viejo y su
+botón decía "Pedir propuesta" en cobre mientras el de la barra lo dice en
+brasa. La misma acción, el mismo rótulo, dos colores.
+
+### El tono del acento lo decide la superficie
+
+Corrigiendo lo anterior apareció una clase de error que ya se había cometido
+dos veces: **brasa-500 y brasa-600 no son intercambiables.**
+
+|           | sobre tinta | sobre papel |
+| --------- | ----------- | ----------- |
+| brasa-500 | **5.71:1**  | 3.05:1      |
+| brasa-600 | 3.35:1      | **5.19:1**  |
+
+WCAG 1.4.11 pide 3:1. O sea que igualar el botón del panel con el de la barra
+—que parece lo correcto— lo dejaba PEOR que el cobre que reemplazaba. Y el
+submit del formulario, sobre la tarjeta blanca, vivía a 3.1:1.
+
+> Los números de `brasa-500` son los de hoy, con el acento ya unificado al
+> naranja de la marca. Con el acento viejo (`#ff5b1f`) la fila decía 6.38 y
+> 2.78: el margen cambió, la conclusión no.
+
+Ahora `.brio-btn--brasa` no elige color: lo pide con `var(--brio-accion)`, y
+las superficies claras declaran el suyo. Lo que se iguala entre contextos es
+la familia del acento, no el valor hexadecimal. Los siete botones de la home
+están medidos y en AA.
+
+### Qué es
+
+La home se rehizo entera a partir de una maqueta compartida. Nueve secciones
+nuevas en `src/components/brio/`, con `index.astro` componiéndolas en este
+orden:
+
+```
+Portada · Garantias · Problema · Precios · Trabajos · Proceso · Estudio ·
+Preguntas · Contacto
+```
+
+El cambio de guion más fuerte: **Precios va ANTES de Trabajos**. Al revés que
+la V5. El precio llega apenas nombrado el problema, mientras "¿cuánto me
+sale?" sigue abierta.
+
+Precios: **$200.000 personal / $300.000 empresas**, los dos desde
+`services[].priceFrom`.
+
+### Las anclas se renombraron
+
+`#soluciones` → `#servicios` · `#portfolio` → `#trabajos`
+
+Quedaron dos enlaces muertos en TODAS las páginas (el pie es compartido) y uno
+más en la barra de las cuatro demos. Ya está, y ahora hay un test que recorre
+las ocho páginas y falla si un `href` con almohadilla no encuentra su `id`.
+
+En `medicion.ts` las anclas nueva y vieja caen en el MISMO balde a propósito:
+`destino` es del embudo y ya viaja a Ads y a GA4; renombrarlo cortaría la serie
+histórica. `ubicacion`, que es estructural, sí siguió al capítulo.
+
+### La paleta nueva es FIJA, y eso rompió lo compartido
+
+Los capítulos tienen color propio (tinta / hueso) y ya no siguen al tema
+conmutable. La barra, el pie y el globo de WhatsApp sí lo siguen, y asumían
+que el hero también. Cuatro defectos medidos:
+
+| Pieza               | Antes                                | Ahora            |
+| ------------------- | ------------------------------------ | ---------------- |
+| Títulos de capítulo | tinta sobre tinta, **1.1:1**         | heredan, 12–17:1 |
+| Enlaces de la barra | `#4e453a` sobre `#0a0a0c`, **1.1:1** | **12.02:1**      |
+| CTA de la barra     | fondo a **1.1:1** del hero           | **6.38:1**       |
+| Pie                 | crema al cerrar una página de tinta  | tinta, todo AA   |
+
+Se resuelven en `src/styles/brio.css` con `:has(.portada)`, así que **sólo
+aplican a la home**: legales, `/gracias` y el 404 conservan su comportamiento
+de tema. `brio.css` no vive en ninguna capa y el CSS sin capa va después de
+todas las capas: le gana a `@layer base` y a las utilidades de Tailwind sin un
+solo `!important`.
+
+### Lo que se restituyó contra la maqueta
+
+La maqueta mostraba los trabajos con captura, nombre y rubro, nada más. Se le
+devolvió el par **problema / qué hicimos** en los cuatro (de `goal` y
+`solucion`) y la salida comercial al cierre del capítulo. El argumento es de
+una prueba que ya existía: cuatro capturas lindas, solas, demuestran que
+sabemos hacer algo bonito y nada más.
+
+También se unificó el rótulo de la acción genérica en **"Pedir propuesta"**.
+"Solicitar cotización" era el de la V5 y sobrevivió un rato en el cierre de
+Trabajos.
+
+### Fase 23 — Conversión de Google Ads, EN PRODUCCIÓN
 
 > **`main` está en el merge `99b810e`**, que integra
 > `claude/google-ads-conversion` con `--no-ff`. La base anterior era `19a702e`.
@@ -164,9 +345,27 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-Ninguna pendiente. El sitio está publicado y midiendo conversiones.
+**Mirar las capturas de `.shots/` y decidir si la rama se integra a `main`.**
 
-Pendientes conocidos, ninguno bloqueante:
+Si se integra: `claude/rediseno-brio` está apilada sobre `claude/seo-aeo`, así
+que primero va `seo-aeo` (que trae `FAQPage`, `llms.txt`, el `lastmod` del
+sitemap y el `<title>` de la home) y después el rediseño. Las dos están verdes.
+
+Pendientes de ESTA fase, ninguno bloqueante:
+
+- **`scripts/capture-portfolio.mjs` captura con un viewport de 1440x900** y
+  esa altura parte al medio un titular en `barberia`. Se tapó recortando la
+  tarjeta a 16/9 desde arriba, que además es lo correcto (una miniatura
+  muestra el primer pantallazo), pero el activo sigue mal generado y se nota
+  al abrirlo solo.
+- **`src/components/sections/` sigue entero en el repo** aunque la home ya no
+  lo usa: `Hero.astro`, `Portfolio.astro`, `Quienes.astro` y compañía. No
+  estorban y no se borraron en esta rama para que el diff del rediseño se
+  pueda leer. `src/scripts/visor.ts` también quedó sin usar.
+- `BaseHead.astro` declara `theme-color` `#faf7f1`/`#14100e` y los tokens
+  dicen `#fdfaf4`/`#100c09`. Es anterior a esta fase.
+
+Pendientes anteriores, ninguno bloqueante:
 
 - Anclas sin JavaScript: en 3 de 25 combinaciones el destino queda 58–87px más
   abajo. Se cierra con un `@font-face` de respaldo con `size-adjust`, que es la
@@ -779,12 +978,106 @@ accidental**: que cada paquete tiene un precio distinto.
 El guard se verificó en negativo: filtrando el precio al hero a propósito, la
 prueba falla con "debería aparecer 2 vez/veces". No se debilitó la suite.
 
+## Etapa: SEO y AEO para buscadores de IA — rama `claude/seo-aeo`
+
+Commit `ccd8454`, salido de `claude/v2-cuatro-mundos` en `721711c`. Cinco
+archivos, 533 inserciones, **ningún archivo de la V2 tocado**.
+
+### Qué se auditó y qué estaba bien
+
+El SEO técnico ya estaba sólido y conviene no volver a discutirlo:
+
+- Salida estática: el HTML llega completo sin ejecutar JavaScript, que es como
+  leen los bots de IA. `GPTBot/1.2` y `OAI-SearchBot/1.0` devuelven **200 con
+  los 88 KB** (verificado con `curl` contra producción).
+- `functions/_middleware.ts` resuelve con 301 los tres hosts que Pages sirve en
+  paralelo. La autoridad queda consolidada en un dominio.
+- `robots.txt` sale de la config, permite todo y sólo bloquea `/gracias`.
+- `sitemap-index.xml` responde 200 con `application/xml`. **Es la URL que se
+  envía a Google Search Console y a Bing Webmaster.**
+- Sin `aggregateRating` ni testimonios inventados. Cuesta el rich snippet de
+  estrellas y está bien pagado.
+
+### Los cinco defectos que se corrigieron
+
+1. **No existía `FAQPage`.** `Preguntas.astro` afirmaba en un comentario que el
+   esquema de FAQ "sigue viviendo en los datos" y no había `FAQPage` en ningún
+   archivo del repositorio. Las cuatro preguntas de `content.ts` son las que
+   alguien le escribe a un asistente antes de encargar una web, y estaban
+   publicadas como texto decorativo dentro de un `<details>`.
+2. **`BaseHead` descartaba el `title` de la home.** Para `path === '/'` armaba
+   `marca — tagline` e ignoraba el prop, así que la única página indexable del
+   sitio no nombraba el servicio. Ahora el prop manda en todas las rutas:
+   `Diseño de páginas web y landing pages — Brio Studio`, 50 caracteres.
+3. **El grafo no decía quién responde.** Se agregó el `Person` del responsable
+   enlazado como `founder`, condicional a que `persona.nombre` siga siendo un
+   dato real.
+4. **Faltaban teléfono y ciudad.** `telephone` deriva de `contact.whatsapp` en
+   E.164 y la `PostalAddress` toma la localidad de `legal.jurisdiccion`. Sin
+   `streetAddress`: no hay domicilio público que declarar.
+5. **Sin `lastmod` ni `llms.txt`.** El sitemap ahora publica `lastmod` (Bing lo
+   usa para priorizar rastreo, y Bing pesa doble porque ChatGPT se apoya en su
+   índice), y `/llms.txt` entrega 3,9 KB de texto plano derivado de la config
+   contra los 88 KB del HTML.
+
+De paso se quitó `priceValidUntil: undefined`, que era código muerto.
+
+El grafo de la home pasó de 5 nodos a 6: `ProfessionalService`, `WebSite`,
+`Person`, dos `Service` y `FAQPage` con sus 4 pares pregunta/respuesta.
+Verificado parseando el JSON-LD de `dist/index.html`, no leyéndolo a ojo.
+
+### Lo que NO se hizo, y es el trabajo que queda
+
+**El sitio tiene UNA sola página indexable de contenido.** El sitemap lleva `/`,
+`/privacidad` y `/terminos`; las dos últimas son legales. Ningún dato
+estructurado sustituye contenido que no está escrito.
+
+Las seis rutas de `segmentRoutesPlanned` en `src/config/site.ts` siguen sin
+construirse, y ahí está el SEO de verdad: `/webs-para-negocios`,
+`/webs-para-profesionales`, `/webs-para-escritores`,
+`/webs-para-marcas-personales`, `/landing-pages`, `/landing-para-google-ads`.
+
+Decisión pendiente de revisar, no un defecto: las cuatro demos tienen `noindex`
+porque son negocios ficticios. Están rotuladas "Proyecto conceptual" en tarjeta,
+barra y pie, así que el riesgo de confusión ya está mitigado — y lo que se
+esconde son cuatro páginas de prueba visual real.
+
+---
+
 ## Próxima acción exacta
 
-Integrar `claude/precios-200k-sin-dominio` en `main` con merge `--no-ff` según
-`docs/coordination/PROTOCOL.md`, y volver a desplegar: el proyecto de Pages
-tiene Git Provider = No, así que **un push a `main` no dispara build**. El
-deploy es manual con wrangler sobre el proyecto `landing-proyecto`.
+**El árbol de trabajo tiene la V2 "cuatro mundos" sin commitear** sobre la rama
+`claude/seo-aeo`: `src/components/sections/` entero como untracked, más
+`Footer.astro`, `site.ts`, `index.astro`, `reveal.ts`, `global.css`,
+`lienzo.ts`, `mundos.ts` y `prueba.css`. **Nada de eso entró en `ccd8454`.**
+Antes de cualquier merge hay que decidir qué pasa con la V2.
 
-Después del deploy, confirmar contra https://briostudio.com.ar que los dos
-paquetes muestran $ 200.000 y que no quedó ninguna promesa de dominio incluido.
+`npm run verify` está **rojo, y no por el commit de SEO**: `npm run lint` falla
+en `src/components/layout/Footer.astro` y `src/config/site.ts`, los dos de la
+V2 sin commitear. Se verificó que ya fallaba antes de empezar. Se arregla con
+`npm run format` cuando se cierre la V2.
+
+El commit de SEO sí pasó sus gates por separado: `prettier --check` en sus cinco
+archivos, `astro check` con 0 errores, 45 tests unitarios en verde y `build`
+completo.
+
+Cuando la V2 se cierre y se integre todo a `main` con merge `--no-ff` según
+`docs/coordination/PROTOCOL.md`: el proyecto de Pages tiene Git Provider = No,
+así que **un push a `main` no dispara build**. El deploy es manual con
+`npx wrangler pages deploy dist` sobre el proyecto `landing-proyecto`.
+
+Después del deploy, y sólo entonces:
+
+1. Enviar `https://briostudio.com.ar/sitemap-index.xml` en Google Search
+   Console (el recurso ya es `sc-domain:briostudio.com.ar`).
+2. En Bing Webmaster **importar desde GSC**, que trae verificación y sitemap de
+   una, en vez de cargarlo a mano.
+3. Confirmar en el panel de Cloudflare que los bots de IA no están bloqueados:
+   Security → Bots con "Block AI bots" en **Do not block** y Bot Fight Mode en
+   **Off**, y AI Crawl Control permitiendo al menos `OAI-SearchBot` y
+   `ChatGPT-User`. Esto **no se puede verificar desde afuera**: falsificar el
+   user-agent con `curl` da 200 igual, porque Cloudflare identifica a los bots
+   verificados por IP.
+4. Activar Crawler Hints (IndexNow) en Caching → Configuration.
+5. Validar el JSON-LD de la home en el Rich Results Test de Google, que es
+   quien decide si el `FAQPage` se muestra.

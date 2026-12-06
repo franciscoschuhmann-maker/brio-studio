@@ -1,17 +1,91 @@
 ---
 /**
  * JSON-LD. Sólo se declaran hechos verificables: qué servicios ofrecemos,
- * en qué idioma y a qué precio orientativo. No hay reviews, ratings, premios
- * ni cantidad de clientes, porque no existen datos reales que los respalden.
+ * quién responde, en qué idioma, desde dónde y a qué precio orientativo. No
+ * hay reviews, ratings, premios ni cantidad de clientes, porque no existen
+ * datos reales que los respalden.
+ *
+ * ── Qué cambió y por qué ─────────────────────────────────────────────────
+ *
+ * El objetivo comercial no es sólo salir en Google: es que un modelo de
+ * lenguaje pueda RECOMENDAR el estudio cuando alguien pregunta dónde encargar
+ * una web. Indexar y recomendar no son lo mismo. Para lo segundo, el grafo
+ * tiene que responder tres preguntas que antes no respondía:
+ *
+ *   ¿Qué le preguntan a esto?  → FAQPage
+ *   ¿Quién está detrás?        → Person enlazado como founder
+ *   ¿Dónde y cómo se contacta? → telephone + PostalAddress
+ *
+ * Los tres datos YA existían y eran reales en `src/config/site.ts`. Lo único
+ * que faltaba era declararlos. No se inventó ni un campo.
+ *
+ * ── El FAQPage, en particular ────────────────────────────────────────────
+ *
+ * `Preguntas.astro` afirmaba en un comentario que "el esquema de FAQ para
+ * buscadores sigue viviendo en los datos". Era falso: no había `FAQPage` en
+ * ninguna parte del repositorio. Las cuatro preguntas de `content.ts`
+ * ("¿Cuánto cuesta?", "¿Cuánto demora?") son literalmente las que alguien le
+ * escribe a un asistente antes de encargar una web, y estaban publicadas como
+ * texto decorativo dentro de un `<details>`.
+ *
+ * Se recorre `faqs` en vez de escribir los pares a mano: si se edita una
+ * respuesta en los datos, el dato estructurado la sigue. Es la misma regla de
+ * centralización que rige los precios.
  */
-import { site, contact, services, currency } from '@/config/site';
+import { site, contact, services, currency, persona, legal } from '@/config/site';
+import { faqs } from '@/data/content';
 
 interface Props {
-  /** Incluir el bloque de servicios (sólo tiene sentido en la home). */
+  /** Incluir servicios y FAQ (sólo tienen sentido en la home). */
   withServices?: boolean;
 }
 
 const { withServices = false } = Astro.props;
+
+/*
+ * La ciudad sale de `legal.jurisdiccion` y no de una constante nueva.
+ *
+ * "Argentina" a secas no alcanza para una búsqueda local como "diseño web
+ * Buenos Aires", pero escribir la ciudad a mano acá creaba un segundo lugar
+ * donde vive el mismo dato legal. `legal.jurisdiccion` ya dice "Ciudad
+ * Autónoma de Buenos Aires, Argentina": la primera parte ES la localidad.
+ *
+ * No se declara `streetAddress`: el estudio no atiende en un domicilio
+ * público. Una dirección parcial es válida en schema.org; una inventada sería
+ * exactamente la clase de afirmación que este archivo evita.
+ *
+ * El `?? legal.jurisdiccion` no es decoración: con `noUncheckedIndexedAccess`
+ * el índice `[0]` es `string | undefined`, y el compilador tiene razón en no
+ * asumir el formato de una cadena. Si algún día la jurisdicción se escribe sin
+ * coma, se publica entera en vez de romper el build o publicar `undefined`.
+ */
+const localidad = legal.jurisdiccion.split(',')[0]?.trim() ?? legal.jurisdiccion;
+
+/*
+ * `telephone` en formato E.164. `contact.whatsapp` guarda el número sin signos
+ * porque lo exige `wa.me`; acá lleva el `+` que esperan los consumidores de
+ * datos estructurados. Es el mismo dato, formateado distinto, derivado de una
+ * sola fuente.
+ */
+const telefono = `+${contact.whatsapp}`;
+
+/*
+ * El Person es CONDICIONAL a que haya un nombre real.
+ *
+ * `persona.nombre` puede volver a `null` por decisión, igual que Instagram o
+ * GTM. Si eso pasa, el grafo no debe declarar un Person vacío: un nodo sin
+ * nombre es ruido para el parser y una afirmación hueca para el modelo. Mismo
+ * criterio que usa `Persona.astro` para no renderizar el bloque.
+ */
+const person = persona.nombre
+  ? {
+      '@type': 'Person',
+      '@id': `${site.url}/#persona`,
+      name: persona.nombre,
+      ...(persona.rol ? { jobTitle: persona.rol } : {}),
+      worksFor: { '@id': `${site.url}/#organization` },
+    }
+  : null;
 
 const organization = {
   '@type': 'ProfessionalService',
@@ -20,9 +94,27 @@ const organization = {
   url: site.url,
   description: site.description,
   email: contact.email,
+  telephone: telefono,
   inLanguage: site.locale,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: localidad,
+    addressCountry: site.country,
+  },
   areaServed: { '@type': 'Country', name: 'Argentina' },
   knowsLanguage: ['es-AR'],
+  /*
+   * Qué sabe hacer el estudio, en términos que un modelo puede citar. No es
+   * una lista de tecnologías: son los servicios por los que alguien pregunta.
+   */
+  knowsAbout: [
+    'Diseño de páginas web',
+    'Desarrollo de landing pages',
+    'Sitios web para pymes y comercios',
+    'Sitios web para profesionales y marcas personales',
+  ],
+  // `founder` sólo si hay una persona declarada. Ver el comentario de `person`.
+  ...(person ? { founder: { '@id': `${site.url}/#persona` } } : {}),
   // `sameAs` sólo si hay un perfil real al que apuntar. Con el placeholder
   // anterior el JSON-LD declaraba como nuestra una cuenta de Instagram ajena,
   // que es exactamente el tipo de afirmación falsa que este archivo evita.
@@ -45,17 +137,47 @@ const offers = services.map((service) => ({
   serviceType: 'Diseño y desarrollo web',
   provider: { '@id': `${site.url}/#organization` },
   areaServed: { '@type': 'Country', name: 'Argentina' },
+  audience: { '@type': 'Audience', audienceType: service.audience },
   offers: {
     '@type': 'Offer',
     priceCurrency: currency.code,
     price: service.priceFrom,
-    priceValidUntil: undefined,
     availability: 'https://schema.org/InStock',
+    /*
+     * `priceNote` dice que el número final depende del alcance, que es lo que
+     * convierte este precio en un "desde" sin necesidad de un
+     * `priceSpecification` con `minPrice`. Se dejó `price` porque es el campo
+     * que más consumidores leen; si algún día hay rangos reales por paquete,
+     * ahí sí corresponde el `priceSpecification`.
+     */
     description: service.priceNote,
   },
 }));
 
-const graph = withServices ? [organization, website, ...offers] : [organization, website];
+/*
+ * El FAQPage va sólo donde está el acordeón: la home. Declararlo en las
+ * páginas legales afirmaría que esas preguntas se responden ahí, y no es así.
+ */
+const faqPage = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/#faq`,
+  inLanguage: site.locale,
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const graph = [
+  organization,
+  website,
+  ...(person ? [person] : []),
+  ...(withServices ? [...offers, faqPage] : []),
+];
 
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---

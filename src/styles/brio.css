@@ -1,0 +1,486 @@
+/* ==========================================================================
+   "Tinta y brasa" — piezas compartidas por los capítulos de la home.
+
+   Sólo vive acá lo que usan DOS o más secciones. Todo lo demás va en el
+   `<style>` del componente, que Astro encapsula.
+
+   Los tokens están en el `@theme` de global.css. Acá no se declara ni un
+   color nuevo: si hace falta uno, va allá.
+   ========================================================================== */
+
+/* ── Los títulos vuelven a heredar ─────────────────────────────────────────
+
+   `global.css` pinta `color` y `font-family` DIRECTAMENTE sobre `h1..h4`
+   dentro de `@layer base`, para la serif editorial del tema anterior.
+
+   Una declaración puesta en el elemento no se vence heredando. Por más que
+   `.brio-sec--tinta` ponga `color: hueso` en la sección, el `h2` de adentro
+   se vuelve a pintar con el color del tema y queda TINTA SOBRE TINTA. Es lo
+   que pasó: los títulos de Precios, Proceso y Preguntas eran invisibles en la
+   primera captura, y el de la portada también.
+
+   Esto no es un problema de especificidad y no se arregla con `!important`:
+   `brio.css` no vive en ninguna capa, y el CSS sin capa va DESPUÉS de todas
+   las capas en la cascada. Con nombrar las clases alcanza y sobra.
+
+   `color: inherit` restituye la herencia que la regla de elemento cortó, así
+   cada capítulo sigue decidiendo el color de sus títulos con un solo `color:`
+   en la sección, que es como está escrito el resto del sistema.
+
+   El peso y el tracking no se tocan acá: cada clase ya los declara en su
+   componente, con la especificidad del scope de Astro, que es mayor. */
+
+.brio-cab__titulo,
+.portada__titulo,
+.contacto__titulo,
+.estudio__titulo,
+.falla__titulo,
+.paso__titulo,
+.trabajo__marca,
+.paquete__nombre {
+  color: inherit;
+  font-family: var(--font-brio-sans);
+  margin: 0;
+}
+
+/* ── Botones ───────────────────────────────────────────────────────────── */
+
+.brio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  /* 3.375rem = 54px. Por encima del mínimo de 44px de WCAG 2.5.5. */
+  min-height: 3.375rem;
+  padding-inline: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-brio);
+  font-family: var(--font-brio-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart);
+}
+
+/* La flecha avanza en el hover. Es el único movimiento de un botón. */
+.brio-btn__flecha {
+  flex: none;
+  transition: transform var(--duration-base) var(--ease-out-quart);
+}
+
+.brio-btn:hover .brio-btn__flecha {
+  transform: translateX(3px);
+}
+
+/*
+ * Brasa con tinta encima: 6.38:1 medido. El naranja cumple AA en los dos
+ * sentidos, y por eso puede ser a la vez acento y fondo de botón.
+ */
+/*
+ * ── Cuál de los dos brasas, lo decide la SUPERFICIE ──────────────────────
+ *
+ * brasa-500 es un naranja claro: brilla sobre tinta y se apaga sobre papel.
+ * brasa-600 es al revés. No hay uno que sirva para los dos fondos, y elegir
+ * mal no se ve a ojo, se ve midiendo:
+ *
+ *   brasa-500 sobre tinta  → 6.38:1    brasa-500 sobre papel → 2.78:1
+ *   brasa-600 sobre papel  → 5.19:1
+ *
+ * WCAG 1.4.11 pide 3:1 para que un control se distinga de lo que lo rodea.
+ * O sea que el mismo botón que está perfecto en la portada queda por debajo
+ * del mínimo en el formulario, y nadie lo nota porque sigue siendo naranja.
+ *
+ * Ya pasó dos veces escribiendo esto: una al igualar el botón del panel de
+ * celular con el de la barra, y otra con el submit del formulario, que vivía
+ * a 3.1:1 sobre la tarjeta blanca.
+ *
+ * Por eso el componente no elige el color: lo pide. El contenedor claro
+ * declara el suyo y el botón lo toma. El valor por omisión es el de tinta,
+ * porque la portada es lo primero que existió.
+ */
+.brio-btn--brasa {
+  background-color: var(--brio-accion, var(--color-brasa-500));
+  color: var(--brio-accion-texto, var(--color-tinta-950));
+}
+
+.brio-btn--brasa:hover {
+  background-color: var(--brio-accion-hover, #ff7240);
+}
+
+/* Las superficies claras piden el tono oscuro de la familia. */
+.brio-sec--hueso,
+.estudio,
+.contacto {
+  --brio-accion: var(--color-brasa-600);
+  --brio-accion-texto: var(--color-hueso-50);
+  --brio-accion-hover: #9c3008;
+}
+
+/* Sobre tinta: sólo contorno, para que no compita con el botón de brasa. */
+.brio-btn--linea {
+  border-color: rgb(255 255 255 / 0.24);
+  color: var(--color-hueso-50);
+  font-weight: 500;
+}
+
+.brio-btn--linea:hover {
+  border-color: rgb(255 255 255 / 0.6);
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+/* Tinta plena: el botón de los capítulos claros, donde la brasa grita. */
+.brio-btn--tinta {
+  background-color: var(--color-tinta-950);
+  color: var(--color-hueso-50);
+}
+
+.brio-btn--tinta:hover {
+  background-color: #2a2a33;
+}
+
+.brio-btn--ancho {
+  width: 100%;
+}
+
+/* ── Secciones ─────────────────────────────────────────────────────────── */
+
+.brio-sec {
+  padding: 6.875rem 1.75rem;
+  font-family: var(--font-brio-sans);
+}
+
+/* Los dos fondos que alternan por toda la home. */
+.brio-sec--tinta {
+  background-color: var(--color-tinta-950);
+  color: var(--color-hueso-50);
+}
+
+.brio-sec--hueso {
+  background-color: var(--color-hueso-50);
+  color: var(--color-tinta-950);
+}
+
+.brio-sec__in {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 77.5rem;
+  margin-inline: auto;
+}
+
+/*
+ * El encabezado de capítulo: título a la izquierda, apoyo a la derecha,
+ * los dos alineados por la BASE y no por el centro. Es lo que hace que el
+ * párrafo corto parezca colgado del título en vez de flotando al lado.
+ */
+.brio-cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+
+.brio-cab__dicho {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 42.5rem;
+}
+
+/* La etiqueta numerada. La mono marca que es un dato, no una frase. */
+.brio-cab__ante {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-family: var(--font-brio-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brio-cab__punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.brio-cab__titulo {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.brio-cab__apoyo {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Sobre tinta */
+.brio-sec--tinta .brio-cab__ante {
+  color: var(--color-gris-400);
+}
+.brio-sec--tinta .brio-cab__punto {
+  background: var(--color-brasa-500);
+}
+.brio-sec--tinta .brio-cab__apoyo {
+  color: var(--color-gris-300);
+}
+
+/* Sobre hueso: el naranja se oscurece a brasa-600 para cumplir AA. */
+.brio-sec--hueso .brio-cab__ante {
+  color: var(--color-piedra-400);
+}
+.brio-sec--hueso .brio-cab__punto {
+  background: var(--color-brasa-600);
+}
+.brio-sec--hueso .brio-cab__apoyo {
+  color: var(--color-piedra-600);
+}
+
+/* ── Enlaces sobre tinta ───────────────────────────────────────────────── */
+
+.brio-enlace {
+  color: var(--color-brasa-400);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) var(--ease-out-quart);
+}
+
+.brio-enlace:hover {
+  color: var(--color-brasa-300);
+}
+
+@media (max-width: 56.25rem) {
+  .brio-sec {
+    padding-block: 4.5rem;
+  }
+
+  .brio-sec__in {
+    gap: 2.5rem;
+  }
+}
+
+/* ── La barra, sobre la home de tinta ──────────────────────────────────────
+
+   La barra es compartida: la usan la home, `/gracias`, el 404 y las legales.
+   En esas otras páginas sigue al tema conmutable y está bien así. Pero la
+   home ya no sigue al tema: sus capítulos tienen color fijo.
+
+   Por eso el tono de la barra se declara ACÁ y sólo para la home, con
+   `:has(.portada)`. Sin eso pasaban dos cosas, las dos medidas:
+
+     — arriba del todo, los enlaces salían `#4e453a` sobre `#0a0a0c`, o sea
+       1.1:1 contra el fondo de la portada. No se leían;
+     — al scrollear, la barra se ponía crema al 92 % y cruzaba los capítulos
+       de tinta como un parche blanco.
+
+   Las reglas del tema viven en `@layer base`/`components` y las clases de
+   Tailwind en `@layer utilities`. `brio.css` no está en ninguna capa, y el
+   CSS sin capa va después de todas las capas en la cascada: le gana a las
+   tres sin pelear por especificidad y sin un solo `!important`.
+
+   Por qué la barra scrolleada va TINTA y no hueso: tiene que cruzar las dos
+   superficies. Sobre los capítulos claros contrasta sola; sobre los oscuros
+   se separa por el filete y el desenfoque. Una barra clara no tiene cómo
+   resolver el segundo caso. */
+
+body:has(.portada) [data-nav-tone] .nav__link {
+  color: var(--color-gris-300);
+}
+
+body:has(.portada) [data-nav-tone] .nav__link:hover {
+  color: var(--color-hueso-50);
+  border-color: var(--color-hueso-50);
+}
+
+body:has(.portada) [data-nav-tone] .marca__nombre,
+body:has(.portada) [data-nav-tone] [data-menu-toggle] {
+  color: var(--color-hueso-50);
+}
+
+/* El fondo scrolleado. `bg-surface/92` pone crema; acá se reemplaza por
+   tinta con el mismo desenfoque y el filete de la paleta. */
+body:has(.portada) #site-nav[data-nav-tone='sobre-papel'] {
+  background-color: rgb(10 10 12 / 0.88);
+  border-bottom-color: rgb(255 255 255 / 0.1);
+}
+
+/* ── El panel de celular ───────────────────────────────────────────────────
+
+   Vive FUERA del `<header>` —ver el comentario del bug de `backdrop-filter`
+   en Nav.astro— así que los selectores de arriba no lo alcanzan y necesita
+   los suyos.
+
+   Su SUPERFICIE no se toca: sigue siendo papel claro. Es una hoja modal que
+   se superpone a la página, no un tramo del recorrido, y el contraste, el
+   foco y la trampa de tabulación ya están resueltos ahí. Desde que la home
+   lleva `tema-fijo` además es determinista: antes, con tema oscuro guardado,
+   quedaba en `rgb(37 29 22)`.
+
+   Lo que SÍ se corrige es lo que contradice al resto del sitio. Medido con
+   el panel abierto:
+
+     — los enlaces salían en Instrument Serif, la tipografía de la dirección
+       anterior, mientras los mismos cuatro rótulos de la barra salen en
+       Geist;
+     — el botón decía "Pedir propuesta" en cobre `rgb(143 90 36)` y el de la
+       barra dice "Pedir propuesta" en brasa. La MISMA acción, con el mismo
+       rótulo, en dos colores.
+
+   Ninguno de los dos era un problema de contraste: daban 15.92:1 y 5.51:1.
+   Era un problema de que en celular —que es por donde entra la mayoría— la
+   puerta de navegación hablaba otro idioma que la página. */
+
+body:has(.portada) [data-menu-panel],
+body:has(.portada) .menu-hoja__enlace {
+  font-family: var(--font-brio-sans);
+}
+
+/* ── brasa-600 acá, brasa-500 en la barra. No es un descuido ──────────────
+
+   El primer intento usó brasa-500 en los dos, que es lo que parece coherente
+   y es lo que está mal: el botón de la barra se apoya sobre la TINTA de la
+   portada y éste sobre el PAPEL del panel. Medido, brasa-500 sobre papel da
+   2.78:1 y WCAG 1.4.11 pide 3 para que un control se distinga de lo que lo
+   rodea. O sea que "igualar el color" dejaba el botón peor que el cobre que
+   tenía antes, que daba 5.15.
+
+   brasa-600 sobre papel da 5.19:1, y con el texto claro encima otros 5.19.
+   Es el mismo par que ya usa el globo flotante, por el mismo motivo: los dos
+   viven sobre superficies claras.
+
+   Lo que se iguala entre la barra y el panel no es el valor hexadecimal: es
+   la FAMILIA del acento. Un botón de acción del sitio es brasa; cuál de los
+   dos brasas lo decide el fondo que tiene debajo. */
+
+/* El botón del panel es un `.btn-brio` (el componente de la versión
+   anterior), no un `.brio-btn`, así que no lee las variables de arriba: se
+   le pasan explícitas. El tono es el de papel, por el mismo motivo. */
+body:has(.portada) [data-menu-panel] .btn-brio {
+  background-color: var(--color-brasa-600);
+  border-color: var(--color-brasa-600);
+  color: var(--color-hueso-50);
+}
+
+body:has(.portada) [data-menu-panel] .btn-brio:hover {
+  background-color: #9c3008;
+  border-color: #9c3008;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.portada) [data-nav-tone] .nav__link {
+    transition: none;
+  }
+}
+
+/* ── El colofón, en la home ────────────────────────────────────────────────
+
+   El propio Footer.astro explica su regla: «la página empieza y termina en la
+   nota más grave del tema puesto». Es una buena regla y se respeta; lo que
+   cambió es cuál es la nota más grave. En la home ya no la pone el tema: la
+   pone la portada, y es tinta.
+
+   Sin esto la página abría en tinta y cerraba en crema, con el capítulo de
+   Contacto —que también es claro— fundiéndose con el pie en una sola mancha
+   de papel de casi mil píxeles, sin jerarquía ni cierre.
+
+   El pie sigue siendo compartido. En `/privacidad`, `/terminos`, `/gracias` y
+   el 404 no entra por `:has(.portada)` y conserva el comportamiento de tema
+   que ya tenía. */
+
+body:has(.portada) footer {
+  background-color: var(--color-tinta-950);
+  border-top-color: rgb(255 255 255 / 0.1);
+  font-family: var(--font-brio-sans);
+}
+
+body:has(.portada) footer p {
+  color: var(--color-gris-400);
+}
+
+body:has(.portada) footer a {
+  color: var(--color-gris-300);
+}
+
+body:has(.portada) footer a:hover {
+  color: var(--color-hueso-50);
+}
+
+body:has(.portada) footer .marca__nombre {
+  color: var(--color-hueso-50);
+}
+
+/* El rótulo de columna va en brasa, no en el cobre del tema anterior: es el
+   mismo acento que marca los capítulos arriba. */
+body:has(.portada) .pie__rotulo {
+  color: var(--color-brasa-400);
+  font-family: var(--font-brio-mono);
+  border-bottom-color: rgb(255 255 255 / 0.14);
+}
+
+/* El filete que separa el colofón legal. Es una utilidad de Tailwind y vive
+   en `@layer utilities`; acá se reemplaza por el filete de la paleta. */
+body:has(.portada) footer .border-border-strong {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* ── El botón flotante de WhatsApp, en la home ─────────────────────────────
+
+   Venía en `bg-cta`, que es el cobre del tema anterior: #8f5a24. Flotando
+   encima de una página cuyo acento es la brasa, era un segundo acento sin
+   nada que lo justifique, y el ojo lee dos naranjas distintos como un error
+   de impresión antes que como una jerarquía.
+
+   Va en brasa-600 y no en brasa-500 por el mismo motivo de siempre: es el
+   único de la familia que aguanta texto encima. El 500 es para filetes y
+   para texto grande sobre tinta, no para esto. */
+
+body:has(.portada) [data-source='fab'] {
+  background-color: var(--color-brasa-600);
+  color: var(--color-hueso-50);
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+body:has(.portada) [data-source='fab']:hover {
+  background-color: var(--color-brasa-500);
+}
+
+/* ── El CTA de la barra, en la home ────────────────────────────────────────
+
+   Medido: fondo `rgb(27 21 18)` sobre la portada `rgb(10 10 12)`, o sea
+   1.1:1. El botón no se veía: flotaba su texto blanco sobre el fondo de
+   tinta, sin recuadro visible.
+
+   Es exactamente el defecto que `menu-scrolleado.spec.ts` ya había atrapado
+   una vez —su comentario dice «con el bug, esto valía 1.00»— y volvió por el
+   mismo motivo: `bg-accent` es el acento del TEMA, el tema claro lo resuelve
+   en carbón, y la portada dejó de seguir al tema.
+
+   Se resuelve igualando el botón de la barra al de la portada, que es lo que
+   además corresponde: son la misma acción. Brasa de fondo y tinta encima, no
+   al revés. El texto oscuro sobre el naranja es lo que da los 4.5:1; con
+   texto claro, brasa-500 queda en 4.08:1 y no alcanza para 16px. */
+
+body:has(.portada) [data-nav] .btn-brio {
+  background-color: var(--color-brasa-500);
+  border-color: var(--color-brasa-500);
+  color: var(--color-tinta-950);
+}
+
+body:has(.portada) [data-nav] .btn-brio:hover {
+  background-color: #ff7240;
+  border-color: #ff7240;
+}

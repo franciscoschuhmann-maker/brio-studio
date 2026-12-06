@@ -56,11 +56,29 @@ function init(): void {
       const href = control.getAttribute('href') ?? '';
       const etiqueta = (control.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
 
+      /*
+       * Los nombres de destino son del EMBUDO, no del markup.
+       *
+       * 'precios' y 'portfolio' son las etiquetas que ya viajan a Ads y a GA4;
+       * renombrarlas cortaría la serie histórica en dos y haría incomparable
+       * cualquier medición de antes del rediseño. Lo que cambia es qué anclas
+       * caen en cada una.
+       *
+       * Por eso la lista de anclas crece en vez de reemplazarse: `#soluciones`
+       * y `#portfolio` son de la versión anterior y siguen vivas en enlaces
+       * viejos, campañas ya publicadas y marcadores de gente que entró antes.
+       * Un clic que llegue por ahí tiene que contarse en el mismo balde.
+       */
       let destino: string | null = null;
       if (href.includes('#contacto')) destino = 'contacto';
-      else if (href.includes('#precios') || href.includes('#soluciones')) destino = 'precios';
+      else if (
+        href.includes('#precios') ||
+        href.includes('#servicios') ||
+        href.includes('#soluciones')
+      )
+        destino = 'precios';
       else if (href.startsWith('/demos/')) destino = 'demo';
-      else if (href.includes('#portfolio')) destino = 'portfolio';
+      else if (href.includes('#trabajos') || href.includes('#portfolio')) destino = 'portfolio';
       else if (control.getAttribute('type') === 'submit') destino = 'envio';
 
       // Lo que no empuja a la conversión no se mide. Un enlace al aviso legal

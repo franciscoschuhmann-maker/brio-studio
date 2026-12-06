@@ -5,6 +5,18 @@ import Marca from '@/components/ui/Marca.astro';
 const year = new Date().getFullYear();
 
 /*
+ * Las anclas de este pie apuntan a los capítulos de la home.
+ *
+ * Eran `/#soluciones` y `/#portfolio`, y con el rediseño quedaron colgando:
+ * los capítulos pasaron a llamarse `#servicios` y `#trabajos`. Dos enlaces a
+ * ninguna parte en TODAS las páginas, porque el pie es compartido.
+ *
+ * No se vuelve a romper en silencio: `tests/e2e/anclas.spec.ts` recorre cada
+ * página, junta los `href` con almohadilla y falla si uno no encuentra su
+ * `id`. Si renombrás un capítulo, el que avisa es el test.
+ */
+
+/*
  * Los enlaces de las listas llevan `inline-block py-1`.
  *
  * Medían 22px de alto y WCAG 2.5.8 pide 24×24 para un objetivo táctil. La
@@ -43,7 +55,7 @@ const year = new Date().getFullYear();
             services.map((service) => (
               <li>
                 <a
-                  href={`/#soluciones`}
+                  href="/#servicios"
                   class="text-text-muted hover:text-text inline-block rounded-sm py-1 transition-colors duration-[160ms]"
                 >
                   {service.name}
@@ -53,7 +65,7 @@ const year = new Date().getFullYear();
           }
           <li>
             <a
-              href="/#portfolio"
+              href="/#trabajos"
               class="text-text-muted hover:text-text inline-block rounded-sm py-1 transition-colors duration-[160ms]"
             >
               Ejemplos conceptuales

@@ -4,12 +4,198 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
 - **Rol:** integrador designado
-- **Fecha:** 2026-08-15
-- **Worktree:** `E:\APPS\LANDING-PROYECTO-V2`
-- **Rama de git:** `claude/redisenio-conversion-v2` (`claude-v2` es la rama de
-  Cloudflare Pages, no de git)
-- **`main`:** `a9223e3`, **sin tocar**
-- **Estado:** limpio
+- **Fecha:** 2026-12-05
+- **Worktree:** `E:\APPS\BRIO STUDIO\LANDING PROYECTO`
+- **Rama de git:** `claude/rediseno-brio`, apilada sobre `claude/seo-aeo`
+  (`6d1b507`)
+- **`main`:** **sin tocar**
+- **Estado:** `verify` verde · 297 e2e verdes · listo para revisar
+
+---
+
+## Etapa: dirección visual "tinta y brasa" (última)
+
+La home se rehizo entera desde una maqueta compartida. El detalle está en
+`docs/PROJECT_STATE.md` § Fase 25. Acá va sólo lo que importa para el handoff.
+
+### Lo que hay que saber antes de tocar nada
+
+**1 · Las anclas de la home cambiaron de nombre.**
+
+```
+#soluciones → #servicios        #portfolio → #trabajos
+```
+
+Si tenés algo apuntando a las viejas, está roto. El pie y la barra de las
+demos lo estaban y ya se arreglaron. Hay un test nuevo en
+`tests/e2e/anclas.spec.ts` que recorre las ocho páginas y falla si un `href`
+con almohadilla no encuentra su `id`.
+
+**2 · `brio.css` no vive en ninguna capa, y eso es deliberado.**
+
+El CSS sin capa va DESPUÉS de todas las capas en la cascada, así que le gana a
+`@layer base` (los tokens del tema) y a `@layer utilities` (Tailwind) sin
+pelear por especificidad y sin un solo `!important`. Es lo que permite que la
+home tenga paleta fija mientras el resto del sitio sigue al tema.
+
+Si movés `brio.css` adentro de una capa, se cae todo eso de golpe.
+
+**3 · La regla que más veces mordió.**
+
+`global.css` pinta `color` y `font-family` DIRECTAMENTE sobre `h1..h4` dentro
+de `@layer base`. Una declaración puesta en el elemento **no se vence
+heredando**: por más que la sección declare el color, el título se repinta
+con el del tema y queda tinta sobre tinta.
+
+Pasó tres veces en una sola pasada. Cada clase de título nueva hay que sumarla
+a la lista de `brio.css`. Y ahora hay un guardián en `home.spec.ts` que
+recorre TODOS los títulos de la home y nombra el que falta.
+
+**4 · Lo compartido asume cosas del hero.**
+
+`nav.ts` preguntaba por `.hero` para decidir el tono de la barra, y
+`whatsapp.ts` busca `[data-hero-end]` para saber cuándo mostrar el globo. Los
+dos fallaban en silencio con la portada nueva: la barra arrancaba con texto a
+1.1:1 y el globo aparecía desde el scroll 0.
+
+Si agregás una portada nueva, esas dos marcas van con ella.
+
+**5 · El tono del acento lo decide la superficie, no el componente.**
+
+`brasa-500` y `brasa-600` NO son intercambiables. El 500 da 6.38:1 sobre tinta
+y 2.78:1 sobre papel; el 600 al revés. WCAG 1.4.11 pide 3.
+
+Por eso `.brio-btn--brasa` no elige color: lo pide con `var(--brio-accion)`, y
+`.brio-sec--hueso`, `.estudio` y `.contacto` declaran el suyo. Si agregás una
+superficie clara con un botón de acción, declarale las tres variables o el
+botón va a salir con el tono de tinta y nadie lo va a notar a ojo.
+
+**6 · La home lleva `temaFijo` y no tiene interruptor.**
+
+Es la misma prop que usan las demos. Saca el botón y clava los tokens: sin lo
+segundo, todo lo que la paleta no repinta explícito seguía al tema guardado.
+`tests/e2e/tema.spec.ts` compara la home consigo misma con y sin preferencia y
+exige que sea idéntica.
+
+**7 · La marca es SVG y el isotipo se llena si tocás el sentido del path.**
+
+La B es un solo path con cuatro subcaminos: dos cuerpos en un sentido de giro
+y dos contraformas en el contrario. Con `fill-rule: nonzero` eso es lo único
+que hace los huecos. Un optimizador de SVG que normalice el sentido llena la
+letra sin romper nada del código. Está en CLAUDE.md y lo vigila
+`tests/e2e/marca.spec.ts`, que lo dibuja en un canvas en vez de leer
+atributos.
+
+El logotipo es Outfit 700 con tracking -45/1000 em, convertido a contornos.
+Outfit NO está instalada en el proyecto: se usó para generar el path y nada
+más. Si hay que regenerarlo, `docs/LOGO_NUEVO.md` tiene todos los números.
+
+**8 · El acento del sitio ya no es un color propio: es el de la marca.**
+
+`--color-marca: #fd4614` es la fuente y `--color-brasa-500` la referencia con
+`var()`. Tailwind v4 lo resuelve bien dentro de `@theme` —verificado en el CSS
+construido, no asumido—. Eran dos naranjas a ΔE ≈ 8.
+
+La regla que hay que respetar si tocás la paleta: **500 para tinta, 600 para
+papel.** No son dos tonos a elección, son dos superficies. Medido en la home
+construida con el fondo real de cada elemento: el 500 da 5.71 · 5.35 · 5.00
+sobre tinta-950/900/800, y el 600 da 5.91 · 5.19 · 4.62 sobre
+blanco/hueso-50/100. No existe un solo `brasa-500` sobre superficie clara en
+todo el sitio.
+
+**La trampa que me costó encontrar:** la sombra del paquete destacado tenía el
+acento viejo escrito a mano como `rgb(255 91 31 / 0.55)`. En DECIMAL. Un
+`rg ff5b1f` sobre el fuente no lo encontraba, y sólo apareció grepeando el CSS
+construido, donde Lightning CSS ya lo había pasado a `#ff5b1f8c`. Si volvés a
+mover la paleta, buscá los dos formatos o revisá el `dist`.
+
+**9 · El nombre comercial lleva tilde, y no alcanzó con `site.ts`.**
+
+`site.name` es "Brío Studio" (í precompuesta, U+00ED). El dominio y la casilla
+siguen sin tilde: son direcciones, no el nombre.
+
+Lo que importa para la próxima vez que alguien toque el nombre: **estaba
+escrito a mano en cuatro lugares.** La firma de "Quién está detrás", los cinco
+prefills de WhatsApp, el test de SEO que medía el `<title>` con el nombre en
+duro, y un `shortName: 'Brio'` que no usaba nadie desde que la marca pasó a
+contornos.
+
+Los de WhatsApp son el caso a recordar: viven en `href` y `data-wa-text`, o sea
+**fuera del texto**. Mi primer guardián recorría sólo nodos de texto y se los
+perdió a los seis. Ahora mira texto Y atributos, decodificando los `href`.
+
+**La trampa que encontré probando en negativo:** rompí a propósito el `href`
+renderizado y el test siguió pasando. No era un agujero del test: `whatsapp.ts`
+**reescribe el `href` desde `data-wa-text` al cargar**, así que una
+discrepancia entre las dos copias es invisible y sólo la sufre quien no tenga
+JavaScript. Las unifiqué en una constante por mensaje.
+
+### Qué NO toqué, y por qué
+
+- **La superficie del panel del menú móvil** sigue en papel claro, y eso es
+  deliberado: es una hoja modal con el contraste, el foco y la trampa de
+  tabulación ya resueltos. Sí se le corrigió la tipografía y el color del
+  botón, que hablaban el idioma del tema anterior. Vive fuera del `<header>`
+  —ver el bug de `backdrop-filter` en `Nav.astro`— así que necesita sus
+  propios selectores.
+- **`src/components/sections/`** quedó entero aunque la home ya no lo use, para
+  que el diff del rediseño se pueda leer. Lo mismo `src/scripts/visor.ts`.
+- **El interruptor de tema.** En la home ya no hace nada y es una decisión de
+  producto, no mía.
+
+---
+
+## Etapa anterior: SEO y AEO para buscadores de IA
+
+Auditoría integral de SEO y corrección de cinco defectos. El detalle completo
+—qué estaba bien, qué se corrigió y qué queda— está en `docs/PROJECT_STATE.md`.
+Acá va sólo lo que importa para el handoff con Codex.
+
+### Aviso para quien siga: el árbol está sucio a propósito
+
+`claude/seo-aeo` se creó **en el lugar**, sin `git stash` y sin cambiar de
+árbol. No fue comodidad: `src/components/sections/` estaba entero como
+untracked mientras los archivos viejos figuraban staged como borrados. Un
+`git stash -u` sobre ese estado es donde se pierde trabajo.
+
+El commit se hizo con pathspec explícito:
+
+```
+git commit -m "..." -- src/components/seo/Schema.astro \
+  src/components/seo/BaseHead.astro src/pages/llms.txt.ts \
+  astro.config.mjs tests/unit/seo.test.js
+```
+
+Y no con `git add` + `git commit`, porque el índice **ya traía staged 3548
+líneas de borrados de la V2** antes de que esta sesión empezara. Un
+`git add` de los archivos de SEO seguido de `commit` se los habría llevado
+puestos. Se verificó con `git diff --cached --stat` antes de commitear, y con
+`git status` después: la V2 quedó byte por byte como estaba.
+
+**Si vas a mergear esta rama, mirá el estado del árbol primero.**
+
+### `npm run verify` está rojo, y hay que saber por qué
+
+`npm run lint` falla en `src/components/layout/Footer.astro` y
+`src/config/site.ts`. Los dos son de la V2 sin commitear y **ya fallaban antes
+de esta sesión** — se corrió el lint como línea de base justamente para poder
+afirmarlo. No se corrieron sobre ellos ni `prettier --write` ni `npm run
+format`: son archivos en vuelo de otra tarea y no corresponde tocarlos.
+
+Se arregla con `npm run format` cuando la V2 se cierre.
+
+Los gates del commit de SEO se corrieron por separado y pasaron: `prettier
+--check` en sus cinco archivos (sin cambios), `astro check` con 0 errores,
+45 tests unitarios en verde (28 que ya existían + 17 nuevos) y `build`
+completo con `/llms.txt` y el sitemap generados.
+
+### Trampa nueva, registrada
+
+`legal.jurisdiccion.split(',')[0].trim()` **no compila** en este proyecto.
+Con `noUncheckedIndexedAccess` el índice `[0]` es `string | undefined`, y
+`astro check` lo frena. Se resolvió con `?.trim() ?? legal.jurisdiccion`, que
+además deja el comportamiento definido si algún día la jurisdicción se escribe
+sin coma. No se usó `!`.
 
 ---
 

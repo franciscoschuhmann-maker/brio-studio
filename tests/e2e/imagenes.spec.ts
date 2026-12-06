@@ -148,30 +148,38 @@ test.describe('Capturas del portfolio', () => {
     await page.goto('/');
 
     /*
-     * El dominio estaba escrito a mano en dos componentes: al cambiar qué demo
-     * protagonizaba el escenario, la barra seguía diciendo el de la anterior.
+     * Un defecto que ya apareció TRES veces en este proyecto, siempre igual
+     * de distinto:
      *
-     * En esta pasada volvió a pasar de otra forma: el escenario nuevo armaba el
-     * dominio a partir del nombre de la marca, y "Nodal Ingeniería" daba
-     * `nodal-ingeniería.example`, con acento y sin parecerse al dominio real de
-     * la demo. Ahora sale de `demoDomain`, que es el campo que ya existía.
+     *   1. el dominio estaba escrito a mano en dos componentes, y al cambiar
+     *      qué demo protagonizaba el hero la barra seguía diciendo el de la
+     *      anterior;
+     *   2. después se armaba a partir del nombre de la marca, y "Nodal
+     *      Ingeniería" daba `nodal-ingeniería.example`, con acento;
+     *   3. con el rediseño, el dominio pasó a salir de `demoDomain` —bien—
+     *      pero la CAPTURA de la maqueta quedó fija en "cafeteria". Dos
+     *      fuentes para el mismo dato otra vez, sólo que al revés.
      *
-     * La prueba recorre el riel y comprueba, proyecto por proyecto, que la
-     * barra visible y la captura del riel hablen del mismo mundo.
+     * Por eso la prueba no comprueba un valor: comprueba que el dominio y la
+     * captura hablen del MISMO mundo, sea cual sea el que protagonice.
+     *
+     * Ya no hay riel que recorrer: la portada muestra una sola maqueta.
      */
-    const barras = page.locator('#portfolio .caso__dominio');
-    // Sin esto la prueba pasa en vacío el día que cambie el nombre de la clase.
-    expect(await barras.count()).toBeGreaterThan(0);
+    const dominio = (await page.locator('.maqueta__dominio').innerText()).trim();
+    const captura = (await page.locator('.maqueta__captura').getAttribute('src')) ?? '';
 
-    for (const mundo of worlds) {
-      await page.locator('#portfolio [data-visor-tab="' + mundo.id + '"]').click();
+    const mundo = worlds.find((w) => w.demoDomain === dominio);
+    expect(mundo, `"${dominio}" no es el dominio de ninguna demo`).toBeDefined();
+    expect(captura, `la barra dice ${dominio} y la pantalla muestra ${captura}`).toContain(
+      '/portfolio/' + mundo!.id + '-',
+    );
 
-      const visible = page.locator('#portfolio .caso__dominio:visible');
-      await expect(visible).toHaveCount(1);
-      expect((await visible.textContent())?.trim()).toBe(mundo.demoDomain);
-
-      const mini = page.locator('#portfolio [data-visor-tab="' + mundo.id + '"] img');
-      expect(await mini.getAttribute('src')).toContain('/portfolio/' + mundo.id + '-');
+    // Y el srcset tiene que apuntar al mismo mundo, no sólo el src.
+    const srcset = (await page.locator('.maqueta__captura').getAttribute('srcset')) ?? '';
+    for (const otro of worlds.filter((w) => w.id !== mundo!.id)) {
+      expect(srcset, `el srcset mezcla ${otro.id} con ${mundo!.id}`).not.toContain(
+        '/portfolio/' + otro.id + '-',
+      );
     }
   });
 });
