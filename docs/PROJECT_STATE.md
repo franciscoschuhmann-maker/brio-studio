@@ -102,13 +102,28 @@ Medido sobre `https://briostudio.com.ar`, no en local:
 > pintar. Medido: `complete: true` y `naturalWidth: 737`. Si volvés a verlo,
 > esperá dos segundos y sacá la captura de nuevo antes de tocar nada.
 
-### Lo único que queda del deploy
+### Indexación pedida — el deploy está cerrado
 
-Pedir indexación de la **HOME** en Search Console. El favicon nuevo no se
-refresca pidiendo el archivo del icono: Google no recorre un favicon porque se
-lo pidan, lo descubre cuando vuelve a la página que lo declara. Tarda de días a
-semanas, así que ver la marca anterior en los resultados durante la semana que
-viene es lo esperado, no un defecto.
+**2026-12-06.** Hecho. La propiedad de Search Console es de **dominio**
+(`sc-domain:briostudio.com.ar`), no de prefijo de URL. La inspección de
+`https://briostudio.com.ar/` dio **"La URL está en Google"** y se pidió la
+indexación: _"Se ha añadido la URL a una cola de rastreo prioritaria"_.
+
+No queda nada del deploy.
+
+**No vuelvas a pedirla.** Google lo dice en el mismo aviso: _"El hecho de
+enviar una página varias veces no implicará ningún cambio en su posición
+dentro de la cola ni en su prioridad"_. Pedirla de nuevo porque el favicon
+todavía se ve viejo no acelera nada; sólo gasta la cuota diaria.
+
+Y lo que se pidió es la **HOME**, no `/favicon-96.png`. Suena al revés, pero
+Google no rastrea un favicon porque se lo pidan: lo descubre cuando vuelve a
+rastrear la página que lo declara en el `<head>`. Inspeccionar el archivo del
+icono no hace absolutamente nada.
+
+El refresco tarda de días a semanas. Ver la marca anterior en los resultados
+durante la semana siguiente es lo ESPERADO, no un defecto que haya que
+arreglar.
 
 ### El rediseño está completo
 
