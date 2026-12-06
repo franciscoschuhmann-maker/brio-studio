@@ -53,8 +53,8 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-**2026-12-06.** Hay seis commits en `claude/gracias-tinta-brasa` que NO están
-en `main` ni desplegados:
+**2026-12-06.** El rediseño está **integrado a `main` y en producción**. No
+queda trabajo sin publicar.
 
 | commit    | qué                                                |
 | --------- | -------------------------------------------------- |
@@ -64,25 +64,51 @@ en `main` ni desplegados:
 | `ba3ab6b` | el OG y el favicon mostraban la identidad anterior |
 | `15e3cb0` | estado del portfolio y los assets de marca         |
 | `cf9a192` | las legales y la 404 pasan a tinta y brasa         |
+| `94d4c49` | el permiso de los titulares deja de bloquear       |
+| `34f2acf` | merge a `main`                                     |
 
-`npm run verify` verde y 351 pruebas e2e en verde.
+Desplegado con
+`npx wrangler pages deploy dist --project-name landing-proyecto --branch main`.
+El proyecto de Pages que sirve `briostudio.com.ar` y `www.briostudio.com.ar`
+es **`landing-proyecto`**; `landing-proyecto-preview` es otro y no es el que
+ve el público.
 
-**El permiso de los titulares está dado.** El portfolio muestra dos sitios de
-clientes reales con nombre, captura y dominio —`paulaalaimo.com.ar` y
-`claroscuras.com`—, y Francisco confirmó el 2026-12-06 que las dos personas
-están de acuerdo con figurar. Queda anotado porque no es una formalidad: los
-términos del sitio AFIRMAN que esos trabajos "se muestran con el conocimiento
-de sus titulares", así que ese permiso es lo que sostiene una cláusula del
-contrato. Si alguno de los dos cambia de opinión, hay que sacar la tarjeta de
-`src/data/publicados.ts` y sus capturas de `public/portfolio/`, no sólo el
-enlace.
+**El permiso de los titulares está dado.** Francisco lo confirmó el
+2026-12-06. Queda anotado porque no es una formalidad: los términos del sitio
+AFIRMAN que esos trabajos "se muestran con el conocimiento de sus titulares",
+así que ese permiso es lo que sostiene una cláusula del contrato. Si alguno de
+los dos cambia de opinión, hay que sacar la tarjeta de `src/data/publicados.ts`
+y sus capturas de `public/portfolio/`, no sólo el enlace.
 
-Ya no queda nada que bloquee el deploy:
-`git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
-`npm run verify`, `npx wrangler pages deploy dist` **desde la raíz del
-proyecto** (en `cmd` el cambio de unidad necesita `cd /d`). Después del deploy,
-pedir indexación de la HOME en Search Console: el favicon nuevo no se refresca
-pidiendo el archivo del icono.
+### Qué se verificó contra el dominio real
+
+Medido sobre `https://briostudio.com.ar`, no en local:
+
+- Las nueve rutas responden 200 y `/no-existe` responde **404** de verdad.
+- `rel="canonical"` de la home es `https://briostudio.com.ar/`, y **no** hay
+  `x-robots-tag: noindex`.
+- Los tres iconos sirven 200: `/favicon.svg`, `/favicon-96.png` y
+  `/apple-touch-icon.png`. La tarjeta social `/og/default.png` ya muestra la
+  identidad nueva.
+- **La separación del portfolio se sostiene en producción**, que es la única
+  medición que importa para la honestidad: el grupo `publicados` tiene 2
+  tarjetas, **cero** rótulos "Proyecto conceptual" y los dos dominios reales;
+  el grupo `conceptuales` tiene 4 tarjetas, **cuatro** rótulos y ningún dominio
+  externo. Se comprobó leyendo el DOM del sitio publicado.
+
+> Al mirar las capturas, la tarjeta de Paula Alaimo aparece en blanco en el
+> primer cuadro. **No es un defecto.** Las dos imágenes del grupo publicado son
+> `loading="lazy"`, así que una captura tomada durante el scroll las agarra sin
+> pintar. Medido: `complete: true` y `naturalWidth: 737`. Si volvés a verlo,
+> esperá dos segundos y sacá la captura de nuevo antes de tocar nada.
+
+### Lo único que queda del deploy
+
+Pedir indexación de la **HOME** en Search Console. El favicon nuevo no se
+refresca pidiendo el archivo del icono: Google no recorre un favicon porque se
+lo pidan, lo descubre cuando vuelve a la página que lo declara. Tarda de días a
+semanas, así que ver la marca anterior en los resultados durante la semana que
+viene es lo esperado, no un defecto.
 
 ### El rediseño está completo
 
