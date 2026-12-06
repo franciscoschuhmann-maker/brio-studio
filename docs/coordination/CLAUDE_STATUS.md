@@ -4,12 +4,21 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 
 - **Agente:** Claude Code
 - **Rol:** integrador designado
-- **Fecha:** 2026-12-05
+- **Fecha:** 2026-12-06
 - **Worktree:** `E:\APPS\BRIO STUDIO\LANDING PROYECTO`
-- **Rama de git:** `claude/rediseno-brio`, apilada sobre `claude/seo-aeo`
-  (`6d1b507`)
-- **`main`:** **sin tocar**
-- **Estado:** `verify` verde · 297 e2e verdes · listo para revisar
+- **Rama de git:** `main` (el trabajo venía de `claude/rediseno-brio`)
+- **`main`:** **integrada** en el merge `fc70e02`, de `2cd91ad` al rediseño
+  completo. 12 commits. Sin conflictos.
+- **Pusheada:** **no.** `main` queda 13 commits adelante de `origin/main`.
+- **Desplegada:** **no.** El deploy es manual con
+  `npx wrangler pages deploy dist`, porque el proyecto de Pages tiene Git
+  Provider = No y un push no dispara build.
+- **Estado:** `verify` verde · **327** e2e verdes · `listo-para-produccion.mjs`
+  sin datos de mentira en los 24 archivos del build
+- **Codex:** no estaba integrando. Su rama
+  `codex/redisenio-identidad-humana` sigue sin integrar y su estado la deja
+  esperando revisión comercial. **Esa rama ahora diverge fuerte**: es otra
+  dirección visual sobre la misma home.
 
 ---
 

@@ -85,15 +85,34 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 
 ## Fase actual
 
-**Fase 25 — Dirección visual "tinta y brasa", EN RAMA, sin integrar.**
+**Fase 25 — Dirección visual "tinta y brasa", INTEGRADA a `main`.**
 
-> Rama `claude/rediseno-brio`, apilada sobre `claude/seo-aeo` (`6d1b507`).
-> `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
+> Merge `fc70e02` (`--no-ff`), que llevó `main` de `2cd91ad` a la dirección
+> nueva: 12 commits de `claude/rediseno-brio`, que incluyen la auditoría de
+> SEO, el rediseño completo de la home, la marca en contornos, el acento
+> unificado al naranja de la marca y el nombre con tilde.
 >
 > `npm run verify` verde (lint, typecheck, 47 unitarios, build).
 > `npx playwright test` verde: **327 pasan, 0 fallan**, 11 salteados.
 > (Los 16 nuevos son `marca.spec.ts`, que vigila el logo reconstruido y que el
 > nombre no pierda el tilde.)
+>
+> **`main` NO está pusheada**: queda 13 commits adelante de `origin/main`.
+> Tampoco se desplegó. El deploy es manual: `npx wrangler pages deploy dist`.
+
+> **Corrección de un hecho que este archivo venía afirmando mal.** Decía que
+> `main` estaba en `99b810e`. No era cierto desde octubre: `main` había
+> avanzado a `2cd91ad`, con el recuadro y el hover de los paquetes y el merge
+> de precio único. La rama del rediseño nace de `2cd91ad`, así que no se
+> perdió nada, pero el handoff mentía sobre la base.
+
+> **Un cambio de precio que conviene tener presente.** En octubre `4fe3445`
+> igualó los dos paquetes a $200.000 con el argumento de que "la diferencia
+> entre ellos es el público, no el precio". El rediseño de diciembre
+> (`a368e87`) los volvió a separar en $200.000 y $300.000, con su propio
+> argumento escrito en `site.ts`: el alcance de una web de empresa no es
+> comparable. Gana el de diciembre por ser posterior y estar razonado, pero
+> es una decisión comercial revertida, no un arrastre técnico.
 
 ### La marca nueva, en contornos
 
