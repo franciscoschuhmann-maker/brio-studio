@@ -100,24 +100,37 @@ El isotipo es **`#fd4614`** siempre —idéntico en la versión clara y en la
 oscura del logo— y el logotipo hereda del fondo. Por eso uno pide
 `--color-marca` y el otro `currentColor`.
 
-### Lo que queda por decidir: hay dos naranjas
+### Ya no hay dos naranjas
 
-`--color-marca` es `#fd4614` y `--color-brasa-500` es `#ff5b1f`. Están a
-**ΔE ≈ 8**: pegados se ve la juntura. En la barra el isotipo y el botón "Pedir
-propuesta" están a unos 800 px, así que no es escandaloso, pero es un
-descuido.
+Había dos, a **ΔE ≈ 8**: la marca en `#fd4614` y el acento en `#ff5b1f`.
+Pegados se veía la juntura. **Se unificaron**: ahora `--color-marca` es la
+fuente y `--color-brasa-500` la referencia con `var()`, así que no se pueden
+desincronizar.
 
-|                       | sobre tinta-950 | sobre hueso-50 |
-| --------------------- | --------------- | -------------- |
-| `#fd4614` (marca)     | 5.71:1          | 3.05:1         |
-| `#ff5b1f` (brasa-500) | 6.38:1          | 2.78:1         |
+Medido en la home construida, con el fondo real de cada elemento:
 
-Un logotipo está exento del mínimo de WCAG 1.4.11, así que no es un problema de
-accesibilidad sino de coherencia. **Mover `brasa-500` a `#fd4614` no rompe
-nada**: el botón del nav pasa de 6.38 a 5.71, que sigue siendo AA, y sobre
-papel MEJORA de 2.78 a 3.05. El guardián de contraste de `home.spec.ts` lo
-verifica solo. Es decisión de Francisco porque cambia el acento de todo el
-sitio.
+| uso                               | antes | hoy  |
+| --------------------------------- | ----- | ---- |
+| CTA del nav, sobre tinta-950      | 6.38  | 5.71 |
+| CTA del paquete, sobre tinta-900  | 5.97  | 5.35 |
+| chapa "Negocios", sobre tinta-800 | 5.58  | 5.00 |
+
+Todo lo demás quedó igual. **Sobre papel no cambió nada, y la razón importa:
+el sitio nunca pone `brasa-500` sobre una superficie clara** —ahí trabaja
+`brasa-600`, que no se tocó—. La regla del acento no es "dos tonos a elección"
+sino **500 para tinta, 600 para papel**.
+
+El de abajo de todo es la chapa a 5.00:1, que es fondo no textual (pide 3) y
+lleva tinta-950 encima a 5.71:1. No hay nada rozando el límite.
+
+### Un naranja viejo escondido en decimal
+
+Al unificar apareció `rgb(255 91 31 / 0.55)` escrito a mano en
+`Precios.astro`, la sombra del paquete destacado: el acento viejo, en decimal,
+**invisible para una búsqueda de hexa**. Pasó a
+`color-mix(in srgb, var(--color-brasa-500) 55%, transparent)`.
+
+Si volvés a tocar la paleta, buscá el color en decimal además de en hexa.
 
 ## Lo otro que queda: el tilde
 

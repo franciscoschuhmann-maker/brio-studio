@@ -90,6 +90,25 @@ El logotipo es Outfit 700 con tracking -45/1000 em, convertido a contornos.
 Outfit NO está instalada en el proyecto: se usó para generar el path y nada
 más. Si hay que regenerarlo, `docs/LOGO_NUEVO.md` tiene todos los números.
 
+**8 · El acento del sitio ya no es un color propio: es el de la marca.**
+
+`--color-marca: #fd4614` es la fuente y `--color-brasa-500` la referencia con
+`var()`. Tailwind v4 lo resuelve bien dentro de `@theme` —verificado en el CSS
+construido, no asumido—. Eran dos naranjas a ΔE ≈ 8.
+
+La regla que hay que respetar si tocás la paleta: **500 para tinta, 600 para
+papel.** No son dos tonos a elección, son dos superficies. Medido en la home
+construida con el fondo real de cada elemento: el 500 da 5.71 · 5.35 · 5.00
+sobre tinta-950/900/800, y el 600 da 5.91 · 5.19 · 4.62 sobre
+blanco/hueso-50/100. No existe un solo `brasa-500` sobre superficie clara en
+todo el sitio.
+
+**La trampa que me costó encontrar:** la sombra del paquete destacado tenía el
+acento viejo escrito a mano como `rgb(255 91 31 / 0.55)`. En DECIMAL. Un
+`rg ff5b1f` sobre el fuente no lo encontraba, y sólo apareció grepeando el CSS
+construido, donde Lightning CSS ya lo había pasado a `#ff5b1f8c`. Si volvés a
+mover la paleta, buscá los dos formatos o revisá el `dist`.
+
 ### Qué NO toqué, y por qué
 
 - **La superficie del panel del menú móvil** sigue en papel claro, y eso es

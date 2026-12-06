@@ -91,7 +91,8 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 > `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
 >
 > `npm run verify` verde (lint, typecheck, 47 unitarios, build).
-> `npx playwright test` verde: **311 pasan, 0 fallan**, 11 salteados.
+> `npx playwright test` verde: **323 pasan, 0 fallan**, 11 salteados.
+> (Los 12 nuevos son `marca.spec.ts`, que vigila el logo reconstruido.)
 
 ### La marca nueva, en contornos
 
@@ -107,8 +108,29 @@ está en `docs/LOGO_NUEVO.md`; lo que importa acá:
   path y nada más.
 - **Mata el CLS de la marca.** Era el 100 % del de la home, por las dos
   familias tipográficas que se cargaban tarde. Hay una prueba que lo vigila.
-- Quedan dos decisiones de Francisco: los dos naranjas (ΔE ≈ 8) y el tilde de
-  "Brío", que el dibujo tiene y `site.name` no.
+- Queda una decisión de Francisco: el tilde de "Brío", que el dibujo tiene y
+  `site.name` no.
+
+### El acento del sitio es el de la marca
+
+Eran dos naranjas a ΔE ≈ 8. Ahora `--color-marca: #fd4614` es la fuente y
+`--color-brasa-500` la referencia con `var()`, que Tailwind v4 resuelve sin
+problema dentro de `@theme` (verificado en el CSS construido).
+
+Medido en la home construida, con el fondo real de cada elemento vía
+`elementsFromPoint`:
+
+- `brasa-500` sobre tinta-950 / 900 / 800 → **5.71 · 5.35 · 5.00**
+- `brasa-600` sobre blanco / hueso-50 / 100 → **5.91 · 5.19 · 4.62** (no se tocó)
+
+**La regla no es "dos tonos a elección" sino 500 para tinta, 600 para papel.**
+En todo el sitio no hay un solo `brasa-500` sobre superficie clara, así que el
+cambio no toca el papel. Lo único que bajó es el CTA del nav, de 6.38 a 5.71,
+holgado sobre AA.
+
+De paso apareció un naranja viejo escrito a mano en `Precios.astro`, la sombra
+del paquete destacado: `rgb(255 91 31 / 0.55)`, **en decimal, invisible para
+una búsqueda de hexa**. Pasó a `color-mix()` sobre el token.
 
 ### El interruptor de tema salió de la home
 
@@ -138,12 +160,16 @@ dos veces: **brasa-500 y brasa-600 no son intercambiables.**
 
 |           | sobre tinta | sobre papel |
 | --------- | ----------- | ----------- |
-| brasa-500 | **6.38:1**  | 2.78:1      |
+| brasa-500 | **5.71:1**  | 3.05:1      |
 | brasa-600 | 3.35:1      | **5.19:1**  |
 
 WCAG 1.4.11 pide 3:1. O sea que igualar el botón del panel con el de la barra
 —que parece lo correcto— lo dejaba PEOR que el cobre que reemplazaba. Y el
 submit del formulario, sobre la tarjeta blanca, vivía a 3.1:1.
+
+> Los números de `brasa-500` son los de hoy, con el acento ya unificado al
+> naranja de la marca. Con el acento viejo (`#ff5b1f`) la fila decía 6.38 y
+> 2.78: el margen cambió, la conclusión no.
 
 Ahora `.brio-btn--brasa` no elige color: lo pide con `var(--brio-accion)`, y
 las superficies claras declaran el suyo. Lo que se iguala entre contextos es

@@ -212,12 +212,16 @@ const tambien = ['Ayuda con los textos', 'Formulario y WhatsApp', 'Guía para ed
    * El destacado invierte el papel por tinta y se queda con el borde de
    * brasa. La sombra tiene tinte naranja y no negro: sobre un fondo que ya es
    * casi negro, una sombra negra no existe.
+   *
+   * La sombra sale del token y no de un valor escrito a mano. Estaba como
+   * `rgb(255 91 31 / 0.55)` —el acento viejo, en decimal, invisible para una
+   * búsqueda de hexa— y quedó desfasada el día que el acento cambió.
    */
   .paquete--destacado {
     border-color: var(--color-brasa-500);
     background: var(--color-tinta-900);
     color: var(--color-hueso-50);
-    box-shadow: 0 30px 70px -40px rgb(255 91 31 / 0.55);
+    box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--color-brasa-500) 55%, transparent);
   }
 
   /* La barra de navegador, que repite el gesto de la portada. */

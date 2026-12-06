@@ -423,7 +423,7 @@
    *   gris-300   #C9C9D1  12.02:1   párrafos
    *   brasa-400  #FF8A4C   8.47:1   enlaces
    *   gris-400   #A6A6B0   8.20:1   etiquetas
-   *   brasa-500  #FF5B1F   6.38:1   acento y texto sobre acento
+   *   brasa-500  #FD4614   5.71:1   acento y texto sobre acento
    *
    * Los cinco pasan AA para texto normal (4.5:1). `brasa-500` cumple en los
    * dos sentidos —sobre la tinta y con la tinta encima—, que es la razón por
@@ -439,35 +439,44 @@
   --color-tinta-500: #3a3a44;
 
   /*
-   * La brasa. `500` es el acento; `400` existe sólo para enlaces sobre tinta,
-   * donde el 500 cumple AA pero se lee apagado; `600` es el mismo naranja
-   * calibrado para fondos claros, donde el 500 no llegaría.
-   */
-  --color-brasa-600: #b5390a;
-  --color-brasa-500: #ff5b1f;
-  --color-brasa-400: #ff8a4c;
-  --color-brasa-300: #ffb287;
-
-  /*
    * El naranja de la MARCA, medido sobre el logo: idéntico en la versión
-   * clara y en la oscura. Es el único color del sitio que no se elige: viene
-   * dado, y por eso vive en un token propio en vez de reusar `brasa-500`.
-   *
-   * No son el mismo naranja. Están a ΔE ≈ 8, que lado a lado se nota, y en
-   * la barra el isotipo y el botón "Pedir propuesta" quedan a unos
-   * centímetros. Contrastes medidos:
-   *
-   *            sobre tinta-950   sobre hueso-50
-   *   #fd4614       5.71:1           3.05:1
-   *   #ff5b1f       6.38:1           2.78:1
-   *
-   * Un logotipo está exento del mínimo de WCAG 1.4.11, así que ninguno de
-   * los dos es un problema de accesibilidad; es un problema de coherencia.
-   * Mover `brasa-500` a `#fd4614` no rompería nada —el botón del nav pasa de
-   * 6.38 a 5.71, que sigue siendo AA, y sobre papel MEJORA de 2.78 a 3.05—,
-   * pero cambia el acento de todo el sitio y esa decisión es de Francisco.
+   * clara y en la oscura. Es el único color del sitio que no se eligió:
+   * viene dado por la identidad, y por eso es la FUENTE y no un derivado.
    */
   --color-marca: #fd4614;
+
+  /*
+   * La brasa, y la regla que la gobierna: **el 500 es para tinta y el 600
+   * para papel.** No son dos tonos alternativos, son dos superficies. El 400
+   * existe sólo para enlaces sobre tinta, donde el 500 cumple AA pero se lee
+   * apagado.
+   *
+   * El 500 ES el de la marca, y por eso la referencia en vez de repetir el
+   * valor: así no se pueden desincronizar. Antes eran dos naranjas distintos
+   * —la marca en #fd4614 y el acento en #ff5b1f—, a ΔE ≈ 8: pegados se veía
+   * la juntura. No era accesibilidad, porque un logotipo está exento del
+   * mínimo de WCAG 1.4.11; era que el sitio tenía dos naranjas casi iguales,
+   * que se lee como descuido y no como decisión.
+   *
+   * Medido en la home construida, con el fondo real de cada elemento:
+   *
+   *   brasa-500 sobre tinta-950 / 900 / 800   5.71 · 5.35 · 5.00
+   *   brasa-600 sobre blanco / hueso-50/100   5.91 · 5.19 · 4.62
+   *
+   * Todo pasa AA para texto (4.5) salvo los puntos decorativos de 8 px, que
+   * son no textuales y piden 3. Al unificar, el 500 bajó de 6.38 a 5.71
+   * sobre tinta-950 y nada más se movió.
+   *
+   * La tabla NO tiene una fila de 500 sobre papel, y no es un olvido: en
+   * todo el sitio no hay un solo elemento con brasa-500 sobre una superficie
+   * clara. Si alguna vez hiciera falta, ahí va el 600. El guardián de
+   * contraste de `home.spec.ts` recorre los botones de la home y lo verifica
+   * solo.
+   */
+  --color-brasa-600: #b5390a;
+  --color-brasa-500: var(--color-marca);
+  --color-brasa-400: #ff8a4c;
+  --color-brasa-300: #ffb287;
 
   /* El hueso: el papel de los capítulos claros. */
   --color-hueso-50: #f3f0ea;
