@@ -282,10 +282,14 @@ function init(): void {
    * pregunta devolvía `false` y la barra arrancaba en 'sobre-papel': texto
    * piedra sobre el fondo de tinta, a 1.1:1. Invisible, y medido.
    *
-   * Se pregunta por las dos porque las legales y `/gracias` siguen abriendo
-   * con el hero del tema anterior.
+   * Se pregunta por las tres porque las legales siguen abriendo con el hero
+   * del tema anterior, la home abre con `.portada`, y `/gracias` abre con una
+   * sección de tinta que no es ninguna de las dos. `[data-brio-tinta]` es la
+   * marca que esa página declara para pedir el chrome de la dirección; sin
+   * ella acá, la barra arrancaba 'sobre-papel' sobre un fondo de tinta.
    */
-  const hayHero = document.querySelector('main section')?.matches('.hero, .portada') ?? false;
+  const hayHero =
+    document.querySelector('main section')?.matches('.hero, .portada, [data-brio-tinta]') ?? false;
   let ticking = false;
 
   function syncScroll(): void {

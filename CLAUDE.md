@@ -147,11 +147,22 @@ se nota**: la página se ve bien y sólo lo sufre quien no tenga JavaScript. Cad
 componente define una constante por mensaje y las dos salen de ella. Si
 agregás un enlace, hacé lo mismo; no escribas el texto dos veces.
 
-**Lo compartido asume cosas del hero.** `nav.ts` pregunta si la primera sección
-es `.hero, .portada` para el tono de la barra, y `whatsapp.ts` busca
-`[data-hero-end]` para mostrar el globo. Los dos fallan EN SILENCIO: la barra
-queda a 1.1:1 y el globo aparece desde el scroll 0. Una portada nueva lleva las
-dos marcas.
+**Lo compartido asume cosas del hero.** Una sección que abre una página lleva
+**tres marcas**, y las tres fallan EN SILENCIO:
+
+- `.hero`, `.portada` o `[data-brio-tinta]` — `nav.ts` pregunta por ellas para
+  el tono de la barra. Sin ninguna, la barra arranca "sobre-papel" y queda a
+  1.1:1 sobre un fondo oscuro.
+- `[data-hero-end]` — `whatsapp.ts` la busca para saber desde dónde mostrar el
+  globo. Sin ella, el globo aparece desde el scroll 0.
+- `data-brio-tinta` — es además lo que pide el chrome de "tinta y brasa" en
+  `brio.css`: barra, pie y globo. Sin ella el pie sale crema debajo de una
+  página de tinta y el CTA de la barra vuelve a 1.1:1. Antes la condición era
+  `:has(.portada)`, o sea preguntar por un COMPONENTE para averiguar una
+  PALETA; dejó de alcanzar cuando `/gracias` entró a la misma dirección sin
+  tener portada. **No la reemplaces por `body.tema-fijo`**: las cuatro demos
+  también son de paleta propia y `DemoLayout` trae su propio `<footer>`, que
+  esas reglas repintarían.
 
 **Indexar un array es `T | undefined`.** Con `noUncheckedIndexedAccess`,
 `cadena.split(',')[0].trim()` no compila: `astro check` lo frena con

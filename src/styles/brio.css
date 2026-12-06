@@ -32,6 +32,7 @@
 
 .brio-cab__titulo,
 .portada__titulo,
+.confirma__titulo,
 .contacto__titulo,
 .estudio__titulo,
 .falla__titulo,
@@ -273,14 +274,32 @@
   }
 }
 
-/* ── La barra, sobre la home de tinta ──────────────────────────────────────
+/* ── La barra, sobre las páginas de tinta ──────────────────────────────────
 
    La barra es compartida: la usan la home, `/gracias`, el 404 y las legales.
-   En esas otras páginas sigue al tema conmutable y está bien así. Pero la
-   home ya no sigue al tema: sus capítulos tienen color fijo.
+   En las legales y el 404 sigue al tema conmutable y está bien así. Pero la
+   home y `/gracias` ya no siguen al tema: tienen color fijo.
 
-   Por eso el tono de la barra se declara ACÁ y sólo para la home, con
-   `:has(.portada)`. Sin eso pasaban dos cosas, las dos medidas:
+   ── `[data-brio-tinta]`, y por qué dejó de ser `:has(.portada)` ───────────
+
+   Esto se escribió con `:has(.portada)`, que es preguntar por un COMPONENTE
+   para averiguar una PALETA. Funcionaba mientras la única página de tinta
+   era la home. Cuando `/gracias` entró a la misma dirección, el selector no
+   la alcanzaba y el síntoma no era que se viera distinta: era que el pie
+   salía crema debajo de una página de tinta y el CTA de la barra volvía a
+   1.1:1, los dos defectos que estas mismas reglas ya habían arreglado una
+   vez en la home.
+
+   Ahora la condición tiene nombre: la sección que abre la página declara
+   `data-brio-tinta` y con eso pide el chrome de la dirección. Lo llevan
+   `Portada.astro` y `/gracias`.
+
+   NO sirve `body.tema-fijo`, que parece el candidato obvio: las cuatro demos
+   también son de paleta propia y `DemoLayout` trae su propio `<footer>`, así
+   que las reglas del pie de acá se lo repintarían. `tema-fijo` es "no sigue
+   al interruptor"; esto es "usa tinta y brasa". No son lo mismo.
+
+   Sin estas reglas pasaban dos cosas, las dos medidas:
 
      — arriba del todo, los enlaces salían `#4e453a` sobre `#0a0a0c`, o sea
        1.1:1 contra el fondo de la portada. No se leían;
@@ -288,7 +307,7 @@
        de tinta como un parche blanco.
 
    Las reglas del tema viven en `@layer base`/`components` y las clases de
-   Tailwind en `@layer utilities`. `brio.css` no está en ninguna capa, y el
+   Tailwind en `@layer utilities`. `brio.css` no vive en ninguna capa, y el
    CSS sin capa va después de todas las capas en la cascada: le gana a las
    tres sin pelear por especificidad y sin un solo `!important`.
 
@@ -297,23 +316,35 @@
    se separa por el filete y el desenfoque. Una barra clara no tiene cómo
    resolver el segundo caso. */
 
-body:has(.portada) [data-nav-tone] .nav__link {
+/*
+ * El fondo de la PÁGINA, no el de las secciones.
+ *
+ * `.tema-fijo` clava los tokens semánticos en sus valores de tema claro, así
+ * que el `body` de una página de tinta queda crema. Mientras el contenido
+ * cubra la ventana no se ve; en una pantalla muy alta —o en `/gracias`, que
+ * es corta— asoma un tramo de crema debajo del pie.
+ */
+body:has([data-brio-tinta]) {
+  background-color: var(--color-tinta-950);
+}
+
+body:has([data-brio-tinta]) [data-nav-tone] .nav__link {
   color: var(--color-gris-300);
 }
 
-body:has(.portada) [data-nav-tone] .nav__link:hover {
+body:has([data-brio-tinta]) [data-nav-tone] .nav__link:hover {
   color: var(--color-hueso-50);
   border-color: var(--color-hueso-50);
 }
 
-body:has(.portada) [data-nav-tone] .marca__nombre,
-body:has(.portada) [data-nav-tone] [data-menu-toggle] {
+body:has([data-brio-tinta]) [data-nav-tone] .marca__nombre,
+body:has([data-brio-tinta]) [data-nav-tone] [data-menu-toggle] {
   color: var(--color-hueso-50);
 }
 
 /* El fondo scrolleado. `bg-surface/92` pone crema; acá se reemplaza por
    tinta con el mismo desenfoque y el filete de la paleta. */
-body:has(.portada) #site-nav[data-nav-tone='sobre-papel'] {
+body:has([data-brio-tinta]) #site-nav[data-nav-tone='sobre-papel'] {
   background-color: rgb(10 10 12 / 0.88);
   border-bottom-color: rgb(255 255 255 / 0.1);
 }
@@ -344,8 +375,8 @@ body:has(.portada) #site-nav[data-nav-tone='sobre-papel'] {
    Era un problema de que en celular —que es por donde entra la mayoría— la
    puerta de navegación hablaba otro idioma que la página. */
 
-body:has(.portada) [data-menu-panel],
-body:has(.portada) .menu-hoja__enlace {
+body:has([data-brio-tinta]) [data-menu-panel],
+body:has([data-brio-tinta]) .menu-hoja__enlace {
   font-family: var(--font-brio-sans);
 }
 
@@ -369,63 +400,63 @@ body:has(.portada) .menu-hoja__enlace {
 /* El botón del panel es un `.btn-brio` (el componente de la versión
    anterior), no un `.brio-btn`, así que no lee las variables de arriba: se
    le pasan explícitas. El tono es el de papel, por el mismo motivo. */
-body:has(.portada) [data-menu-panel] .btn-brio {
+body:has([data-brio-tinta]) [data-menu-panel] .btn-brio {
   background-color: var(--color-brasa-600);
   border-color: var(--color-brasa-600);
   color: var(--color-hueso-50);
 }
 
-body:has(.portada) [data-menu-panel] .btn-brio:hover {
+body:has([data-brio-tinta]) [data-menu-panel] .btn-brio:hover {
   background-color: #9c3008;
   border-color: #9c3008;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(.portada) [data-nav-tone] .nav__link {
+  body:has([data-brio-tinta]) [data-nav-tone] .nav__link {
     transition: none;
   }
 }
 
-/* ── El colofón, en la home ────────────────────────────────────────────────
+/* ── El colofón, en las páginas de tinta ───────────────────────────────────
 
    El propio Footer.astro explica su regla: «la página empieza y termina en la
    nota más grave del tema puesto». Es una buena regla y se respeta; lo que
-   cambió es cuál es la nota más grave. En la home ya no la pone el tema: la
-   pone la portada, y es tinta.
+   cambió es cuál es la nota más grave. Acá ya no la pone el tema: la pone la
+   sección que abre, y es tinta.
 
    Sin esto la página abría en tinta y cerraba en crema, con el capítulo de
    Contacto —que también es claro— fundiéndose con el pie en una sola mancha
    de papel de casi mil píxeles, sin jerarquía ni cierre.
 
-   El pie sigue siendo compartido. En `/privacidad`, `/terminos`, `/gracias` y
-   el 404 no entra por `:has(.portada)` y conserva el comportamiento de tema
-   que ya tenía. */
+   El pie sigue siendo compartido. En `/privacidad`, `/terminos` y el 404 no
+   entra por `[data-brio-tinta]` y conserva el comportamiento de tema que ya
+   tenía. */
 
-body:has(.portada) footer {
+body:has([data-brio-tinta]) footer {
   background-color: var(--color-tinta-950);
   border-top-color: rgb(255 255 255 / 0.1);
   font-family: var(--font-brio-sans);
 }
 
-body:has(.portada) footer p {
+body:has([data-brio-tinta]) footer p {
   color: var(--color-gris-400);
 }
 
-body:has(.portada) footer a {
+body:has([data-brio-tinta]) footer a {
   color: var(--color-gris-300);
 }
 
-body:has(.portada) footer a:hover {
+body:has([data-brio-tinta]) footer a:hover {
   color: var(--color-hueso-50);
 }
 
-body:has(.portada) footer .marca__nombre {
+body:has([data-brio-tinta]) footer .marca__nombre {
   color: var(--color-hueso-50);
 }
 
 /* El rótulo de columna va en brasa, no en el cobre del tema anterior: es el
    mismo acento que marca los capítulos arriba. */
-body:has(.portada) .pie__rotulo {
+body:has([data-brio-tinta]) .pie__rotulo {
   color: var(--color-brasa-400);
   font-family: var(--font-brio-mono);
   border-bottom-color: rgb(255 255 255 / 0.14);
@@ -433,7 +464,7 @@ body:has(.portada) .pie__rotulo {
 
 /* El filete que separa el colofón legal. Es una utilidad de Tailwind y vive
    en `@layer utilities`; acá se reemplaza por el filete de la paleta. */
-body:has(.portada) footer .border-border-strong {
+body:has([data-brio-tinta]) footer .border-border-strong {
   border-color: rgb(255 255 255 / 0.1);
 }
 
@@ -448,13 +479,13 @@ body:has(.portada) footer .border-border-strong {
    único de la familia que aguanta texto encima. El 500 es para filetes y
    para texto grande sobre tinta, no para esto. */
 
-body:has(.portada) [data-source='fab'] {
+body:has([data-brio-tinta]) [data-source='fab'] {
   background-color: var(--color-brasa-600);
   color: var(--color-hueso-50);
   border-color: rgb(255 255 255 / 0.22);
 }
 
-body:has(.portada) [data-source='fab']:hover {
+body:has([data-brio-tinta]) [data-source='fab']:hover {
   background-color: var(--color-brasa-500);
 }
 
@@ -474,13 +505,13 @@ body:has(.portada) [data-source='fab']:hover {
    al revés. El texto oscuro sobre el naranja es lo que da los 4.5:1; con
    texto claro, brasa-500 queda en 4.08:1 y no alcanza para 16px. */
 
-body:has(.portada) [data-nav] .btn-brio {
+body:has([data-brio-tinta]) [data-nav] .btn-brio {
   background-color: var(--color-brasa-500);
   border-color: var(--color-brasa-500);
   color: var(--color-tinta-950);
 }
 
-body:has(.portada) [data-nav] .btn-brio:hover {
+body:has([data-brio-tinta]) [data-nav] .btn-brio:hover {
   background-color: #ff7240;
   border-color: #ff7240;
 }

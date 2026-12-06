@@ -8,7 +8,8 @@ import { test, expect } from '@playwright/test';
  * El sitio tiene tema claro/oscuro conmutable desde la barra. La home de la
  * dirección "tinta y brasa" no participa: sus nueve capítulos tienen color
  * propio, igual que las cuatro demos, donde cada mundo tiene su dirección de
- * arte y cambiarle el tema sería dejar de ser ese mundo.
+ * arte y cambiarle el tema sería dejar de ser ese mundo. `/gracias` tampoco,
+ * desde que es la confirmación de esa misma home y no una página legal.
  *
  * El interruptor seguía ahí igual, tocándolo no pasaba nada, y un control que
  * no responde no es un detalle: enseña que la página está rota.
@@ -27,53 +28,74 @@ import { test, expect } from '@playwright/test';
  */
 
 /** Las páginas del estudio que sí ofrecen el interruptor. */
-const CON_TEMA = ['/privacidad', '/terminos', '/gracias'];
+const CON_TEMA = ['/privacidad', '/terminos'];
+
+/**
+ * Las que no, por tener paleta propia.
+ *
+ * `/gracias` entró con el rediseño de la confirmación. Era la última página
+ * del estudio que seguía al tema, y es el escalón siguiente del formulario:
+ * se llega un segundo después de apretar "Pedir propuesta" en una home de
+ * tinta fija. Con el tema en claro el salto era a crema y con el tema en
+ * oscuro a un marrón de la paleta anterior; las dos versiones contaban que
+ * la confirmación era de otro sitio.
+ *
+ * Las demos no están en la lista porque son `bare`: no montan la barra, así
+ * que no hay interruptor que contar.
+ */
+const SIN_TEMA = ['/', '/gracias'];
 
 test.describe('Tema', () => {
-  test('la home no ofrece un interruptor que no haría nada', async ({ page }) => {
-    await page.goto('/');
+  for (const ruta of SIN_TEMA) {
+    test(`${ruta} no ofrece un interruptor que no haría nada`, async ({ page }) => {
+      await page.goto(ruta);
 
-    await expect(
-      page.locator('[data-tema-toggle]'),
-      'la home tiene paleta fija: un interruptor acá es un botón que no responde',
-    ).toHaveCount(0);
+      await expect(
+        page.locator('[data-tema-toggle]'),
+        `${ruta} tiene paleta fija: un interruptor acá es un botón que no responde`,
+      ).toHaveCount(0);
 
-    // Y lo declara, que es de dónde sale lo demás.
-    await expect(page.locator('body')).toHaveClass(/tema-fijo/);
-  });
+      // Y lo declara, que es de dónde sale lo demás.
+      await expect(page.locator('body')).toHaveClass(/tema-fijo/);
+    });
+  }
 
-  test('la home se ve igual con tema oscuro guardado', async ({ page }) => {
-    const medir = () =>
-      page.evaluate(() => {
-        const g = (sel: string, prop: 'backgroundColor' | 'color' = 'backgroundColor') => {
-          const el = document.querySelector(sel);
-          return el ? getComputedStyle(el)[prop] : 'falta: ' + sel;
-        };
-        return {
-          body: g('body'),
-          portada: g('.portada'),
-          problema: g('#problema'),
-          pie: g('footer'),
-          // El que estaba mal: vive fuera del header y no lo alcanzaba
-          // ninguna de las reglas de la paleta nueva.
-          panel: g('[data-menu-panel]'),
-          enlaceBarra: g('.nav__link', 'color'),
-          titulo: g('h1', 'color'),
-        };
-      });
+  for (const ruta of SIN_TEMA) {
+    test(`${ruta} se ve igual con tema oscuro guardado`, async ({ page }) => {
+      const medir = () =>
+        page.evaluate(() => {
+          const g = (sel: string, prop: 'backgroundColor' | 'color' = 'backgroundColor') => {
+            const el = document.querySelector(sel);
+            return el ? getComputedStyle(el)[prop] : 'falta: ' + sel;
+          };
+          return {
+            body: g('body'),
+            // La sección que abre, cualquiera sea: `.portada` en la home,
+            // `.confirma` en /gracias.
+            apertura: g('main section'),
+            problema: g('#problema'),
+            pie: g('footer'),
+            // El que estaba mal: vive fuera del header y no lo alcanzaba
+            // ninguna de las reglas de la paleta nueva.
+            panel: g('[data-menu-panel]'),
+            enlaceBarra: g('.nav__link', 'color'),
+            titulo: g('h1', 'color'),
+          };
+        });
 
-    await page.goto('/');
-    const claro = await medir();
+      await page.goto(ruta);
+      const claro = await medir();
 
-    await page.evaluate(() => localStorage.setItem('brio-tema', 'oscuro'));
-    await page.reload({ waitUntil: 'networkidle' });
-    const conPreferencia = await medir();
+      await page.evaluate(() => localStorage.setItem('brio-tema', 'oscuro'));
+      await page.reload({ waitUntil: 'networkidle' });
+      const conPreferencia = await medir();
 
-    expect(
-      conPreferencia,
-      'la home no puede cambiar según lo que el visitante eligió en otra página',
-    ).toEqual(claro);
-  });
+      expect(
+        conPreferencia,
+        `${ruta} no puede cambiar según lo que el visitante eligió en otra página`,
+      ).toEqual(claro);
+    });
+  }
 
   test.describe('donde el tema SÍ se puede cambiar', () => {
     for (const ruta of CON_TEMA) {
@@ -110,7 +132,7 @@ test.describe('Tema', () => {
      * interruptor. Si alguna vez se separan, el síntoma es o un botón que no
      * responde, o una página sin manera de volver al tema claro.
      */
-    for (const ruta of ['/', ...CON_TEMA, '/404']) {
+    for (const ruta of [...SIN_TEMA, ...CON_TEMA, '/404']) {
       await page.goto(ruta);
       const estado = await page.evaluate(() => ({
         fijo: document.body.classList.contains('tema-fijo'),
