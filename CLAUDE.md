@@ -123,6 +123,21 @@ viejo, borrá `node_modules/.vite` y `.astro`, y reiniciá el dev server.
 **`'X' in window` estrecha `window` a `never` en la rama else.** Usá
 `typeof X !== 'undefined'`.
 
+**Un `color` puesto en `h1..h4` no se vence heredando.** `global.css` los
+pinta directamente dentro de `@layer base`. Una sección que declara
+`color: hueso` NO alcanza a su propio título: se repinta con el del tema y
+queda tinta sobre tinta, invisible. No es especificidad y no se arregla con
+`!important`. Cada clase de título nueva va a la lista de `src/styles/brio.css`
+—que vive fuera de toda capa, y el CSS sin capa gana a todas las capas—. Hay un
+guardián en `home.spec.ts` que recorre los títulos de la home y nombra el que
+falta.
+
+**Lo compartido asume cosas del hero.** `nav.ts` pregunta si la primera sección
+es `.hero, .portada` para el tono de la barra, y `whatsapp.ts` busca
+`[data-hero-end]` para mostrar el globo. Los dos fallan EN SILENCIO: la barra
+queda a 1.1:1 y el globo aparece desde el scroll 0. Una portada nueva lleva las
+dos marcas.
+
 **Indexar un array es `T | undefined`.** Con `noUncheckedIndexedAccess`,
 `cadena.split(',')[0].trim()` no compila: `astro check` lo frena con
 `ts(2532)`. Resolvelo con `?.` y un `??` que deje el comportamiento definido,
