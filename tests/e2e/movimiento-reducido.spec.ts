@@ -56,7 +56,12 @@ test('los trabajos siguen completos sin animación', async ({ page }) => {
   await page.locator('#trabajos').scrollIntoViewIfNeeded();
 
   const images = page.locator('#trabajos .trabajo img');
-  await expect(images).toHaveCount(4);
+  /* La cuenta sale de los datos: el capítulo creció de 4 a 6 al entrar los
+     primeros trabajos publicados, y lo que se garantiza acá no es cuántas
+     capturas hay sino que ninguna dependa de una animación para existir. */
+  const { worlds } = await import('../../src/data/worlds.ts');
+  const { publicados } = await import('../../src/data/publicados.ts');
+  await expect(images).toHaveCount(worlds.length + publicados.length);
   const duration = await images.first().evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThan(0.05);
 });
