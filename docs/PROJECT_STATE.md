@@ -53,7 +53,7 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-**2026-12-06.** Hay cuatro commits en `claude/gracias-tinta-brasa` que NO están
+**2026-12-06.** Hay seis commits en `claude/gracias-tinta-brasa` que NO están
 en `main` ni desplegados:
 
 | commit    | qué                                                |
@@ -62,17 +62,27 @@ en `main` ni desplegados:
 | `fb72a55` | el portfolio abre con los dos sitios publicados    |
 | `760e511` | las pruebas cuentan las tarjetas desde los datos   |
 | `ba3ab6b` | el OG y el favicon mostraban la identidad anterior |
+| `15e3cb0` | estado del portfolio y los assets de marca         |
+| `cf9a192` | las legales y la 404 pasan a tinta y brasa         |
 
-`npm run verify` verde y 341 pruebas e2e en verde.
+`npm run verify` verde y 351 pruebas e2e en verde.
 
-**Antes de integrar hay UNA decisión que no es técnica:** el portfolio ahora
-muestra dos sitios de clientes reales con nombre, captura y dominio
-—`paulaalaimo.com.ar` y `claroscuras.com`—. Falta confirmar que las dos
-personas estén de acuerdo con figurar. Es lo único que bloquea el deploy.
+**El permiso de los titulares está dado.** El portfolio muestra dos sitios de
+clientes reales con nombre, captura y dominio —`paulaalaimo.com.ar` y
+`claroscuras.com`—, y Francisco confirmó el 2026-12-06 que las dos personas
+están de acuerdo con figurar. Queda anotado porque no es una formalidad: los
+términos del sitio AFIRMAN que esos trabajos "se muestran con el conocimiento
+de sus titulares", así que ese permiso es lo que sostiene una cláusula del
+contrato. Si alguno de los dos cambia de opinión, hay que sacar la tarjeta de
+`src/data/publicados.ts` y sus capturas de `public/portfolio/`, no sólo el
+enlace.
 
-Después: `git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
+Ya no queda nada que bloquee el deploy:
+`git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
 `npm run verify`, `npx wrangler pages deploy dist` **desde la raíz del
-proyecto** (en `cmd` el cambio de unidad necesita `cd /d`).
+proyecto** (en `cmd` el cambio de unidad necesita `cd /d`). Después del deploy,
+pedir indexación de la HOME en Search Console: el favicon nuevo no se refresca
+pidiendo el archivo del icono.
 
 ### El rediseño está completo
 
