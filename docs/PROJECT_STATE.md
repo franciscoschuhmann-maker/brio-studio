@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-10-18**
+> Actualizado: **2026-12-05**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -85,7 +85,76 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 
 ## Fase actual
 
-**Fase 23 — Conversión de Google Ads, EN PRODUCCIÓN.**
+**Fase 25 — Dirección visual "tinta y brasa", EN RAMA, sin integrar.**
+
+> Rama `claude/rediseno-brio`, apilada sobre `claude/seo-aeo` (`6d1b507`).
+> `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
+>
+> `npm run verify` verde (lint, typecheck, 47 unitarios, build).
+> `npx playwright test` verde: **297 pasan, 0 fallan**, 11 salteados.
+
+### Qué es
+
+La home se rehizo entera a partir de una maqueta compartida. Nueve secciones
+nuevas en `src/components/brio/`, con `index.astro` componiéndolas en este
+orden:
+
+```
+Portada · Garantias · Problema · Precios · Trabajos · Proceso · Estudio ·
+Preguntas · Contacto
+```
+
+El cambio de guion más fuerte: **Precios va ANTES de Trabajos**. Al revés que
+la V5. El precio llega apenas nombrado el problema, mientras "¿cuánto me
+sale?" sigue abierta.
+
+Precios: **$200.000 personal / $300.000 empresas**, los dos desde
+`services[].priceFrom`.
+
+### Las anclas se renombraron
+
+`#soluciones` → `#servicios` · `#portfolio` → `#trabajos`
+
+Quedaron dos enlaces muertos en TODAS las páginas (el pie es compartido) y uno
+más en la barra de las cuatro demos. Ya está, y ahora hay un test que recorre
+las ocho páginas y falla si un `href` con almohadilla no encuentra su `id`.
+
+En `medicion.ts` las anclas nueva y vieja caen en el MISMO balde a propósito:
+`destino` es del embudo y ya viaja a Ads y a GA4; renombrarlo cortaría la serie
+histórica. `ubicacion`, que es estructural, sí siguió al capítulo.
+
+### La paleta nueva es FIJA, y eso rompió lo compartido
+
+Los capítulos tienen color propio (tinta / hueso) y ya no siguen al tema
+conmutable. La barra, el pie y el globo de WhatsApp sí lo siguen, y asumían
+que el hero también. Cuatro defectos medidos:
+
+| Pieza               | Antes                                | Ahora            |
+| ------------------- | ------------------------------------ | ---------------- |
+| Títulos de capítulo | tinta sobre tinta, **1.1:1**         | heredan, 12–17:1 |
+| Enlaces de la barra | `#4e453a` sobre `#0a0a0c`, **1.1:1** | **12.02:1**      |
+| CTA de la barra     | fondo a **1.1:1** del hero           | **6.38:1**       |
+| Pie                 | crema al cerrar una página de tinta  | tinta, todo AA   |
+
+Se resuelven en `src/styles/brio.css` con `:has(.portada)`, así que **sólo
+aplican a la home**: legales, `/gracias` y el 404 conservan su comportamiento
+de tema. `brio.css` no vive en ninguna capa y el CSS sin capa va después de
+todas las capas: le gana a `@layer base` y a las utilidades de Tailwind sin un
+solo `!important`.
+
+### Lo que se restituyó contra la maqueta
+
+La maqueta mostraba los trabajos con captura, nombre y rubro, nada más. Se le
+devolvió el par **problema / qué hicimos** en los cuatro (de `goal` y
+`solucion`) y la salida comercial al cierre del capítulo. El argumento es de
+una prueba que ya existía: cuatro capturas lindas, solas, demuestran que
+sabemos hacer algo bonito y nada más.
+
+También se unificó el rótulo de la acción genérica en **"Pedir propuesta"**.
+"Solicitar cotización" era el de la V5 y sobrevivió un rato en el cierre de
+Trabajos.
+
+### Fase 23 — Conversión de Google Ads, EN PRODUCCIÓN
 
 > **`main` está en el merge `99b810e`**, que integra
 > `claude/google-ads-conversion` con `--no-ff`. La base anterior era `19a702e`.
@@ -164,9 +233,32 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-Ninguna pendiente. El sitio está publicado y midiendo conversiones.
+**Mirar las capturas de `.shots/` y decidir si la rama se integra a `main`.**
 
-Pendientes conocidos, ninguno bloqueante:
+Si se integra: `claude/rediseno-brio` está apilada sobre `claude/seo-aeo`, así
+que primero va `seo-aeo` (que trae `FAQPage`, `llms.txt`, el `lastmod` del
+sitemap y el `<title>` de la home) y después el rediseño. Las dos están verdes.
+
+Pendientes de ESTA fase, ninguno bloqueante:
+
+- **El interruptor de tema ya no hace nada en la home.** Los nueve capítulos
+  tienen color fijo; el botón sigue ahí y sigue cambiando el tema de las
+  legales, de `/gracias` y del 404. En la home es un control que no responde.
+  Hay que decidir: sacarlo de la home, o dar una variante clara de la
+  dirección nueva. No se tocó porque es una decisión de producto.
+- **`scripts/capture-portfolio.mjs` captura con un viewport de 1440x900** y
+  esa altura parte al medio un titular en `barberia`. Se tapó recortando la
+  tarjeta a 16/9 desde arriba, que además es lo correcto (una miniatura
+  muestra el primer pantallazo), pero el activo sigue mal generado y se nota
+  al abrirlo solo.
+- **`src/components/sections/` sigue entero en el repo** aunque la home ya no
+  lo usa: `Hero.astro`, `Portfolio.astro`, `Quienes.astro` y compañía. No
+  estorban y no se borraron en esta rama para que el diff del rediseño se
+  pueda leer. `src/scripts/visor.ts` también quedó sin usar.
+- `BaseHead.astro` declara `theme-color` `#faf7f1`/`#14100e` y los tokens
+  dicen `#fdfaf4`/`#100c09`. Es anterior a esta fase.
+
+Pendientes anteriores, ninguno bloqueante:
 
 - Anclas sin JavaScript: en 3 de 25 combinaciones el destino queda 58–87px más
   abajo. Se cierra con un `@font-face` de respaldo con `size-adjust`, que es la

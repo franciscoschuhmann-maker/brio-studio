@@ -36,13 +36,36 @@ const FUENTES = archivosFuente().map((ruta) => ({
 }));
 
 test('los precios sólo se definen en la config', () => {
-  const infractores = FUENTES.filter(({ texto }) => /\b250000\b|\b350000\b/.test(texto)).map(
-    ({ ruta }) => ruta,
+  /*
+   * Los importes se LEEN de la config, no se escriben en la prueba.
+   *
+   * Antes buscaba `250000` y `350000` a mano. Cuando la estrategia de precios
+   * cambió, la prueba siguió verde midiendo dos números que ya no existían en
+   * ninguna parte: dejó de atrapar lo único que le importa, que es un precio
+   * escrito a mano en un componente. Derivándolos de la config, el guard
+   * sigue a los precios sin que nadie se acuerde de actualizarlo.
+   *
+   * Se buscan las dos formas en que alguien los escribiría: el entero
+   * (`300000`) y el formato que ve la gente (`300.000`).
+   */
+  const importes = [...CONFIG.matchAll(/priceFrom:\s*(\d+)/g)].map(
+    (coincidencia) => coincidencia[1],
   );
+  assert.ok(importes.length > 0, 'No se encontró ningún priceFrom en src/config/site.ts.');
+
+  const patrones = importes.flatMap((importe) => [
+    new RegExp(`\\b${importe}\\b`),
+    new RegExp(importe.replace(/\B(?=(\d{3})+$)/g, '\\.')),
+  ]);
+
+  const infractores = FUENTES.filter(({ texto }) =>
+    patrones.some((patron) => patron.test(texto)),
+  ).map(({ ruta }) => ruta);
+
   assert.deepEqual(
     infractores,
     [],
-    'Hay precios hardcodeados fuera de src/config/site.ts. Usá services[].priceFrom.',
+    `Hay precios hardcodeados fuera de src/config/site.ts (${importes.join(', ')}). Usá services[].priceFrom con currency.format.`,
   );
 });
 

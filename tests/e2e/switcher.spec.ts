@@ -1,152 +1,99 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Portfolio v4 — el escenario con riel de la dirección 1b.
+ * El capítulo 03 · Trabajos, y las cuatro demos.
  *
- * Cambió la COMPOSICIÓN, no las garantías. Antes eran cuatro casos del mismo
- * peso en una grilla 2×2 y ahora hay uno en escena y tres esperando en el
- * riel, así que las pruebas que leían los cuatro a la vez ahora recorren el
- * riel. Lo que se exige sigue siendo lo mismo, y en los cuatro:
+ * ── Qué cambió y qué NO ──────────────────────────────────────────────────
  *
- *   · nombre y rubro del proyecto
- *   · el par rotulado problema / qué hicimos
+ * Cambió la COMPOSICIÓN. La versión anterior tenía un escenario con riel: un
+ * caso en escena y tres esperando en pestañas (`[data-visor-tab]`). La
+ * dirección "tinta y brasa" lo volvió una grilla donde los cuatro pesan
+ * igual y están los cuatro a la vista. Por eso las pruebas ya no hacen clic
+ * para recorrer: leen los cuatro de una.
+ *
+ * NO cambiaron las garantías, y son las mismas de antes:
+ *
+ *   · nombre y rubro de cada proyecto
+ *   · el par rotulado problema / qué hicimos, en los cuatro
  *   · el enlace a su demo completa
- *   · numeración 01…04 y ninguna jerga de diseño
+ *   · ninguna jerga de diseño
  *   · una salida comercial al cierre del capítulo
+ *
+ * Se cayó una sola exigencia, la numeración 01…04 de los casos, y se cayó
+ * con motivo: la home numera los capítulos, y numerar además las piezas de
+ * adentro del 03 arma una numeración anidada que no ordena nada.
+ *
+ * ── El rótulo "Proyecto conceptual" ahora se REPITE, y debe repetirse ────
+ *
+ * La prueba anterior exigía que la aclaración apareciera UNA sola vez y
+ * prohibía que se repitiera ficha por ficha. Eso contradice el CLAUDE.md del
+ * proyecto, que pide el rótulo «en la tarjeta, en la barra superior de la
+ * demo y en el pie». Manda el CLAUDE.md: es una regla de honestidad, y la
+ * economía de no repetir un rótulo no vale el riesgo de que alguien mire una
+ * captura suelta y crea que Filo Barbería es un cliente nuestro.
+ *
+ * Lo que se exige ahora es lo contrario: que esté en LAS CUATRO.
  */
-test.describe('Portfolio comercial', () => {
+test.describe('Trabajos', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await page.locator('#portfolio').scrollIntoViewIfNeeded();
+    await page.locator('#trabajos').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
   });
 
-  test('presenta los cuatro casos numerados', async ({ page }) => {
-    // `.portfolio__ficha` y no `#portfolio article`: el escenario renderiza la
-    // demo real adentro, y esa demo trae sus propios <article>. El selector
-    // ancho contaba markup de la maqueta como si fueran casos.
-    const casos = page.locator('#portfolio .portfolio__ficha');
+  test('presenta los cuatro casos con su nombre y su rubro', async ({ page }) => {
+    const { worlds } = await import('../../src/data/worlds.ts');
+    const casos = page.locator('#trabajos .trabajo');
     await expect(casos).toHaveCount(4);
 
-    // Antes esto exigía que el primer caso llevara `caso--grande`: el portfolio
-    // tenía un destacado a todo el ancho y tres filas alternadas. Ahora los
-    // cuatro pesan igual en una grilla, así que esa clase no existe más.
-    //
-    // Se comprueba lo que el capítulo garantiza HOY y no una clase de CSS: que
-    // los cuatro casos estén numerados 01…04 y en ese orden. Eso es lo que
-    // convierte cuatro piezas sueltas en una serie, y no depende de cómo esté
-    // compuesta la grilla.
-    await expect(page.locator('#portfolio .portfolio__slot-num')).toHaveText([
-      '01',
-      '02',
-      '03',
-      '04',
-    ]);
-
-    // Y que cada uno conserve su salida a la demo completa.
-    await expect(page.locator('#portfolio .portfolio__demo')).toHaveCount(4);
-  });
-
-  test('identifica cada proyecto y su tipo', async ({ page }) => {
-    // Con el escenario hay UNO en escena por vez, así que se recorre el riel.
-    // Es más exigente que antes: además del nombre, comprueba que el riel
-    // realmente cambia lo que se muestra.
-    const { worlds } = await import('../../src/data/worlds.ts');
     for (const world of worlds) {
-      await page.locator('#portfolio [data-visor-tab="' + world.id + '"]').click();
       await expect(
-        page.locator('#portfolio').getByRole('heading', { name: world.brand }),
+        page.locator('#trabajos').getByRole('heading', { name: world.brand }),
+        'falta el nombre de ' + world.brand,
       ).toBeVisible();
-      await expect(page.locator('#portfolio .portfolio__rubro:visible')).toHaveText(world.kind);
-    }
-  });
-
-  test('la aclaración conceptual aparece una sola vez', async ({ page }) => {
-    // Se busca por sentido y no por la frase exacta: lo que hay que garantizar
-    // es que la aclaración exista UNA vez, arriba, y no se repita en cada
-    // tarjeta. El texto puede mejorarse sin romper esta prueba.
-    // La aclaración se declara UNA vez y ahora vive en el hero, no en el
-    // portfolio: se dice antes de que nadie vea un caso, que es cuando sirve.
-    // La prueba sigue garantizando lo mismo —existe una sola vez en la página
-    // y no se repite tarjeta por tarjeta— y no dónde está puesta.
-    await expect(
-      page.locator('main').getByText(/fictici|conceptual|no existen/i),
-      'falta la aclaración de que las marcas no son reales',
-    ).toHaveCount(1);
-    await expect(
-      page.locator('#portfolio .portfolio__ficha').getByText(/fictici|conceptual/i),
-      'la aclaración no debe repetirse ficha por ficha',
-    ).toHaveCount(0);
-  });
-
-  test('las miniaturas del riel declaran tamaño y no repiten el nombre', async ({ page }) => {
-    const minis = page.locator('#portfolio .portfolio__mini');
-    await expect(minis).toHaveCount(4);
-
-    for (const mini of await minis.all()) {
-      // Sin medidas declaradas la página salta al cargar las imágenes.
-      await expect(mini).toHaveAttribute('width', '1440');
-      await expect(mini).toHaveAttribute('height', '900');
-
-      /*
-       * `alt=""` es lo CORRECTO acá, y es un cambio de requisito, no una
-       * exigencia rebajada.
-       *
-       * En la grilla anterior la captura era el único contenido de la tarjeta y
-       * tenía que describirse. En el riel, cada miniatura vive dentro de un
-       * botón que ya dice el nombre y el rubro en texto: un alt descriptivo
-       * haría que el lector de pantalla anunciara el proyecto dos veces.
-       *
-       * Lo que se exige en su lugar es lo que de verdad importa, y está abajo:
-       * que cada botón del riel tenga nombre accesible.
-       */
-      await expect(mini).toHaveAttribute('alt', '');
-    }
-
-    const { worlds } = await import('../../src/data/worlds.ts');
-    for (const world of worlds) {
       await expect(
-        page.locator('#portfolio [data-visor-tab="' + world.id + '"]'),
-        'el slot de ' + world.brand + ' necesita nombre accesible',
-      ).toContainText(world.brand);
+        page.locator('#trabajos').getByText(world.kind + ' · Proyecto conceptual'),
+        'falta el rubro de ' + world.brand,
+      ).toBeVisible();
     }
+  });
+
+  test('el rótulo conceptual está en las cuatro tarjetas', async ({ page }) => {
+    await expect(
+      page.locator('#trabajos .trabajo').getByText(/Proyecto conceptual/i),
+      'el rótulo tiene que estar en cada tarjeta, no una sola vez arriba',
+    ).toHaveCount(4);
   });
 
   test('cada caso dice qué problema resolvía y cómo se resolvió', async ({ page }) => {
     /*
-     * Esta prueba cambió de requisito, no de exigencia.
+     * El requisito, igual que antes: un caso de estudio muestra el problema y
+     * la solución. Sin eso, cuatro capturas lindas sólo demuestran que
+     * sabemos hacer algo bonito.
      *
-     * Antes pedía UNA frase comercial por caso y prohibía los pares
-     * etiqueta/valor, porque los que había ("Objetivo" / "Qué resuelve")
-     * obligaban a leer dos rótulos para entender una sola idea. El requisito
-     * nuevo es que un caso de estudio muestre el problema y la solución: sin
-     * eso, cuatro capturas lindas sólo demuestran que sabemos hacer algo
-     * bonito.
-     *
-     * Los pares viejos siguen prohibidos, y ahora se verifica el contenido de
-     * los cuatro casos y no de dos.
+     * Los pares viejos ("Objetivo" / "Qué resuelve") siguen prohibidos:
+     * obligaban a leer dos rótulos para entender una sola idea.
      */
     const { worlds } = await import('../../src/data/worlds.ts');
+    const texto = await page.locator('#trabajos').innerText();
+
+    expect(texto).not.toContain('Objetivo');
+    expect(texto).not.toContain('Qué resuelve');
 
     for (const world of worlds) {
-      await page.locator('#portfolio [data-visor-tab="' + world.id + '"]').click();
-      const texto = await page.locator('#portfolio').innerText();
-
-      expect(texto).not.toContain('Objetivo');
-      expect(texto).not.toContain('Qué resuelve');
       expect(texto, 'falta el problema de ' + world.brand).toContain(world.goal);
       expect(texto, 'falta la solución de ' + world.brand).toContain(world.solucion);
     }
 
-    const fichas = page.locator('#portfolio .portfolio__ficha');
-    await expect(fichas.getByText('El problema')).toHaveCount(4);
-    await expect(fichas.getByText('Qué hicimos')).toHaveCount(4);
+    const casos = page.locator('#trabajos .trabajo');
+    await expect(casos.getByText('El problema')).toHaveCount(4);
+    await expect(casos.getByText('Qué hicimos')).toHaveCount(4);
   });
 
-  test('el portfolio no habla en jerga de diseño', async ({ page }) => {
-    const texto = (await page.locator('#portfolio').innerText()).toLowerCase();
+  test('no habla en jerga de diseño', async ({ page }) => {
+    const texto = (await page.locator('#trabajos').innerText()).toLowerCase();
     for (const jerga of ['curvas de 24', 'retícula', '12 columnas', 'medida de lectura']) {
-      expect(texto, `el portfolio no debería decir "${jerga}"`).not.toContain(jerga);
+      expect(texto, `el capítulo no debería decir "${jerga}"`).not.toContain(jerga);
     }
   });
 
@@ -157,15 +104,44 @@ test.describe('Portfolio comercial', () => {
       '/demos/escritor',
       '/demos/empresa',
     ]) {
-      // Con el escenario hay una ficha visible por vez, así que el enlace
-      // existe siempre en el DOM y se ve al poner ese proyecto en escena.
-      await expect(page.locator('#portfolio a[href="' + route + '"]')).toHaveCount(1);
+      await expect(page.locator('#trabajos a[href="' + route + '"]')).toHaveCount(1);
+    }
+  });
+
+  test('las capturas declaran tamaño y texto alternativo', async ({ page }) => {
+    const { worlds } = await import('../../src/data/worlds.ts');
+    const imgs = page.locator('#trabajos .trabajo img');
+    await expect(imgs).toHaveCount(4);
+
+    for (const img of await imgs.all()) {
+      // Sin medidas declaradas la página salta al cargar las imágenes.
+      await expect(img).toHaveAttribute('width', '1440');
+      await expect(img).toHaveAttribute('height', '900');
+    }
+
+    /*
+     * Acá el `alt` SÍ describe, al revés que en el riel anterior.
+     *
+     * En el riel la miniatura vivía dentro de un botón que ya decía el nombre
+     * y el rubro en texto, así que un alt descriptivo hacía que el lector de
+     * pantalla anunciara el proyecto dos veces y por eso iba vacío. En la
+     * grilla la captura es el contenido principal de la tarjeta.
+     */
+    for (const world of worlds) {
+      await expect(
+        page.locator('#trabajos img[alt*="' + world.brand + '"]'),
+        'la captura de ' + world.brand + ' necesita un alt que la describa',
+      ).toHaveCount(1);
     }
   });
 
   test('conserva una salida comercial al cierre', async ({ page }) => {
+    // El rótulo es el canónico del sitio. La versión anterior decía
+    // "Solicitar cotización"; hoy la acción genérica se llama igual en la
+    // barra, en la portada, acá y en el cierre, y sólo cambia de nombre
+    // dentro de un paquete, donde puede decir cuál.
     await expect(
-      page.locator('#portfolio').getByRole('link', { name: 'Solicitar cotización' }),
+      page.locator('#trabajos').getByRole('link', { name: 'Pedir propuesta' }),
     ).toHaveAttribute('href', '/#contacto');
   });
 });
@@ -185,7 +161,7 @@ test.describe('Demos conceptuales', () => {
       await expect(page.getByText(demo.marca).first()).toBeVisible();
       await expect(page.getByRole('link', { name: /Volver al estudio/ })).toHaveAttribute(
         'href',
-        '/#portfolio',
+        '/#trabajos',
       );
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',

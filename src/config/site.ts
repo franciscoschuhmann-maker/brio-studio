@@ -268,7 +268,20 @@ export const services: readonly Service[] = [
     ],
     description:
       'Para empresas, pymes, comercios, estudios profesionales y equipos que necesitan presentar su propuesta con claridad.',
-    priceFrom: 200000,
+    /*
+     * Los dos paquetes dejan de valer lo mismo.
+     *
+     * Hasta acá había un precio único de $200.000 para los dos. Se separan
+     * porque el alcance real no es comparable: una web de empresa suma
+     * servicios, casos, equipo, ubicación y una estructura preparada para
+     * campañas, y eso es más trabajo que una marca personal.
+     *
+     * NADIE debe volver a escribir estos importes en un componente. Hay una
+     * prueba que los lee de acá y recorre `src/` buscándolos, así que un
+     * precio hardcodeado rompe el build en vez de quedar desactualizado en
+     * silencio el día que vuelvan a moverse.
+     */
+    priceFrom: 300000,
     priceNote: 'El número final depende del alcance y la cantidad de secciones.',
     incluye: ['Diseño y desarrollo', 'Adaptada a celular', 'Publicada y con hosting'],
     para: ['Empresas y pymes', 'Comercios y negocios', 'Estudios profesionales'],
@@ -311,13 +324,26 @@ export const services: readonly Service[] = [
 ] as const;
 
 export const nav = {
+  /*
+   * Las anclas siguen a los capítulos de la home.
+   *
+   * `#soluciones` y `#portfolio` se cayeron con la dirección "tinta y brasa":
+   * esas dos secciones dejaron de existir y la navegación apuntaba a ids
+   * inexistentes, así que dos de los cuatro enlaces no hacían nada. Hay
+   * pruebas de anclas que lo atrapan, y por eso están.
+   *
+   * `#servicios` envuelve a `#precios`: el capítulo es uno solo —qué se
+   * ofrece y cuánto cuesta— y partirlo en dos entradas habría puesto dos
+   * enlaces al mismo destino. El id `#precios` sigue existiendo adentro
+   * porque lo usan enlaces viejos y los botones de los paquetes.
+   */
   primary: [
-    { label: 'Soluciones', href: '/#soluciones' },
-    { label: 'Ejemplos', href: '/#portfolio' },
-    { label: 'Precios', href: '/#precios' },
+    { label: 'Servicios y precios', href: '/#servicios' },
+    { label: 'Trabajos', href: '/#trabajos' },
+    { label: 'Proceso', href: '/#proceso' },
     { label: 'Preguntas', href: '/#faq' },
   ],
-  cta: { label: 'Solicitar cotización', href: '/#contacto' },
+  cta: { label: 'Pedir propuesta', href: '/#contacto' },
   footer: [
     { label: 'Privacidad', href: '/privacidad' },
     { label: 'Términos y condiciones', href: '/terminos' },

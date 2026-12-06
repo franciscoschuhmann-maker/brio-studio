@@ -1,0 +1,513 @@
+---
+/**
+ * 08 · CONTACTO — el cierre y el formulario.
+ *
+ * ── Lo que NO se portó de la maqueta ─────────────────────────────────────
+ *
+ * El formulario. La maqueta traía uno falso: `<sc-if>`, `{{ submit }}` y una
+ * clase `DCLogic`, que son el runtime del editor de diseño y no existen en
+ * Astro. Su `submit` sólo hacía `setState({ sent: true })`: mostraba
+ * "recibimos tu consulta" sin enviar nada.
+ *
+ * El de acá es el real, y conserva TODO lo que tenía:
+ *
+ *   action=/api/consulta  POST a la función de Pages de este mismo proyecto,
+ *                         así que sin JavaScript el navegador igual envía.
+ *   [data-lead-form]      lo que engancha src/scripts/form.ts.
+ *   #e-nombre #e-contacto los destinos de error. form.ts los busca por id
+ *                         con `getElementById('e-' + name)`: si cambian, la
+ *                         validación deja de mostrar mensajes EN SILENCIO.
+ *   website               el honeypot. Oculto para la vista pero NO con
+ *                         `display:none`, que algunos bots detectan.
+ *   [data-utm-field]      campo oculto donde el script deja las UTMs.
+ *   [data-duracion-field] cuánto estuvo el formulario en pantalla; el
+ *                         endpoint descarta envíos instantáneos.
+ *   [data-form-status]    role="status", para que el lector de pantalla
+ *                         anuncie "Enviando…" y el resultado.
+ *   [data-form-fallback]  los enlaces directos que aparecen si el POST falla.
+ *   [data-project-choice] lo ponen los botones de los paquetes, no esto.
+ *
+ * Sin `novalidate` en el markup: lo agrega el script. Si estuviera escrito
+ * acá, alguien sin JavaScript perdería las dos validaciones —la nuestra no
+ * corre y la nativa queda desactivada— y podría enviar el formulario vacío.
+ *
+ * ── Por qué "quién te responde" no está acá ──────────────────────────────
+ *
+ * Tiene capítulo propio (`Estudio.astro`), que es lo que hace esta dirección:
+ * la presencia humana dejó de ser una nota al pie del formulario y pasó a ser
+ * una sección. Hay una prueba de e2e que la buscaba dentro de `#contacto` y
+ * hay que actualizarla; está anotado en PROJECT_STATE.
+ */
+import { contact, forms, services } from '@/config/site';
+
+const opciones = [
+  ...services.map((servicio) => servicio.formChoice),
+  'Todavía no sé cuál necesito',
+];
+const propuesta = encodeURIComponent('Hola Brio, quiero una propuesta para mi web.');
+---
+
+<section id="contacto" class="brio-sec brio-sec--hueso" aria-labelledby="contacto-titulo">
+  <div class="contacto__in">
+    <div class="contacto__dicho">
+      <p class="brio-cab__ante contacto__ante">
+        <span class="brio-cab__punto" aria-hidden="true"></span>
+        07 · Contacto
+      </p>
+      <h2 id="contacto-titulo" class="contacto__titulo">Pedí tu propuesta.</h2>
+      <p class="contacto__bajada">
+        Contanos qué hacés y te enviamos una propuesta con alcance, plazo y precio cerrado. {
+          contact.responseWindow
+        }
+      </p>
+
+      <div class="contacto__directo">
+        <a
+          class="brio-btn brio-btn--tinta contacto__wa"
+          href={`https://wa.me/${contact.whatsapp}?text=${propuesta}`}
+          data-whatsapp
+          data-wa-base={`https://wa.me/${contact.whatsapp}`}
+          data-wa-text="Hola Brio, quiero una propuesta para mi web."
+          data-source="contacto"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path>
+          </svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="contacto__mail" href={`mailto:${contact.email}`}>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16v12H4z"></path>
+            <path d="M4 7l8 6 8-6"></path>
+          </svg>
+          {contact.email}
+        </a>
+      </div>
+    </div>
+
+    <div class="contacto__hoja">
+      <form data-lead-form action={forms.endpoint} method="post" class="formu">
+        <div class="formu__par">
+          <div class="campo">
+            <label for="f-nombre">Tu nombre *</label>
+            <input
+              id="f-nombre"
+              name="nombre"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Cómo te llamás"
+              aria-describedby="e-nombre"
+            />
+            <p id="e-nombre" data-error class="campo__error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="f-contacto">Mail o WhatsApp *</label>
+            <input
+              id="f-contacto"
+              name="contacto"
+              type="text"
+              required
+              autocomplete="email"
+              placeholder="Para responderte"
+              aria-describedby="e-contacto ayuda-contacto"
+            />
+            <p id="ayuda-contacto" class="campo__ayuda">Por donde prefieras que te escribamos.</p>
+            <p id="e-contacto" data-error class="campo__error"></p>
+          </div>
+        </div>
+
+        <fieldset class="formu__set">
+          <legend>¿Qué necesitás?</legend>
+          <div class="formu__pastillas">
+            {
+              opciones.map((opcion, i) => (
+                <label class="pastilla">
+                  <input type="radio" name="necesidad" value={opcion} checked={i === 0} />
+                  <span>{opcion}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="f-mensaje">
+            Mensaje <span class="campo__opcional">(opcional)</span>
+          </label>
+          <textarea
+            id="f-mensaje"
+            name="mensaje"
+            rows="3"
+            placeholder="Ej.: tengo un estudio contable y quiero conseguir clientes nuevos"
+          ></textarea>
+        </div>
+
+        <!--
+          El honeypot.
+
+          `sr-only` y no `display: none` ni `hidden`: algunos bots saltean los
+          campos con `display: none` justamente porque saben que son trampas.
+          Así queda en el árbol, lo rellenan, y el endpoint descarta el envío.
+          `tabindex="-1"` para que nadie con teclado caiga adentro.
+        -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="f-website">No completar</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <input type="hidden" name="origen" data-utm-field />
+        <input type="hidden" name="duracion" data-duracion-field />
+
+        <button type="submit" class="brio-btn brio-btn--brasa brio-btn--ancho">
+          Pedir propuesta
+          <svg
+            class="brio-btn__flecha"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+
+        <p data-form-status role="status" aria-live="polite" class="formu__estado"></p>
+
+        <p data-form-fallback hidden class="formu__respaldo">
+          <a
+            class="brio-enlace formu__respaldo-link"
+            href={`https://wa.me/${contact.whatsapp}?text=${propuesta}`}
+            data-whatsapp
+            data-wa-base={`https://wa.me/${contact.whatsapp}`}
+            data-wa-text="Hola Brio, quiero una propuesta para mi web."
+            data-source="fallback"
+            target="_blank"
+            rel="noopener noreferrer">Escribinos por WhatsApp</a
+          >
+          <a class="brio-enlace formu__respaldo-link" href={`mailto:${contact.email}`}
+            >{contact.email}</a
+          >
+        </p>
+
+        <p class="formu__legal">
+          Usamos tus datos sólo para responder tu consulta. <a
+            class="formu__legal-link"
+            href="/privacidad">Política de privacidad</a
+          >
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sin esto el formulario no valida, no arma el mensaje de WhatsApp, no
+  // mide la duración y no preselecciona la opción elegida en los paquetes.
+  import '@/scripts/form';
+</script>
+
+<style>
+  .contacto__in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.5rem;
+    align-items: flex-start;
+    max-width: 77.5rem;
+    margin-inline: auto;
+  }
+
+  .contacto__dicho {
+    display: flex;
+    flex: 1 1 25rem;
+    flex-direction: column;
+    gap: 1.375rem;
+  }
+
+  .contacto__ante {
+    color: var(--color-piedra-400);
+  }
+
+  /*
+   * Un paso más grande que los otros títulos de capítulo.
+   *
+   * Es el cierre comercial: la última cosa que alguien lee antes de decidir
+   * si escribe. El resto de la página usa `clamp(2rem, 3.6vw, 3.125rem)`.
+   */
+  .contacto__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+
+  .contacto__bajada {
+    max-width: 30rem;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-piedra-600);
+  }
+
+  .contacto__directo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    align-items: flex-start;
+    margin-top: 0.375rem;
+  }
+
+  .contacto__wa {
+    align-self: flex-start;
+  }
+
+  .contacto__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    color: var(--color-tinta-950);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  /* --- La hoja del formulario ------------------------------------------- */
+
+  .contacto__hoja {
+    flex: 1 1 32.5rem;
+    padding: 2.5rem;
+    border: 1px solid var(--color-hueso-200);
+    border-radius: var(--radius-brio-xl);
+    background: #ffffff;
+  }
+
+  .formu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .formu__par {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
+    gap: 1rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .campo label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-tinta-950);
+  }
+
+  .campo__opcional {
+    font-weight: 400;
+    color: var(--color-piedra-400);
+  }
+
+  .campo input,
+  .campo textarea {
+    min-height: 3.125rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-hueso-400);
+    border-radius: var(--radius-brio);
+    background: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-tinta-950);
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quart),
+      box-shadow var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .campo textarea {
+    padding: 0.875rem 1rem;
+    resize: vertical;
+  }
+
+  .campo input::placeholder,
+  .campo textarea::placeholder {
+    /* 4.52:1 sobre blanco. Un placeholder ilegible es un campo sin etiqueta
+       para quien usa el sitio con poca luz o poca vista. */
+    color: var(--color-piedra-300);
+  }
+
+  .campo input:focus,
+  .campo textarea:focus {
+    outline: none;
+    border-color: var(--color-tinta-950);
+    box-shadow: 0 0 0 3px rgb(181 57 10 / 0.35);
+  }
+
+  /* El borde rojo no alcanza: el mensaje de `[data-error]` dice qué pasa. */
+  .campo input[aria-invalid='true'] {
+    border-color: var(--color-brasa-600);
+  }
+
+  .campo__ayuda {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-piedra-400);
+  }
+
+  /*
+   * El error ocupa lugar sólo cuando dice algo.
+   *
+   * `form.ts` le escribe el `textContent` y lo vacía al corregir. Con un
+   * `min-height` reservado, el formulario saltaba 1,2rem en cada validación;
+   * vacío, el `:empty` lo saca del flujo y nada se mueve.
+   */
+  .campo__error {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-brasa-600);
+  }
+
+  .campo__error:empty {
+    display: none;
+  }
+
+  /* --- Las pastillas ---------------------------------------------------- */
+
+  .formu__set {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .formu__set legend {
+    margin-bottom: 0.625rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .formu__pastillas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pastilla {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-hueso-400);
+    border-radius: var(--radius-brio);
+    background: #ffffff;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out-quart),
+      border-color var(--duration-fast) var(--ease-out-quart),
+      color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  /*
+   * El radio sigue ahí, con 1px y `opacity: 0`.
+   *
+   * No se usa `appearance: none` ni se lo esconde con `display: none`: un
+   * radio sin caja de foco deja de ser navegable por teclado. Así el foco
+   * existe, el `:has(input:focus-visible)` lo dibuja en la pastilla, y el
+   * `<label>` sigue siendo el blanco grande para el dedo.
+   */
+  .pastilla input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .pastilla:hover {
+    border-color: var(--color-tinta-950);
+  }
+
+  .pastilla:has(input:checked) {
+    border-color: var(--color-tinta-950);
+    background-color: var(--color-tinta-950);
+    color: var(--color-hueso-50);
+  }
+
+  .pastilla:has(input:focus-visible) {
+    outline: 2px solid var(--color-brasa-600);
+    outline-offset: 2px;
+  }
+
+  /* --- Estado y pie ----------------------------------------------------- */
+
+  .formu__estado {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-tinta-950);
+  }
+
+  .formu__estado:empty {
+    display: none;
+  }
+
+  .formu__respaldo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  /* Sobre blanco, `brasa-400` no cumple AA: baja a `brasa-600`. */
+  .formu__respaldo-link,
+  .formu__legal-link {
+    color: var(--color-brasa-600);
+  }
+
+  .formu__legal {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-piedra-400);
+    text-align: center;
+  }
+
+  @media (max-width: 56.25rem) {
+    .contacto__hoja {
+      padding: 1.75rem;
+    }
+  }
+</style>

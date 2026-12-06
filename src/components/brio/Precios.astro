@@ -1,0 +1,455 @@
+---
+/**
+ * 03 · SERVICIOS Y PRECIOS — los dos paquetes, con el importe grande.
+ *
+ * ── Los precios NO están escritos acá ────────────────────────────────────
+ *
+ * Salen de `services[].priceFrom` y se formatean con `currency.format`. La
+ * maqueta de la que viene este diseño traía los dos importes escritos a mano,
+ * y ninguno de los dos coincidía con el precio real del estudio.
+ *
+ * Hay una prueba que lee los importes de la config y recorre `src/`
+ * buscándolos: un número escrito a mano acá rompe el build. No distingue
+ * código de comentario, y está bien que no lo haga. Un importe citado en un
+ * comentario tampoco debería existir: no se renderiza, pero envejece igual
+ * que el otro, y dentro de seis meses nadie sabe si el número que está
+ * leyendo es el vigente o el que había cuando se escribió el archivo.
+ *
+ * Lo mismo vale para lo que incluye cada paquete y para el texto del botón:
+ * `incluye`, `benefits`, `cta` y `formChoice` son datos, no copy del
+ * componente.
+ *
+ * ── Por qué el de empresas es el destacado ───────────────────────────────
+ *
+ * No por ser el más caro: por ser el que más se consulta. Se lo señala con el
+ * borde de brasa y el fondo de tinta; el personal usa el papel claro. Los dos
+ * son del mismo tamaño y ninguno dice "recomendado", que es una presión que
+ * este sitio no ejerce.
+ *
+ * ── `data-project-choice` ────────────────────────────────────────────────
+ *
+ * Es lo que hace que al tocar "Cotizar…" el formulario llegue con la opción
+ * correcta ya marcada. `src/scripts/form.ts` lo busca y compara su valor con
+ * el `value` de los radios, que es `formChoice`. Si se cambia uno hay que
+ * cambiar el otro, y por eso los dos salen del mismo dato.
+ */
+import { services, currency } from '@/config/site';
+
+/*
+ * Lo que entra en las dos. Se calcula como la intersección real de
+ * `incluye`, en vez de escribir una lista a mano que podría prometer algo que
+ * un paquete no trae.
+ */
+const comunes = services[0]
+  ? services[0].incluye.filter((item) => services.every((s) => s.incluye.includes(item)))
+  : [];
+
+/*
+ * Tres agregados que los dos paquetes tienen y que `incluye` no nombra porque
+ * ahí se resume en tres líneas. Están sostenidos por las preguntas
+ * frecuentes: la ayuda con los textos y la guía para editar salen de las
+ * respuestas de `content.ts`, no de una promesa nueva.
+ */
+const tambien = ['Ayuda con los textos', 'Formulario y WhatsApp', 'Guía para editarla'];
+---
+
+<section id="servicios" class="brio-sec brio-sec--tinta" aria-labelledby="precios-titulo">
+  <div id="precios" class="brio-sec__in precios">
+    <header class="brio-cab">
+      <div class="brio-cab__dicho">
+        <p class="brio-cab__ante">
+          <span class="brio-cab__punto" aria-hidden="true"></span>
+          02 · Servicios y precios
+        </p>
+        <h2 id="precios-titulo" class="brio-cab__titulo">
+          Elegí tu web. El precio lo sabés desde el principio.
+        </h2>
+      </div>
+      <p class="brio-cab__apoyo">
+        El valor final depende de cuántas secciones necesites y queda <strong
+          >cerrado por escrito</strong
+        > antes de empezar.
+      </p>
+    </header>
+
+    <div class="paquetes">
+      {
+        services.map((servicio) => {
+          const destacado = servicio.id === 'empresa';
+          return (
+            <article class:list={['paquete', destacado && 'paquete--destacado']}>
+              <div class="paquete__barra">
+                <span class="paquete__luz" />
+                <span class="paquete__luz" />
+                <span class="paquete__luz" />
+                <span class="paquete__url">
+                  {destacado ? 'tuempresa.com.ar' : 'tunombre.com.ar'}
+                </span>
+                <span class="paquete__chapa">{destacado ? 'Negocios' : 'Personal'}</span>
+              </div>
+
+              <div class="paquete__cuerpo">
+                <div class="paquete__quien">
+                  <h3 class="paquete__nombre">{servicio.name}</h3>
+                  <p class="paquete__publico">{servicio.audience}</p>
+                </div>
+
+                <p class="paquete__precio">
+                  <span class="paquete__desde">desde</span>
+                  <span class="paquete__monto">{currency.format(servicio.priceFrom)}</span>
+                </p>
+
+                <ul class="paquete__lista">
+                  {servicio.benefits.map((beneficio) => (
+                    <li>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 12.5l5 5L20 6.5" />
+                      </svg>
+                      {beneficio}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  class:list={[
+                    'brio-btn',
+                    'brio-btn--ancho',
+                    'paquete__cta',
+                    destacado ? 'brio-btn--brasa' : 'brio-btn--tinta',
+                  ]}
+                  href="/#contacto"
+                  data-project-choice={servicio.formChoice}
+                >
+                  {servicio.cta}
+                  <svg
+                    class="brio-btn__flecha"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="comunes">
+      <span class="comunes__label">Incluido en las dos</span>
+      <ul class="comunes__lista">
+        {
+          [...comunes, ...tambien].map((item) => (
+            <li>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12.5l5 5L20 6.5" />
+              </svg>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <p class="precios__dominio">
+      El dominio se registra a tu nombre y su costo corre por tu cuenta. Si no tenés uno, te guiamos
+      en el trámite.
+    </p>
+  </div>
+</section>
+
+<style>
+  .precios {
+    scroll-margin-top: 5rem;
+  }
+
+  .paquetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28.75rem), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .paquete {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-hueso-50);
+    border-radius: var(--radius-brio-xl);
+    background: var(--color-hueso-50);
+    color: var(--color-tinta-950);
+  }
+
+  /*
+   * El destacado invierte el papel por tinta y se queda con el borde de
+   * brasa. La sombra tiene tinte naranja y no negro: sobre un fondo que ya es
+   * casi negro, una sombra negra no existe.
+   */
+  .paquete--destacado {
+    border-color: var(--color-brasa-500);
+    background: var(--color-tinta-900);
+    color: var(--color-hueso-50);
+    box-shadow: 0 30px 70px -40px rgb(255 91 31 / 0.55);
+  }
+
+  /* La barra de navegador, que repite el gesto de la portada. */
+  .paquete__barra {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    height: 2.875rem;
+    padding-inline: 1rem;
+    background: var(--color-hueso-100);
+    border-bottom: 1px solid var(--color-hueso-300);
+  }
+
+  .paquete--destacado .paquete__barra {
+    background: var(--color-tinta-800);
+    border-bottom-color: var(--color-tinta-600);
+  }
+
+  .paquete__luz {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-hueso-300);
+  }
+
+  .paquete--destacado .paquete__luz {
+    background: var(--color-tinta-600);
+  }
+
+  .paquete__url {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    height: 1.625rem;
+    margin-left: 0.625rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-brio-sm);
+    background: #ffffff;
+    font-family: var(--font-brio-mono);
+    font-size: 0.75rem;
+    color: var(--color-piedra-400);
+    /* A 320px la chapa y la url no caben juntas: gana la chapa, que dice
+       para quién es el paquete. La url es ambiente. */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .paquete--destacado .paquete__url {
+    background: var(--color-tinta-950);
+    color: var(--color-gris-400);
+  }
+
+  .paquete__chapa {
+    flex: none;
+    margin-left: 0.5rem;
+    padding: 0.3125rem 0.625rem;
+    border-radius: var(--radius-brio-sm);
+    background: var(--color-tinta-950);
+    color: var(--color-hueso-50);
+    font-family: var(--font-brio-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .paquete--destacado .paquete__chapa {
+    background: var(--color-brasa-500);
+    color: var(--color-tinta-950);
+  }
+
+  .paquete__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.625rem;
+    padding: 2.5rem;
+  }
+
+  .paquete__quien {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .paquete__nombre {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .paquete__publico {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-piedra-400);
+  }
+
+  .paquete--destacado .paquete__publico {
+    color: var(--color-gris-400);
+  }
+
+  .paquete__precio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.625rem;
+    margin: 0;
+  }
+
+  .paquete__desde {
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-piedra-400);
+  }
+
+  .paquete--destacado .paquete__desde {
+    color: var(--color-gris-400);
+  }
+
+  .paquete__monto {
+    font-weight: 600;
+    font-size: clamp(3rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    /* El importe no se parte nunca: "$ 300." / "000" es ilegible. */
+    white-space: nowrap;
+  }
+
+  .paquete--destacado .paquete__monto {
+    color: var(--color-brasa-500);
+  }
+
+  .paquete__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--color-hueso-200);
+    list-style: none;
+  }
+
+  .paquete--destacado .paquete__lista {
+    border-top-color: rgb(255 255 255 / 0.1);
+  }
+
+  .paquete__lista li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-piedra-700);
+  }
+
+  .paquete--destacado .paquete__lista li {
+    color: var(--color-gris-200);
+  }
+
+  .paquete__lista svg {
+    flex: none;
+    margin-top: 4px;
+    color: var(--color-brasa-600);
+  }
+
+  .paquete--destacado .paquete__lista svg {
+    color: var(--color-brasa-500);
+  }
+
+  /* `margin-top: auto` alinea los dos botones aunque las listas midan
+     distinto. Sin esto, uno queda más arriba que el otro y se nota. */
+  .paquete__cta {
+    margin-top: auto;
+  }
+
+  /* --- La franja de lo común ------------------------------------------- */
+
+  .comunes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.125rem 2rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius-brio-lg);
+  }
+
+  .comunes__label {
+    font-family: var(--font-brio-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gris-400);
+  }
+
+  .comunes__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .comunes__lista li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    color: var(--color-gris-200);
+  }
+
+  .comunes__lista svg {
+    flex: none;
+    color: var(--color-brasa-500);
+  }
+
+  .precios__dominio {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-gris-400);
+  }
+
+  @media (max-width: 56.25rem) {
+    .paquete__cuerpo {
+      padding: 1.75rem;
+    }
+  }
+</style>

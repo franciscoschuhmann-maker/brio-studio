@@ -86,18 +86,33 @@ test.describe('Medición', () => {
 
   test('abrir una demo desde el portfolio se registra con cuál es', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#portfolio').scrollIntoViewIfNeeded();
+    await page.locator('#trabajos').scrollIntoViewIfNeeded();
     await frenarNavegacion(page);
 
     // La ficha visible es la del proyecto en escena; las otras tres existen
     // en el DOM pero ocultas, y un clic forzado sobre algo oculto no dispara
     // nada: la prueba pasaría sin probar nada.
-    await page.locator('#portfolio a[href^="/demos/"]:visible').first().click();
+    await page.locator('#trabajos a[href^="/demos/"]:visible').first().click();
 
     const eventos = await capa(page);
     const cta = eventos.find((e) => e.event === 'cta_click' && e.destino === 'demo');
     expect(cta, 'no se registró la apertura de la demo').toBeTruthy();
-    expect(cta!.ubicacion).toBe('portfolio');
+    /*
+     * `destino` y `ubicacion` envejecen distinto, a propósito.
+     *
+     *   · `destino` es del EMBUDO: 'portfolio', 'precios', 'contacto'. Son
+     *     las etiquetas que ya viajan a Ads y a GA4, y renombrarlas cortaría
+     *     la serie histórica en dos. Por eso `medicion.ts` mapea las anclas
+     *     nuevas Y las viejas al mismo balde, y sigue diciendo 'portfolio'.
+     *
+     *   · `ubicacion` es ESTRUCTURAL: dice desde qué sección se hizo clic y
+     *     sale del `id` real del DOM. Acá conservar el nombre viejo sería
+     *     peor: el reporte diría "portfolio" y la página dice "Trabajos", y
+     *     el que lee el tablero no sabe de qué le hablan.
+     *
+     * Así que el capítulo se renombró y esta etiqueta lo siguió.
+     */
+    expect(cta!.ubicacion).toBe('trabajos');
     expect(['barberia', 'cafeteria', 'escritor', 'empresa']).toContain(cta!.demo);
   });
 

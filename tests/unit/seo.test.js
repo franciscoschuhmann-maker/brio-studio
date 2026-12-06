@@ -143,10 +143,19 @@ test('llms.txt sale de la config y no hardcodea nada', () => {
     !/briostudio\.com\.ar/.test(llms),
     'El dominio está escrito a mano en llms.txt. Usá site.url: si cambia el dominio, esto queda mintiendo.',
   );
-  assert.ok(
-    !/\b200000\b|\$200\.000/.test(llms),
-    'El precio está escrito a mano en llms.txt. Usá services[].priceFrom y currency.format.',
-  );
+  /*
+   * Los importes salen de la config igual que en `config.test.js`, y por el
+   * mismo motivo: con el número escrito acá, el día que cambie el precio esta
+   * comprobación mide uno que ya no existe y pasa a estar verde por error.
+   */
+  const config = readFileSync('src/config/site.ts', 'utf8');
+  const importes = [...config.matchAll(/priceFrom:\s*(\d+)/g)].map((c) => c[1]);
+  for (const importe of importes) {
+    assert.ok(
+      !new RegExp(`\\b${importe}\\b`).test(llms),
+      `El precio ${importe} está escrito a mano en llms.txt. Usá services[].priceFrom y currency.format.`,
+    );
+  }
 });
 
 test('llms.txt no afirma nada que el sitio no pueda sostener', () => {

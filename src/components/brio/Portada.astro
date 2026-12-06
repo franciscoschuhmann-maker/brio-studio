@@ -80,7 +80,7 @@ if (!protagonista) {
       </p>
 
       <div class="portada__acciones">
-        <a class="brio-btn brio-btn--brasa" href="#contacto">
+        <a class="brio-btn brio-btn--brasa" href="/#contacto">
           Pedir propuesta
           <svg
             class="brio-btn__flecha"
@@ -97,7 +97,7 @@ if (!protagonista) {
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
         </a>
-        <a class="brio-btn brio-btn--linea" href="#trabajos">Ver trabajos</a>
+        <a class="brio-btn brio-btn--linea" href="/#trabajos">Ver trabajos</a>
       </div>
 
       <p class="portada__pie">
@@ -141,33 +141,49 @@ if (!protagonista) {
         <div class="maqueta__lienzo">
           <div class="maqueta__huesos">
             <div class="maqueta__fila">
-              <div class="hueso" style="width: 14%; height: 12px"></div>
+              <div class="hueso" style="width: 14%; height: 2.14cqw"></div>
               <div class="maqueta__fila-der">
-                <div class="hueso" style="width: 22%; height: 8px; --d: 100ms"></div>
-                <div class="hueso" style="width: 22%; height: 8px; --d: 150ms"></div>
-                <div class="hueso hueso--brasa" style="width: 26%; height: 22px; --d: 200ms"></div>
+                <div class="hueso" style="width: 22%; height: 1.43cqw; --d: 100ms"></div>
+                <div class="hueso" style="width: 22%; height: 1.43cqw; --d: 150ms"></div>
+                <div class="hueso hueso--brasa" style="width: 26%; height: 3.93cqw; --d: 200ms">
+                </div>
               </div>
             </div>
             <div class="maqueta__cuerpo">
               <div class="maqueta__col">
-                <div class="hueso" style="width: 90%; height: 24px; --d: 250ms"></div>
-                <div class="hueso" style="width: 68%; height: 24px; --d: 350ms"></div>
-                <div class="hueso hueso--tenue" style="width: 85%; height: 8px; --d: 450ms"></div>
-                <div class="hueso hueso--tenue" style="width: 74%; height: 8px; --d: 500ms"></div>
+                <div class="hueso" style="width: 90%; height: 4.29cqw; --d: 250ms"></div>
+                <div class="hueso" style="width: 68%; height: 4.29cqw; --d: 350ms"></div>
+                <div class="hueso hueso--tenue" style="width: 85%; height: 1.43cqw; --d: 450ms">
+                </div>
+                <div class="hueso hueso--tenue" style="width: 74%; height: 1.43cqw; --d: 500ms">
+                </div>
                 <div class="maqueta__botones">
-                  <div class="hueso hueso--brasa" style="width: 34%; height: 30px; --d: 600ms">
+                  <div class="hueso hueso--brasa" style="width: 34%; height: 5.36cqw; --d: 600ms">
                   </div>
-                  <div class="hueso" style="width: 28%; height: 30px; --d: 650ms"></div>
+                  <div class="hueso" style="width: 28%; height: 5.36cqw; --d: 650ms"></div>
                 </div>
               </div>
               <div class="hueso maqueta__bloque" style="--d: 550ms"></div>
             </div>
           </div>
 
+          {
+            /*
+            La captura sale de `protagonista.id`, NO escrita a mano.
+
+            Estaba fija en "cafeteria" mientras el dominio de la barra salía
+            de `protagonista.demoDomain`: dos fuentes para el mismo dato. Al
+            cambiar qué mundo protagoniza la portada, la barra iba a decir un
+            dominio y la pantalla iba a mostrar otro sitio.
+
+            Es el mismo defecto que ya apareció dos veces en este proyecto, y
+            hay una prueba de e2e que lo busca justamente acá.
+          */
+          }
           <img
             class="maqueta__captura"
-            src="/portfolio/cafeteria-720.webp"
-            srcset="/portfolio/cafeteria-720.webp 720w, /portfolio/cafeteria-1440.webp 1440w"
+            src={`/portfolio/${protagonista.id}-720.webp`}
+            srcset={`/portfolio/${protagonista.id}-720.webp 720w, /portfolio/${protagonista.id}-1440.webp 1440w`}
             sizes="(min-width: 64rem) 36rem, 92vw"
             width="1440"
             height="900"
@@ -223,6 +239,18 @@ if (!protagonista) {
       </div>
     </div>
   </div>
+
+  <!--
+    Marca de fin de portada. La lee `whatsapp.ts` para decidir cuándo aparece
+    el globo flotante de WhatsApp.
+
+    Sin ella el script entra por su rama de respaldo y muestra el globo de
+    entrada: en la primera captura del rediseño se veía flotando sobre la
+    franja de garantías, tapando contenido, y volvían los tres accesos al
+    mismo lugar en el primer pantallazo. La marca estaba en el hero de la
+    versión anterior y se perdió al reemplazarlo.
+  -->
+  <span data-hero-end aria-hidden="true"></span>
 </section>
 
 <style>
@@ -415,8 +443,31 @@ if (!protagonista) {
     }
   }
 
+  /*
+   * ── Por que el interior de la maqueta se mide en `cqw` ─────────────────
+   *
+   * Las barras tenian altura en PIXELES FIJOS (22px, 24px, 30px) adentro de
+   * una caja cuya altura la decide un `aspect-ratio` sobre el ancho. A 1440
+   * entraban holgadas; a 360 el lienzo mide unos 194px de alto y el
+   * contenido pedia 200. Medido: 6px de desborde en cinco elementos.
+   *
+   * Es el mismo error de categoria que ya habia mordido dos veces a esta
+   * misma maqueta —el `100cqh` sin contenedor y el `translate` en
+   * porcentajes propios—: mezclar una unidad fija con una caja proporcional.
+   * Donde la caja escala con el ancho, lo de adentro tambien.
+   *
+   * `container-type: inline-size` y NO `size`: con `size` el contenedor
+   * tendria que resolver su propia altura para responder consultas, y la
+   * altura de esta caja sale justamente del `aspect-ratio` sobre el ancho.
+   * Eso es un ciclo, y el navegador lo corta devolviendo cero.
+   *
+   * 1cqw = 1% del ancho del lienzo. Las alturas estan calculadas sobre un
+   * lienzo de referencia de 560px, que es lo que mide a 1440 de viewport:
+   * asi se ve igual que antes en escritorio y escala sola hacia abajo.
+   */
   .maqueta__lienzo {
     position: relative;
+    container-type: inline-size;
     aspect-ratio: 16 / 10;
     background: var(--color-tinta-900);
   }
@@ -454,13 +505,13 @@ if (!protagonista) {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 2.14cqw;
   }
 
   .maqueta__botones {
     display: flex;
-    gap: 0.625rem;
-    margin-top: 0.625rem;
+    gap: 1.79cqw;
+    margin-top: 1.79cqw;
   }
 
   .maqueta__bloque {

@@ -1,40 +1,55 @@
 ---
 /**
- * Home — arquitectura de la dirección 1b.
+ * Home — dirección "tinta y brasa".
  *
- * El orden de los capítulos no es una preferencia: sale del propio export, que
- * numera "03 — Proyectos destacados" y "07 — Precios". Con esos dos anclados,
- * la única secuencia que encaja es ésta, y es la que se aprobó:
+ * Portada de una maqueta compartida. La FORMA es la de la maqueta; los datos
+ * salen de `src/config/site.ts` y `src/data/`, porque hay pruebas que fallan
+ * si un precio, un teléfono o una pregunta se escriben en un componente.
  *
- *   01  Hero              — la tesis
- *   02  Quién está detrás — responde una persona
- *   03  Proyectos         — el escenario con riel
- *   04  Cómo trabajamos   — los tres pasos
- *   05  Reseñas           — vacía hasta tener reseñas reales
- *   06  Preguntas         — objeciones antes de escribir
- *   07  Precios           — los dos públicos y los dos importes
- *   08  Contacto          — la banda de cobre y el formulario
+ * ── Los ocho capítulos y por qué este orden ──────────────────────────────
  *
- * Por qué Precios va DESPUÉS de las preguntas y no antes: el precio se lee
- * distinto según cuánto sabés. Puesto arriba es un número suelto que se compara
- * contra cualquier cosa; puesto acá llega después de haber visto cuatro
- * trabajos, el proceso y las dudas resueltas, y ahí el mismo número se lee como
- * lo que incluye.
+ *   —   Portada    la tesis, con una web construyéndose al lado
+ *   —   Garantías  cuatro hechos pegados a la portada, sin aire
+ *   01  Problema   qué falla hoy, antes de hablar de plata
+ *   02  Precios    los dos paquetes con el importe grande
+ *   03  Trabajos   los cuatro mundos: la prueba de que sabemos hacerlo
+ *   04  Proceso    cómo se trabaja, en tres pasos
+ *   05  Estudio    quién responde
+ *   06  Preguntas  las objeciones que quedan
+ *   07  Contacto   el cierre y el formulario
  *
- * `05` no se renderiza hoy: `testimonios` está vacío a propósito y la sección
- * devuelve nada. La numeración de las otras no se corrige por eso —son marcas
- * editoriales de capítulo, no una cuenta— y el día que haya reseñas entra en su
- * lugar sin mover nada.
+ * El arco es promesa → problema → precio → prueba → método → confianza →
+ * dudas → acción.
+ *
+ * ── Por qué Precios va ANTES de Trabajos ────────────────────────────────
+ *
+ * Es lo contrario de lo que hacía la versión anterior, y es deliberado. Acá
+ * el precio llega justo después de nombrar el problema, mientras la pregunta
+ * "¿cuánto me va a salir?" todavía está abierta: contestarla temprano es lo
+ * que permite que los cuatro trabajos se miren sin ese ruido de fondo.
+ *
+ * Puesto al final, el precio obliga a recorrer toda la página para enterarse,
+ * y quien sólo quería saber el número se va antes de llegar.
+ *
+ * ── La silueta ──────────────────────────────────────────────────────────
+ *
+ *   tinta · filete · hueso · tinta · hueso · tinta · hueso oscuro · tinta ·
+ *   hueso
+ *
+ * Los capítulos alternan papel y tinta. `Estudio` usa `hueso-100` —un paso
+ * más oscuro que el resto de los claros— y es el único: eso lo hace leerse
+ * como un aparte y no como otra sección clara más.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/sections/Hero.astro';
-import Quienes from '@/components/sections/Quienes.astro';
-import Portfolio from '@/components/sections/Portfolio.astro';
-import Process from '@/components/sections/Process.astro';
-import Testimonios from '@/components/sections/Testimonios.astro';
-import Faq from '@/components/sections/Faq.astro';
-import Scope from '@/components/sections/Scope.astro';
-import Contact from '@/components/sections/Contact.astro';
+import Portada from '@/components/brio/Portada.astro';
+import Garantias from '@/components/brio/Garantias.astro';
+import Problema from '@/components/brio/Problema.astro';
+import Precios from '@/components/brio/Precios.astro';
+import Trabajos from '@/components/brio/Trabajos.astro';
+import Proceso from '@/components/brio/Proceso.astro';
+import Estudio from '@/components/brio/Estudio.astro';
+import Preguntas from '@/components/brio/Preguntas.astro';
+import Contacto from '@/components/brio/Contacto.astro';
 import { site } from '@/config/site';
 ---
 
@@ -44,12 +59,13 @@ import { site } from '@/config/site';
   path="/"
   withServiceSchema
 >
-  <Hero />
-  <Quienes />
-  <Portfolio />
-  <Process />
-  <Testimonios />
-  <Faq />
-  <Scope />
-  <Contact />
+  <Portada />
+  <Garantias />
+  <Problema />
+  <Precios />
+  <Trabajos />
+  <Proceso />
+  <Estudio />
+  <Preguntas />
+  <Contacto />
 </BaseLayout>

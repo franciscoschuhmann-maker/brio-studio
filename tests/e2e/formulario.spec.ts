@@ -34,7 +34,12 @@ test.describe('Formulario de consulta', () => {
     for (const id of ['f-nombre', 'f-contacto', 'f-mensaje']) {
       await expect(page.locator(`label[for="${id}"]`), `falta el label de #${id}`).toHaveCount(1);
     }
-    await expect(form.locator('legend')).toHaveText('¿Qué tipo de proyecto es?');
+    // El rótulo del grupo de opciones. Cambió de "¿Qué tipo de proyecto es?"
+    // a "¿Qué necesitás?" con el rediseño: dice lo mismo en menos palabras y
+    // en el idioma del resto del sitio. Lo que la prueba cuida es que el
+    // `fieldset` TENGA un rótulo, porque sin él los radios son tres opciones
+    // sueltas que un lector de pantalla no sabe agrupar.
+    await expect(form.locator('legend')).toHaveText('¿Qué necesitás?');
 
     // El honeypot no cuenta: está oculto y es el único extra permitido.
     const visibles = form.locator(
@@ -347,7 +352,7 @@ test.describe('Formulario sin JavaScript', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     // Sin la clase `.js` los reveals no arrancan en opacity 0.
-    await expect(page.locator('#portfolio h2')).toBeVisible();
+    await expect(page.locator('#trabajos h2')).toBeVisible();
     await expect(page.locator('[data-lead-form]')).toBeVisible();
   });
 
@@ -401,12 +406,32 @@ test.describe('Quién responde', () => {
     const { persona } = await import('../../src/config/site.ts');
     test.skip(persona.nombre === null, 'Todavía no hay nombre real: es un pendiente declarado.');
 
-    await page.goto('/#contacto');
-    // El bloque dejó de ser un par dt/dd al final de la lista y pasó a ser
-    // una pieza con nombre propio: se busca por su clase Y por el texto, para
-    // que la prueba falle si vuelve a degradarse a un dato de pie de página.
-    await expect(page.locator('#contacto .quien')).toBeVisible();
-    await expect(page.locator('#contacto').getByText(/Quién te responde/)).toBeVisible();
-    await expect(page.locator('#contacto')).toContainText(persona.nombre!);
+    await page.goto('/');
+
+    /*
+     * Dónde vive esto y por qué se sigue exigiendo.
+     *
+     * Empezó como un par dt/dd al final de una lista, pasó a ser una pieza
+     * dentro de Contacto, y con el rediseño tiene capítulo propio: `#estudio`,
+     * entre Proceso y Preguntas. La prueba cambió de lugar las tres veces, y
+     * las tres veces exigió lo mismo: que ANTES de pedirle los datos a
+     * alguien, la página diga quién los va a leer.
+     *
+     * Y que ese nombre salga de la config. Un nombre escrito en el componente
+     * es el primer paso para que el sitio diga algo que no es verdad.
+     */
+    const estudio = page.locator('#estudio');
+    await expect(estudio).toBeVisible();
+    await expect(estudio).toContainText(persona.nombre!);
+
+    // Está antes del formulario en el recorrido, no después.
+    const posiciones = await page.evaluate(() => ({
+      estudio: document.querySelector('#estudio')?.getBoundingClientRect().top ?? -1,
+      contacto: document.querySelector('#contacto')?.getBoundingClientRect().top ?? -1,
+    }));
+    expect(
+      posiciones.estudio,
+      'quién responde tiene que aparecer antes de pedir los datos',
+    ).toBeLessThan(posiciones.contacto);
   });
 });

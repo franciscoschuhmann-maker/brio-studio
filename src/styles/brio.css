@@ -8,6 +8,41 @@
    color nuevo: si hace falta uno, va allá.
    ========================================================================== */
 
+/* ── Los títulos vuelven a heredar ─────────────────────────────────────────
+
+   `global.css` pinta `color` y `font-family` DIRECTAMENTE sobre `h1..h4`
+   dentro de `@layer base`, para la serif editorial del tema anterior.
+
+   Una declaración puesta en el elemento no se vence heredando. Por más que
+   `.brio-sec--tinta` ponga `color: hueso` en la sección, el `h2` de adentro
+   se vuelve a pintar con el color del tema y queda TINTA SOBRE TINTA. Es lo
+   que pasó: los títulos de Precios, Proceso y Preguntas eran invisibles en la
+   primera captura, y el de la portada también.
+
+   Esto no es un problema de especificidad y no se arregla con `!important`:
+   `brio.css` no vive en ninguna capa, y el CSS sin capa va DESPUÉS de todas
+   las capas en la cascada. Con nombrar las clases alcanza y sobra.
+
+   `color: inherit` restituye la herencia que la regla de elemento cortó, así
+   cada capítulo sigue decidiendo el color de sus títulos con un solo `color:`
+   en la sección, que es como está escrito el resto del sistema.
+
+   El peso y el tracking no se tocan acá: cada clase ya los declara en su
+   componente, con la especificidad del scope de Astro, que es mayor. */
+
+.brio-cab__titulo,
+.portada__titulo,
+.contacto__titulo,
+.estudio__titulo,
+.falla__titulo,
+.paso__titulo,
+.trabajo__marca,
+.paquete__nombre {
+  color: inherit;
+  font-family: var(--font-brio-sans);
+  margin: 0;
+}
+
 /* ── Botones ───────────────────────────────────────────────────────────── */
 
 .brio-btn {
@@ -205,4 +240,162 @@
   .brio-sec__in {
     gap: 2.5rem;
   }
+}
+
+/* ── La barra, sobre la home de tinta ──────────────────────────────────────
+
+   La barra es compartida: la usan la home, `/gracias`, el 404 y las legales.
+   En esas otras páginas sigue al tema conmutable y está bien así. Pero la
+   home ya no sigue al tema: sus capítulos tienen color fijo.
+
+   Por eso el tono de la barra se declara ACÁ y sólo para la home, con
+   `:has(.portada)`. Sin eso pasaban dos cosas, las dos medidas:
+
+     — arriba del todo, los enlaces salían `#4e453a` sobre `#0a0a0c`, o sea
+       1.1:1 contra el fondo de la portada. No se leían;
+     — al scrollear, la barra se ponía crema al 92 % y cruzaba los capítulos
+       de tinta como un parche blanco.
+
+   Las reglas del tema viven en `@layer base`/`components` y las clases de
+   Tailwind en `@layer utilities`. `brio.css` no está en ninguna capa, y el
+   CSS sin capa va después de todas las capas en la cascada: le gana a las
+   tres sin pelear por especificidad y sin un solo `!important`.
+
+   Por qué la barra scrolleada va TINTA y no hueso: tiene que cruzar las dos
+   superficies. Sobre los capítulos claros contrasta sola; sobre los oscuros
+   se separa por el filete y el desenfoque. Una barra clara no tiene cómo
+   resolver el segundo caso. */
+
+body:has(.portada) [data-nav-tone] .nav__link {
+  color: var(--color-gris-300);
+}
+
+body:has(.portada) [data-nav-tone] .nav__link:hover {
+  color: var(--color-hueso-50);
+  border-color: var(--color-hueso-50);
+}
+
+body:has(.portada) [data-nav-tone] .marca__nombre,
+body:has(.portada) [data-nav-tone] [data-menu-toggle] {
+  color: var(--color-hueso-50);
+}
+
+/* El fondo scrolleado. `bg-surface/92` pone crema; acá se reemplaza por
+   tinta con el mismo desenfoque y el filete de la paleta. */
+body:has(.portada) #site-nav[data-nav-tone='sobre-papel'] {
+  background-color: rgb(10 10 12 / 0.88);
+  border-bottom-color: rgb(255 255 255 / 0.1);
+}
+
+/* El panel de celular (`[data-menu-panel]`) NO se repinta, y es a propósito.
+   Vive fuera del `<header>` —ver el comentario del bug de `backdrop-filter`
+   en Nav.astro— así que estos selectores ni lo alcanzan. Es una hoja modal
+   que se superpone a la página, no un tramo del recorrido: que siga siendo
+   papel claro es legítimo, y además ya tiene resueltos el contraste, el foco
+   y la trampa de tabulación. Repintarlo obliga a repintarle el contenido
+   entero a cambio de nada. */
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.portada) [data-nav-tone] .nav__link {
+    transition: none;
+  }
+}
+
+/* ── El colofón, en la home ────────────────────────────────────────────────
+
+   El propio Footer.astro explica su regla: «la página empieza y termina en la
+   nota más grave del tema puesto». Es una buena regla y se respeta; lo que
+   cambió es cuál es la nota más grave. En la home ya no la pone el tema: la
+   pone la portada, y es tinta.
+
+   Sin esto la página abría en tinta y cerraba en crema, con el capítulo de
+   Contacto —que también es claro— fundiéndose con el pie en una sola mancha
+   de papel de casi mil píxeles, sin jerarquía ni cierre.
+
+   El pie sigue siendo compartido. En `/privacidad`, `/terminos`, `/gracias` y
+   el 404 no entra por `:has(.portada)` y conserva el comportamiento de tema
+   que ya tenía. */
+
+body:has(.portada) footer {
+  background-color: var(--color-tinta-950);
+  border-top-color: rgb(255 255 255 / 0.1);
+  font-family: var(--font-brio-sans);
+}
+
+body:has(.portada) footer p {
+  color: var(--color-gris-400);
+}
+
+body:has(.portada) footer a {
+  color: var(--color-gris-300);
+}
+
+body:has(.portada) footer a:hover {
+  color: var(--color-hueso-50);
+}
+
+body:has(.portada) footer .marca__nombre {
+  color: var(--color-hueso-50);
+}
+
+/* El rótulo de columna va en brasa, no en el cobre del tema anterior: es el
+   mismo acento que marca los capítulos arriba. */
+body:has(.portada) .pie__rotulo {
+  color: var(--color-brasa-400);
+  font-family: var(--font-brio-mono);
+  border-bottom-color: rgb(255 255 255 / 0.14);
+}
+
+/* El filete que separa el colofón legal. Es una utilidad de Tailwind y vive
+   en `@layer utilities`; acá se reemplaza por el filete de la paleta. */
+body:has(.portada) footer .border-border-strong {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* ── El botón flotante de WhatsApp, en la home ─────────────────────────────
+
+   Venía en `bg-cta`, que es el cobre del tema anterior: #8f5a24. Flotando
+   encima de una página cuyo acento es la brasa, era un segundo acento sin
+   nada que lo justifique, y el ojo lee dos naranjas distintos como un error
+   de impresión antes que como una jerarquía.
+
+   Va en brasa-600 y no en brasa-500 por el mismo motivo de siempre: es el
+   único de la familia que aguanta texto encima. El 500 es para filetes y
+   para texto grande sobre tinta, no para esto. */
+
+body:has(.portada) [data-source='fab'] {
+  background-color: var(--color-brasa-600);
+  color: var(--color-hueso-50);
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+body:has(.portada) [data-source='fab']:hover {
+  background-color: var(--color-brasa-500);
+}
+
+/* ── El CTA de la barra, en la home ────────────────────────────────────────
+
+   Medido: fondo `rgb(27 21 18)` sobre la portada `rgb(10 10 12)`, o sea
+   1.1:1. El botón no se veía: flotaba su texto blanco sobre el fondo de
+   tinta, sin recuadro visible.
+
+   Es exactamente el defecto que `menu-scrolleado.spec.ts` ya había atrapado
+   una vez —su comentario dice «con el bug, esto valía 1.00»— y volvió por el
+   mismo motivo: `bg-accent` es el acento del TEMA, el tema claro lo resuelve
+   en carbón, y la portada dejó de seguir al tema.
+
+   Se resuelve igualando el botón de la barra al de la portada, que es lo que
+   además corresponde: son la misma acción. Brasa de fondo y tinta encima, no
+   al revés. El texto oscuro sobre el naranja es lo que da los 4.5:1; con
+   texto claro, brasa-500 queda en 4.08:1 y no alcanza para 16px. */
+
+body:has(.portada) [data-nav] .btn-brio {
+  background-color: var(--color-brasa-500);
+  border-color: var(--color-brasa-500);
+  color: var(--color-tinta-950);
+}
+
+body:has(.portada) [data-nav] .btn-brio:hover {
+  background-color: #ff7240;
+  border-color: #ff7240;
 }

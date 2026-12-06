@@ -1,0 +1,138 @@
+---
+/**
+ * 02 · PROBLEMA — tres fallas concretas y cómo se resuelven.
+ *
+ * Va antes de los precios a propósito: nombra el problema del lector antes de
+ * hablar de plata. Las tres son las que de verdad aparecen cuando alguien
+ * manda su sitio actual, y ninguna afirma cuánto se pierde ni cuánto mejora:
+ * decir "perdés el 70% de las visitas" sería inventar una métrica.
+ */
+const fallas = [
+  {
+    numero: '01',
+    falla: 'Desde el celular no se entiende nada',
+    arreglo: 'Diseñamos primero para el teléfono, donde te busca la mayoría.',
+  },
+  {
+    numero: '02',
+    falla: 'Entran y no entienden qué ofrecés',
+    arreglo: 'Tu propuesta clara en la primera pantalla, sin jerga.',
+  },
+  {
+    numero: '03',
+    falla: 'Les interesa, pero no te escriben',
+    arreglo: 'Un camino directo a WhatsApp o al formulario desde cada sección.',
+  },
+] as const;
+---
+
+<section id="problema" class="brio-sec brio-sec--hueso" aria-labelledby="problema-titulo">
+  <div class="brio-sec__in">
+    <header class="brio-cab">
+      <div class="brio-cab__dicho">
+        <p class="brio-cab__ante">
+          <span class="brio-cab__punto" aria-hidden="true"></span>
+          01 · El problema
+        </p>
+        <h2 id="problema-titulo" class="brio-cab__titulo">
+          Una web que no convence te hace perder consultas.
+        </h2>
+      </div>
+      <p class="brio-cab__apoyo">
+        Antes de escribirte, la gente te busca y te compara. Esto es lo que suele fallar, y cómo lo
+        resolvemos.
+      </p>
+    </header>
+
+    <div class="fallas">
+      {
+        fallas.map((item) => (
+          <article class="falla reveal">
+            <span class="falla__num">{item.numero}</span>
+            <h3 class="falla__titulo">{item.falla}</h3>
+            <p class="falla__arreglo">
+              <svg
+                class="falla__flecha"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              {item.arreglo}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .fallas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  .falla {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2rem;
+    border: 1px solid var(--color-hueso-200);
+    border-radius: var(--radius-brio-xl);
+    /* Blanco puro y no `hueso-50`: la tarjeta tiene que levantarse del papel
+       de la sección, y es la única forma de hacerlo sin sombra ni borde grueso. */
+    background: #ffffff;
+    transition: border-color var(--duration-base) var(--ease-out-quart);
+  }
+
+  .falla:hover {
+    border-color: rgb(181 57 10 / 0.55);
+  }
+
+  .falla__num {
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    color: var(--color-piedra-400);
+  }
+
+  .falla__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  /*
+   * El arreglo va separado por un filete, no por aire.
+   *
+   * Son dos cosas distintas —lo que falla y lo que hacemos— y el filete lo
+   * dice sin una etiqueta de más. Con sólo espacio, se leían como un párrafo
+   * continuo y la respuesta se perdía.
+   */
+  .falla__arreglo {
+    display: flex;
+    gap: 0.625rem;
+    margin: 0;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--color-hueso-100);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-piedra-600);
+  }
+
+  .falla__flecha {
+    flex: none;
+    margin-top: 4px;
+    color: var(--color-brasa-600);
+  }
+</style>

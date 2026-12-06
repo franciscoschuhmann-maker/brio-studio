@@ -23,7 +23,7 @@ test.describe('Home', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'Tu trabajo ya es bueno.Que tu web lo demuestre.',
+      'Sitios web que muestran tu trabajo y traen consultas.',
     );
     expect(errors).toEqual([]);
   });
@@ -56,8 +56,8 @@ test.describe('Home', () => {
 
     // El copy de cierre vive muy abajo: si los reveals dependieran de JS para
     // existir, este texto sería invisible.
-    await expect(page.getByRole('heading', { name: /Contanos tu proyecto/ })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Dos soluciones, dos públicos/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Pedí tu propuesta/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /El precio lo sabés/ })).toBeVisible();
 
     await context.close();
   });
@@ -73,79 +73,175 @@ test.describe('Home', () => {
     // Y su opacidad real es 1 apenas se puede consultar el DOM.
     for (const locator of [
       page.getByRole('heading', { level: 1 }),
-      hero.getByRole('link', { name: 'Solicitar cotización' }),
+      hero.getByRole('link', { name: 'Pedir propuesta' }),
     ]) {
       const opacidad = await locator.evaluate((el) => getComputedStyle(el).opacity);
       expect(Number.parseFloat(opacidad)).toBe(1);
     }
   });
 
-  test('las maquetas del hero no recortan su contenido en ningún ancho', async ({ page }) => {
-    // La celda más chica de todo el rango aparece a 768px, no en el celular:
-    // ahí el hero ya es de dos columnas y la del mosaico queda muy angosta.
+  test('la maqueta de la portada no se desborda en ningún ancho', async ({ page }) => {
+    /*
+     * Cambió qué se mide, no por qué se mide.
+     *
+     * La portada anterior tenía un mosaico de celdas `.demo-cut` con texto
+     * real adentro, y lo que se vigilaba era que ese texto no quedara
+     * recortado por el borde de su celda. La portada nueva tiene una sola
+     * maqueta de navegador, y adentro no hay texto: son barras grises que
+     * representan una página mientras se construye.
+     *
+     * El riesgo cambió de forma pero no desapareció. La maqueta lleva
+     * animaciones que mueven elementos con `transform` —el barrido, el cursor
+     * y el tipeo— y basta un porcentaje mal calculado para que algo se salga
+     * del marco. Eso no se ve en una captura a 1440 y aparece en un celular.
+     *
+     * Se mide que ningún descendiente de la maqueta sobresalga de su caja,
+     * en los cinco anchos del rango.
+     */
     for (const width of [360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
+      // La maqueta tarda 12 s en completar su ciclo: se mira a mitad de
+      // camino, que es cuando los elementos animados están más corridos.
+      await page.waitForTimeout(1200);
 
-      const recortes = await page.evaluate(() => {
+      const desbordes = await page.evaluate(() => {
         const problemas: string[] = [];
-        for (const celda of document.querySelectorAll('.demo-cut')) {
-          const limite = celda.getBoundingClientRect().bottom;
-          for (const hijo of celda.querySelectorAll('strong, dl, p, small, .barber-price')) {
-            const caja = hijo.getBoundingClientRect();
-            if (caja.height === 0) continue;
-            const exceso = Math.round(caja.bottom - limite);
-            // 1px de tolerancia por redondeo de subpíxel.
-            if (exceso > 1) {
-              problemas.push(`${celda.className.split('--')[1]} recorta ${exceso}px`);
-            }
+        const maqueta = document.querySelector('.maqueta');
+        if (!maqueta) return ['no se encontró la maqueta de la portada'];
+
+        const marco = maqueta.getBoundingClientRect();
+
+        /*
+         * Los carriles de animación quedan fuera de la medición, y no es una
+         * excepción de conveniencia: su trabajo ES viajar fuera de cuadro.
+         *
+         * `.maqueta__pista` es una capa del tamaño de la maqueta que lleva el
+         * cursor en una esquina; moverla en porcentajes propios es lo que
+         * hace que el cursor recorra la pantalla. Medida como contenido, se
+         * "sale" 810px, y eso es exactamente lo que tiene que hacer. Lo que
+         * importa es dónde termina el CURSOR, y eso se comprueba abajo.
+         *
+         * `.maqueta__barrido` es el mismo caso: la línea que baja.
+         */
+        const CARRILES = ['maqueta__pista', 'maqueta__barrido'];
+
+        for (const hijo of maqueta.querySelectorAll('*')) {
+          // `classList` y no `className`: en un <svg> `className` es un
+          // SVGAnimatedString y no tiene `includes`.
+          if (CARRILES.some((c) => hijo.classList.contains(c))) continue;
+          if (CARRILES.some((c) => hijo.closest('.' + c))) continue;
+          const caja = hijo.getBoundingClientRect();
+          if (caja.width === 0 || caja.height === 0) continue;
+          // 1px de tolerancia por redondeo de subpíxel.
+          const fuera = [
+            caja.bottom - marco.bottom,
+            caja.right - marco.right,
+            marco.top - caja.top,
+            marco.left - caja.left,
+          ].map(Math.round);
+          const exceso = Math.max(...fuera);
+          if (exceso > 1) {
+            problemas.push(`${[...hijo.classList].join('.')} se sale ${exceso}px`);
           }
         }
         return problemas;
       });
 
-      expect(recortes, `recortes a ${width}px`).toEqual([]);
+      expect(desbordes, `desbordes a ${width}px`).toEqual([]);
+
+      /*
+       * El cursor animado SÍ tiene que quedar adentro.
+       *
+       * Viaja montado en `.maqueta__pista`, que se mueve en porcentajes de su
+       * propio tamaño. Un porcentaje mal calculado no se nota en el carril
+       * —que es invisible— pero deja el cursor flotando fuera del navegador
+       * dibujado. Ya pasó una vez: la primera versión lo movía "84%" creyendo
+       * que era del contenedor y se corría 20px.
+       */
+      const cursorAdentro = await page.evaluate(() => {
+        const maqueta = document.querySelector('.maqueta');
+        const cursor = document.querySelector('.maqueta__cursor');
+        if (!maqueta || !cursor) return 'falta el cursor o la maqueta';
+
+        /*
+         * Hasta 390px el cursor está oculto A PROPÓSITO: la maqueta mide ahí
+         * unos 320px y un puntero de 24px sobre eso no se lee como un
+         * puntero, se lee como una mancha. La regla está en Portada.astro.
+         *
+         * Se comprueba que esté oculto de la manera correcta —`display:
+         * none`, el carril entero— y no que se le haya escapado el tamaño a
+         * cero por otro motivo, que es lo que una caja vacía también parece.
+         */
+        const pista = cursor.closest('.maqueta__pista');
+        if (pista && getComputedStyle(pista).display === 'none') return 'adentro';
+
+        const m = maqueta.getBoundingClientRect();
+        const c = cursor.getBoundingClientRect();
+        const fuera = Math.round(
+          Math.max(c.left - m.right, m.left - c.right, c.top - m.bottom, m.top - c.bottom),
+        );
+        return fuera > 0 ? `el cursor quedó ${fuera}px fuera de la maqueta` : 'adentro';
+      });
+      expect(cursorAdentro, `el cursor a ${width}px`).toBe('adentro');
     }
   });
 
   test('los CTAs principales apuntan a las secciones correctas', async ({ page }) => {
     await page.goto('/');
 
-    const hero = page.locator('main section').first();
-    await expect(hero.getByRole('link', { name: 'Solicitar cotización' })).toHaveAttribute(
+    const portada = page.locator('main section').first();
+    await expect(portada.getByRole('link', { name: 'Pedir propuesta' })).toHaveAttribute(
       'href',
       '/#contacto',
     );
-    // "Ver trabajos" se eliminó a propósito: mandaba a mirar los trabajos
-    // cuando hay uno funcionando 40px más abajo, dentro del propio hero. Lo
-    // que hay que garantizar es que el hero tenga UNA sola acción.
-    await expect(hero.getByRole('link', { name: 'Ver trabajos' })).toHaveCount(0);
+    await expect(portada.getByRole('link', { name: 'Ver trabajos' })).toHaveAttribute(
+      'href',
+      '/#trabajos',
+    );
+
     /*
-     * DOS acciones en el hero, no una.
+     * DOS acciones en la portada, jerarquizadas.
      *
-     * La versión anterior exigía exactamente un CTA, con el argumento de que un
-     * segundo botón competía con el único que importa. La dirección aprobada
-     * trae un par deliberado y jerarquizado: el botón lleno de cobre —solicitar
-     * cotización— y un enlace subrayado, sin fondo, hacia los ejemplos.
-     *
-     * Lo que esta prueba cuida sigue siendo lo mismo: que haya UNA sola acción
-     * principal. Por eso comprueba que el botón de cotizar sea único y que la
-     * segunda acción no sea otro botón.
+     * Lo que esta prueba cuida es lo de siempre: que haya UNA sola acción
+     * PRINCIPAL. La segunda existe y es deliberada, pero tiene que leerse
+     * como secundaria, y eso no es una cuestión de opinión: el botón lleno
+     * de brasa es el principal y el de contorno es el otro. Si alguien
+     * convierte el segundo en otro botón lleno, la portada pasa a tener dos
+     * acciones del mismo peso y nadie sabe cuál apretar.
      */
-    const acciones = page.locator('main section').first().locator('.hero__acciones a');
+    const acciones = portada.locator('.portada__acciones a');
     await expect(acciones).toHaveCount(2);
-    await expect(acciones.filter({ hasText: 'Solicitar cotización' })).toHaveCount(1);
-    await expect(page.locator('.hero__acciones .hero__enlace')).toHaveCount(1);
+    await expect(acciones.filter({ hasText: 'Pedir propuesta' })).toHaveCount(1);
+    await expect(portada.locator('.portada__acciones .brio-btn--brasa')).toHaveCount(1);
+    await expect(portada.locator('.portada__acciones .brio-btn--linea')).toHaveCount(1);
   });
 
-  test('hay una única acción principal en toda la página', async ({ page }) => {
+  test('la acción genérica se llama siempre igual', async ({ page }) => {
     await page.goto('/');
-    // El CTA se repite a propósito en nav, hero, soluciones, portfolio y
-    // cierre, pero siempre con el MISMO nombre. Antes convivían "Quiero mi
-    // propuesta", "Quiero una web para mi negocio" y otras variantes sueltas.
-    await expect(page.getByRole('link', { name: 'Solicitar cotización' })).not.toHaveCount(0);
-    for (const viejo of ['Quiero mi propuesta', 'Quiero mi página', 'Quiero empezar']) {
-      await expect(page.getByRole('link', { name: viejo })).toHaveCount(0);
+
+    /*
+     * El sitio tiene UN rótulo para la acción genérica —"Pedir propuesta"— y
+     * nombres propios sólo donde el botón vive dentro de un paquete y puede
+     * decir cuál ("Cotizar mi web personal"). Eso es más claro que un único
+     * rótulo para todo, y es distinto de tener variantes sueltas.
+     *
+     * Acá se atrapa justamente eso: una variante suelta de la acción
+     * genérica. "Solicitar cotización" es el rótulo de la versión anterior y
+     * sobrevivió un rato en el cierre de Trabajos mientras el resto del sitio
+     * ya decía otra cosa.
+     */
+    await expect(page.getByRole('link', { name: 'Pedir propuesta' })).not.toHaveCount(0);
+    for (const viejo of [
+      'Solicitar cotización',
+      'Quiero mi propuesta',
+      'Quiero mi página',
+      'Quiero empezar',
+    ]) {
+      await expect(
+        page.getByRole('link', { name: viejo }),
+        `"${viejo}" es otra forma de nombrar la misma acción`,
+      ).toHaveCount(0);
     }
   });
 
@@ -158,32 +254,71 @@ test.describe('Home', () => {
      *
      * Antes estaban fijos en '$ 250.000' y '$ 350.000', así que al cambiar la
      * estrategia de precios la prueba fallaba por desactualizada y no por un
-     * defecto. Lo que hay que garantizar es que cada paquete muestre el importe
-     * que le corresponde en la config, sea cual sea su valor: eso sigue
-     * atrapando el error real, que es escribir un precio a mano en un
-     * componente.
+     * defecto. Lo que hay que garantizar es que cada paquete muestre el
+     * importe que le corresponde en la config, sea cual sea su valor.
      *
      * Se compara paquete por paquete y no por texto suelto: los dos servicios
      * pueden compartir importe, y en ese caso un `getByText` resuelve a dos
      * nodos y la prueba falla por estricta, no por un defecto. Recorrer los
-     * `.pliego` en orden además es MÁS fuerte, porque verifica que el importe
-     * esté en el paquete correcto y no sólo presente en la sección.
+     * `.paquete` en orden además es MÁS fuerte, porque verifica que el
+     * importe esté en el paquete correcto y no sólo presente en la sección.
      */
     const { services, currency } = await import('../../src/config/site.ts');
 
-    const pliegos = page.locator('#precios .pliego');
-    await expect(pliegos).toHaveCount(services.length);
+    const paquetes = page.locator('#precios .paquete');
+    await expect(paquetes).toHaveCount(services.length);
 
     for (const [i, service] of services.entries()) {
       // OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0).
-      const monto = (await pliegos.nth(i).locator('.pliego__monto').innerText()).replace(
-        /\u00a0/g,
+      const monto = (await paquetes.nth(i).locator('.paquete__monto').innerText()).replace(
+        / /g,
         ' ',
       );
       expect(monto, `el precio de ${service.id} no sale de la config`).toBe(
-        currency.format(service.priceFrom).replace(/\u00a0/g, ' '),
+        currency.format(service.priceFrom).replace(/ /g, ' '),
       );
     }
+  });
+
+  test('ningún título quedó con la tipografía del tema anterior', async ({ page }) => {
+    await page.goto('/');
+    await revealAll(page);
+
+    /*
+     * Este defecto apareció TRES veces en una sola pasada, siempre igual.
+     *
+     * `global.css` pinta `font-family` y `color` directamente sobre
+     * `h1..h4`, dentro de `@layer base`, para la serif editorial del tema
+     * anterior. Una declaración puesta en el ELEMENTO no se vence
+     * heredando: por más que la sección declare la familia nueva, el título
+     * de adentro se repinta con la vieja. Y cuando además hereda el color
+     * del tema, queda tinta sobre tinta y directamente no se ve.
+     *
+     * Pasó con los títulos de capítulo, después con el `h3` de cada trabajo
+     * y después con el nombre de cada paquete. Cada vez se arregló sumando
+     * la clase a la lista de `brio.css`, y cada vez la siguiente sección
+     * nueva volvió a caer en lo mismo.
+     *
+     * Por eso el guardián no nombra clases: recorre TODOS los títulos de la
+     * home y falla si alguno quedó afuera. Agregar una sección y olvidarse
+     * de la lista ahora se ve acá y no en una captura.
+     */
+    const fuera = await page.evaluate(() =>
+      [...document.querySelectorAll('main h1, main h2, main h3, main h4')]
+        .map((h) => ({
+          clase: [...h.classList].join('.') || h.tagName,
+          familia: getComputedStyle(h).fontFamily,
+          color: getComputedStyle(h).color,
+          fondo: getComputedStyle(h.closest('section') ?? document.body).backgroundColor,
+          texto: (h.textContent ?? '').trim().slice(0, 40),
+        }))
+        .filter((h) => !/Geist/i.test(h.familia)),
+    );
+
+    expect(
+      fuera,
+      'estos títulos siguen con la serif del tema anterior; sumá su clase a la lista de brio.css',
+    ).toEqual([]);
   });
 
   test('no se declaran clientes, testimonios ni métricas inventadas', async ({ page }) => {
@@ -223,37 +358,75 @@ test.describe('Home', () => {
     );
   });
 
-  test('la home no repite el mensaje del hero ni los precios', async ({ page }) => {
+  test('la home no repite el mensaje de la portada ni los precios', async ({ page }) => {
     await page.goto('/');
     const texto = await page.locator('body').innerText();
 
     // Estas dos secciones se eliminaron por repetir lo que ya estaba dicho.
     expect(texto).not.toContain('Una web tiene que hacer tres trabajos');
     expect(texto).not.toContain('Una referencia clara para empezar');
-    // v2: tampoco vuelven los pares etiqueta/valor del portfolio.
+    // Tampoco vuelven los pares etiqueta/valor del portfolio.
     expect(texto).not.toContain('Decisión de diseño');
 
     /*
-     * Cada importe aparece una sola vez POR PAQUETE que lo usa. Si dos
-     * servicios comparten precio, el mismo texto sale dos veces y eso es
-     * correcto; contar siempre 1 era asumir que los precios son distintos, y
-     * eso nunca fue el requisito.
+     * ── Dónde puede estar un precio, y dónde no ─────────────────────────
      *
-     * Lo que hay que atrapar es el importe repetido FUERA de su paquete: el
-     * hero volviendo a cantar el precio, o una sección que lo recita de nuevo.
+     * La regla anterior era: cada importe aparece UNA vez, dentro de su
+     * paquete, y cualquier otra aparición es el hero volviendo a cantar el
+     * precio o una sección que lo recita de nuevo.
      *
-     * OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así que
-     * hay que normalizar antes de comparar o la búsqueda nunca encuentra nada.
+     * La dirección nueva cambia eso a propósito, y en un solo punto: la
+     * PORTADA anuncia el precio de entrada, con "Desde". No es una recaída
+     * en la redundancia: "¿cuánto me sale?" es la primera pregunta de quien
+     * entra, y hacerla esperar seis capítulos hace que se vaya antes de
+     * llegar. Que esté al principio es lo que después permite mirar los
+     * cuatro trabajos sin ese ruido de fondo.
+     *
+     * Lo que se sigue atrapando es un TERCER lugar: un capítulo del medio
+     * que recite un importe que no es suyo. Por eso se cuenta aparte lo que
+     * dice la portada y lo que dice el resto de la página.
+     *
+     * OJO: Intl es-AR separa el símbolo con un espacio duro (U+00A0), así
+     * que hay que normalizar antes de comparar o nunca encuentra nada.
      */
-    const plano = texto.replace(/\u00a0/g, ' ');
     const { services, currency } = await import('../../src/config/site.ts');
+    const normalizar = (t: string) => t.replace(/\u00a0/g, ' ');
 
-    const importes = services.map((s) => currency.format(s.priceFrom).replace(/\u00a0/g, ' '));
+    const importes = services.map((s) => normalizar(currency.format(s.priceFrom)));
+    const minimo = normalizar(currency.format(Math.min(...services.map((s) => s.priceFrom))));
 
+    const dePortada = normalizar(await page.locator('.portada').innerText());
+    const delResto = normalizar(texto).split(dePortada).join('');
+
+    // Fuera de la portada, cada importe aparece exactamente una vez por
+    // paquete que lo usa. Dos servicios pueden compartir precio.
     for (const precio of new Set(importes)) {
       const esperadas = importes.filter((i) => i === precio).length;
-      const ocurrencias = plano.split(precio).length - 1;
-      expect(ocurrencias, `"${precio}" debería aparecer ${esperadas} vez/veces`).toBe(esperadas);
+      const ocurrencias = delResto.split(precio).length - 1;
+      expect(
+        ocurrencias,
+        `fuera de la portada, "${precio}" debería aparecer ${esperadas} vez/veces`,
+      ).toBe(esperadas);
+    }
+
+    // Y la portada sólo puede anunciar el MÁS BARATO, una vez. Anunciar el
+    // caro como precio de entrada sería mentir por omisión del "desde".
+    for (const precio of new Set(importes)) {
+      const ocurrencias = dePortada.split(precio).length - 1;
+      const tope = precio === minimo ? 1 : 0;
+      expect(
+        ocurrencias,
+        precio === minimo
+          ? `la portada anuncia el precio de entrada una sola vez`
+          : `la portada no debería nombrar "${precio}": no es el precio de entrada`,
+      ).toBe(tope);
+    }
+
+    // Y lo dice como precio DESDE, nunca como precio final.
+    if (dePortada.includes(minimo)) {
+      expect(dePortada.toLowerCase(), 'el precio de la portada necesita el "desde"').toContain(
+        'desde',
+      );
     }
   });
 });

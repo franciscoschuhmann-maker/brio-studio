@@ -6,14 +6,75 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 - **Rol:** integrador designado
 - **Fecha:** 2026-12-05
 - **Worktree:** `E:\APPS\BRIO STUDIO\LANDING PROYECTO`
-- **Rama de git:** `claude/seo-aeo`, salida de `claude/v2-cuatro-mundos` en
-  `721711c`
+- **Rama de git:** `claude/rediseno-brio`, apilada sobre `claude/seo-aeo`
+  (`6d1b507`)
 - **`main`:** **sin tocar**
-- **Estado:** commit `ccd8454` cerrado; el árbol tiene la V2 sin commitear
+- **Estado:** `verify` verde · 297 e2e verdes · listo para revisar
 
 ---
 
-## Etapa: SEO y AEO para buscadores de IA (última)
+## Etapa: dirección visual "tinta y brasa" (última)
+
+La home se rehizo entera desde una maqueta compartida. El detalle está en
+`docs/PROJECT_STATE.md` § Fase 25. Acá va sólo lo que importa para el handoff.
+
+### Lo que hay que saber antes de tocar nada
+
+**1 · Las anclas de la home cambiaron de nombre.**
+
+```
+#soluciones → #servicios        #portfolio → #trabajos
+```
+
+Si tenés algo apuntando a las viejas, está roto. El pie y la barra de las
+demos lo estaban y ya se arreglaron. Hay un test nuevo en
+`tests/e2e/anclas.spec.ts` que recorre las ocho páginas y falla si un `href`
+con almohadilla no encuentra su `id`.
+
+**2 · `brio.css` no vive en ninguna capa, y eso es deliberado.**
+
+El CSS sin capa va DESPUÉS de todas las capas en la cascada, así que le gana a
+`@layer base` (los tokens del tema) y a `@layer utilities` (Tailwind) sin
+pelear por especificidad y sin un solo `!important`. Es lo que permite que la
+home tenga paleta fija mientras el resto del sitio sigue al tema.
+
+Si movés `brio.css` adentro de una capa, se cae todo eso de golpe.
+
+**3 · La regla que más veces mordió.**
+
+`global.css` pinta `color` y `font-family` DIRECTAMENTE sobre `h1..h4` dentro
+de `@layer base`. Una declaración puesta en el elemento **no se vence
+heredando**: por más que la sección declare el color, el título se repinta
+con el del tema y queda tinta sobre tinta.
+
+Pasó tres veces en una sola pasada. Cada clase de título nueva hay que sumarla
+a la lista de `brio.css`. Y ahora hay un guardián en `home.spec.ts` que
+recorre TODOS los títulos de la home y nombra el que falta.
+
+**4 · Lo compartido asume cosas del hero.**
+
+`nav.ts` preguntaba por `.hero` para decidir el tono de la barra, y
+`whatsapp.ts` busca `[data-hero-end]` para saber cuándo mostrar el globo. Los
+dos fallaban en silencio con la portada nueva: la barra arrancaba con texto a
+1.1:1 y el globo aparecía desde el scroll 0.
+
+Si agregás una portada nueva, esas dos marcas van con ella.
+
+### Qué NO toqué, y por qué
+
+- **El panel del menú móvil** sigue en papel claro. Vive fuera del `<header>`
+  —ver el comentario del bug de `backdrop-filter` en `Nav.astro`— así que los
+  selectores de la home ni lo alcanzan. Es una hoja modal con el contraste, el
+  foco y la trampa de tabulación ya resueltos; repintarlo obliga a repintarle
+  el contenido entero a cambio de nada.
+- **`src/components/sections/`** quedó entero aunque la home ya no lo use, para
+  que el diff del rediseño se pueda leer. Lo mismo `src/scripts/visor.ts`.
+- **El interruptor de tema.** En la home ya no hace nada y es una decisión de
+  producto, no mía.
+
+---
+
+## Etapa anterior: SEO y AEO para buscadores de IA
 
 Auditoría integral de SEO y corrección de cinco defectos. El detalle completo
 —qué estaba bien, qué se corrigió y qué queda— está en `docs/PROJECT_STATE.md`.

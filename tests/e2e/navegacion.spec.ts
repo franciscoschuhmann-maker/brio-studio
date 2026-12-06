@@ -35,7 +35,11 @@ test.describe('Navegación y teclado', () => {
 
     // Y las opciones siguen alcanzables con el teclado desde ahí.
     await page.keyboard.press('Tab');
-    await expect(panel.getByRole('link', { name: 'Soluciones' })).toBeFocused();
+    // El rótulo sale de `nav.primary`, no escrito acá: cuando se renombró
+    // "Soluciones" a "Servicios y precios" esta prueba falló por el nombre y
+    // no por el foco, que es lo que de verdad está midiendo.
+    const { nav } = await import('../../src/config/site.ts');
+    await expect(panel.getByRole('link', { name: nav.primary[0]!.label })).toBeFocused();
 
     // Escape cierra y devuelve el foco al botón.
     await page.keyboard.press('Escape');
@@ -48,7 +52,11 @@ test.describe('Navegación y teclado', () => {
 
     await page.goto('/');
     await page.locator('[data-menu-toggle]').click();
-    await page.locator('[data-menu-panel]').getByRole('link', { name: 'Precios' }).click();
+    const { nav: menu } = await import('../../src/config/site.ts');
+    await page
+      .locator('[data-menu-panel]')
+      .getByRole('link', { name: menu.primary[0]!.label })
+      .click();
 
     await expect(page.locator('[data-menu-panel]')).toBeHidden();
   });
@@ -65,7 +73,7 @@ test.describe('Navegación y teclado', () => {
   test('el foco es visible en los controles principales', async ({ page }) => {
     await page.goto('/');
 
-    const cta = page.getByRole('link', { name: 'Solicitar cotización' }).first();
+    const cta = page.getByRole('link', { name: 'Pedir propuesta' }).first();
     await cta.focus();
 
     const outline = await cta.evaluate((el) => {
