@@ -116,13 +116,19 @@ Studio` —el formato nuevo, con el servicio adelante—, `llms.txt` arranca
 > de precio único. La rama del rediseño nace de `2cd91ad`, así que no se
 > perdió nada, pero el handoff mentía sobre la base.
 
-> **Un cambio de precio que conviene tener presente.** En octubre `4fe3445`
-> igualó los dos paquetes a $200.000 con el argumento de que "la diferencia
-> entre ellos es el público, no el precio". El rediseño de diciembre
-> (`a368e87`) los volvió a separar en $200.000 y $300.000, con su propio
-> argumento escrito en `site.ts`: el alcance de una web de empresa no es
-> comparable. Gana el de diciembre por ser posterior y estar razonado, pero
-> es una decisión comercial revertida, no un arrastre técnico.
+> **El precio: decidido y cerrado.** En octubre `4fe3445` igualó los dos
+> paquetes a $200.000 con el argumento de que "la diferencia entre ellos es el
+> público, no el precio". El rediseño de diciembre (`a368e87`) los volvió a
+> separar en $200.000 y $300.000, con su propio argumento escrito en
+> `site.ts`: el alcance de una web de empresa no es comparable.
+>
+> Se le planteó a Francisco que la reversión podía haberse colado sin que la
+> decidiera, y **confirmó los dos valores separados el 2026-12-06**: personal
+> $200.000, empresas $300.000. Es lo que ya estaba en el código y en
+> producción, así que no hubo cambio: lo que cambió es que ahora es una
+> decisión tomada y no un arrastre que nadie revisó.
+>
+> **No volver a abrir esto** sin que Francisco lo pida.
 
 ### La marca nueva, en contornos
 
@@ -1093,12 +1099,8 @@ ahora sí está desbloqueado porque el sitio nuevo ya es el que se sirve:
 5. Validar el JSON-LD de la home en el Rich Results Test de Google, que es
    quien decide si el `FAQPage` se muestra.
 
-Dos cosas abiertas que no son tareas, son decisiones:
+Queda **una** decisión abierta, que no es una tarea:
 
-- **El precio.** En octubre los dos paquetes se igualaron a $200.000 y el
-  rediseño de diciembre los volvió a separar en $200.000 y $300.000. Está
-  razonado más arriba; si se prefiere el precio único, es una línea en
-  `site.ts` y hay una prueba que ya lo lee de ahí.
 - **La rama de Codex.** `codex/redisenio-identidad-humana` es otra dirección
   visual sobre la misma home y ahora diverge fuerte. Hay que decidir si se
   archiva o se reconvierte; integrarla tal cual pisaría lo que acaba de salir.
