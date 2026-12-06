@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-> Actualizado: **2026-12-05**
+> Actualizado: **2026-12-06**
 > Este archivo es el handoff visible en el repositorio. Se actualiza después de
 > cada fase importante. Engram guarda el porqué; esto guarda el qué.
 
@@ -55,6 +55,11 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 **2026-12-06.** El rediseño está **integrado a `main` y en producción**. No
 queda trabajo sin publicar.
+
+**Lo único abierto es la verificación por video del Perfil de Negocio de
+Google.** La ficha está creada y cargada pero no la ve nadie hasta que se
+verifique, y eso lo tiene que hacer Francisco con el celular. Ver «Perfil de
+Negocio de Google (Maps)» más abajo.
 
 | commit    | qué                                                |
 | --------- | -------------------------------------------------- |
@@ -215,6 +220,97 @@ de tocar nada.
 Al momento de escribir esto, `"briostudio.com.ar"` en Bing devuelve **"No hay
 resultados"**, aunque la inspección diga indexada. Es el desfasaje normal
 entre el índice y lo que se sirve. No vuelvas a pedir indexación por eso.
+
+### Perfil de Negocio de Google (Maps) — creado el 2026-12-06
+
+**La ficha existe y está cargada, pero NO es pública todavía.** Le falta la
+verificación, que es un trámite presencial de Francisco y no se puede delegar.
+
+La cuenta dueña es **`briostudiocontacto@gmail.com`**, no la personal. Se eligió
+así para que el día que el estudio no sea una sola persona no haya que
+transferir la propiedad, que es un trámite aparte.
+
+| campo     | valor                               | de dónde sale               |
+| --------- | ----------------------------------- | --------------------------- |
+| Nombre    | Brío Studio                         | `site.name`                 |
+| Categoría | Diseñador web                       | la más precisa del catálogo |
+| Teléfono  | 011 5870-7302                       | `contact.whatsapp`          |
+| Sitio     | `https://briostudio.com.ar`         | `site.url`                  |
+| Horario   | Lun a Vie, 9:00–19:00               | `contact.responseWindow`    |
+| Ubicación | **sin ubicación pública**           | decisión del dueño          |
+| Áreas     | CABA + 8 partidos del primer cordón | ver abajo                   |
+
+Áreas de servicio: CABA, Vicente López, San Isidro, Avellaneda, Lanús, General
+San Martín, Tres de Febrero, La Matanza y Quilmes.
+
+Servicios declarados: Diseño web, Páginas de destino, Sitios web corporativos,
+Hosting web y uno personalizado, "Sitios web para profesionales y marcas
+personales".
+
+> **Los servicios se tildaron contra `site.ts`, no a ojo.** El catálogo de
+> Google ofrece diecisiete y la mayoría son falsos acá: desarrollo de apps, de
+> software, diseño de logotipo, de marca, gráfico, marketing digital, SEO,
+> tiendas en línea y **sitios web autogestionados** —este proyecto no usa CMS—.
+> `Hosting web` SÍ se tildó porque los dos paquetes de `services` ya dicen
+> "Publicada y con hosting". Si algún día agregás un servicio en la ficha,
+> buscá primero la frase que lo respalda en `site.ts`. La regla de honestidad
+> del sitio no se termina en el borde del sitio.
+
+### Lo que decidió el agente y por qué
+
+**El área de servicio NO es "todo el país", y es a propósito.** El pedido fue
+"clientes de cualquier lado". En Maps eso no se consigue declarando más zona:
+el paquete local rankea por dónde está **quien busca**, así que declarar veinte
+provincias no te muestra en Córdoba, sólo diluye la relevancia. Encima Google
+pide que el área no pase de unas 2 horas de viaje desde la base. El alcance
+nacional ya lo cubre el otro canal: `areaServed: Argentina` en `Schema.astro`.
+Son dos sistemas con dos trabajos distintos. **No lo "unifiques".**
+
+`Gran Buenos Aires` existe en el buscador de áreas pero Google lo rechaza en
+silencio: se tilda y no aparece el chip. Hay que cargar los partidos uno por
+uno.
+
+**El CPA del domicilio no es el código de cuatro dígitos.** Google valida el
+formato argentino completo (letra + 4 dígitos + 3 letras) y rechaza tanto
+`1405` como `C1405` con "Este formato de código postal no se reconoce". El
+CPA correcto se saca de `correoargentino.com.ar/formularios/cpa`. No lo
+adivines: las tres letras finales identifican la cuadra.
+
+**Se rechazaron cuatro ofertas del alta**, todas reversibles si las querés:
+
+- La dirección particular para personalizar anuncios de Google — nada que ver
+  con la ficha.
+- Las alertas y sugerencias de Google — marketing. Las notificaciones de
+  reseñas son otra cosa y se configuran aparte.
+- **ARS 300.000 de crédito en Google Ads.** Son términos y condiciones de una
+  cuenta de publicidad y un compromiso de gasto; esa decisión es tuya. Y el
+  aviso que Google redactó solo decía "Sitios Web Que Convierten / Obtenga un
+  sitio web profesional hoy": relleno de agencia y encima en usted.
+- La prueba de Google Workspace, que es paga.
+
+### Lo que falta, en orden
+
+1. **Verificar por video.** Es el único método que Google ofrece para esta
+   ficha; no hay postal ni teléfono, y no se puede elegir. Hay que grabar con
+   el celular la zona —carteles de calle, puntos de referencia—, el equipo de
+   trabajo y algo que pruebe que administrás el negocio. Google aclara que un
+   negocio desde casa **no** tiene que simular ser un local a la calle.
+   **Hasta que esto pase, la ficha no la ve nadie.**
+2. **Fotos.** El alta las pide dos veces y se saltearon las dos. Ojo con esto:
+   Google avisa que **los metadatos de ubicación de las fotos pueden mover el
+   pin de tu empresa en Maps**. No subas una foto de tu puerta. Lo que
+   corresponde subir es el trabajo: las capturas de `public/portfolio/` y la
+   marca de `public/og/default.png`.
+3. **Reseñas.** Es la señal de prominencia del paquete local y hoy son cero.
+   Los dos clientes publicados ya dieron permiso para mostrarse; pedirles la
+   reseña es legítimo. Comprar o incentivar reseñas no, y además lo detectan.
+
+> **Ya existe otra "Brío Studio" en Maps** y no es nuestra: un centro de
+> estética en Wilde (Blvd. de los Italianos 24). No es un conflicto —Google
+> permite homónimos en categorías y ubicaciones distintas— y no afecta en nada
+> al SEO del sitio. Pero **jamás toques esa ficha**: en el alta aparece como
+> opción y hacerle clic inicia un reclamo de propiedad sobre el negocio de otra
+> persona.
 
 ### El rediseño está completo
 
