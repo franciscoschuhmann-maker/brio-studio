@@ -60,13 +60,31 @@ dos fallaban en silencio con la portada nueva: la barra arrancaba con texto a
 
 Si agregás una portada nueva, esas dos marcas van con ella.
 
+**5 · El tono del acento lo decide la superficie, no el componente.**
+
+`brasa-500` y `brasa-600` NO son intercambiables. El 500 da 6.38:1 sobre tinta
+y 2.78:1 sobre papel; el 600 al revés. WCAG 1.4.11 pide 3.
+
+Por eso `.brio-btn--brasa` no elige color: lo pide con `var(--brio-accion)`, y
+`.brio-sec--hueso`, `.estudio` y `.contacto` declaran el suyo. Si agregás una
+superficie clara con un botón de acción, declarale las tres variables o el
+botón va a salir con el tono de tinta y nadie lo va a notar a ojo.
+
+**6 · La home lleva `temaFijo` y no tiene interruptor.**
+
+Es la misma prop que usan las demos. Saca el botón y clava los tokens: sin lo
+segundo, todo lo que la paleta no repinta explícito seguía al tema guardado.
+`tests/e2e/tema.spec.ts` compara la home consigo misma con y sin preferencia y
+exige que sea idéntica.
+
 ### Qué NO toqué, y por qué
 
-- **El panel del menú móvil** sigue en papel claro. Vive fuera del `<header>`
-  —ver el comentario del bug de `backdrop-filter` en `Nav.astro`— así que los
-  selectores de la home ni lo alcanzan. Es una hoja modal con el contraste, el
-  foco y la trampa de tabulación ya resueltos; repintarlo obliga a repintarle
-  el contenido entero a cambio de nada.
+- **La superficie del panel del menú móvil** sigue en papel claro, y eso es
+  deliberado: es una hoja modal con el contraste, el foco y la trampa de
+  tabulación ya resueltos. Sí se le corrigió la tipografía y el color del
+  botón, que hablaban el idioma del tema anterior. Vive fuera del `<header>`
+  —ver el bug de `backdrop-filter` en `Nav.astro`— así que necesita sus
+  propios selectores.
 - **`src/components/sections/`** quedó entero aunque la home ya no lo use, para
   que el diff del rediseño se pueda leer. Lo mismo `src/scripts/visor.ts`.
 - **El interruptor de tema.** En la home ya no hace nada y es una decisión de

@@ -321,6 +321,101 @@ test.describe('Home', () => {
     ).toEqual([]);
   });
 
+  test('todos los botones se distinguen del fondo que tienen debajo', async ({ page }) => {
+    await page.goto('/');
+    await revealAll(page);
+    // El panel de celular es parte del recorrido: en móvil es la puerta.
+    const toggle = page.locator('[data-menu-toggle]');
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      await page.waitForTimeout(300);
+    }
+
+    /*
+     * El defecto que atrapa, cometido escribiendo esta misma pasada.
+     *
+     * El CTA de la barra se arregló poniéndole brasa-500, que sobre la tinta
+     * de la portada da 6.38:1. Después el botón del panel de celular tenía
+     * el cobre del tema anterior y pareció obvio igualarlo: el mismo rótulo
+     * tiene que ser el mismo color. Pero el panel es PAPEL, no tinta, y
+     * brasa-500 sobre papel da 2.78:1. O sea que "igualar el color" dejaba
+     * el botón peor que el cobre que estaba reemplazando, que daba 5.15.
+     *
+     * Lo que se iguala entre contextos es la familia del acento, no el valor
+     * hexadecimal: cuál de los brasas va lo decide el fondo de abajo.
+     *
+     * 3:1 es el mínimo de WCAG 1.4.11 para que un control se distinga de lo
+     * que lo rodea; 4.5:1 el de 1.4.3 para su texto.
+     */
+    const flojos = await page.evaluate(() => {
+      const canal = (c: string) => (c.match(/\d+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
+      const lin = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      const lum = (c: number[]) => 0.2126 * lin(c[0]!) + 0.7152 * lin(c[1]!) + 0.0722 * lin(c[2]!);
+      const ratio = (a: number[], b: number[]) => {
+        const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+        return +((x! + 0.05) / (y! + 0.05)).toFixed(2);
+      };
+
+      /** El primer ancestro con fondo opaco: el que de verdad se ve detrás. */
+      const fondoReal = (el: Element): number[] => {
+        let n: Element | null = el.parentElement;
+        while (n) {
+          const bg = getComputedStyle(n).backgroundColor;
+          const a = bg.match(/[\d.]+/g);
+          if (a && (a.length < 4 || Number(a[3]) > 0.9)) return canal(bg);
+          n = n.parentElement;
+        }
+        return [255, 255, 255];
+      };
+
+      /*
+       * Los elementos fijos quedan afuera, y no por conveniencia.
+       *
+       * Subir por el árbol encuentra el ancestro opaco, que para el CTA de
+       * la barra es el `<body>`: papel. Pero la barra es `fixed` y flota
+       * ENCIMA de la portada, que es tinta. Medido contra el body daba
+       * 2.78:1 cuando lo que se ve de verdad son 6.38:1.
+       *
+       * Ese caso tiene su propia prueba en `menu-scrolleado.spec.ts`, que lo
+       * mide contra `.portada` explícitamente, que es lo correcto.
+       */
+      const esFijo = (el: Element) => {
+        let n: Element | null = el;
+        while (n) {
+          if (getComputedStyle(n).position === 'fixed') return true;
+          n = n.parentElement;
+        }
+        return false;
+      };
+
+      const malos: string[] = [];
+      for (const btn of document.querySelectorAll('.brio-btn, .btn-brio')) {
+        const caja = btn.getBoundingClientRect();
+        if (caja.width === 0 || caja.height === 0) continue;
+        if (esFijo(btn)) continue;
+        const cs = getComputedStyle(btn);
+        const bg = canal(cs.backgroundColor);
+        const esTransparente =
+          (cs.backgroundColor.match(/[\d.]+/g) ?? []).length === 4 &&
+          Number((cs.backgroundColor.match(/[\d.]+/g) ?? [])[3]) < 0.1;
+
+        const rotulo = (btn.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 28);
+        const texto = ratio(canal(cs.color), esTransparente ? fondoReal(btn) : bg);
+        if (texto < 4.5) malos.push(`"${rotulo}": su texto da ${texto}:1`);
+
+        // Un botón de contorno no tiene fondo propio que contrastar; lo que
+        // lo delimita es el borde, y eso lo mide otra prueba.
+        if (!esTransparente) {
+          const contra = ratio(bg, fondoReal(btn));
+          if (contra < 3) malos.push(`"${rotulo}": el botón da ${contra}:1 contra su fondo`);
+        }
+      }
+      return malos;
+    });
+
+    expect(flojos, 'botones por debajo del mínimo').toEqual([]);
+  });
+
   test('no se declaran clientes, testimonios ni métricas inventadas', async ({ page }) => {
     await page.goto('/');
     const texto = (await page.locator('body').innerText()).toLowerCase();

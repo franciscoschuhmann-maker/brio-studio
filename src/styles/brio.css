@@ -81,13 +81,44 @@
  * Brasa con tinta encima: 6.38:1 medido. El naranja cumple AA en los dos
  * sentidos, y por eso puede ser a la vez acento y fondo de botón.
  */
+/*
+ * ── Cuál de los dos brasas, lo decide la SUPERFICIE ──────────────────────
+ *
+ * brasa-500 es un naranja claro: brilla sobre tinta y se apaga sobre papel.
+ * brasa-600 es al revés. No hay uno que sirva para los dos fondos, y elegir
+ * mal no se ve a ojo, se ve midiendo:
+ *
+ *   brasa-500 sobre tinta  → 6.38:1    brasa-500 sobre papel → 2.78:1
+ *   brasa-600 sobre papel  → 5.19:1
+ *
+ * WCAG 1.4.11 pide 3:1 para que un control se distinga de lo que lo rodea.
+ * O sea que el mismo botón que está perfecto en la portada queda por debajo
+ * del mínimo en el formulario, y nadie lo nota porque sigue siendo naranja.
+ *
+ * Ya pasó dos veces escribiendo esto: una al igualar el botón del panel de
+ * celular con el de la barra, y otra con el submit del formulario, que vivía
+ * a 3.1:1 sobre la tarjeta blanca.
+ *
+ * Por eso el componente no elige el color: lo pide. El contenedor claro
+ * declara el suyo y el botón lo toma. El valor por omisión es el de tinta,
+ * porque la portada es lo primero que existió.
+ */
 .brio-btn--brasa {
-  background-color: var(--color-brasa-500);
-  color: var(--color-tinta-950);
+  background-color: var(--brio-accion, var(--color-brasa-500));
+  color: var(--brio-accion-texto, var(--color-tinta-950));
 }
 
 .brio-btn--brasa:hover {
-  background-color: #ff7240;
+  background-color: var(--brio-accion-hover, #ff7240);
+}
+
+/* Las superficies claras piden el tono oscuro de la familia. */
+.brio-sec--hueso,
+.estudio,
+.contacto {
+  --brio-accion: var(--color-brasa-600);
+  --brio-accion-texto: var(--color-hueso-50);
+  --brio-accion-hover: #9c3008;
 }
 
 /* Sobre tinta: sólo contorno, para que no compita con el botón de brasa. */
@@ -287,13 +318,67 @@ body:has(.portada) #site-nav[data-nav-tone='sobre-papel'] {
   border-bottom-color: rgb(255 255 255 / 0.1);
 }
 
-/* El panel de celular (`[data-menu-panel]`) NO se repinta, y es a propósito.
-   Vive fuera del `<header>` —ver el comentario del bug de `backdrop-filter`
-   en Nav.astro— así que estos selectores ni lo alcanzan. Es una hoja modal
-   que se superpone a la página, no un tramo del recorrido: que siga siendo
-   papel claro es legítimo, y además ya tiene resueltos el contraste, el foco
-   y la trampa de tabulación. Repintarlo obliga a repintarle el contenido
-   entero a cambio de nada. */
+/* ── El panel de celular ───────────────────────────────────────────────────
+
+   Vive FUERA del `<header>` —ver el comentario del bug de `backdrop-filter`
+   en Nav.astro— así que los selectores de arriba no lo alcanzan y necesita
+   los suyos.
+
+   Su SUPERFICIE no se toca: sigue siendo papel claro. Es una hoja modal que
+   se superpone a la página, no un tramo del recorrido, y el contraste, el
+   foco y la trampa de tabulación ya están resueltos ahí. Desde que la home
+   lleva `tema-fijo` además es determinista: antes, con tema oscuro guardado,
+   quedaba en `rgb(37 29 22)`.
+
+   Lo que SÍ se corrige es lo que contradice al resto del sitio. Medido con
+   el panel abierto:
+
+     — los enlaces salían en Instrument Serif, la tipografía de la dirección
+       anterior, mientras los mismos cuatro rótulos de la barra salen en
+       Geist;
+     — el botón decía "Pedir propuesta" en cobre `rgb(143 90 36)` y el de la
+       barra dice "Pedir propuesta" en brasa. La MISMA acción, con el mismo
+       rótulo, en dos colores.
+
+   Ninguno de los dos era un problema de contraste: daban 15.92:1 y 5.51:1.
+   Era un problema de que en celular —que es por donde entra la mayoría— la
+   puerta de navegación hablaba otro idioma que la página. */
+
+body:has(.portada) [data-menu-panel],
+body:has(.portada) .menu-hoja__enlace {
+  font-family: var(--font-brio-sans);
+}
+
+/* ── brasa-600 acá, brasa-500 en la barra. No es un descuido ──────────────
+
+   El primer intento usó brasa-500 en los dos, que es lo que parece coherente
+   y es lo que está mal: el botón de la barra se apoya sobre la TINTA de la
+   portada y éste sobre el PAPEL del panel. Medido, brasa-500 sobre papel da
+   2.78:1 y WCAG 1.4.11 pide 3 para que un control se distinga de lo que lo
+   rodea. O sea que "igualar el color" dejaba el botón peor que el cobre que
+   tenía antes, que daba 5.15.
+
+   brasa-600 sobre papel da 5.19:1, y con el texto claro encima otros 5.19.
+   Es el mismo par que ya usa el globo flotante, por el mismo motivo: los dos
+   viven sobre superficies claras.
+
+   Lo que se iguala entre la barra y el panel no es el valor hexadecimal: es
+   la FAMILIA del acento. Un botón de acción del sitio es brasa; cuál de los
+   dos brasas lo decide el fondo que tiene debajo. */
+
+/* El botón del panel es un `.btn-brio` (el componente de la versión
+   anterior), no un `.brio-btn`, así que no lee las variables de arriba: se
+   le pasan explícitas. El tono es el de papel, por el mismo motivo. */
+body:has(.portada) [data-menu-panel] .btn-brio {
+  background-color: var(--color-brasa-600);
+  border-color: var(--color-brasa-600);
+  color: var(--color-hueso-50);
+}
+
+body:has(.portada) [data-menu-panel] .btn-brio:hover {
+  background-color: #9c3008;
+  border-color: #9c3008;
+}
 
 @media (prefers-reduced-motion: reduce) {
   body:has(.portada) [data-nav-tone] .nav__link {

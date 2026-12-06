@@ -91,7 +91,47 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 > `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
 >
 > `npm run verify` verde (lint, typecheck, 47 unitarios, build).
-> `npx playwright test` verde: **297 pasan, 0 fallan**, 11 salteados.
+> `npx playwright test` verde: **311 pasan, 0 fallan**, 11 salteados.
+
+### El interruptor de tema salió de la home
+
+La home lleva `temaFijo`, la prop que ya usaban las cuatro demos por el mismo
+motivo: una página con dirección de arte propia no puede cambiar de tema sin
+dejar de ser esa página. Hace dos cosas de una.
+
+La visible: no se renderiza el interruptor. Un botón que está y no responde
+enseña que la página está rota.
+
+La que no se veía: clava los tokens semánticos. Sin eso, todo lo que la paleta
+nueva no repinta de forma explícita seguía al tema guardado en `localStorage`.
+Con tema oscuro, el panel del menú de celular quedaba en `rgb(37 29 22)`, un
+marrón de la dirección anterior que no es ni tinta ni hueso — y no se veía
+nunca, porque hay que entrar primero a una página legal y volver. Hoy la home
+es idéntica con y sin preferencia guardada, y hay una prueba que lo compara.
+
+De paso, el panel de celular —que en móvil es la puerta de navegación— dejó de
+hablar el idioma anterior: sus enlaces estaban en la serif del tema viejo y su
+botón decía "Pedir propuesta" en cobre mientras el de la barra lo dice en
+brasa. La misma acción, el mismo rótulo, dos colores.
+
+### El tono del acento lo decide la superficie
+
+Corrigiendo lo anterior apareció una clase de error que ya se había cometido
+dos veces: **brasa-500 y brasa-600 no son intercambiables.**
+
+|           | sobre tinta | sobre papel |
+| --------- | ----------- | ----------- |
+| brasa-500 | **6.38:1**  | 2.78:1      |
+| brasa-600 | 3.35:1      | **5.19:1**  |
+
+WCAG 1.4.11 pide 3:1. O sea que igualar el botón del panel con el de la barra
+—que parece lo correcto— lo dejaba PEOR que el cobre que reemplazaba. Y el
+submit del formulario, sobre la tarjeta blanca, vivía a 3.1:1.
+
+Ahora `.brio-btn--brasa` no elige color: lo pide con `var(--brio-accion)`, y
+las superficies claras declaran el suyo. Lo que se iguala entre contextos es
+la familia del acento, no el valor hexadecimal. Los siete botones de la home
+están medidos y en AA.
 
 ### Qué es
 
@@ -241,11 +281,6 @@ sitemap y el `<title>` de la home) y después el rediseño. Las dos están verde
 
 Pendientes de ESTA fase, ninguno bloqueante:
 
-- **El interruptor de tema ya no hace nada en la home.** Los nueve capítulos
-  tienen color fijo; el botón sigue ahí y sigue cambiando el tema de las
-  legales, de `/gracias` y del 404. En la home es un control que no responde.
-  Hay que decidir: sacarlo de la home, o dar una variante clara de la
-  dirección nueva. No se tocó porque es una decisión de producto.
 - **`scripts/capture-portfolio.mjs` captura con un viewport de 1440x900** y
   esa altura parte al medio un titular en `barberia`. Se tapó recortando la
   tarjeta a 16/9 desde arriba, que además es lo correcto (una miniatura

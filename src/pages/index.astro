@@ -39,6 +39,23 @@
  * Los capítulos alternan papel y tinta. `Estudio` usa `hueso-100` —un paso
  * más oscuro que el resto de los claros— y es el único: eso lo hace leerse
  * como un aparte y no como otra sección clara más.
+ *
+ * ── `temaFijo`, y por qué la home no tiene interruptor ──────────────────
+ *
+ * Los nueve capítulos tienen color propio, así que el tema conmutable del
+ * resto del sitio acá no cambia nada. El interruptor seguía en la barra
+ * siendo un botón que no responde, y un control que no responde enseña que
+ * la página está rota.
+ *
+ * `temaFijo` hace las dos cosas de una: saca el interruptor y clava los
+ * tokens semánticos. Lo segundo no es prolijidad. Sin eso, todo lo que la
+ * paleta nueva no repinta de forma explícita seguía al tema guardado: con
+ * tema oscuro, el panel del menú de celular quedaba en `rgb(37 29 22)`, un
+ * marrón de la dirección anterior que no es ni tinta ni hueso.
+ *
+ * Es el mismo mecanismo que ya usaban las cuatro demos, por el mismo motivo:
+ * una página con dirección de arte propia no puede cambiar de tema sin dejar
+ * de ser esa página.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Portada from '@/components/brio/Portada.astro';
@@ -58,6 +75,7 @@ import { site } from '@/config/site';
   description={site.description}
   path="/"
   withServiceSchema
+  temaFijo
 >
   <Portada />
   <Garantias />
