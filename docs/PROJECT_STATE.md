@@ -1096,8 +1096,26 @@ ahora sí está desbloqueado porque el sitio nuevo ya es el que se sirve:
    user-agent con `curl` da 200 igual, porque Cloudflare identifica a los bots
    verificados por IP.
 4. Activar Crawler Hints (IndexNow) en Caching → Configuration.
-5. Validar el JSON-LD de la home en el Rich Results Test de Google, que es
-   quien decide si el `FAQPage` se muestra.
+5. Validar el JSON-LD de la home en el Rich Results Test de Google. **Ojo con
+   el porqué, que cambió:** esto ya NO es para que se muestre el `FAQPage`.
+
+> **El resultado enriquecido de FAQ está muerto, y no es opinión.** El
+> changelog de Google Search Central lo dice con fecha: el 8 de mayo de 2026,
+> _"Deprecating the FAQ rich result feature · This feature will no longer
+> appear in Google Search starting May 7, 2026"_, y el 15 de junio de 2026
+> retiraron su documentación. En la Search Gallery **FAQ ya no figura** entre
+> los tipos soportados: están Q&A, Review snippet y Speakable, FAQ no.
+>
+> O sea que el `FAQPage` de la home **nunca va a verse como acordeón en
+> Google**, y eso no es un defecto a corregir. Se deja porque es marcado
+> semántico válido que no cuesta nada y lo leen otros consumidores, pero que
+> nadie pierda una tarde persiguiendo por qué no aparece.
+>
+> El Rich Results Test sigue valiendo la pena por lo OTRO que declara la
+> home: `ProfessionalService` —que es un `LocalBusiness`— con su dirección,
+> idioma y zona de servicio, y los dos `Service` con su `Offer` en ARS. Para
+> validar el grafo completo, incluidos los tipos que Google no muestra,
+> conviene `validator.schema.org` en vez del test de Google.
 
 Queda **una** decisión abierta, que no es una tarea:
 
