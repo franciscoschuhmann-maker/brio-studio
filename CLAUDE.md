@@ -147,6 +147,22 @@ se nota**: la página se ve bien y sólo lo sufre quien no tenga JavaScript. Cad
 componente define una constante por mensaje y las dos salen de ella. Si
 agregás un enlace, hacé lo mismo; no escribas el texto dos veces.
 
+**Un salto de línea se come el espacio, pero sólo a veces.** En `.astro`, el
+blanco que separa texto de una expresión o de otra etiqueta se descarta
+**cuando contiene un salto de línea**, igual que en JSX. Si el renglón entra
+entero, el espacio queda; si Prettier lo parte, desaparece. O sea que el
+defecto lo introduce el formateador, no quien escribe, y aparece y desaparece
+según el largo de la frase.
+
+Ya pasó dos veces, y las dos se vieron publicadas: en `/gracias` el párrafo
+terminaba en `con una propuesta.` seguido de la expresión del horario y salía
+`propuesta.Respondemos`; en `/privacidad` quedaban `utm_source,utm_medium`
+pegados mientras las otras comas de la misma oración sí tenían su espacio.
+
+Se arregla cerrando el renglón con un espacio explícito —la expresión que
+contiene un único espacio, el idiom de JSX que Prettier respeta—. No lo
+busques con `rg`: en la fuente se ve bien. Mirá la página.
+
 **Lo compartido asume cosas del hero.** Una sección que abre una página lleva
 **tres marcas**, y las tres fallan EN SILENCIO:
 

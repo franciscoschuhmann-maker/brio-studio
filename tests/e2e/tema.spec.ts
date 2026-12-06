@@ -1,52 +1,58 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * El interruptor de tema, y dónde NO va.
+ * El interruptor de tema, que ya no está en ninguna parte.
  *
- * ── Qué cambió ───────────────────────────────────────────────────────────
+ * ── Cómo se llegó acá ────────────────────────────────────────────────────
  *
- * El sitio tiene tema claro/oscuro conmutable desde la barra. La home de la
- * dirección "tinta y brasa" no participa: sus nueve capítulos tienen color
- * propio, igual que las cuatro demos, donde cada mundo tiene su dirección de
- * arte y cambiarle el tema sería dejar de ser ese mundo. `/gracias` tampoco,
- * desde que es la confirmación de esa misma home y no una página legal.
+ * El sitio tenía tema claro/oscuro conmutable desde la barra. La dirección
+ * "tinta y brasa" se lo fue comiendo página por página, y cada paso tuvo su
+ * motivo:
  *
- * El interruptor seguía ahí igual, tocándolo no pasaba nada, y un control que
- * no responde no es un detalle: enseña que la página está rota.
+ *   home y demos  cada capítulo y cada mundo tienen color propio. Un
+ *                 interruptor ahí es un botón que no responde, y un control
+ *                 que no responde enseña que la página está rota.
+ *   /gracias      es el escalón siguiente del formulario. Se llega un
+ *                 segundo después de apretar "Pedir propuesta" en una home
+ *                 de tinta fija, y el salto a crema contaba que la
+ *                 confirmación era de otro sitio.
+ *   legales       el interruptor no puede mover sólo el texto: mueve la
+ *                 barra, el pie y el globo, que son compartidos y ya tenían
+ *                 color fijo. La opción real no era "con tema o sin tema",
+ *                 era "con la paleta ANTERIOR o con la del sitio".
+ *   /404          quedaba como la única página con interruptor. Un control
+ *                 que sobrevive sólo en la pantalla de error es un olvido
+ *                 con forma de botón.
  *
- * ── Y lo que no se veía ──────────────────────────────────────────────────
+ * ── Qué garantiza este archivo ───────────────────────────────────────────
  *
- * Sacar el botón es la mitad. La otra es que la página sea DETERMINISTA.
- * Antes de esto, todo lo que la paleta nueva no repintaba de forma explícita
- * seguía al tema guardado en `localStorage`: con tema oscuro, el panel del
- * menú de celular quedaba en `rgb(37 29 22)`, un marrón de la dirección
- * anterior que no es ni tinta ni hueso, y nadie lo veía porque hay que
- * entrar primero a una página legal y volver.
+ * Dos cosas, y la segunda es la que de verdad atrapa defectos.
  *
- * Por eso la prueba del medio no mira el botón: compara la home consigo
- * misma con y sin preferencia guardada, y exige que sea idéntica.
+ * 1. Que no quede ningún interruptor suelto.
+ * 2. Que cada página sea DETERMINISTA. El sistema de temas sigue entero en
+ *    `global.css`: los tokens oscuros, el `data-tema` y el script inline que
+ *    lee `localStorage` antes del primer paint. Mientras siga ahí, cualquier
+ *    superficie que la paleta nueva no repinte de forma explícita vuelve a
+ *    seguir una preferencia guardada que ya nadie puede cambiar desde el
+ *    sitio —y que mucha gente tiene guardada de antes—.
+ *
+ *    Ya pasó una vez, medido: con tema oscuro guardado el panel del menú de
+ *    celular quedaba en `rgb(37 29 22)`, un marrón de la dirección anterior
+ *    que no es ni tinta ni hueso, y nadie lo veía porque hay que entrar a una
+ *    página legal y volver.
+ *
+ * Por eso la prueba del determinismo compara cada página CONSIGO MISMA, con
+ * y sin preferencia guardada, y exige que sea idéntica.
  */
 
-/** Las páginas del estudio que sí ofrecen el interruptor. */
-const CON_TEMA = ['/privacidad', '/terminos'];
+/** Las páginas con el chrome del estudio: barra, pie y globo. */
+const PAGINAS = ['/', '/gracias', '/privacidad', '/terminos', '/404'];
 
-/**
- * Las que no, por tener paleta propia.
- *
- * `/gracias` entró con el rediseño de la confirmación. Era la última página
- * del estudio que seguía al tema, y es el escalón siguiente del formulario:
- * se llega un segundo después de apretar "Pedir propuesta" en una home de
- * tinta fija. Con el tema en claro el salto era a crema y con el tema en
- * oscuro a un marrón de la paleta anterior; las dos versiones contaban que
- * la confirmación era de otro sitio.
- *
- * Las demos no están en la lista porque son `bare`: no montan la barra, así
- * que no hay interruptor que contar.
- */
-const SIN_TEMA = ['/', '/gracias'];
+/** Las demos. Son `bare`: no montan la barra, así que no hay botón que contar. */
+const DEMOS = ['/demos/barberia', '/demos/cafeteria', '/demos/escritor', '/demos/empresa'] as const;
 
 test.describe('Tema', () => {
-  for (const ruta of SIN_TEMA) {
+  for (const ruta of PAGINAS) {
     test(`${ruta} no ofrece un interruptor que no haría nada`, async ({ page }) => {
       await page.goto(ruta);
 
@@ -60,7 +66,7 @@ test.describe('Tema', () => {
     });
   }
 
-  for (const ruta of SIN_TEMA) {
+  for (const ruta of PAGINAS) {
     test(`${ruta} se ve igual con tema oscuro guardado`, async ({ page }) => {
       const medir = () =>
         page.evaluate(() => {
@@ -71,15 +77,15 @@ test.describe('Tema', () => {
           return {
             body: g('body'),
             // La sección que abre, cualquiera sea: `.portada` en la home,
-            // `.confirma` en /gracias.
+            // `.confirma` en /gracias, `.legal-pagina` en las legales.
             apertura: g('main section'),
-            problema: g('#problema'),
             pie: g('footer'),
             // El que estaba mal: vive fuera del header y no lo alcanzaba
             // ninguna de las reglas de la paleta nueva.
             panel: g('[data-menu-panel]'),
             enlaceBarra: g('.nav__link', 'color'),
             titulo: g('h1', 'color'),
+            cuerpo: g('main p', 'color'),
           };
         });
 
@@ -92,56 +98,39 @@ test.describe('Tema', () => {
 
       expect(
         conPreferencia,
-        `${ruta} no puede cambiar según lo que el visitante eligió en otra página`,
+        `${ruta} no puede cambiar según lo que el visitante eligió cuando el interruptor existía`,
       ).toEqual(claro);
     });
   }
 
-  test.describe('donde el tema SÍ se puede cambiar', () => {
-    for (const ruta of CON_TEMA) {
-      test(`${ruta} conserva el interruptor y responde`, async ({ page }) => {
-        await page.goto(ruta);
-
-        await expect(page.locator('body')).not.toHaveClass(/tema-fijo/);
-
-        /*
-         * La barra monta DOS interruptores: uno en la fila de escritorio y
-         * otro en la de celular, cada uno oculto en el ancho del otro. Así
-         * que no se cuenta el DOM, se cuenta lo VISIBLE, y se exige que sea
-         * exactamente uno: dos a la vez sería un defecto de los breakpoints
-         * que un `toHaveCount(2)` sobre el DOM jamás vería.
-         */
-        const boton = page.locator('[data-tema-toggle]:visible');
-        await expect(boton, 'tiene que haber UN interruptor a la vista').toHaveCount(1);
-
-        const antes = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-        await boton.click();
-        await page.waitForTimeout(250);
-        const despues = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-
-        expect(despues, 'el interruptor no cambió nada').not.toBe(antes);
-        await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');
-      });
+  test('las demos tampoco montan un interruptor', async ({ page }) => {
+    for (const ruta of DEMOS) {
+      await page.goto(ruta);
+      await expect(page.locator('[data-tema-toggle]'), `${ruta} no debería tener uno`).toHaveCount(
+        0,
+      );
     }
   });
 
-  test('el botón y el body nunca se contradicen', async ({ page }) => {
+  test('ninguna página queda sin declarar su paleta fija', async ({ page }) => {
     /*
-     * Son dos decisiones que toma `BaseLayout` a partir del MISMO dato
-     * (`temaFijo`): poner `tema-fijo` en el body y no renderizar el
-     * interruptor. Si alguna vez se separan, el síntoma es o un botón que no
-     * responde, o una página sin manera de volver al tema claro.
+     * `tema-fijo` y el interruptor son dos decisiones que `BaseLayout` toma a
+     * partir del MISMO dato. Si alguna vez se separan, el síntoma es o un
+     * botón que no responde, o una página que sigue una preferencia que ya no
+     * se puede cambiar.
+     *
+     * Se comprueba en TODAS, demos incluidas: el día que vuelva a existir una
+     * página con tema, esta prueba la nombra y obliga a decidirlo a propósito
+     * en vez de que pase por descuido.
      */
-    for (const ruta of [...SIN_TEMA, ...CON_TEMA, '/404']) {
+    for (const ruta of [...PAGINAS, ...DEMOS]) {
       await page.goto(ruta);
       const estado = await page.evaluate(() => ({
         fijo: document.body.classList.contains('tema-fijo'),
         botones: document.querySelectorAll('[data-tema-toggle]').length,
       }));
-      expect(
-        estado.fijo ? estado.botones === 0 : estado.botones > 0,
-        `${ruta}: tema-fijo=${estado.fijo} pero hay ${estado.botones} interruptores`,
-      ).toBe(true);
+      expect(estado.botones, `${ruta} monta ${estado.botones} interruptores`).toBe(0);
+      expect(estado.fijo, `${ruta} no declara tema-fijo`).toBe(true);
     }
   });
 });

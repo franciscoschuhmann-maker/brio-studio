@@ -1,6 +1,19 @@
 ---
+/**
+ * La 404.
+ *
+ * Se portó a "tinta y brasa" junto con las legales, y no porque alguien la
+ * haya pedido: era la última página en la dirección anterior, así que al
+ * sacarle el interruptor de tema a `/privacidad` y `/terminos` habría
+ * quedado como la ÚNICA página del sitio con interruptor. Un control que
+ * sobrevive sólo en la pantalla de error no es una funcionalidad: es un
+ * olvido con forma de botón.
+ *
+ * Las dos marcas de siempre: `data-brio-tinta` pide el chrome de la
+ * dirección —barra, pie, globo y fondo— y `data-hero-end` evita que el globo
+ * de WhatsApp aparezca desde el scroll 0.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/ui/Button.astro';
 import { nav } from '@/config/site';
 ---
 
@@ -9,33 +22,52 @@ import { nav } from '@/config/site';
   description="La dirección que buscabas no existe o cambió de lugar."
   path="/404"
   noindex
+  temaFijo
 >
-  <section class="shell flex min-h-[68vh] flex-col justify-center py-20 md:py-28">
-    <div class="max-w-2xl">
-      <p class="text-accent font-mono text-sm tracking-widest uppercase">Error 404</p>
+  <section class="perdida" data-brio-tinta aria-labelledby="perdida-titulo">
+    <div class="perdida__in">
+      <div class="perdida__dicho">
+        <p class="perdida__ante">
+          <span class="perdida__punto" aria-hidden="true"></span>
+          Error 404
+        </p>
 
-      <h1 class="mt-5 text-4xl md:text-5xl">Esta página no existe.</h1>
+        <h1 id="perdida-titulo" class="perdida__titulo">Esta página no existe.</h1>
 
-      <p class="text-text-muted mt-5 text-lg">
-        Puede que la dirección esté mal escrita o que el contenido haya cambiado de lugar. No es tu
-        culpa y tampoco es grave.
-      </p>
+        <p class="perdida__bajada">
+          Puede que la dirección esté mal escrita o que el contenido haya cambiado de lugar. No es
+          tu culpa y tampoco es grave.
+        </p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <Button href="/" size="lg">Ir al inicio</Button>
-        <Button href="/#contacto" variant="secondary" size="lg">Escribirnos</Button>
+        <div class="perdida__acciones">
+          <a class="brio-btn brio-btn--brasa" href="/">
+            Ir al inicio
+            <svg
+              class="brio-btn__flecha"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="brio-btn brio-btn--linea" href="/#contacto">Escribirnos</a>
+        </div>
       </div>
 
-      <nav aria-label="Secciones principales" class="border-border mt-14 border-t pt-8">
-        <p class="text-text-subtle text-sm">O andá directo a:</p>
-        <ul class="mt-4 flex flex-wrap gap-2.5">
+      <nav aria-label="Secciones principales" class="perdida__atajos">
+        <p class="perdida__rotulo">O andá directo a</p>
+        <ul class="perdida__lista">
           {
             nav.primary.map((item) => (
               <li>
-                <a
-                  href={item.href}
-                  class="border-border text-text-muted hover:border-border-strong hover:text-text inline-flex min-h-11 items-center rounded-md border px-4 text-sm transition-colors duration-[160ms]"
-                >
+                <a class="brio-enlace perdida__atajo" href={item.href}>
                   {item.label}
                 </a>
               </li>
@@ -44,5 +76,139 @@ import { nav } from '@/config/site';
         </ul>
       </nav>
     </div>
+
+    <span data-hero-end aria-hidden="true"></span>
   </section>
 </BaseLayout>
+
+<style>
+  /* Mismo molde que `/gracias`: la sección pinta su superficie y su color de
+     texto, y todo lo de adentro hereda. El título hereda porque
+     `.perdida__titulo` está en la lista de `brio.css`. */
+  .perdida {
+    display: flex;
+    align-items: center;
+    /* `svh` y no `vh`: en el navegador de celular `vh` ignora la barra de
+       direcciones y la página arranca con un tramo de más. */
+    min-height: 80svh;
+    padding: 8.5rem 1.75rem 5.5rem;
+    background-color: var(--color-tinta-950);
+    color: var(--color-hueso-50);
+    font-family: var(--font-brio-sans);
+  }
+
+  .perdida__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 3.5rem;
+    width: 100%;
+    max-width: 77.5rem;
+    margin-inline: auto;
+  }
+
+  .perdida__dicho {
+    display: flex;
+    flex: 1 1 28rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.375rem;
+    max-width: 40rem;
+  }
+
+  .perdida__ante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    color: var(--color-gris-400); /* 8.20:1 */
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .perdida__punto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--color-brasa-500);
+  }
+
+  .perdida__titulo {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .perdida__bajada {
+    margin: 0;
+    color: var(--color-gris-300); /* 12.02:1 */
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .perdida__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.625rem;
+  }
+
+  .perdida__atajos {
+    display: flex;
+    flex: 0 1 15rem;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-top: 1.125rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .perdida__rotulo {
+    margin: 0;
+    color: var(--color-brasa-400); /* 8.47:1 */
+    font-family: var(--font-brio-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .perdida__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+   * Enlaces de texto y no pastillas con borde, por el mismo motivo que en
+   * `/gracias`: sobre tinta el filete de una pastilla no llega al 3:1 que
+   * pide WCAG 1.4.11 y en un atajo chico el borde ERA el control. Subrayados
+   * en brasa-400 dan 8.47:1 y el subrayado es el identificador. 44px de alto
+   * por WCAG 2.5.5.
+   */
+  .perdida__atajo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 56.25rem) {
+    .perdida {
+      min-height: auto;
+      padding: 7rem 1.5rem 4rem;
+    }
+
+    .perdida__in {
+      align-items: flex-start;
+      gap: 2.75rem;
+    }
+  }
+</style>

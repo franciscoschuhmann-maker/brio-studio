@@ -91,13 +91,34 @@ import { site, contact, legal, services, currency } from '@/config/site';
     <li>Redacción de textos legales específicos de la actividad del cliente.</li>
   </ul>
 
+  {
+    /*
+     * Esta cláusula decía que TODOS los ejemplos eran conceptuales y que las
+     * marcas eran ficticias. Dejó de ser cierto el día que el portfolio abrió
+     * con dos sitios entregados, y una afirmación falsa en los términos es
+     * peor que en cualquier otro lugar del sitio: es el documento donde el
+     * estudio se compromete.
+     *
+     * Ahora distingue los dos grupos, que es lo que hace también la sección
+     * de trabajos, con un array distinto para cada uno y pruebas que fallan
+     * si un grupo se arroga el rótulo del otro.
+     */
+  }
   <h2>Ejemplos publicados en este sitio</h2>
-  <p>
-    Los proyectos que figuran en la sección de ejemplos están rotulados como
-    <strong>proyectos conceptuales</strong>. Son piezas creadas por el estudio para mostrar su
-    trabajo de diseño. Las marcas, nombres, personas y textos que aparecen en ellos son ficticios,
-    no representan clientes reales y no se les atribuyen resultados, testimonios ni métricas.
-  </p>
+  <p>La sección de trabajos tiene dos grupos y no son lo mismo.</p>
+  <ul>
+    <li>
+      <strong>Trabajos publicados.</strong> Sitios reales, entregados por el estudio y en línea al momento
+      de esta publicación. Figuran con su dominio, que se puede verificar. Se muestran con el conocimiento
+      de sus titulares y no se les atribuyen resultados, testimonios ni métricas: el estudio no midió
+      ninguno y por lo tanto no afirma ninguno.
+    </li>
+    <li>
+      <strong>Proyectos conceptuales.</strong> Piezas creadas por el estudio para mostrar su trabajo de
+      diseño, rotuladas como tales en cada tarjeta. Las marcas, nombres, personas y textos que aparecen
+      en ellas son ficticios y no representan clientes reales.
+    </li>
+  </ul>
 
   <h2>Responsabilidad</h2>
   <p>

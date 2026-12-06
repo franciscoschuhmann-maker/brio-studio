@@ -74,17 +74,30 @@ Después: `git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
 `npm run verify`, `npx wrangler pages deploy dist` **desde la raíz del
 proyecto** (en `cmd` el cambio de unidad necesita `cd /d`).
 
-### Lo que queda del rediseño
+### El rediseño está completo
 
-`/privacidad` y `/terminos` **siguen en la dirección anterior**: Instrument
-Serif, paleta crema, utilidades de Tailwind, interruptor de tema. El CONTENIDO
-está al día —los precios, el responsable legal y la fecha son correctos—; lo
-viejo es el diseño. Son las dos últimas páginas del sitio sin portar.
+`/privacidad`, `/terminos` y la 404 ya están en tinta y brasa. **No queda
+ninguna página en la dirección anterior.**
 
-Al portarlas hay que decidir lo mismo que se decidió en `/gracias`: si
-conservan el interruptor. Ahí la respuesta fue que no, porque la confirmación
-es el escalón siguiente del formulario. Para las legales el argumento es más
-débil: son páginas largas de lectura, y `tema.spec.ts` las tiene en `CON_TEMA`.
+Las legales llevan el número de sección en mono y brasa, generado con un
+contador de CSS y no escrito en el markup: insertar una cláusula en el medio
+renumera sola. Un contrato se cita por sección y antes no había forma de
+nombrar una.
+
+**El interruptor de tema ya no existe en ninguna página.** No se eligió
+sacarlo de una: se fue cayendo página por página, porque el interruptor no
+puede mover sólo el texto —mueve la barra, el pie y el globo, que son
+compartidos y ya tenían color fijo—. La opción real nunca fue "con tema o sin
+tema": era "legales con la paleta ANTERIOR" o "legales con la del sitio". La
+404 entró en el cambio sin que nadie lo pidiera, porque si no quedaba como la
+única página del sitio con interruptor, que es un olvido con forma de botón.
+
+El sistema de temas sigue entero en `global.css` y en `InterruptorTema.astro`:
+tokens oscuros, `data-tema` y el script inline que lee `localStorage` antes
+del primer paint. **Hoy es código muerto.** Sacarlo es una tarea aparte y no
+es urgente: `tema.spec.ts` exige que cada página se vea idéntica con y sin
+preferencia guardada, así que mientras esa prueba esté en verde, quien tenga
+`brio-tema=oscuro` guardado de antes no ve nada raro.
 
 ### Después del deploy, en el panel
 
