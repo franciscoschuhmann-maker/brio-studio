@@ -9,10 +9,14 @@ Sólo Claude Code actualiza este archivo. Codex es dueño de `CODEX_STATUS.md`.
 - **Rama de git:** `main` (el trabajo venía de `claude/rediseno-brio`)
 - **`main`:** **integrada** en el merge `fc70e02`, de `2cd91ad` al rediseño
   completo. 12 commits. Sin conflictos.
-- **Pusheada:** **no.** `main` queda 13 commits adelante de `origin/main`.
-- **Desplegada:** **no.** El deploy es manual con
-  `npx wrangler pages deploy dist`, porque el proyecto de Pages tiene Git
-  Provider = No y un push no dispara build.
+- **Pusheada:** **sí**, `2cd91ad..150a5a2` a `origin/main`.
+- **Desplegada:** **no, y está frenada.** El proyecto de Pages tiene Git
+  Provider = No, así que el push no dispara build. Al correr el deploy,
+  wrangler respondió que la sesión guardada existe pero **el token venció y no
+  se puede refrescar en un entorno no interactivo**. Lo destraba Francisco:
+  `npx wrangler login` y después
+  `npx wrangler pages deploy dist --project-name=landing-proyecto --branch=main`.
+  El `dist/` del repo ya corresponde a `150a5a2`, verificado por fecha.
 - **Estado:** `verify` verde · **327** e2e verdes · `listo-para-produccion.mjs`
   sin datos de mentira en los 24 archivos del build
 - **Codex:** no estaba integrando. Su rama

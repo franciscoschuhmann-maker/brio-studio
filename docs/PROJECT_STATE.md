@@ -97,8 +97,14 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 > (Los 16 nuevos son `marca.spec.ts`, que vigila el logo reconstruido y que el
 > nombre no pierda el tilde.)
 >
-> **`main` NO está pusheada**: queda 13 commits adelante de `origin/main`.
-> Tampoco se desplegó. El deploy es manual: `npx wrangler pages deploy dist`.
+> **`main` está pusheada** a `origin/main` (`2cd91ad..150a5a2`).
+>
+> **NO está desplegada.** El proyecto de Pages tiene Git Provider = No, así
+> que el push no dispara build: el deploy es manual. Quedó frenado porque la
+> sesión de wrangler existe pero **el token venció** y no se puede refrescar
+> sin una terminal interactiva. Lo destraba Francisco con `npx wrangler
+login` y después `npx wrangler pages deploy dist --project-name=landing-proyecto --branch=main`.
+> Producción sigue mostrando la V5 "Estratos" hasta que eso corra.
 
 > **Corrección de un hecho que este archivo venía afirmando mal.** Decía que
 > `main` estaba en `99b810e`. No era cierto desde octubre: `main` había
