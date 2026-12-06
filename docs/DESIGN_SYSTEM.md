@@ -6,7 +6,48 @@ documento y se corrige el código. Los tokens viven en
 
 ---
 
-## v5 · "Estratos" (2026-08-20) — VIGENTE
+## v6 · "Tinta y brasa" (2026-12) — VIGENTE
+
+La dirección que está publicada. Reemplaza a la v5 en **todo** el sitio: home,
+las cuatro demos, `/gracias`, `/privacidad`, `/terminos` y la 404.
+
+El vocabulario completo vive en el código y no se copia acá, porque copiarlo
+es lo que hizo que este documento quedara diciendo que la v5 era la vigente
+durante un rediseño entero:
+
+- **Tokens:** el bloque `@theme` de [`global.css`](../src/styles/global.css),
+  sección «Tinta y brasa». Trae la tabla de contrastes medidos.
+- **Piezas compartidas:** [`brio.css`](../src/styles/brio.css) — botones,
+  secciones, encabezados de capítulo y el chrome de la dirección.
+
+### Lo que hay que saber antes de tocar algo
+
+**Dos superficies y nada en el medio.** `tinta-950` `#0a0a0c` y `hueso-50`
+`#f3f0ea`. Los capítulos alternan entre las dos; no hay una tercera.
+
+**El acento tiene dos tonos y la superficie decide cuál.** `brasa-500`
+`#fd4614` —que es el naranja de la marca, no un color elegido— va sobre tinta;
+`brasa-600` `#b5390a` va sobre papel. **No son intercambiables:** el 500 sobre
+papel da 2.78:1 y no llega ni al 3:1 que WCAG 1.4.11 pide para un control. Ya
+se eligió mal dos veces. Para enlaces dentro de texto corrido sobre tinta va
+`brasa-400`, que da 8.47:1.
+
+**La pareja Geist, y la mono no es decorativa.** `Geist Variable` para todo y
+`Geist Mono Variable` para lo que es un DATO: antetítulos numerados, dominios,
+fechas, el número de sección de las legales.
+
+**Ya no hay tema claro/oscuro.** Todas las páginas declaran `temaFijo` y
+ninguna monta el interruptor. El sistema sigue entero en `global.css` por si
+alguna vez vuelve, pero hoy es código muerto; `tema.spec.ts` explica página
+por página por qué se fue cayendo. Una página nueva nace con paleta fija.
+
+**Una sección que abre una página lleva tres marcas.** `data-brio-tinta`,
+`data-hero-end` y, para `nav.ts`, ser un `<section>`. Las tres fallan en
+silencio. Está en la lista de trampas de [`CLAUDE.md`](../CLAUDE.md).
+
+---
+
+## v5 · "Estratos" (2026-08-20) — reemplazada por la v6
 
 Híbrido de las direcciones B · Terracota y C · Colofón: la riqueza cálida de B
 con la saturación moderada, y la composición de galería de C.

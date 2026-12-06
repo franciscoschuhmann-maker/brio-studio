@@ -95,6 +95,28 @@ const fullTitle = `${title} — ${site.name}`;
 <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#14100e" media="(prefers-color-scheme: dark)" />
 
+{
+  /*
+   * Dos iconos, y el PNG no es un duplicado del SVG.
+   *
+   * El navegador prefiere el SVG: escala solo y pesa 841 bytes. Google NO lo
+   * puede usar. Su documentación lista los formatos que acepta para el icono
+   * del resultado de búsqueda —BMP, GIF, ICO, PNG, JPEG, PPM y TIFF— y SVG no
+   * está. Con sólo el SVG declarado, el buscador no tenía ningún icono válido
+   * y seguía mostrando el que tenía cacheado, que era el de la identidad
+   * anterior. Se vio en el resultado real del sitio, no en una auditoría.
+   *
+   * El PNG es de 96×96 porque Google recomienda pasar de 48×48. Lo genera
+   * `scripts/gen-assets.mjs` desde el mismo dibujo que todo lo demás.
+   *
+   * El orden importa menos de lo que parece: el navegador elige por `type` y
+   * por `sizes`, no por posición. El SVG va primero por claridad.
+   *
+   * Google además pide que la URL del favicon sea ESTABLE. Si algún día hay
+   * que cambiar el dibujo, se regenera el archivo; no se le cambia el nombre.
+   */
+}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />

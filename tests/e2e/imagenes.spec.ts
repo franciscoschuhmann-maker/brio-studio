@@ -137,7 +137,17 @@ test.describe('Capturas del portfolio', () => {
     expect(await capturas.count()).toBeGreaterThan(0);
 
     for (const img of await capturas.all()) {
-      expect(await img.getAttribute('src')).toMatch(/\/portfolio\/[a-z]+-\d+\.webp$/);
+      /*
+       * El id admite guiones.
+       *
+       * Esto decía `[a-z]+-\d+` y alcanzaba mientras los únicos ids eran los
+       * de los cuatro mundos, que son una palabra: `barberia`, `cafeteria`.
+       * El primer trabajo publicado con nombre de dos palabras
+       * —`paula-alaimo-720.webp`— lo rompió, y no porque estuviera mal: la
+       * prueba estaba describiendo los nombres que HABÍA en vez de la regla
+       * que importa, que es WebP y con los tres anchos.
+       */
+      expect(await img.getAttribute('src')).toMatch(/\/portfolio\/[a-z][a-z-]*-\d+\.webp$/);
       const srcset = (await img.getAttribute('srcset')) ?? '';
       expect(srcset, 'cada captura necesita 720w y 1440w').toContain('720w');
       expect(srcset).toContain('1440w');

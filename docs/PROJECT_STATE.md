@@ -53,9 +53,68 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-Revisar el preview de `claude/design-v2` y decidir si se integra a `main`. Si se
-integra: `git checkout main && git merge --no-ff claude/design-v2`, después
-`npm run verify` y desplegar con `npx wrangler pages deploy dist`.
+**2026-12-06.** Hay seis commits en `claude/gracias-tinta-brasa` que NO están
+en `main` ni desplegados:
+
+| commit    | qué                                                |
+| --------- | -------------------------------------------------- |
+| `20129da` | `/gracias` pasa a tinta y brasa, con `temaFijo`    |
+| `fb72a55` | el portfolio abre con los dos sitios publicados    |
+| `760e511` | las pruebas cuentan las tarjetas desde los datos   |
+| `ba3ab6b` | el OG y el favicon mostraban la identidad anterior |
+| `15e3cb0` | estado del portfolio y los assets de marca         |
+| `cf9a192` | las legales y la 404 pasan a tinta y brasa         |
+
+`npm run verify` verde y 351 pruebas e2e en verde.
+
+**El permiso de los titulares está dado.** El portfolio muestra dos sitios de
+clientes reales con nombre, captura y dominio —`paulaalaimo.com.ar` y
+`claroscuras.com`—, y Francisco confirmó el 2026-12-06 que las dos personas
+están de acuerdo con figurar. Queda anotado porque no es una formalidad: los
+términos del sitio AFIRMAN que esos trabajos "se muestran con el conocimiento
+de sus titulares", así que ese permiso es lo que sostiene una cláusula del
+contrato. Si alguno de los dos cambia de opinión, hay que sacar la tarjeta de
+`src/data/publicados.ts` y sus capturas de `public/portfolio/`, no sólo el
+enlace.
+
+Ya no queda nada que bloquee el deploy:
+`git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
+`npm run verify`, `npx wrangler pages deploy dist` **desde la raíz del
+proyecto** (en `cmd` el cambio de unidad necesita `cd /d`). Después del deploy,
+pedir indexación de la HOME en Search Console: el favicon nuevo no se refresca
+pidiendo el archivo del icono.
+
+### El rediseño está completo
+
+`/privacidad`, `/terminos` y la 404 ya están en tinta y brasa. **No queda
+ninguna página en la dirección anterior.**
+
+Las legales llevan el número de sección en mono y brasa, generado con un
+contador de CSS y no escrito en el markup: insertar una cláusula en el medio
+renumera sola. Un contrato se cita por sección y antes no había forma de
+nombrar una.
+
+**El interruptor de tema ya no existe en ninguna página.** No se eligió
+sacarlo de una: se fue cayendo página por página, porque el interruptor no
+puede mover sólo el texto —mueve la barra, el pie y el globo, que son
+compartidos y ya tenían color fijo—. La opción real nunca fue "con tema o sin
+tema": era "legales con la paleta ANTERIOR" o "legales con la del sitio". La
+404 entró en el cambio sin que nadie lo pidiera, porque si no quedaba como la
+única página del sitio con interruptor, que es un olvido con forma de botón.
+
+El sistema de temas sigue entero en `global.css` y en `InterruptorTema.astro`:
+tokens oscuros, `data-tema` y el script inline que lee `localStorage` antes
+del primer paint. **Hoy es código muerto.** Sacarlo es una tarea aparte y no
+es urgente: `tema.spec.ts` exige que cada página se vea idéntica con y sin
+preferencia guardada, así que mientras esa prueba esté en verde, quien tenga
+`brio-tema=oscuro` guardado de antes no ve nada raro.
+
+### Después del deploy, en el panel
+
+El favicon nuevo no aparece solo en Google. Su documentación dice que el
+rastreo «puede tardar de varios días a varias semanas» y que lo único que se
+puede hacer es pedir la indexación de la HOME —no del archivo— con la
+herramienta de inspección de URL de Search Console.
 
 ---
 

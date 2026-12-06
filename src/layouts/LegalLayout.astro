@@ -1,4 +1,45 @@
 ---
+/**
+ * El layout de `/privacidad` y `/terminos`.
+ *
+ * ── Qué cambió ───────────────────────────────────────────────────────────
+ *
+ * Eran las dos últimas páginas del sitio en la dirección anterior: Instrument
+ * Serif, paleta crema, utilidades de Tailwind y el interruptor de tema. El
+ * contenido estaba al día —precios, responsable legal y fecha correctos— y lo
+ * viejo era la forma.
+ *
+ * ── Por qué también pierden el interruptor ───────────────────────────────
+ *
+ * Es la decisión más discutible de este cambio y conviene que esté escrita.
+ *
+ * El argumento para conservarlo era bueno: son páginas de texto largo, y un
+ * modo oscuro para leer un contrato sirve de verdad. Pero el interruptor no
+ * puede mover sólo el texto: mueve la barra, el pie y el globo, que son
+ * compartidos. Y esos tres ya tienen color fijo en la home, en las cuatro
+ * demos y en `/gracias`.
+ *
+ * O sea que la opción no era "legales con tema sí o no": era "legales con la
+ * paleta del tema ANTERIOR" —marfil y carbón, que no son ni hueso ni tinta—
+ * o "legales en la dirección del sitio". Con el tema puesto, estas dos
+ * páginas seguían siendo las únicas de otro color.
+ *
+ * Se eligió tinta y no hueso, que para texto largo parecería lo natural,
+ * porque `[data-brio-tinta]` ya resuelve barra, pie, globo y fondo de página
+ * sin una sola regla nueva, y porque el texto sobre tinta mide 12.02:1 —más
+ * que la mayoría de las páginas claras—.
+ *
+ * **El interruptor de tema ya no vive en ninguna página.** El sistema sigue
+ * entero en `global.css` y en `InterruptorTema.astro`; sacarlo es otra tarea
+ * y está anotada en `PROJECT_STATE.md`.
+ *
+ * ── Las dos marcas de siempre ────────────────────────────────────────────
+ *
+ * `data-brio-tinta` pide el chrome de la dirección y además es lo que hace
+ * que `nav.ts` deje la barra flotando: pregunta por `main section`, así que
+ * el envoltorio tiene que ser un `<section>` y no el `<article>` de antes.
+ * `data-hero-end` evita que el globo de WhatsApp aparezca desde el scroll 0.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 interface Props {
@@ -11,28 +52,143 @@ interface Props {
 const { title, description, path, updated } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} path={path}>
-  <!--
-    El relleno superior está separado del inferior a propósito: el encabezado
-    es `fixed` y mide 4.5rem, así que con `py-16` (64 px) el título quedaba
-    detrás de la barra. Acá no hay hero a sangre que justifique meterse abajo.
-  -->
-  <article class="shell max-w-3xl pt-28 pb-16 md:pt-32 md:pb-24">
-    <h1 class="text-4xl md:text-5xl">{title}</h1>
-    <p class="text-text-subtle mt-4 text-sm">Última actualización: {updated}</p>
+<BaseLayout title={title} description={description} path={path} temaFijo>
+  <section class="legal-pagina" data-brio-tinta aria-labelledby="legal-titulo">
+    <article class="legal-pagina__in">
+      <p class="legal-pagina__ante">
+        <span class="legal-pagina__punto" aria-hidden="true"></span>
+        Documento legal
+      </p>
 
-    <div class="legal mt-10">
-      <slot />
-    </div>
-  </article>
+      <h1 id="legal-titulo" class="legal-pagina__titulo">{title}</h1>
+      <p class="legal-pagina__fecha">Última actualización: {updated}</p>
+
+      <div class="legal">
+        <slot />
+      </div>
+    </article>
+
+    <span data-hero-end aria-hidden="true"></span>
+  </section>
 </BaseLayout>
 
 <style is:global>
-  /* Estilos tipográficos sólo para páginas legales: texto largo, sin tarjetas. */
+  /*
+   * Va `is:global` porque el contenido entra por el `<slot>`: son `<h2>`,
+   * `<p>` y `<ul>` que escriben las páginas, y el scope de Astro no los
+   * alcanzaría.
+   *
+   * Y por eso mismo acá se puede pintar el color de los títulos directamente.
+   * `global.css` pinta `h1..h4` DENTRO de `@layer base`, y una declaración
+   * puesta en el elemento no se vence heredando: sin esto, los títulos de
+   * estas páginas saldrían con el color del tema anterior sobre la tinta y
+   * quedarían invisibles. Este bloque no vive en ninguna capa, y el CSS sin
+   * capa va después de todas las capas en la cascada. Es el mismo mecanismo
+   * que usa `brio.css` para los títulos de la home.
+   */
+
+  .legal-pagina {
+    padding: 9rem 1.75rem 6rem;
+    background-color: var(--color-tinta-950);
+    color: var(--color-hueso-50);
+    font-family: var(--font-brio-sans);
+  }
+
+  .legal-pagina__in {
+    /*
+     * 42.5rem es la medida de lectura del proyecto, la misma que usa el
+     * encabezado de capítulo. La versión anterior tenía `max-w-3xl` —48rem—
+     * y a cuerpo 17px daban renglones de más de 90 caracteres, que para un
+     * contrato de catorce secciones es mucho.
+     */
+    max-width: 42.5rem;
+    margin-inline: auto;
+  }
+
+  /* El antetítulo en mono, igual que el de cada capítulo de la home. */
+  .legal-pagina__ante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0 1.375rem;
+    color: var(--color-gris-400); /* 8.20:1 sobre tinta-950 */
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .legal-pagina__punto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--color-brasa-500);
+  }
+
+  .legal-pagina__titulo {
+    margin: 0;
+    color: var(--color-hueso-50); /* 17.39:1 */
+    font-family: var(--font-brio-sans);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 3.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .legal-pagina__fecha {
+    margin: 0.875rem 0 0;
+    color: var(--color-gris-400);
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+  }
+
+  /* --- El cuerpo del documento ------------------------------------------- */
+
+  .legal {
+    margin-top: 3.25rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  /*
+   * Los `h2` llevan su número de orden.
+   *
+   * Un contrato se cita por sección —«como dice el punto 7»— y antes no había
+   * forma de nombrar una. El contador es de CSS y no está escrito en el
+   * markup a propósito: insertar una sección en el medio renumera sola, y
+   * nadie puede dejar dos "08".
+   *
+   * `aria-hidden` no existe para pseudo-elementos, pero el contenido generado
+   * por CSS tampoco llega al nombre accesible del encabezado en los lectores
+   * actuales, así que el título se sigue anunciando por su texto.
+   */
+  .legal {
+    counter-reset: seccion;
+  }
+
   .legal h2 {
-    font-size: var(--text-xl);
-    margin-top: 2.5rem;
-    margin-bottom: 0.75rem;
+    counter-increment: seccion;
+    display: flex;
+    gap: 0.875rem;
+    align-items: baseline;
+    margin: 3rem 0 1rem;
+    color: var(--color-hueso-50);
+    font-family: var(--font-brio-sans);
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .legal h2::before {
+    content: counter(seccion, decimal-leading-zero);
+    flex: none;
+    color: var(--color-brasa-400); /* 8.47:1 */
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
   }
 
   .legal h2:first-child {
@@ -41,32 +197,68 @@ const { title, description, path, updated } = Astro.props;
 
   .legal p,
   .legal li {
-    color: var(--color-text-muted);
+    color: var(--color-gris-300); /* 12.02:1 */
+    font-size: 1.0625rem;
     line-height: 1.75;
   }
 
   .legal p {
-    margin-bottom: 1rem;
+    margin: 0 0 1.125rem;
   }
 
   .legal ul {
-    list-style: disc;
+    margin: 0 0 1.125rem;
     padding-left: 1.35rem;
-    margin-bottom: 1rem;
+    list-style: disc;
   }
 
   .legal li {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
   }
 
+  .legal li::marker {
+    color: var(--color-brasa-500);
+  }
+
+  /*
+   * Los enlaces, en brasa-400 y no en brasa-500.
+   *
+   * Es la misma regla que `.brio-enlace`: el 500 cumple AA sobre tinta
+   * (5.71:1) pero en un texto corrido de párrafos largos se lee apagado
+   * contra el gris que lo rodea. El 400 da 8.47:1.
+   */
   .legal a {
-    color: var(--color-accent);
+    color: var(--color-brasa-400);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .legal a:hover {
+    color: var(--color-brasa-300);
+  }
+
+  .legal a:focus-visible {
+    outline: 2px solid var(--color-brasa-400);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   .legal strong {
-    color: var(--color-text);
+    color: var(--color-hueso-50);
     font-weight: 600;
+  }
+
+  @media (max-width: 56.25rem) {
+    .legal-pagina {
+      padding: 7rem 1.5rem 4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .legal a {
+      transition: none;
+    }
   }
 </style>

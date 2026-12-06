@@ -1,21 +1,40 @@
 ---
 /**
- * 04 · TRABAJOS — los cuatro mundos.
+ * 04 · TRABAJOS — lo publicado, y los cuatro mundos.
  *
  * Es la sección que sostiene el posicionamiento del estudio: "servicio
  * general, diseño específico". Cuatro rubros con cuatro direcciones de arte
  * distintas, no cuatro veces la misma plantilla con otro color.
  *
- * Todo sale de `src/data/worlds.ts`: nombre, rubro y ruta de la demo. Las
- * capturas viven en `public/portfolio/{id}-{400,720,1440}.webp`, que es el
- * tamaño que ya genera el pipeline de imágenes del proyecto.
+ * ── Dos grupos, y el orden no es casual ──────────────────────────────────
  *
- * ── "Proyecto conceptual", en cada tarjeta ───────────────────────────────
+ * Primero lo PUBLICADO (`src/data/publicados.ts`): sitios reales, en
+ * producción, que se pueden abrir ahora mismo. Después los CONCEPTUALES
+ * (`src/data/worlds.ts`): marcas inventadas por el estudio para demostrar
+ * alcance.
+ *
+ * Van en ese orden porque no pesan lo mismo. Una demo conceptual prueba que
+ * sabemos diseñar; un sitio entregado prueba que sabemos terminar. Quien está
+ * evaluando contratarnos quiere ver lo segundo primero.
+ *
+ * Lo publicado hoy es de un solo rubro —autor / marca personal— y el apoyo
+ * del encabezado lo dice así, sin sugerir que hay entregas en los cuatro.
+ *
+ * Las capturas de los dos grupos viven juntas en
+ * `public/portfolio/{id}-{400,720,1440}.webp`, pero las genera un script
+ * distinto cada una: `capture-portfolio.mjs` sirve las demos de este mismo
+ * repositorio y `capture-publicados.mjs` visita los sitios ajenos.
+ *
+ * ── "Proyecto conceptual", en cada tarjeta conceptual ────────────────────
  *
  * No es un detalle de maqueta: es la regla de honestidad del proyecto y hay
  * una prueba que recorre la home buscando clientes inventados. Las marcas son
  * ficticias y el rótulo tiene que estar donde se ve el trabajo, no sólo
  * adentro de la demo.
+ *
+ * Y por el mismo motivo NO va en las tarjetas de arriba: ponérselo a un sitio
+ * que existe es tan falso como sacárselo a uno que no. Cada grupo recorre su
+ * propio array y no hay una bandera booleana que pueda quedar mal puesta.
  *
  * ── Por qué abren en pestaña nueva ───────────────────────────────────────
  *
@@ -44,6 +63,7 @@
  * la arma la grilla.
  */
 import { worlds } from '@/data/worlds';
+import { publicados } from '@/data/publicados';
 ---
 
 <section id="trabajos" class="brio-sec brio-sec--hueso" aria-labelledby="trabajos-titulo">
@@ -55,76 +75,158 @@ import { worlds } from '@/data/worlds';
           03 · Trabajos
         </p>
         <h2 id="trabajos-titulo" class="brio-cab__titulo">
-          Cuatro rubros, cuatro identidades distintas.
+          Sitios publicados, y cuatro rubros más.
         </h2>
       </div>
       <p class="brio-cab__apoyo">
-        Proyectos conceptuales y navegables. Entrá y recorrelos: cada uno tiene su propia dirección
-        de arte.
+        Los dos primeros están online y los podés visitar. Los otros cuatro son conceptuales: los
+        hicimos nosotros para mostrar que cada rubro necesita su propio diseño.
       </p>
     </header>
 
-    <div class="trabajos">
-      {
-        worlds.map((mundo, i) => (
-          <a
-            class="trabajo reveal"
-            href={mundo.demoPath}
-            target="_blank"
-            rel="noopener"
-            aria-label={`Ver el sitio conceptual de ${mundo.brand}, se abre en una pestaña nueva`}
-            style={`--reveal-delay: ${i * 70}ms`}
-          >
-            <div class="trabajo__marco">
-              <img
-                src={`/portfolio/${mundo.id}-720.webp`}
-                srcset={`/portfolio/${mundo.id}-400.webp 400w, /portfolio/${mundo.id}-720.webp 720w, /portfolio/${mundo.id}-1440.webp 1440w`}
-                sizes="(min-width: 64rem) 36rem, 92vw"
-                width="1440"
-                height="900"
-                alt={`Sitio conceptual de ${mundo.brand}`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="trabajo__pie">
-              <span class="trabajo__dicho">
-                {/* `h3` y no `span`: cada caso es una subsección del capítulo,
-                    y así se puede llegar saltando por encabezados. */}
-                <h3 class="trabajo__marca">{mundo.brand}</h3>
-                <span class="trabajo__rubro">{mundo.kind} · Proyecto conceptual</span>
-              </span>
-              <span class="trabajo__flecha" aria-hidden="true">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 17L17 7M8 7h9v9" />
-                </svg>
-              </span>
-            </div>
+    {/* ── Publicados ──────────────────────────────────────────────────── */}
+    <div class="trabajos__grupo" data-grupo="publicados">
+      <p class="trabajos__rotulo">
+        <span class="trabajos__punto" aria-hidden="true"></span>
+        Publicados
+      </p>
 
-            {/* `dl` y no dos párrafos: son pares rótulo/valor, y el navegador
+      <div class="trabajos">
+        {
+          publicados.map((trabajo, i) => (
+            <a
+              class="trabajo reveal"
+              href={trabajo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visitar ${trabajo.brand} en ${trabajo.host}, se abre en una pestaña nueva`}
+              style={`--reveal-delay: ${i * 70}ms`}
+            >
+              <div class="trabajo__marco">
+                <img
+                  src={`/portfolio/${trabajo.id}-720.webp`}
+                  srcset={`/portfolio/${trabajo.id}-400.webp 400w, /portfolio/${trabajo.id}-720.webp 720w, /portfolio/${trabajo.id}-1440.webp 1440w`}
+                  sizes="(min-width: 64rem) 36rem, 92vw"
+                  width="1440"
+                  height="900"
+                  alt={`Sitio de ${trabajo.brand}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="trabajo__pie">
+                <span class="trabajo__dicho">
+                  <h3 class="trabajo__marca">{trabajo.brand}</h3>
+                  {/*
+                    El dominio y no "Proyecto conceptual": acá el rótulo que
+                    corresponde es el que se puede comprobar escribiéndolo en
+                    la barra del navegador.
+                  */}
+                  <span class="trabajo__rubro">
+                    {trabajo.kind} · <span class="trabajo__host">{trabajo.host}</span>
+                  </span>
+                </span>
+                <span class="trabajo__flecha" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+
+              <dl class="trabajo__caso">
+                <div class="trabajo__par">
+                  <dt>El problema</dt>
+                  <dd>{trabajo.problema}</dd>
+                </div>
+                <div class="trabajo__par">
+                  <dt>Qué hicimos</dt>
+                  <dd>{trabajo.solucion}</dd>
+                </div>
+              </dl>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* ── Conceptuales ────────────────────────────────────────────────── */}
+    <div class="trabajos__grupo" data-grupo="conceptuales">
+      <p class="trabajos__rotulo">
+        <span class="trabajos__punto" aria-hidden="true"></span>
+        Proyectos conceptuales
+      </p>
+
+      <div class="trabajos">
+        {
+          worlds.map((mundo, i) => (
+            <a
+              class="trabajo reveal"
+              href={mundo.demoPath}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Ver el sitio conceptual de ${mundo.brand}, se abre en una pestaña nueva`}
+              style={`--reveal-delay: ${i * 70}ms`}
+            >
+              <div class="trabajo__marco">
+                <img
+                  src={`/portfolio/${mundo.id}-720.webp`}
+                  srcset={`/portfolio/${mundo.id}-400.webp 400w, /portfolio/${mundo.id}-720.webp 720w, /portfolio/${mundo.id}-1440.webp 1440w`}
+                  sizes="(min-width: 64rem) 36rem, 92vw"
+                  width="1440"
+                  height="900"
+                  alt={`Sitio conceptual de ${mundo.brand}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="trabajo__pie">
+                <span class="trabajo__dicho">
+                  {/* `h3` y no `span`: cada caso es una subsección del capítulo,
+                    y así se puede llegar saltando por encabezados. */}
+                  <h3 class="trabajo__marca">{mundo.brand}</h3>
+                  <span class="trabajo__rubro">{mundo.kind} · Proyecto conceptual</span>
+                </span>
+                <span class="trabajo__flecha" aria-hidden="true">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+
+              {/* `dl` y no dos párrafos: son pares rótulo/valor, y el navegador
                 ya sabe anunciarlos como tales. */}
-            <dl class="trabajo__caso">
-              <div class="trabajo__par">
-                <dt>El problema</dt>
-                <dd>{mundo.goal}</dd>
-              </div>
-              <div class="trabajo__par">
-                <dt>Qué hicimos</dt>
-                <dd>{mundo.solucion}</dd>
-              </div>
-            </dl>
-          </a>
-        ))
-      }
+              <dl class="trabajo__caso">
+                <div class="trabajo__par">
+                  <dt>El problema</dt>
+                  <dd>{mundo.goal}</dd>
+                </div>
+                <div class="trabajo__par">
+                  <dt>Qué hicimos</dt>
+                  <dd>{mundo.solucion}</dd>
+                </div>
+              </dl>
+            </a>
+          ))
+        }
+      </div>
     </div>
 
     {
@@ -142,8 +244,8 @@ import { worlds } from '@/data/worlds';
     }
     <div class="trabajos__cierre">
       <p class="trabajos__nota">
-        Son proyectos conceptuales: las marcas no existen. El tuyo arranca de cero, con tu nombre y
-        lo que vendés.
+        Los cuatro de abajo son proyectos conceptuales: esas marcas no existen. El tuyo arranca de
+        cero, con tu nombre y lo que vendés.
       </p>
       {
         /*
@@ -165,6 +267,50 @@ import { worlds } from '@/data/worlds';
 </section>
 
 <style>
+  /*
+   * Los dos grupos.
+   *
+   * El rótulo es más chico y más callado que el antetítulo del capítulo
+   * (`.brio-cab__ante`, 0.8125rem y con el punto de brasa a 8px). Si los dos
+   * pesaran igual, el capítulo parecería tener dos encabezados en vez de un
+   * encabezado y dos grupos adentro.
+   *
+   * El filete que sale hacia la derecha es lo que hace la diferencia: dice
+   * "acá empieza una serie" sin pedir el lugar de un título.
+   */
+  .trabajos__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .trabajos__rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    color: var(--color-piedra-500); /* 9.03:1 sobre hueso-50 */
+    font-family: var(--font-brio-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* El filete ocupa lo que sobra del renglón. */
+  .trabajos__rotulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-hueso-200);
+  }
+
+  .trabajos__punto {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--color-brasa-600);
+  }
+
   .trabajos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
@@ -248,6 +394,20 @@ import { worlds } from '@/data/worlds';
   .trabajo__rubro {
     font-size: 0.875rem;
     color: var(--color-piedra-400);
+  }
+
+  /*
+   * El dominio, en mono.
+   *
+   * La regla de la pareja Geist es que la mono marca un DATO, no una frase, y
+   * un dominio es exactamente eso: algo que se puede escribir en la barra del
+   * navegador y comprobar. Es además lo que distingue de un vistazo una
+   * tarjeta publicada de una conceptual, donde ese lugar lo ocupa el rótulo.
+   */
+  .trabajo__host {
+    font-family: var(--font-brio-mono);
+    font-size: 0.8125rem;
+    color: var(--color-brasa-600); /* 5.19:1 sobre hueso-50 */
   }
 
   /*

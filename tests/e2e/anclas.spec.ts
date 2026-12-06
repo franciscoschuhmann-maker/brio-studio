@@ -123,13 +123,24 @@ test('al llegar a servicios se ven los dos paquetes con su precio', async ({ pag
   await expect(page.locator('#precios .paquete').first()).toBeVisible();
 });
 
-test('al llegar a trabajos se ven los cuatro casos', async ({ page }) => {
+test('al llegar a trabajos se ven todos los casos', async ({ page }) => {
   await page.goto('/');
   await navegarA(page, 'trabajos', true);
   await esperarScrollQuieto(page);
 
-  await expect(page.getByRole('heading', { name: /Cuatro rubros/ })).toBeInViewport();
-  await expect(page.locator('#trabajos .trabajo')).toHaveCount(4);
+  await expect(page.getByRole('heading', { name: /Sitios publicados/ })).toBeInViewport();
+
+  /*
+   * La cuenta sale de los datos y no de un número escrito acá.
+   *
+   * Decía 4, que eran los cuatro mundos conceptuales. Al entrar los primeros
+   * trabajos publicados pasó a 6 y la prueba falló sin que nada estuviera
+   * roto: estaba describiendo cuántas tarjetas HABÍA, no lo que importa, que
+   * es que al llegar por el ancla estén TODAS a la vista.
+   */
+  const { worlds } = await import('../../src/data/worlds.ts');
+  const { publicados } = await import('../../src/data/publicados.ts');
+  await expect(page.locator('#trabajos .trabajo')).toHaveCount(worlds.length + publicados.length);
 });
 
 test('entrar directo con hash deja el destino visible', async ({ page }) => {

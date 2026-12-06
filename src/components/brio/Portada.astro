@@ -59,7 +59,13 @@ if (!protagonista) {
 }
 ---
 
-<section id="inicio" class="portada" aria-labelledby="portada-titulo">
+<!--
+  `data-brio-tinta`: esta sección abre la página y pide el chrome de la
+  dirección —barra, pie y globo en tinta y brasa— desde `brio.css`. Ver el
+  comentario de la barra ahí: la condición dejó de ser `:has(.portada)`
+  porque `/gracias` también la necesita y no tiene portada.
+-->
+<section id="inicio" class="portada" data-brio-tinta aria-labelledby="portada-titulo">
   <div class="portada__reticula" aria-hidden="true"></div>
   <div class="portada__fundido" aria-hidden="true"></div>
 
