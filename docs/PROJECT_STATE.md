@@ -125,6 +125,43 @@ El refresco tarda de días a semanas. Ver la marca anterior en los resultados
 durante la semana siguiente es lo ESPERADO, no un defecto que haya que
 arreglar.
 
+### Bing / Microsoft — hecho el 2026-12-06
+
+La cuenta de Bing Webmaster Tools entra **con Google**, no con cuenta
+Microsoft. Eso importa para la próxima sesión: buscar el login equivocado es
+perder diez minutos.
+
+Estado al terminar:
+
+- El sitio ya figuraba como propiedad `briostudio.com.ar`.
+- `sitemap-index.xml` enviado y rastreado el 2026-12-06, estado **Success**.
+- Inspección de la home: **"Indexed successfully — URL can appear on Bing"**.
+- Indexación pedida: **"Indexing requested"**. Cuota: 100 URLs por día.
+
+**El sitemap tiene TRES URLs y está bien así.** Home, `/privacidad` y
+`/terminos`. Las cuatro demos quedan afuera a propósito porque llevan
+`noindex` —son piezas de portfolio— y `/gracias` porque es una pantalla de
+conversión. Está en el `filter` de `astro.config.mjs` con su comentario. Si
+ves "3 URLs" y te parece poco, no es un defecto: andá a leer ese filtro antes
+de tocar nada.
+
+> **Bing avisa "Alt attribute for images is missing — 4 instances found".
+> Es un FALSO POSITIVO y no hay que arreglarlo.** Se midió sobre
+> `dist/index.html`: hay 7 `<img>` y las 7 tienen `alt`. La única con
+> `alt=""` es la maqueta del hero, y el `alt` vacío ahí es la forma CORRECTA
+> de declarar una imagen decorativa, no una omisión. El rastreador de Bing no
+> distingue "sin alt" de "alt vacío a propósito".
+>
+> Lo que sí es real, y es otra cosa: **9 `<svg>` decorativos de la home no
+> tienen `aria-hidden="true"`** (flechas y tildes de 16 px). No lo reporta
+> Bing y no está arreglado. Es menor y queda anotado acá, no en el checklist.
+
+### Búsquedas de Bing: todavía en cero
+
+Al momento de escribir esto, `"briostudio.com.ar"` en Bing devuelve **"No hay
+resultados"**, aunque la inspección diga indexada. Es el desfasaje normal
+entre el índice y lo que se sirve. No vuelvas a pedir indexación por eso.
+
 ### El rediseño está completo
 
 `/privacidad`, `/terminos` y la 404 ya están en tinta y brasa. **No queda
