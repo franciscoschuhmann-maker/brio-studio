@@ -53,9 +53,45 @@ fueran un renglón de texto y daba 85ch donde el párrafo real mide 44.
 
 ### Próxima acción exacta
 
-Revisar el preview de `claude/design-v2` y decidir si se integra a `main`. Si se
-integra: `git checkout main && git merge --no-ff claude/design-v2`, después
-`npm run verify` y desplegar con `npx wrangler pages deploy dist`.
+**2026-12-06.** Hay cuatro commits en `claude/gracias-tinta-brasa` que NO están
+en `main` ni desplegados:
+
+| commit    | qué                                                |
+| --------- | -------------------------------------------------- |
+| `20129da` | `/gracias` pasa a tinta y brasa, con `temaFijo`    |
+| `fb72a55` | el portfolio abre con los dos sitios publicados    |
+| `760e511` | las pruebas cuentan las tarjetas desde los datos   |
+| `ba3ab6b` | el OG y el favicon mostraban la identidad anterior |
+
+`npm run verify` verde y 341 pruebas e2e en verde.
+
+**Antes de integrar hay UNA decisión que no es técnica:** el portfolio ahora
+muestra dos sitios de clientes reales con nombre, captura y dominio
+—`paulaalaimo.com.ar` y `claroscuras.com`—. Falta confirmar que las dos
+personas estén de acuerdo con figurar. Es lo único que bloquea el deploy.
+
+Después: `git checkout main && git merge --no-ff claude/gracias-tinta-brasa`,
+`npm run verify`, `npx wrangler pages deploy dist` **desde la raíz del
+proyecto** (en `cmd` el cambio de unidad necesita `cd /d`).
+
+### Lo que queda del rediseño
+
+`/privacidad` y `/terminos` **siguen en la dirección anterior**: Instrument
+Serif, paleta crema, utilidades de Tailwind, interruptor de tema. El CONTENIDO
+está al día —los precios, el responsable legal y la fecha son correctos—; lo
+viejo es el diseño. Son las dos últimas páginas del sitio sin portar.
+
+Al portarlas hay que decidir lo mismo que se decidió en `/gracias`: si
+conservan el interruptor. Ahí la respuesta fue que no, porque la confirmación
+es el escalón siguiente del formulario. Para las legales el argumento es más
+débil: son páginas largas de lectura, y `tema.spec.ts` las tiene en `CON_TEMA`.
+
+### Después del deploy, en el panel
+
+El favicon nuevo no aparece solo en Google. Su documentación dice que el
+rastreo «puede tardar de varios días a varias semanas» y que lo único que se
+puede hacer es pedir la indexación de la HOME —no del archivo— con la
+herramienta de inspección de URL de Search Console.
 
 ---
 
