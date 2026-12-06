@@ -34,6 +34,7 @@ const BASE_HEAD = readFileSync('src/components/seo/BaseHead.astro', 'utf8');
 const ASTRO_CONFIG = readFileSync('astro.config.mjs', 'utf8');
 const CONTENT = readFileSync('src/data/content.ts', 'utf8');
 const INDEX = readFileSync('src/pages/index.astro', 'utf8');
+const SITE = readFileSync('src/config/site.ts', 'utf8');
 
 const RUTA_LLMS = 'src/pages/llms.txt.ts';
 
@@ -105,15 +106,22 @@ test('la home se titula por lo que vende, no sólo por la marca', () => {
   assert.match(
     titulo,
     /página|web/i,
-    `El title de la home es "${titulo}" y no nombra el servicio. Alguien busca "diseño de páginas web", no "Brio Studio".`,
+    `El title de la home es "${titulo}" y no nombra el servicio. Alguien busca "diseño de páginas web", no "Brío Studio".`,
   );
 });
 
 test('el title completo entra en el límite que mide el test de accesibilidad', () => {
   // `tests/e2e/accesibilidad.spec.ts` exige menos de 70 caracteres en todas las
   // rutas. Se comprueba acá también para no descubrirlo recién con Playwright.
+  //
+  // El nombre sale de `site.ts` y NO se escribe acá: estaba en duro como
+  // "Brio Studio", así que un nombre comercial más largo pasaba este test
+  // midiendo el viejo y recién fallaba en Playwright. El largo es justamente
+  // lo que se está midiendo.
   const titulo = INDEX.match(/title="([^"]+)"/)?.[1] ?? '';
-  const completo = `${titulo} — Brio Studio`;
+  const nombre = SITE.match(/\bname:\s*'([^']+)'/)?.[1] ?? '';
+  assert.ok(nombre, 'no se pudo leer `site.name` de src/config/site.ts');
+  const completo = `${titulo} — ${nombre}`;
   assert.ok(
     completo.length < 70,
     `El title de la home mide ${completo.length} caracteres y el tope es 70: "${completo}".`,

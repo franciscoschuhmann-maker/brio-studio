@@ -67,6 +67,8 @@
  * propio y el logotipo hereda. Por eso uno pide `--color-marca` y el otro
  * `currentColor`.
  */
+import { site } from '@/config/site';
+
 interface Props {
   class?: string;
   /** Alto del isotipo. Todo lo demás se deriva de acá. */
@@ -75,17 +77,17 @@ interface Props {
 const { class: className = '', alto } = Astro.props;
 
 /*
- * El nombre que el logotipo DIBUJA, que hoy NO es el de la configuración:
- * el dibujo lleva tilde —"Brío" es lo correcto en castellano— y `site.name`
- * dice "Brio". De ahí salen el `<title>` de cada página, el schema, el OG y
- * el pie, así que mientras no se unifiquen el sitio dice las dos cosas.
+ * El texto alternativo sale de `site.name` porque el dibujo y la
+ * configuración dicen lo mismo: "Brío Studio", con tilde. Hubo un tiempo en
+ * que no, y el componente llevaba una constante aparte para no mentir sobre
+ * lo que la imagen dibuja.
  *
- * No sale de `site.name` a propósito: esto describe lo que la imagen dibuja,
- * que es lo que un título alternativo tiene que hacer, y el dibujo no se
- * reescribe cambiando una cadena. Unificar es decisión de Francisco; el día
- * que `site.name` lleve tilde, esta constante sobra.
+ * Si alguna vez `site.name` deja de coincidir con el logotipo, esto vuelve a
+ * ser una constante: un `aria-label` describe LO QUE SE VE, y el dibujo no
+ * se reescribe cambiando una cadena. Hay una prueba en `marca.spec.ts` que
+ * compara las dos cosas.
  */
-const NOMBRE_DIBUJADO = 'Brío Studio';
+const NOMBRE_DIBUJADO = site.name;
 ---
 
 <span class:list={['marca', className]} style={alto ? `--marca-alto: ${alto}` : undefined}>

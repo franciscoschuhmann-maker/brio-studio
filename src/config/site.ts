@@ -59,9 +59,15 @@ export const DECIDIDO_SIN_USAR = [
 ] as const;
 
 export const site = {
-  name: 'Brio Studio',
-  /** Para la marca en la navegación: "BRIO" solo, sin "STUDIO". */
-  shortName: 'Brio',
+  /**
+   * El nombre comercial, CON tilde: "brío" es una palabra del castellano y se
+   * acentúa. Es el mismo que dibuja el logotipo, así que la imagen y el texto
+   * dicen por fin lo mismo.
+   *
+   * El dominio —`briostudio.com.ar`— va sin tilde y así se queda: es una
+   * dirección, no el nombre. Lo mismo la casilla.
+   */
+  name: 'Brío Studio',
   /** Dominio real. Se usa para canonical, OG y sitemap. */
   url: 'https://briostudio.com.ar',
   locale: 'es-AR',

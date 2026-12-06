@@ -25,7 +25,7 @@
  * de reemplazo: "un equipo de profesionales apasionados" es exactamente lo
  * que este sitio no dice.
  */
-import { persona } from '@/config/site';
+import { persona, site } from '@/config/site';
 ---
 
 {
@@ -52,7 +52,11 @@ import { persona } from '@/config/site';
           {/* La firma. El filete de brasa la separa del cuerpo sin una etiqueta. */}
           <p class="estudio__firma">
             <span class="estudio__nombre">{persona.nombre}</span>
-            {persona.rol && <span class="estudio__rol">{persona.rol} · Brio Studio</span>}
+            {persona.rol && (
+              <span class="estudio__rol">
+                {persona.rol} · {site.name}
+              </span>
+            )}
           </p>
         </div>
       </div>

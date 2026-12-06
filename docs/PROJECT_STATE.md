@@ -91,8 +91,9 @@ integra: `git checkout main && git merge --no-ff claude/design-v2`, después
 > `main` sigue en el merge `99b810e`: producción muestra la V5 "Estratos".
 >
 > `npm run verify` verde (lint, typecheck, 47 unitarios, build).
-> `npx playwright test` verde: **323 pasan, 0 fallan**, 11 salteados.
-> (Los 12 nuevos son `marca.spec.ts`, que vigila el logo reconstruido.)
+> `npx playwright test` verde: **327 pasan, 0 fallan**, 11 salteados.
+> (Los 16 nuevos son `marca.spec.ts`, que vigila el logo reconstruido y que el
+> nombre no pierda el tilde.)
 
 ### La marca nueva, en contornos
 
@@ -108,8 +109,8 @@ está en `docs/LOGO_NUEVO.md`; lo que importa acá:
   path y nada más.
 - **Mata el CLS de la marca.** Era el 100 % del de la home, por las dos
   familias tipográficas que se cargaban tarde. Hay una prueba que lo vigila.
-- Queda una decisión de Francisco: el tilde de "Brío", que el dibujo tiene y
-  `site.name` no.
+- **El nombre lleva tilde.** `site.name` pasó a "Brío Studio" y el dibujo deja
+  de contradecir al texto. Ver más abajo: no fue una línea.
 
 ### El acento del sitio es el de la marca
 
@@ -131,6 +132,34 @@ holgado sobre AA.
 De paso apareció un naranja viejo escrito a mano en `Precios.astro`, la sombra
 del paquete destacado: `rgb(255 91 31 / 0.55)`, **en decimal, invisible para
 una búsqueda de hexa**. Pasó a `color-mix()` sobre el token.
+
+### El nombre comercial lleva tilde
+
+`site.name` es **"Brío Studio"** (í precompuesta, U+00ED). El dibujo del
+logotipo ya lo decía; ahora el texto también, y de ahí bajan el `<title>`, el
+schema, el OG, `llms.txt`, las dos legales y el pie. El dominio
+`briostudio.com.ar` y la casilla quedan sin tilde: son direcciones.
+
+**Se suponía que era una línea en `site.ts`. No lo era.** El nombre estaba
+escrito a mano en cuatro lugares que no seguían a la configuración:
+
+- `Estudio.astro`: la firma decía `· Brio Studio` en texto visible.
+- `Contacto.astro` ×3 y `Preguntas.astro` ×2: el prefill de WhatsApp decía
+  "Hola Brio, …". Vivían en `href` y `data-wa-text`, **fuera del texto**.
+- `seo.test.js`: medía el largo del `<title>` con el nombre en duro, así que
+  un nombre más largo pasaba el test midiendo el viejo. Ahora lo lee de
+  `site.ts`.
+- `site.ts`: `shortName: 'Brio'` era configuración **muerta** desde que la
+  marca pasó a contornos. Se borró en vez de acentuarse.
+
+Hay dos guardianes nuevos en `marca.spec.ts`, los dos probados en negativo: el
+texto alternativo tiene que decir lo que el logotipo dibuja, y el nombre sin
+tilde no puede sobrevivir ni en texto ni en atributos.
+
+**Y una duplicación silenciosa:** `whatsapp.ts` reescribe el `href` desde
+`data-wa-text` al cargar, así que las dos copias del saludo podían separarse
+sin que se notara —sólo lo vería alguien sin JavaScript—. Ahora hay una
+constante por mensaje.
 
 ### El interruptor de tema salió de la home
 

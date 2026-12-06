@@ -140,6 +140,13 @@ o pasar a `evenodd` no rompe el código: rompe el DIBUJO, y lo puede hacer un
 optimizador de SVG sin avisar. `marca.spec.ts` lo dibuja en un canvas y
 pregunta si un punto que debe estar hueco está relleno.
 
+**El `href` de WhatsApp lo pisa el script.** Cada enlace trae el saludo dos
+veces: en el `href` renderizado y en `data-wa-text`. `whatsapp.ts` reescribe el
+`href` desde el atributo al cargar, así que si las dos copias se separan **no
+se nota**: la página se ve bien y sólo lo sufre quien no tenga JavaScript. Cada
+componente define una constante por mensaje y las dos salen de ella. Si
+agregás un enlace, hacé lo mismo; no escribas el texto dos veces.
+
 **Lo compartido asume cosas del hero.** `nav.ts` pregunta si la primera sección
 es `.hero, .portada` para el tono de la barra, y `whatsapp.ts` busca
 `[data-hero-end]` para mostrar el globo. Los dos fallan EN SILENCIO: la barra

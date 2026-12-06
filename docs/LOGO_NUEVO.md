@@ -132,15 +132,49 @@ Al unificar apareció `rgb(255 91 31 / 0.55)` escrito a mano en
 
 Si volvés a tocar la paleta, buscá el color en decimal además de en hexa.
 
-## Lo otro que queda: el tilde
+## El tilde: unificado
 
-El logo dice **"Brío"**. `src/config/site.ts` dice **"Brio"**, y de ahí salen el
-`<title>` de cada página, el schema, el OG y el pie. "Brío" es lo correcto en
-castellano. Mientras no se unifiquen, el sitio dice las dos cosas: el dibujo
-con tilde y el texto sin.
+El dibujo siempre dijo **"Brío"**; ahora `site.name` también. De ahí salen el
+`<title>` de cada página, el schema, el OG, las legales y el pie, así que el
+sitio dice una sola cosa. La í es **U+00ED precompuesta** (NFC), no una i con
+tilde combinante.
 
-El componente tiene la constante `NOMBRE_DIBUJADO` con un comentario que lo
-explica; el día que `site.name` lleve tilde, esa constante sobra.
+El dominio `briostudio.com.ar` y la casilla van **sin** tilde y así se quedan:
+son direcciones, no el nombre.
 
-No se unificó acá porque cambiar el nombre comercial no es una decisión de
-diseño. Es una línea en `site.ts`.
+### No fue una línea en `site.ts`
+
+Eso era la teoría. En la práctica el nombre estaba escrito a mano en cuatro
+lugares que no seguían a la configuración:
+
+| dónde                               | qué decía                                 |
+| ----------------------------------- | ----------------------------------------- |
+| `Estudio.astro`, la firma           | `{persona.rol} · Brio Studio`             |
+| `Contacto.astro` ×3, `Preguntas` ×2 | `Hola Brio, …` en el prefill de WhatsApp  |
+| `seo.test.js`                       | el nombre en duro para medir el `<title>` |
+| `site.ts`, `shortName`              | `'Brio'`, y no lo usaba nadie             |
+
+Los de WhatsApp eran los peores: vivían en `href` y `data-wa-text`, o sea
+**fuera del texto**, donde una revisión visual no llega. `shortName` era
+configuración muerta desde que la marca pasó a contornos; se borró en vez de
+acentuarse.
+
+### Dos guardianes nuevos en `marca.spec.ts`
+
+1. **El texto alternativo dice lo que el logotipo dibuja.** La cadena está
+   escrita en el test, no importada: el test es el testigo independiente de lo
+   que el path muestra. Si cambia el nombre comercial hay que regenerar el
+   logotipo primero.
+2. **El nombre sin tilde no sobrevive en ningún lado.** Recorre texto Y
+   atributos, decodificando los `href`, porque la primera versión miraba sólo
+   nodos de texto y los seis mensajes de WhatsApp se le escaparon enteros.
+
+Los dos se probaron en negativo: con `site.name` sin tilde fallan y nombran
+cada lugar.
+
+### De paso: el saludo de WhatsApp estaba escrito dos y tres veces
+
+`whatsapp.ts` reescribe el `href` desde `data-wa-text` al cargar. O sea que si
+las dos copias se separan, **el sitio se ve bien igual** y sólo lo sufre quien
+no tenga JavaScript. Ahora hay una constante por mensaje y las dos salen de
+ella.

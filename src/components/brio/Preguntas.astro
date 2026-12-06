@@ -27,7 +27,13 @@
 import { faqs } from '@/data/content';
 import { contact } from '@/config/site';
 
-const consulta = encodeURIComponent('Hola Brio, tengo una consulta.');
+/*
+ * El saludo que se precarga en WhatsApp, UNA vez. Estaba escrito dos veces
+ * —en el `href` renderizado y en `data-wa-text`— y eso se puede desincronizar
+ * EN SILENCIO: `whatsapp.ts` reescribe el `href` desde el atributo al cargar,
+ * así que una discrepancia sólo la ve alguien sin JavaScript.
+ */
+const CONSULTA = 'Hola Brío, tengo una consulta.';
 ---
 
 <section id="faq" class="brio-sec brio-sec--tinta" aria-labelledby="faq-titulo">
@@ -41,10 +47,10 @@ const consulta = encodeURIComponent('Hola Brio, tengo una consulta.');
       <p class="faq__mas">
         ¿Otra duda? <a
           class="brio-enlace"
-          href={`https://wa.me/${contact.whatsapp}?text=${consulta}`}
+          href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(CONSULTA)}`}
           data-whatsapp
           data-wa-base={`https://wa.me/${contact.whatsapp}`}
-          data-wa-text="Hola Brio, tengo una consulta."
+          data-wa-text={CONSULTA}
           data-source="faq"
           target="_blank"
           rel="noopener noreferrer">Escribinos por WhatsApp</a

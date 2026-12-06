@@ -44,7 +44,15 @@ const opciones = [
   ...services.map((servicio) => servicio.formChoice),
   'Todavía no sé cuál necesito',
 ];
-const propuesta = encodeURIComponent('Hola Brio, quiero una propuesta para mi web.');
+/*
+ * El saludo que se precarga en WhatsApp, UNA vez. Estaba escrito tres veces
+ * —en el `href` renderizado y en los dos `data-wa-text`— y eso se puede
+ * desincronizar EN SILENCIO: `whatsapp.ts` reescribe el `href` desde el
+ * atributo al cargar, así que una discrepancia sólo la ve alguien sin
+ * JavaScript.
+ */
+const PROPUESTA = 'Hola Brío, quiero una propuesta para mi web.';
+const propuesta = encodeURIComponent(PROPUESTA);
 ---
 
 <section id="contacto" class="brio-sec brio-sec--hueso" aria-labelledby="contacto-titulo">
@@ -67,7 +75,7 @@ const propuesta = encodeURIComponent('Hola Brio, quiero una propuesta para mi we
           href={`https://wa.me/${contact.whatsapp}?text=${propuesta}`}
           data-whatsapp
           data-wa-base={`https://wa.me/${contact.whatsapp}`}
-          data-wa-text="Hola Brio, quiero una propuesta para mi web."
+          data-wa-text={PROPUESTA}
           data-source="contacto"
           target="_blank"
           rel="noopener noreferrer"
@@ -208,7 +216,7 @@ const propuesta = encodeURIComponent('Hola Brio, quiero una propuesta para mi we
             href={`https://wa.me/${contact.whatsapp}?text=${propuesta}`}
             data-whatsapp
             data-wa-base={`https://wa.me/${contact.whatsapp}`}
-            data-wa-text="Hola Brio, quiero una propuesta para mi web."
+            data-wa-text={PROPUESTA}
             data-source="fallback"
             target="_blank"
             rel="noopener noreferrer">Escribinos por WhatsApp</a

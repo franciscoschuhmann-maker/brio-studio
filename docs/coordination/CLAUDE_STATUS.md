@@ -109,6 +109,27 @@ acento viejo escrito a mano como `rgb(255 91 31 / 0.55)`. En DECIMAL. Un
 construido, donde Lightning CSS ya lo había pasado a `#ff5b1f8c`. Si volvés a
 mover la paleta, buscá los dos formatos o revisá el `dist`.
 
+**9 · El nombre comercial lleva tilde, y no alcanzó con `site.ts`.**
+
+`site.name` es "Brío Studio" (í precompuesta, U+00ED). El dominio y la casilla
+siguen sin tilde: son direcciones, no el nombre.
+
+Lo que importa para la próxima vez que alguien toque el nombre: **estaba
+escrito a mano en cuatro lugares.** La firma de "Quién está detrás", los cinco
+prefills de WhatsApp, el test de SEO que medía el `<title>` con el nombre en
+duro, y un `shortName: 'Brio'` que no usaba nadie desde que la marca pasó a
+contornos.
+
+Los de WhatsApp son el caso a recordar: viven en `href` y `data-wa-text`, o sea
+**fuera del texto**. Mi primer guardián recorría sólo nodos de texto y se los
+perdió a los seis. Ahora mira texto Y atributos, decodificando los `href`.
+
+**La trampa que encontré probando en negativo:** rompí a propósito el `href`
+renderizado y el test siguió pasando. No era un agujero del test: `whatsapp.ts`
+**reescribe el `href` desde `data-wa-text` al cargar**, así que una
+discrepancia entre las dos copias es invisible y sólo la sufre quien no tenga
+JavaScript. Las unifiqué en una constante por mensaje.
+
 ### Qué NO toqué, y por qué
 
 - **La superficie del panel del menú móvil** sigue en papel claro, y eso es

@@ -263,4 +263,101 @@ test.describe('Marca', () => {
       1,
     );
   });
+
+  /*
+   * El logotipo es un contorno: dice "Brío Studio" y lo va a seguir diciendo
+   * pase lo que pase con la configuración, porque un dibujo no se reescribe
+   * cambiando una cadena. Su texto alternativo sale de `site.name`.
+   *
+   * O sea que `site.name` puede MENTIR sobre lo que la imagen muestra, y
+   * nadie se enteraría: el sitio seguiría compilando y leyéndose bien. El
+   * único que pierde es quien usa lector de pantalla, que escucharía un
+   * nombre distinto del que ve cualquier otro.
+   *
+   * Por eso la cadena está escrita acá y no importada: la prueba es el
+   * testigo independiente de lo que el path dibuja. Si alguien cambia el
+   * nombre comercial, tiene que volver a generar el logotipo —`docs/
+   * LOGO_NUEVO.md` tiene los números— y recién ahí tocar esta línea.
+   */
+  const LO_QUE_DIBUJA = 'Brío Studio';
+
+  test('el texto alternativo dice lo mismo que el logotipo dibuja', async ({ page }) => {
+    await page.goto('/');
+
+    const nombre = page.getByRole('img', { name: LO_QUE_DIBUJA });
+    await expect(
+      nombre.first(),
+      `el logotipo dibuja "${LO_QUE_DIBUJA}" y su texto alternativo dice otra cosa`,
+    ).toBeAttached();
+
+    const marcado = await page.evaluate(() => {
+      const svg = document.querySelector('.marca__nombre');
+      return {
+        etiqueta: svg?.getAttribute('aria-label') ?? null,
+        titulo: svg?.querySelector('title')?.textContent ?? null,
+      };
+    });
+
+    expect(marcado.etiqueta, 'el logotipo perdió su aria-label').toBe(LO_QUE_DIBUJA);
+    expect(marcado.titulo, 'el logotipo perdió su <title>, que es el texto real en el DOM').toBe(
+      LO_QUE_DIBUJA,
+    );
+  });
+
+  /*
+   * El nombre comercial se escribió a mano en un componente más de una vez, y
+   * no se notó hasta que el nombre cambió:
+   *
+   *   · la firma de "Quién está detrás" decía "· Brio Studio" en duro;
+   *   · los mensajes de WhatsApp decían "Hola Brio, tengo una consulta."
+   *
+   * Los segundos vivían en `href` y en `data-wa-text`, así que una pasada
+   * sólo por nodos de texto NO los veía. Por eso esto mira las dos cosas: el
+   * texto visible y los atributos.
+   *
+   * Lo que NO se busca es "Brio" suelto, sino el nombre y el saludo. El
+   * dominio `briostudio.com.ar` y la casilla van sin tilde para siempre: son
+   * direcciones, no el nombre.
+   */
+  const SIN_TILDE = /Brio\s+Studio|Hola\s+Brio\b/;
+
+  test('en ningún lado quedó el nombre sin tilde', async ({ page }) => {
+    await page.goto('/');
+
+    const sueltos = await page.evaluate((patron) => {
+      const re = new RegExp(patron);
+      const hallados: string[] = [];
+      // `className` en un elemento SVG es un SVGAnimatedString y se imprime
+      // como "[object SVGAnimatedString]". El atributo crudo sirve para los
+      // dos mundos.
+      const nombrar = (el: Element | null) => {
+        const clase = el?.getAttribute('class');
+        return (el?.tagName.toLowerCase() ?? '?') + (clase ? `.${clase.split(' ')[0]}` : '');
+      };
+
+      const paso = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n: Node | null;
+      while ((n = paso.nextNode())) {
+        const t = (n.textContent ?? '').trim();
+        if (re.test(t)) hallados.push(`texto de ${nombrar(n.parentElement)} → "${t}"`);
+      }
+
+      for (const el of document.querySelectorAll('*')) {
+        for (const a of el.attributes) {
+          // El valor del `href` llega percent-encoded; se compara decodificado
+          // para que "Hola%20Brio%2C" no se escape por la codificación.
+          let v = a.value;
+          try {
+            v = decodeURIComponent(v);
+          } catch {
+            /* valor que no es una URI: se mira tal cual */
+          }
+          if (re.test(v)) hallados.push(`${nombrar(el)}[${a.name}] → "${v}"`);
+        }
+      }
+      return hallados;
+    }, SIN_TILDE.source);
+
+    expect(sueltos, `el nombre quedó sin tilde en: ${sueltos.join(' | ')}`).toEqual([]);
+  });
 });
