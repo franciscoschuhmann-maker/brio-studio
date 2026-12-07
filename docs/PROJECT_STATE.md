@@ -141,16 +141,22 @@ Bing lo da **Success**. Bing reporta "1 URL" porque cuenta la entrada del
 índice y no las finales; Google cuenta 3, que es el número real. No es una
 discrepancia a investigar.
 
-> **`/sitemap.xml` da 404 y NO es un defecto.** Astro no genera ese archivo:
-> genera `sitemap-index.xml` —el índice— y `sitemap-0.xml` —las URLs—. El
-> `robots.txt` ya declara el correcto, que es el que está cargado en las dos
-> consolas. Si alguien escribe `briostudio.com.ar/sitemap.xml` en el navegador
-> va a ver la 404 del sitio y va a pensar que algo se rompió: no se rompió
-> nada, es la URL equivocada. Ya pasó una vez y costó tiempo.
+> **Astro no genera `/sitemap.xml`:** genera `sitemap-index.xml` —el índice— y
+> `sitemap-0.xml` —las URLs—. El `robots.txt` declara el índice, que es además
+> lo que está cargado en las dos consolas. Pero `/sitemap.xml` es la ruta que
+> todo el mundo asume, y escribirla a mano devolvía la 404 del sitio: parece
+> que algo se rompió cuando en realidad es la URL equivocada. Pasó una vez y
+> costó tiempo.
 >
-> Cadena verificada de punta a punta el 2026-12-06: índice y hijo responden
-> `200 application/xml`, los dos parsean, y las tres URLs del sitemap
-> (home, `/privacidad`, `/terminos`) responden `200`.
+> **Por eso existe `public/_redirects`**, con una sola regla:
+> `/sitemap.xml → /sitemap-index.xml` con `301`. No lo necesita ningún
+> buscador; está por las personas. Si algún día se cambia de plugin de
+> sitemap, esa regla hay que revisarla.
+>
+> Cadena verificada de punta a punta el 2026-12-06, por HTTPS sobre el dominio
+> real: `/sitemap.xml` devuelve **301** al índice, el índice **200
+> application/xml**, y las tres URLs del sitemap (home, `/privacidad`,
+> `/terminos`) **200**.
 
 **Core Web Vitals:**
 
@@ -488,6 +494,18 @@ herramienta de inspección de URL de Search Console.
 > `https://499b201b.landing-proyecto.pages.dev`; 28 archivos subidos, 142 ya
 > estaban. El proyecto de Pages tiene Git Provider = No, así que el push NO
 > dispara build: el deploy siempre es manual.
+>
+> **Segundo deploy del 2026-12-06**, el del redirect de `/sitemap.xml`:
+> deployment `https://114fd75a.landing-proyecto.pages.dev`, 2 archivos
+> subidos, 176 ya estaban, y wrangler reportó `Uploading _redirects` —ese
+> renglón es la confirmación de que Pages tomó la regla, porque `_redirects`
+> no es un asset común—.
+>
+> > **Que el push esté en `origin/main` NO significa que esté publicado.**
+> > Git Provider = No. Se perdieron minutos esperando una propagación que
+> > nunca iba a llegar porque el deploy no se había corrido. Si tocás algo
+> > que se tiene que ver en el sitio, el último paso es siempre
+> > `npx wrangler pages deploy dist --project-name landing-proyecto --branch main`.
 >
 > Verificado por HTTPS sobre `briostudio.com.ar`, no sobre la salida del
 > comando: el `<title>` es `Diseño de páginas web y landing pages — Brío
