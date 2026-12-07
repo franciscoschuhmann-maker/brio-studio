@@ -1,0 +1,13 @@
+# Redirecciones de Cloudflare Pages.
+#
+# Astro NO genera /sitemap.xml: el plugin emite sitemap-index.xml (el indice)
+# y sitemap-0.xml (las URLs). El robots.txt ya declara el correcto, asi que
+# ningun buscador necesita esta linea.
+#
+# Esta aca por las personas. /sitemap.xml es la ubicacion que todo el mundo
+# asume, y escribirla a mano devolvia la 404 del sitio: parece que algo se
+# rompio cuando en realidad es la URL equivocada. Ya nos costo tiempo una vez.
+#
+# 301 y no 302 porque el destino es definitivo mientras usemos @astrojs/sitemap.
+
+/sitemap.xml  /sitemap-index.xml  301
