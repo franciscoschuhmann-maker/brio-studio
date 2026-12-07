@@ -370,6 +370,30 @@ adivines: las tres letras finales identifican la cuadra.
    > «Más opciones» no esconde ninguno— y la documentación aclara que el
    > método lo decide Google y no se puede elegir.
 
+   **Los tres requisitos, textuales de la pantalla de Google.** Van los tres
+   en UNA grabación continua:
+
+   | #   | qué hay que mostrar                                                       | con qué lo cruzan                                     |
+   | --- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
+   | 1   | Los alrededores: señales de calles o empresas cercanas                    | tiene que coincidir con la zona de servicio declarada |
+   | 2   | **El nombre impreso** en una tarjeta de visita, la licencia o un vehículo | tiene que decir `Brío Studio`                         |
+   | 3   | Equipamiento de la empresa o el sistema de reservas                       | prueba de que estás autorizado a representarla        |
+
+   > **El punto 2 es el que te traba, y hay que preparar algo ANTES.** Google
+   > pide el nombre **impreso**: tarjeta, licencia o vehículo. El sitio abierto
+   > en la pantalla de la compu no es "impreso". Sin algo físico que diga
+   > `Brío Studio` el video se rechaza, y como es de una sola toma te enterás
+   > después de haber salido a la calle.
+
+   Consejos que da la misma pantalla: 1 a 2 minutos, empezar por el exterior
+   y entrar después, **sin caras ni documentos sensibles** y **sin videos
+   grabados previamente**.
+
+   **La URL del trámite** es `business.google.com/u/1/verify/l/<id del perfil>`
+   y se abre igual desde el celular. Ojo: **el flujo se resetea al paso de la
+   dirección cada vez que entrás**, así que hay que recargar domicilio, CPA,
+   ciudad y provincia antes de llegar al botón de grabar. No es un error.
+
 2. **Fotos.** El alta las pide dos veces y se saltearon las dos. Ojo con esto:
    Google avisa que **los metadatos de ubicación de las fotos pueden mover el
    pin de tu empresa en Maps**. No subas una foto de tu puerta. Lo que
