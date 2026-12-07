@@ -141,6 +141,17 @@ Bing lo da **Success**. Bing reporta "1 URL" porque cuenta la entrada del
 índice y no las finales; Google cuenta 3, que es el número real. No es una
 discrepancia a investigar.
 
+> **`/sitemap.xml` da 404 y NO es un defecto.** Astro no genera ese archivo:
+> genera `sitemap-index.xml` —el índice— y `sitemap-0.xml` —las URLs—. El
+> `robots.txt` ya declara el correcto, que es el que está cargado en las dos
+> consolas. Si alguien escribe `briostudio.com.ar/sitemap.xml` en el navegador
+> va a ver la 404 del sitio y va a pensar que algo se rompió: no se rompió
+> nada, es la URL equivocada. Ya pasó una vez y costó tiempo.
+>
+> Cadena verificada de punta a punta el 2026-12-06: índice y hijo responden
+> `200 application/xml`, los dos parsean, y las tres URLs del sitemap
+> (home, `/privacidad`, `/terminos`) responden `200`.
+
 **Core Web Vitals:**
 
 |             | medido     | umbral "bueno" |
@@ -221,10 +232,31 @@ Al momento de escribir esto, `"briostudio.com.ar"` en Bing devuelve **"No hay
 resultados"**, aunque la inspección diga indexada. Es el desfasaje normal
 entre el índice y lo que se sirve. No vuelvas a pedir indexación por eso.
 
-### Perfil de Negocio de Google (Maps) — creado el 2026-12-06
+### Perfil de Negocio de Google (Maps) — rehecho desde cero el 2026-12-06
 
 **La ficha existe y está cargada, pero NO es pública todavía.** Le falta la
 verificación, que es un trámite presencial de Francisco y no se puede delegar.
+
+> **La ficha se borró y se rehízo entera.** La primera quedó eliminada con
+> «Quitar empresa» desde `business.google.com/u/1/locations` (seleccionar la
+> fila → Acciones → Quitar empresa). El cartel avisa que **no se recuperan los
+> datos**, y así fue: hubo que recargar todo a mano.
+>
+> **El alta nueva NO pide dirección en ningún paso.** El orden es nombre →
+> tipo de empresa → categoría → zonas → contacto. La dirección aparece recién
+> en el formulario de verificación, que es otro trámite y lo dice él mismo:
+> _«La dirección que proporciones no se publicará»_.
+>
+> **El paso que define todo es «Selecciona tu tipo de empresa»**, con tres
+> casillas: `Tienda online` ("compran productos a través de tu sitio web"),
+> `Tienda local` ("los clientes pueden ir en persona") y `Empresa de
+servicios`. Se marcó **sólo la tercera**. `Tienda local` es la que convierte
+> la ficha en un negocio físico con dirección pública: no la toques. `Tienda
+online` sería mentira porque no hay checkout.
+>
+> **Rehacerla no cambió el método de verificación.** Seguía siendo video, el
+> único. Si alguna vez volvés a rehacerla esperando que salga otro, ya está
+> probado dos veces que no.
 
 La cuenta dueña es **`briostudiocontacto@gmail.com`**, no la personal. Se eligió
 así para que el día que el estudio no sea una sola persona no haya que
@@ -233,7 +265,8 @@ transferir la propiedad, que es un trámite aparte.
 | campo     | valor                               | de dónde sale               |
 | --------- | ----------------------------------- | --------------------------- |
 | Nombre    | Brío Studio                         | `site.name`                 |
-| Categoría | Diseñador web                       | la más precisa del catálogo |
+| Categoría | Diseñador de sitios web             | la más precisa del catálogo |
+| Tipo      | **Empresa de servicios**, no tienda | ver recuadro de arriba      |
 | Teléfono  | 011 5870-7302                       | `contact.whatsapp`          |
 | Sitio     | `https://briostudio.com.ar`         | `site.url`                  |
 | Horario   | Lun a Vie, 9:00–19:00               | `contact.responseWindow`    |
@@ -284,6 +317,21 @@ Son dos sistemas con dos trabajos distintos. **No lo "unifiques".**
 `Gran Buenos Aires` existe en el buscador de áreas pero Google lo rechaza en
 silencio: se tilda y no aparece el chip. Hay que cargar los partidos uno por
 uno.
+
+**El horario es Lun a Vie 9–19 y NO «24 horas», a pedido explícito.** Se
+ofreció poner 24 hs —Google lo tiene como opción propia en el desplegable, no
+hay que simularlo con 00:00–23:59— y se descartó por una razón concreta:
+`contact.responseWindow` dice _«Respondemos de lunes a viernes, de 9 a 19 h»_
+y está publicado en la home y en `/gracias`. Con 24 hs, Google muestra
+**«Abierto ahora» en verde** en el resultado, alguien escribe un domingo a la
+madrugada y no le contestás hasta el lunes. Si algún día se cambia a 24 hs,
+**hay que editar `responseWindow` en el mismo movimiento**: las dos cosas
+viven juntas o no sirven.
+
+**El catálogo muestra la categoría con otro nombre y está bien.** Se eligió
+`Diseñador de sitios web`, que es la opción del catálogo, y la tarjeta la
+renderiza como `Diseñador web`. Es un alias de Google, no un error de carga.
+No lo "corrijas".
 
 **El CPA del domicilio no es el código de cuatro dígitos.** Google valida el
 formato argentino completo (letra + 4 dígitos + 3 letras) y rechaza tanto los
