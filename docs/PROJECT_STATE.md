@@ -237,11 +237,26 @@ transferir la propiedad, que es un trámite aparte.
 | Teléfono  | 011 5870-7302                       | `contact.whatsapp`          |
 | Sitio     | `https://briostudio.com.ar`         | `site.url`                  |
 | Horario   | Lun a Vie, 9:00–19:00               | `contact.responseWindow`    |
-| Ubicación | **sin ubicación pública**           | decisión del dueño          |
+| Ubicación | **ninguna** — "Sin ubicación"       | decisión del dueño          |
 | Áreas     | CABA + 8 partidos del primer cordón | ver abajo                   |
 
 Áreas de servicio: CABA, Vicente López, San Isidro, Avellaneda, Lanús, General
 San Martín, Tres de Febrero, La Matanza y Quilmes.
+
+> **La ficha NO guarda una dirección, y no es que esté oculta: no existe.** En
+> Editar perfil → Ubicación el campo dice literalmente "Sin ubicación; solo
+> envíos y servicios en el hogar", y la tarjeta que arma Google lista
+> `Áreas de servicio`, `Horario`, `Teléfono` y `Sitio web` — no hay renglón de
+> dirección por ningún lado. Lo único con geografía son los nueve partidos, que
+> son regiones enteras.
+>
+> El domicilio aparece **una sola vez**, en el formulario de verificación, que
+> es otro trámite: ahí Google pregunta desde dónde operás para comprobar que el
+> área declarada es elegible. Eso es evidencia del trámite, no un campo del
+> perfil, y nunca se publica. **Borrar la ficha y rehacerla no lo evita**: el
+> alta vuelve a terminar en la misma pantalla de verificación con la misma
+> pregunta. Si el objetivo es no darle el domicilio a Google ni siquiera en
+> privado, la salida no es rehacer: es no verificar, o borrar la ficha.
 
 Servicios declarados: Diseño web, Páginas de destino, Sitios web corporativos,
 Hosting web y uno personalizado, "Sitios web para profesionales y marcas
@@ -271,8 +286,9 @@ silencio: se tilda y no aparece el chip. Hay que cargar los partidos uno por
 uno.
 
 **El CPA del domicilio no es el código de cuatro dígitos.** Google valida el
-formato argentino completo (letra + 4 dígitos + 3 letras) y rechaza tanto
-`1405` como `C1405` con "Este formato de código postal no se reconoce". El
+formato argentino completo (letra + 4 dígitos + 3 letras) y rechaza tanto los
+cuatro dígitos solos como la letra + 4 dígitos con "Este formato de código
+postal no se reconoce". El
 CPA correcto se saca de `correoargentino.com.ar/formularios/cpa`. No lo
 adivines: las tres letras finales identifican la cuadra.
 
