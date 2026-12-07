@@ -402,9 +402,32 @@ adivines: las tres letras finales identifican la cuadra.
 
 2. **Fotos.** El alta las pide dos veces y se saltearon las dos. Ojo con esto:
    Google avisa que **los metadatos de ubicación de las fotos pueden mover el
-   pin de tu empresa en Maps**. No subas una foto de tu puerta. Lo que
-   corresponde subir es el trabajo: las capturas de `public/portfolio/` y la
-   marca de `public/og/default.png`.
+   pin de tu empresa en Maps**. No subas una foto de tu puerta.
+
+   > **A Maps van SOLO los dos trabajos publicados: `claroscuras` y
+   > `paula-alaimo`. Las cuatro demos NO.** `worlds.ts` lo dice en su primer
+   > comentario: barbería, cafetería, escritor y empresa son **marcas
+   > ficticias**. En el sitio eso se compensa con el rótulo "Proyecto
+   > conceptual" obligatorio, que tiene tests propios. **En una foto de Maps
+   > no hay dónde poner ese rótulo**, así que subirlas sería mostrar marcas
+   > inventadas como trabajo hecho. La regla de honestidad no se termina en
+   > el borde del sitio. Si algún día querés mostrarlas igual, primero hay
+   > que quemar "Proyecto conceptual" DENTRO de la imagen.
+
+   Dos trabas prácticas, las dos medidas el 2026-12-06:
+
+   - **Google acepta JPG o PNG, no WebP**, y todo `public/portfolio/` es
+     `.webp`. Hay que convertir. Con `sharp`, que ya es dependencia:
+     `sharp(origen).png({compressionLevel:9}).toFile(destino)`. Las de
+     `-1440` dan 1440×900, bien arriba del mínimo de 250×250 y del
+     recomendado de 720×720, y pesan entre 10 KB y 5 MB como pide Google.
+   - **La extensión de Chrome no estaba conectada**, y el navegador interno
+     del asistente no puede subir archivos. Si hace falta que lo haga un
+     agente, primero hay que conectar Claude in Chrome.
+
+   Los tres archivos ya convertidos (`claroscuras.png`, `paula-alaimo.png`,
+   `brio-studio-marca.png`) se le pasaron a Francisco por chat.
+
 3. **Reseñas.** Es la señal de prominencia del paquete local y hoy son cero.
    Los dos clientes publicados ya dieron permiso para mostrarse; pedirles la
    reseña es legítimo. Comprar o incentivar reseñas no, y además lo detectan.
